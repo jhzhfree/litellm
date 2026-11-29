@@ -71,7 +71,7 @@ Virtual Key 鉴权，支持预算、模型权限与允许路由校验（`auth/us
 
 ### 4.8 可观测性与审计
 
-标准日志、Prometheus 指标（受鉴权保护，`proxy_server.py:2976`）、OTEL 追踪（`:1796`）、异步回调日志与周期花费告警均为 GA。审计日志的查询与导出端点位于企业包（`enterprise/litellm_enterprise/proxy/audit_logging_endpoints.py`），状态 Enterprise。
+标准日志、Prometheus 指标（受鉴权保护，`proxy_server.py:2976`）、OTEL 追踪（`:1796`）、异步回调日志与周期花费告警均为 GA。审计日志的查询与导出端点位于企业包（`custom/litellm_custom/proxy/audit_logging_endpoints.py`），状态 Enterprise。
 
 ### 4.9 流式响应
 

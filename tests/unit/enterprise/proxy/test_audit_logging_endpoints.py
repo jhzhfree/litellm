@@ -40,6 +40,44 @@ def mock_prisma_client():
         yield mock
 
 
+def _client_for_role(user_role: str):
+    """A TestClient whose auth dependency resolves to the given role."""
+    scoped_app = FastAPI()
+    scoped_app.include_router(audit_router)
+    scoped_app.dependency_overrides[user_api_key_auth] = lambda: UserAPIKeyAuth(
+        user_id="test-user", user_role=user_role
+    )
+    return TestClient(scoped_app)
+
+
+def test_non_admin_cannot_list_audit_logs():
+    """Audit logs span every key and team - internal users must get 403."""
+    response = _client_for_role("internal_user").get("/audit?page=1&page_size=10")
+    assert response.status_code == 403
+
+
+def test_admin_view_only_can_list_audit_logs(mock_prisma_client):
+    """View-only admins keep read access to the audit trail."""
+    mock_prisma_client.db.litellm_auditlog.find_many.return_value = [
+        AuditLogResponse(**MOCK_AUDIT_LOG)
+    ]
+    mock_prisma_client.db.litellm_auditlog.count.return_value = 1
+    response = _client_for_role("proxy_admin_viewer").get("/audit?page=1&page_size=10")
+    assert response.status_code == 200
+
+
+def test_rejects_sort_by_outside_allowlist(mock_prisma_client):
+    """sort_by is used as a prisma order_by key - only known columns pass."""
+    response = _client_for_role("proxy_admin").get("/audit?sort_by=(SELECT 1)")
+    assert response.status_code == 400
+    assert "sort_by" in response.text.lower()
+
+
+def test_rejects_invalid_sort_order():
+    response = _client_for_role("proxy_admin").get("/audit?sort_order=upwards")
+    assert response.status_code == 400
+
+
 @pytest.mark.asyncio
 async def test_get_audit_logs(mock_prisma_client):
     """Test successful retrieval of audit logs with pagination"""

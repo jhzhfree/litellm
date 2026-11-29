@@ -16,6 +16,7 @@ from litellm.proxy._types import CommonProxyErrors, UserAPIKeyAuth
 from litellm.proxy.auth.user_api_key_auth import user_api_key_auth
 from litellm.repositories.prisma_protocols import TableActions
 from litellm.repositories.table_repositories import AuditLogRepository
+from litellm_custom.proxy.utils import require_admin_reader
 from litellm_custom.types.proxy.audit_logging_endpoints import (
     AuditLogResponse,
     PaginatedAuditLogResponse,
@@ -25,6 +26,22 @@ if TYPE_CHECKING:
     from prisma import models as prisma_models
 
 router = APIRouter()
+
+# Columns of LiteLLM_AuditLog that may be used for ordering. Anything else is
+# rejected before it can reach prisma's order_by.
+_ALLOWED_SORT_FIELDS: Final[frozenset[str]] = frozenset(
+    {
+        "id",
+        "changed_by",
+        "changed_by_api_key",
+        "action",
+        "table_name",
+        "object_id",
+        "created_at",
+        "updated_at",
+    }
+)
+_ALLOWED_SORT_ORDERS: Final[frozenset[str]] = frozenset({"asc", "desc"})
 
 
 def _build_json_field_or_condition(json_key: str, value: str) -> Mapping[str, object]:
@@ -105,6 +122,7 @@ async def get_audit_logs(
         description="Column to sort by (e.g. 'updated_at', 'action', 'table_name')",
     ),
     sort_order: str = Query("desc", description="Sort order ('asc' or 'desc')"),
+    user_api_key_dict: UserAPIKeyAuth = Depends(user_api_key_auth),
 ):
     """
     Get all audit logs with filtering and pagination.
@@ -114,6 +132,22 @@ async def get_audit_logs(
     Note: object_team_id and object_key_hash use Prisma JSON path filtering,
     which requires PostgreSQL.
     """
+    require_admin_reader(user_api_key_dict)
+
+    if sort_order.lower() not in _ALLOWED_SORT_ORDERS:
+        raise HTTPException(
+            status_code=400,
+            detail={"message": f"Invalid sort_order '{sort_order}'. Allowed: 'asc', 'desc'."},
+        )
+
+    if sort_by is not None and sort_by not in _ALLOWED_SORT_FIELDS:
+        raise HTTPException(
+            status_code=400,
+            detail={
+                "message": f"Invalid sort_by '{sort_by}'. Allowed: {sorted(_ALLOWED_SORT_FIELDS)}."
+            },
+        )
+
     from litellm.proxy.proxy_server import prisma_client
 
     if prisma_client is None:
@@ -208,6 +242,8 @@ async def get_audit_log_by_id(
     Raises:
         HTTPException: If the audit log is not found or if there's a database connection error
     """
+    require_admin_reader(user_api_key_dict)
+
     from litellm.proxy.proxy_server import prisma_client
 
     if prisma_client is None:

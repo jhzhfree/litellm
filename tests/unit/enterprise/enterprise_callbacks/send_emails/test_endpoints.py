@@ -21,13 +21,53 @@ from litellm_custom.types.enterprise_callbacks.send_emails import (
 )
 
 from litellm._service_logger import ServiceTypes
+from litellm.proxy._types import UserAPIKeyAuth
 from tests.unit.proxy.db.fake_prisma_engine import engine_call
 
 
 # Mock user_api_key_auth dependency
 @pytest.fixture
 def mock_user_api_key_auth():
-    return {"user_id": "test_user"}
+    # Email settings are admin-only; the endpoints resolve the auth dependency
+    # to a real UserAPIKeyAuth in production.
+    return UserAPIKeyAuth(user_id="test_user", user_role="proxy_admin")
+
+
+def test_non_admin_cannot_read_email_event_settings():
+    """Email settings endpoints are admin-only - internal users get 403."""
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+
+    from litellm.proxy.auth.user_api_key_auth import user_api_key_auth as auth_dep
+    from litellm_custom.enterprise_callbacks.send_emails.endpoints import router
+
+    app = FastAPI()
+    app.include_router(router)
+    app.dependency_overrides[auth_dep] = lambda: UserAPIKeyAuth(
+        user_id="test_user", user_role="internal_user"
+    )
+    client = TestClient(app)
+
+    assert client.get("/email/event_settings").status_code == 403
+    assert client.post("/email/event_settings/reset").status_code == 403
+
+
+def test_non_admin_cannot_update_email_event_settings():
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+
+    from litellm.proxy.auth.user_api_key_auth import user_api_key_auth as auth_dep
+    from litellm_custom.enterprise_callbacks.send_emails.endpoints import router
+
+    app = FastAPI()
+    app.include_router(router)
+    app.dependency_overrides[auth_dep] = lambda: UserAPIKeyAuth(
+        user_id="test_user", user_role="internal_user"
+    )
+    client = TestClient(app)
+
+    payload = {"settings": [{"event": "New User Invitation", "enabled": True}]}
+    assert client.patch("/email/event_settings", json=payload).status_code == 403
 
 
 # Mock prisma client

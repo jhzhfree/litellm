@@ -21,15 +21,18 @@ def test_enterprise_routes_all_imports_exist():
     # Path to the enterprise_routes.py source file
     enterprise_routes_path = os.path.join(
         os.path.dirname(__file__),
-        "..", "..", "..", "..", 
-        "enterprise", "litellm_custom", "proxy", "enterprise_routes.py"
+        "..", "..", "..", "..",
+        "custom", "litellm_custom", "proxy", "enterprise_routes.py"
     )
-    
+
     enterprise_routes_path = os.path.normpath(enterprise_routes_path)
     enterprise_proxy_dir = os.path.dirname(enterprise_routes_path)
-    
+
     if not os.path.exists(enterprise_routes_path):
-        pytest.skip(f"Enterprise routes file not found at {enterprise_routes_path}")
+        pytest.fail(
+            f"Enterprise routes file not found at {enterprise_routes_path}. "
+            "The litellm_custom package moved or was deleted - update this test."
+        )
     
     # Read and parse the source file
     with open(enterprise_routes_path, "r") as f:

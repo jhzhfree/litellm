@@ -231,7 +231,7 @@ lifespan 从 `proxy_server.py:1586` 的 `proxy_startup_event` 开始。启动时
 
 企业代码在独立的 `enterprise/` workspace 包里。网关在 `proxy_server.py:1186` 到 `:1207` 用 try import 的方式探测企业包，导入失败就把 `enterprise_proxy_config` 设为 `None`，而 `:22552` 依旧会 `app.include_router(enterprise_router)`，只是此时它是空路由。这样开源部署完全不需要企业包也能正常启动。
 
-企业功能通过 license 里的 `premium_user` 门控。SSO 的启用检查、自定义 SSO handler、审计导出与查询、禁用某些 LLM 或管理路由、secret detection、邮件与 PagerDuty 等都在企业包。如果你要做的功能属于企业级，代码应放在 `enterprise/litellm_enterprise/proxy/` 下，并按这个模式接入，而不是塞进主干再靠开关隐藏。
+企业功能通过 license 里的 `premium_user` 门控。SSO 的启用检查、自定义 SSO handler、审计导出与查询、禁用某些 LLM 或管理路由、secret detection、邮件与 PagerDuty 等都在企业包。如果你要做的功能属于企业级，代码应放在 `custom/litellm_custom/proxy/` 下，并按这个模式接入，而不是塞进主干再靠开关隐藏。
 
 ### 5.4 ADR 001 与 usage extras
 

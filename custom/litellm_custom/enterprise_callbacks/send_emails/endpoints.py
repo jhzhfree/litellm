@@ -12,6 +12,7 @@ from litellm._logging import verbose_proxy_logger
 from litellm.proxy._types import UserAPIKeyAuth
 from litellm.proxy.auth.user_api_key_auth import user_api_key_auth
 from litellm.proxy.db.db_span import db_span
+from litellm_custom.proxy.utils import require_admin_reader
 from litellm_custom.types.enterprise_callbacks.send_emails import (
     DefaultEmailSettings,
     EmailEvent,
@@ -90,7 +91,9 @@ async def _save_email_settings(prisma_client, settings: dict[str, bool]):  # mut
                 },
             )
     except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Error saving email settings to general_settings: {e!s}")
+        verbose_proxy_logger.exception(f"Error saving email settings to general_settings: {e!s}")
+        # Do not leak internal exception details to clients; the full error is logged above.
+        raise HTTPException(status_code=500, detail="Error saving email settings to general_settings")
 
 
 @router.get(
@@ -105,6 +108,8 @@ async def get_email_event_settings(
     """
     Get all email event settings
     """
+    require_admin_reader(user_api_key_dict)
+
     from litellm.proxy.proxy_server import prisma_client
 
     if prisma_client is None:
@@ -120,7 +125,7 @@ async def get_email_event_settings(
         return EmailEventSettingsResponse(settings=response_settings)
     except Exception as e:
         verbose_proxy_logger.exception(f"Error getting email settings: {e!s}")
-        raise HTTPException(status_code=500, detail=str(e))
+        raise HTTPException(status_code=500, detail="Error getting email settings")
 
 
 @router.patch(
@@ -135,6 +140,8 @@ async def update_event_settings(
     """
     Update the settings for email events
     """
+    require_admin_reader(user_api_key_dict)
+
     from litellm.proxy.proxy_server import prisma_client
 
     if prisma_client is None:
@@ -167,6 +174,8 @@ async def reset_event_settings(
     """
     Reset all email event settings to default (new user invitations on, virtual key creation off)
     """
+    require_admin_reader(user_api_key_dict)
+
     from litellm.proxy.proxy_server import prisma_client
 
     if prisma_client is None:
@@ -182,4 +191,4 @@ async def reset_event_settings(
         raise
     except Exception as e:
         verbose_proxy_logger.exception(f"Error resetting email settings: {e!s}")
-        raise HTTPException(status_code=500, detail=str(e))
+        raise HTTPException(status_code=500, detail="Error resetting email settings")

@@ -22,7 +22,6 @@
 from __future__ import annotations
 
 import re
-from datetime import datetime
 from typing import TYPE_CHECKING, Final, Literal
 
 from fastapi import HTTPException
@@ -30,7 +29,7 @@ from typing_extensions import TypedDict, Unpack
 
 from litellm.integrations.custom_guardrail import CustomGuardrail, log_guardrail_information
 from litellm.types.guardrails import GuardrailEventHooks
-from litellm.types.utils import GenericGuardrailAPIInputs, GuardrailStatus
+from litellm.types.utils import GenericGuardrailAPIInputs
 
 if TYPE_CHECKING:
     from litellm.litellm_core_utils.litellm_logging import Logging as LiteLLMLoggingObj
@@ -210,8 +209,6 @@ class FinancialDataGuardrail(CustomGuardrail):
         input_type: Literal["request", "response"],
         logging_obj: LiteLLMLoggingObj | None = None,
     ) -> GenericGuardrailAPIInputs:
-        start_time: Final = datetime.now()
-        status: GuardrailStatus = "success"
         try:
             texts: Final = self._extract_user_side_texts(inputs, request_data)
             if not texts:
@@ -228,10 +225,6 @@ class FinancialDataGuardrail(CustomGuardrail):
 
             return inputs
         except HTTPException:
-            status = "guardrail_intervened"
             raise
         except Exception:
-            status = "guardrail_failed_to_respond"
             raise
-        finally:
-            _ = start_time, status

@@ -1183,17 +1183,9 @@ from fastapi.security import OAuth2PasswordBearer
 from fastapi.security.api_key import APIKeyHeader
 from fastapi.staticfiles import StaticFiles
 
-# import enterprise folder
+# Enterprise routes live in the MIT litellm_custom package (custom/litellm_custom).
+# The router below is replaced wholesale when that package is importable.
 enterprise_router = APIRouter()
-try:
-    # when using litellm cli
-    from litellm.proxy import enterprise
-except Exception:
-    # when using litellm docker image
-    try:
-        import enterprise
-    except Exception:
-        pass
 
 ###################
 # Import enterprise routes

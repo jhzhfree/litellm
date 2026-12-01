@@ -1,4 +1,1 @@
-Logic specific for `litellm.completion`. 
-
-Includes:
-- Bridge for transforming completion requests to responses api requests
+../../docs/modules/litellm__completion_extras__README.md

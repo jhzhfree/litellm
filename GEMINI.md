@@ -1,1 +1,1 @@
-Read @AGENTS.md for coding guidelines
+docs/product/GEMINI.md

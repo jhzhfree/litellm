@@ -1,0 +1,3 @@
+- 共享基础和分层规则：[`../inference/AGENTS.md`](../../litellm-rust/crates/inference/AGENTS.md)
+- 此 crate 负责音频转录调用的编排。转换属于 `llms/src/base_llm/audio_transcription` 和 `llms/src/<provider>/audio_transcription`
+- `AudioTranscriptionRoute::execute` 直接返回完整响应。转录目前尚无托管路由状态机或响应缓存

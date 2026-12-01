@@ -1,4 +1,1 @@
-# Rust and Axum
-
-- This should use same `crates/db` what is exposed to Python world.
-- Details are TBD.
+../../../../docs/tooling/dot-agents__skills__database-access__references__rust-axum.md

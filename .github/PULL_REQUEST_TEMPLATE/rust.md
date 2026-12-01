@@ -1,1 +1,1 @@
-<!-- Write the final PR description as concise bullets only -->
+../../docs/tooling/dot-github__PULL_REQUEST_TEMPLATE__rust.md

@@ -1,1 +1,1 @@
-Prints every collected Python call under litellm/ from live traces against replayed HTTP responses. API-key and Vertex credentials scenarios exercise separate authentication paths. Credentials scenarios replay the token exchange locally.
+../../../../docs/tooling/tests__rust-python-harness__strategies__trace_parity__AGENTS.md

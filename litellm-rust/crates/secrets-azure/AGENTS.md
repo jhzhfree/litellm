@@ -1,1 +1,1 @@
-- https://learn.microsoft.com/en-us/rest/api/keyvault/secrets/get-secret/get-secret
+../../../docs/tooling/litellm-rust__crates__secrets-azure__AGENTS.md

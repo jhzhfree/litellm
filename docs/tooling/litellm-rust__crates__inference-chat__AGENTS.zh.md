@@ -1,0 +1,3 @@
+- 共享的基础与分层规则：[`../inference/AGENTS.md`](../../litellm-rust/crates/inference/AGENTS.md)
+- 本 crate 负责 Chat Completions 的调用编排。载荷属于 `litellm-llms-types`，转换属于 `llms/src/base_llm/chat` 和 `llms/src/<provider>/chat`
+- Chat Completions 目前不支持流式：路由返回其完整响应，并通过 `litellm_inference::caching::execute_unary` 进行缓存

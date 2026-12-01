@@ -1,11 +1,1 @@
----
-name: test-delete-skill
-description: A test skill created specifically for deletion testing
-metadata:
-  internal: true
----
-
-# Test Delete Skill
-
-This skill is created specifically to test the delete functionality.
-
+../../../../../docs/testing/tests__unit__skills__test_skills_data__test-delete-skill__SKILL.md

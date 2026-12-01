@@ -1,0 +1,23 @@
+- 用 Rust 实现纯 Python 的*数据格式*，用于 Python LiteLLM 写入、Rust 必须以字节兼容方式读取或写入的状态
+  - 不使用 PyO3，不涉及活对象：真值判断、`__str__`、真实 Python 对象的描述符属于 `python-bridge` 的强制转换层
+  - 格式*选择*留在调用方：`{timestamp, response}` 信封、diskcache 模式以及缓存键的配方都在 cache crate 中，只调用本 crate
+- 目标用户
+  - `cache-response` 编解码器：读取 Python 同步 Redis 路径写入的 `str(dict)` 值（`literal_eval`）
+  - `cache-disk`：diskcache 的 pickle 值（`pickle`）、falsy 即未命中（`truthy`）
+  - 缓存键派生：对 `str(value)` 做 sha256 必须与 Python 逐字节一致（`repr::to_str`）
+  - Python 比较原始值时的字节完全一致写入（`json::dumps`、`repr`）
+- 与 [`py_literal`](https://docs.rs/py_literal/latest/py_literal/) 的关系：已替换，不要重新引入
+  - 它的 pest 语法会回溯：每嵌套一层 `[`/`{`，解析时间翻倍（深度 16 时为 105 ms）。我们的是线性的（深度 128 时为 19 µs）
+  - 它的格式化器不是 `repr`（`2e-1`、总是单引号、转义非 ASCII）。它还丢失了 `-0.0`、`(1+2j)`、`set()`
+  - `cache-response` 和 `cache-disk` 仍依赖它。请将它们迁移到这里
+- 与 [`serde-pickle`](https://docs.rs/serde-pickle/latest/serde_pickle/) 的关系：pickle 编解码器，只通过其 serde 接口使用
+  - 绝不使用 `serde_pickle::Value`：它的 `BTreeMap` 字典会重排键
+  - 可接受的限制：超出 i64 的整数、`tuple`/`set`/`frozenset` 解码为列表、类引用（`GLOBAL`/`REDUCE`）失败。写入使用协议 3
+- 每种行为都由 CPython 输出固定，而不是靠推理。`generated/` 下的一切都是脚本输出，绝不能手工编辑
+  - 用 `scripts/generate_fixtures.py` 重新生成 `generated/values.json`。更改行为前先添加一条语料
+  - 差异写入 `tests/fixtures.rs` 的 `KNOWN` 并附上原因。一旦某条开始匹配，在删除它之前测试会失败
+  - 当目标 Python 的 Unicode 版本变化时，用 `scripts/generate_nonprintable.py` 重新生成 `generated/nonprintable.rs`
+  - `scripts/verify_rust_pickles.py` 检查 CPython 能读取 Rust 生成的 pickle，且禁用类解析。CI 不运行 Python
+- 解码器会递归，因此为栈安全起见拒绝超过 `MAX_DEPTH` 的嵌套：有意比 CPython 更严格，CPython 的解析器能接受约 200 层且其 unpickler 没有限制（固定为 `nested_150`）
+  - 格式化器（`repr`、`json`）没有限制。来自解码器的值已经被限制，手工构造的 `Value` 由调用方负责
+  - `literal_eval` 必须保持对深度线性：`tests/limits.rs` 对最深的解析计时，`benches/formats.rs` 测量曲线但为手动执行，因为 CI 不运行 Rust bench

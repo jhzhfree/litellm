@@ -1,0 +1,20 @@
+- 面向不变量，而不是完成度声明
+- 此 crate 负责所有现有 Python 回调和日志记录器（包括 `CustomLogger`）的兼容性。`mapping.rs` 负责可执行的调用绑定以及 Python 拥有的 hook 清单。Python 拥有的条目只记录既有路径，绝不表示可以再次调用它。原生调用适配器保留 `Logging` 契约（`function_setup`、部署 hook、`pre_call`/`post_call`、同步和异步成功与失败分发、延迟代理释放，以及这些回调所依赖的参数共享）
+  - 坏味道测试：如果未来的回调宿主（`callbacks-v1-python`、WASM、进程内 Rust）可以共享此 crate 的某部分，那么该部分不属于这里
+  - SDK 请求策略（凭据继承、预算和重试次数限制）是由 `python-bridge` 提供的独立 hook。请将其在此适配器之后组合，以便日志在策略修改或拒绝之前采用最终的关键字视图
+  - `litellm-host-python` 中的驱动程序、路由和 Core 只看到一个使用共享 `CallEvent` 的 `PythonCallHooks`。它们永远不会知道哪些 Python 对象消费了某次调用
+- Rust 仍在借用的每个 litellm Python 内部对象都是 `LegacyPython` 的一个变体，按子系统分组，并在 `python_contract.json` 中固定其签名
+  - 该枚举只会缩小：当 Rust 接管某个子系统时，请删除其分组，而不是在旁边添加 Rust 路径
+  - 直接调用用户自己的回调属于永久性 Python 接口，应在 `LegacyPython` 之外拥有自己的类型
+- `PublicCall` 是 `Logging` 所看到的调用方调用：位置参数、调用重写后的关键字视图（setup、部署 hook、预检），以及支撑省略关键字的已绑定请求对象。共享桥接组合会将其交给 `LegacyLogging`。路由使用中立的调用边界
+- `LoggingOperation` 选择旧版日志入口点和响应处理。它属于这里，而不是共享推理数据契约
+- `setup` 会复用作为 `litellm_logging_obj` 传入的 `Logging`（代理和 Router），否则通过 `function_setup` 构建一个。运行哪些回调由 `Logging` 决定，绝不由此 crate 决定
+- 回调会接收调用方自己的对象并可能修改它们。只有此 crate 承担该义务
+  - 保留完整的边界参数、不透明值、别名、省略/默认值区分以及有意的拷贝。保留部署 hook 的 kwargs 视图
+  - 在 `pre_call` 之前，将值等于调用方参数的每个请求体键重新别名到调用方自己的对象，并通过 `litellm_host_python::lookup` 解析
+  - 保留从 `pre_call` 到 `post_call` 的请求体/请求头根对象。就地修改会到达线上请求，而封装字段替换仅对后续回调可见
+- 成功和失败处理器接收完全一致的所选公共响应或异常
+  - 失败处理器中的错误不能抑制另一个符合条件的处理器族，也不能替换映射后的提供商错误。取消会结束调用，不再进行分发
+  - 分发错误绝不会重放提供商工作或触发相反结果。代理最多释放一次延迟成功
+  - 分发遵循注册表，而不是可调用对象的类型：直接、等待、提交到 executor、logging-worker 和延迟路径保持区分
+- 遍历每个保留的 Python 边。`close` 是幂等的，并且只恢复一次关联上下文

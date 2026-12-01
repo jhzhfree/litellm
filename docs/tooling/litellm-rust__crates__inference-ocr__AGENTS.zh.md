@@ -1,0 +1,6 @@
+- 共享基础与分层规则：[`../inference/AGENTS.md`](../../litellm-rust/crates/inference/AGENTS.md)
+- 该 crate 负责 OCR 调用编排。Payload 属于 `litellm-llms-types`，转换和请求处理器位于 `llms/src/base_llm/ocr` 和 `llms/src/<provider>/ocr`
+- 路由直接返回其完成的响应
+- 路由闭包提供 OCR 特有的宿主机能力，例如调用方的 Azure AD 令牌提供者（`src/route.rs`）
+- 提供商代码只能通过 `litellm_llms::base_llm::ocr::handler::CallHooks` 在调用中途触达调用方的 hook，该 crate 在宿主机上实现它，直到它被并入 `litellm_host::interceptors::Interceptors`
+- OCR 失败使用 `base_llm/ocr/error.rs`，这是在 OCR 并入 `litellm_llms::Error` 之前记录到 `litellm_inference::Error` 的例外

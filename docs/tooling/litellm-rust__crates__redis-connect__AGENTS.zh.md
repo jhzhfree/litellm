@@ -1,0 +1,11 @@
+- 将 `litellm_redis_types::Resolution` 转换为 `RedisClient`，对所有宿主都采用相同方式。它依赖 `litellm-redis-types`，绝不依赖 `litellm-config`，因此以其他方式解析 Redis 的宿主也以相同方式连接。`redis-client` 保持云厂商无关，因此凭据提供程序和云词元来源在此构建
+- 宿主只传入它独自能构建的东西到 `HostServices` 中：事件接收器、HTTP 客户端和环境查找。熔断器配置来自 `Resolution::breaker`，`config` 从 `REDIS_CIRCUIT_BREAKER_*` 读取它并使用 Python 的回退逻辑，因此错误的值会保留默认值而不是导致连接失败。每个云来源向其认证 crate 请求一个明确的身份，与 Python SDK 的构建方式一致：`AwsAuthService::default_chain_credentials`（botocore 的默认链）、`CredentialSource::application_default`（`google.auth.default`）和 `AzureIdentity`（`_build_azure_credential` 选择的类）。LiteLLM 的提供商设置，如 `AWS_ROLE_NAME`、`AZURE_AD_TOKEN` 或 `VERTEXAI_CREDENTIALS`，属于 Bedrock、Azure OpenAI 和 Vertex，绝不会到达这些构造函数。`Auth::Provider`（一个 Python `credential_provider` 对象的句柄）会在连接时失败，并抛出命名该键的错误，因为目前没有宿主能提供它
+- `RedisHosts` 是宿主共享 Redis 状态的唯一位置。熔断器以 `Endpoint` 为键，因此服务器上的每个调用方都看到同一个健康信号，无论其 db 或凭据如何。客户端只接收熔断器设置，并通过其服务器的熔断器准入，因此任何调用方都不能将客户端与自己的熔断器配对，并且客户端仅以 `Resolution` 为键。两者都以弱引用持有，因此熔断器或客户端会随其最后一个使用者一起被释放，并且在客户端连接期间持有锁，以便每个都只构建一次。持有 Python GIL 的调用方会先释放它。宿主各自拥有一个实例（python-bridge 按进程，网关按 `connect`），绝不保留自己的注册表
+- 每个会过期的凭据都经过 `refresh.rs` 中唯一的刷新循环。云来源只负责获取。绝不要添加第二个循环或让来源睡眠。过期截止时间只存在于已发布的 `Latest::Ready` 中，因此使其过期就会离开 `Ready`，无法再次触发。绝不要在循环中保留截止时间的副本
+- AWS SDK 身份设置必须位于进程环境中。`aws-config` 无法接收宿主查找，因此仅来自配置的 profile、role/web-identity 设置、凭据、文件和元数据来源覆盖会在连接之前失败，而不是静默使用另一个身份。允许进程值与配置值相等。仅 Bedrock 的设置与 Redis 无关
+- redis-rs 会为连接握手订阅一次，并为重新认证再订阅一次，因此新连接会发送一次多余的初始 AUTH。未变化的刷新不会触发另一次 AUTH。不要跳过提供商的首次或交替订阅，因为并发连接和重试各自都需要当前词元。消除初始重复需要上游连接级别的修复
+- 循环在第一次 `subscribe()` 时启动，redis-rs 在其运行时内部调用它，因此 `connect` 在运行时之外调用是安全的
+- 仅词元凭据（没有 `REDIS_USERNAME` 的 Azure、GCP）以 `AUTH default <token>` 发送，因为 redis-rs 使用凭据提供程序时总是发送用户名。在 Redis 6+ 上，这与 Python 的 `AUTH <token>` 相同
+- 刷新循环的测试使用伪造来源和真实的 Redis ACL 用户。云来源针对真实服务验证，单元测试只固定我们自己拥有的请求形态
+- 轮换测试必须在重新 AUTH 时保持相同的服务端连接 ID，然后在移除旧用户后强制重新连接，并验证新身份仍然可用
+- 实时云测试位于 `tests/live/`。将 `LITELLM_REDIS_AWS_LIVE_CONFIG`、`LITELLM_REDIS_AZURE_LIVE_CONFIG` 或 `LITELLM_REDIS_GCP_LIVE_CONFIG` 设置为一个包含 `redis` 设置和 `hold_seconds` 的 JSON 文件。在检查过期时，根据部署的词元生命周期设置等待周期。未设置时，可选的 fixture 会提前返回，而配置了的情况下，测试在普通 `cargo test` 下运行。未配置的运行绝不算是实时证明

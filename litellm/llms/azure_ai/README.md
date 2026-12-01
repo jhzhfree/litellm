@@ -1,1 +1,1 @@
-`/chat/completion` calls routed via `openai.py`. 
+../../../docs/modules/litellm__llms__azure_ai__README.md

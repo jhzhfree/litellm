@@ -1,1 +1,1 @@
-[Go here for the Gemini Context Caching code](../../vertex_ai/context_caching/)
+../../../../docs/modules/litellm__llms__gemini__context_caching__README.md

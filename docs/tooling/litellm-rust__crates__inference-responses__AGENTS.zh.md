@@ -1,0 +1,5 @@
+- 共享的基础和分层规则：[`../inference/AGENTS.md`](../../litellm-rust/crates/inference/AGENTS.md)
+- 本 crate 负责 Responses API 的调用编排。负载属于 `litellm-llms-types`，转换属于 `llms/src/base_llm/responses` 和 `llms/src/<provider>/responses`
+- HTTP 路由返回 `litellm_host::call::CallOutput`：已完成的响应，或流头和分块，通过 `litellm_inference::caching::execute_streaming` 缓存
+- WebSocket 会话（`src/websocket.rs`）与 HTTP 调用驱动保持分离，因为一个连接可以在接收事件的同时接受多个请求
+- `src/ids.rs` 拥有交回给调用方的 LiteLLM 管理 ID（`resp_`、`encitem_`、`litellm_enc:`、`cntr_`），必须与 `litellm/responses/utils.py` 完全兼容

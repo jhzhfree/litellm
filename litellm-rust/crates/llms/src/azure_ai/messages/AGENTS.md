@@ -1,7 +1,1 @@
-# rules
-
-- Claude on Azure AI Foundry: reuses `anthropic/messages` shaping with the Azure `/anthropic` path, Azure credential env vars, and `x-api-key` or bearer auth
-
-# references
-
-- https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-models/how-to/use-foundry-models-claude
+../../../../../../docs/tooling/litellm-rust__crates__llms__src__azure_ai__messages__AGENTS.md

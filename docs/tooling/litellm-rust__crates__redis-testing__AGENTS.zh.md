@@ -1,0 +1,13 @@
+- 仅供开发使用的 crate，为测试启动真实 Redis。绝不要作为 `[dev-dependencies]` 之外的依赖项
+- 与 `db-testing` 结构相同：每个测试一个容器，并通过句柄在 drop 时移除它
+- 主机端口在启动时固定，因此 `restart` 会保持相同 URL，客户端可重新连接
+- `RedisCluster` 在一个容器中运行 3 个主节点。每个节点在容器内外监听相同端口，并声明 127.0.0.1，因此 MOVED 重定向可从测试进程正常工作
+- 故障由容器产生（`restart`、`freeze` / `thaw`），绝不使用 `DEBUG`，官方镜像已禁用它
+- 不要设置无 Redis 也能让测试通过的环境开关。无法启动容器的测试必须失败
+- `RedisTlsServer` 使用 `rcgen` 在每次启动时为 `localhost` 生成证书来提供 TLS，可选择要求客户端证书
+- `RedisSentinel` 在一个容器中运行主节点、副本和一个 sentinel，全部声明 127.0.0.1。`failover()` 在副本成为主节点且旧主节点成为副本后返回。`start_with_password` 会在主节点和副本上设置 `requirepass`，sentinel 使用该密码监控它们，CLI 辅助函数也使用它进行身份验证
+- `TcpProxy` 从测试进程转发一个端口。`blackhole_open_connections` 会停止对当前已打开连接进行转发，同时保持其 socket 打开，这是容器故障无法对单个 socket 做到的事情。`RedisCluster::announce_ports` 让节点声明代理端口，使集群客户端只能通过代理访问它们
+- `cli` / `cli_on_every_node` 在容器内运行 `redis-cli -e` 来完成 ACL 用户等设置，因此测试无需第二个客户端。`-e` 会让错误响应导致调用失败；如果测试的设置会改变服务器状态，还应在依赖该状态前断言它
+- 不使用 `redis-test` 的服务器辅助函数，因为它们需要本地 `redis-server` 和 `openssl` 可执行文件
+- `RedisDeployment` 可运行任一 `Topology`，因此测试可以使用 `#[values(Topology::Standalone, Topology::Cluster)]`。`clients()` 从 `CLIENT LIST` 返回每个节点上的所有客户端连接，但排除 CLI 自身的连接
+- 仅提供服务器 fixtures。此 crate 从不依赖 Redis 客户端 crate，因此客户端 crate 可以将它作为开发依赖而不会产生循环

@@ -1,1 +1,1 @@
-- https://docs.cloud.google.com/secret-manager/docs/reference/rest/v1/projects.secrets.versions/access
+../../../docs/tooling/litellm-rust__crates__secrets-google__AGENTS.md

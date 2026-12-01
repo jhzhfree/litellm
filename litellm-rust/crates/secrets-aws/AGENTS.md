@@ -1,1 +1,1 @@
-- https://docs.aws.amazon.com/secretsmanager/latest/apireference/Welcome.html
+../../../docs/tooling/litellm-rust__crates__secrets-aws__AGENTS.md

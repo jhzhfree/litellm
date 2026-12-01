@@ -1,0 +1,2 @@
+- `Resolution` 以及其中的 target、node、TLS 和 auth 类型：`redis-resolve` 将合并后的 kwargs 解释成什么，`redis-connect` 将其转换成什么客户端，`redis-client` 用它连接什么，因此它们谁都不会转换另一方的副本。
+- 仅包含数据。它只依赖 `secret-value`、`serde_json` 和 `veil`，不依赖其他任何东西，因此 `redis-resolve` 永远不会引入 redis-rs 或 tokio。任何需要 redis-rs 的工作，例如构造 `ConnectionInfo` 或读取 TLS 文件，都放在 `redis-client` 中

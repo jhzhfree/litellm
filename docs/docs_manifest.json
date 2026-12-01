@@ -1,0 +1,2906 @@
+[
+  {
+    "original": ".agents/skills/database-access/SKILL.md",
+    "new": "docs/tooling/dot-agents__skills__database-access__SKILL.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 73,
+    "counterpart": "docs/tooling/dot-agents__skills__database-access__SKILL.zh.md"
+  },
+  {
+    "original": ".agents/skills/database-access/references/python-fastapi.md",
+    "new": "docs/tooling/dot-agents__skills__database-access__references__python-fastapi.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 101,
+    "counterpart": "docs/tooling/dot-agents__skills__database-access__references__python-fastapi.zh.md"
+  },
+  {
+    "original": ".agents/skills/database-access/references/python-repository.md",
+    "new": "docs/tooling/dot-agents__skills__database-access__references__python-repository.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 119,
+    "counterpart": "docs/tooling/dot-agents__skills__database-access__references__python-repository.zh.md"
+  },
+  {
+    "original": ".agents/skills/database-access/references/rust-axum.md",
+    "new": "docs/tooling/dot-agents__skills__database-access__references__rust-axum.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 4,
+    "counterpart": "docs/tooling/dot-agents__skills__database-access__references__rust-axum.zh.md"
+  },
+  {
+    "original": ".circleci/AGENTS.md",
+    "new": "docs/tooling/dot-circleci__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 7,
+    "counterpart": "docs/tooling/dot-circleci__AGENTS.zh.md"
+  },
+  {
+    "original": ".github/PULL_REQUEST_TEMPLATE/general.md",
+    "new": "docs/tooling/dot-github__PULL_REQUEST_TEMPLATE__general.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 182,
+    "counterpart": "docs/tooling/dot-github__PULL_REQUEST_TEMPLATE__general.zh.md"
+  },
+  {
+    "original": ".github/PULL_REQUEST_TEMPLATE/rust.md",
+    "new": "docs/tooling/dot-github__PULL_REQUEST_TEMPLATE__rust.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 1,
+    "counterpart": "docs/tooling/dot-github__PULL_REQUEST_TEMPLATE__rust.zh.md"
+  },
+  {
+    "original": ".github/prompts/duplicate-issue-check.md",
+    "new": "docs/tooling/dot-github__prompts__duplicate-issue-check.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 50,
+    "counterpart": "docs/tooling/dot-github__prompts__duplicate-issue-check.zh.md"
+  },
+  {
+    "original": ".github/prompts/issue-classifier.md",
+    "new": "docs/tooling/dot-github__prompts__issue-classifier.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 109,
+    "counterpart": "docs/tooling/dot-github__prompts__issue-classifier.zh.md"
+  },
+  {
+    "original": ".semgrep/rules/README.md",
+    "new": "docs/other/dot-semgrep__rules__README.md",
+    "category": "other",
+    "language": "en",
+    "lines": 22,
+    "counterpart": "docs/other/dot-semgrep__rules__README.zh.md"
+  },
+  {
+    "original": "AGENTS.md",
+    "new": "docs/tooling/AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 141,
+    "counterpart": "docs/tooling/AGENTS.zh.md"
+  },
+  {
+    "original": "ARCHITECTURE.md",
+    "new": "docs/product/ARCHITECTURE.md",
+    "category": "product",
+    "language": "en",
+    "lines": 419,
+    "counterpart": "docs/product/ARCHITECTURE.zh.md"
+  },
+  {
+    "original": "CONTRIBUTING.md",
+    "new": "docs/product/CONTRIBUTING.md",
+    "category": "product",
+    "language": "en",
+    "lines": 390,
+    "counterpart": "docs/product/CONTRIBUTING.zh.md"
+  },
+  {
+    "original": "GEMINI.md",
+    "new": "docs/product/GEMINI.md",
+    "category": "product",
+    "language": "en",
+    "lines": 1,
+    "counterpart": "docs/product/GEMINI.zh.md"
+  },
+  {
+    "original": "LOCAL_DEV.md",
+    "new": "docs/product/LOCAL_DEV.md",
+    "category": "product",
+    "language": "zh",
+    "lines": 239,
+    "counterpart": null
+  },
+  {
+    "original": "README.md",
+    "new": "docs/product/README.md",
+    "category": "product",
+    "language": "en",
+    "lines": 766,
+    "counterpart": "docs/product/README.zh.md"
+  },
+  {
+    "original": "SECURITY.md",
+    "new": "docs/product/SECURITY.md",
+    "category": "product",
+    "language": "en",
+    "lines": 91,
+    "counterpart": "docs/product/SECURITY.zh.md"
+  },
+  {
+    "original": "ci_cd/TEST_KEY_PATTERNS.md",
+    "new": "docs/deployment/ci_cd__TEST_KEY_PATTERNS.md",
+    "category": "deployment",
+    "language": "en",
+    "lines": 40,
+    "counterpart": "docs/deployment/ci_cd__TEST_KEY_PATTERNS.zh.md"
+  },
+  {
+    "original": "ci_cd/security_scans_readme.md",
+    "new": "docs/deployment/ci_cd__security_scans_readme.md",
+    "category": "deployment",
+    "language": "en",
+    "lines": 9,
+    "counterpart": "docs/deployment/ci_cd__security_scans_readme.zh.md"
+  },
+  {
+    "original": "cookbook/ai_coding_tool_guides/chatgpt_subscription_passthrough.md",
+    "new": "docs/cookbook/cookbook__ai_coding_tool_guides__chatgpt_subscription_passthrough.md",
+    "category": "cookbook",
+    "language": "en",
+    "lines": 114,
+    "counterpart": "docs/cookbook/cookbook__ai_coding_tool_guides__chatgpt_subscription_passthrough.zh.md"
+  },
+  {
+    "original": "cookbook/ai_coding_tool_guides/claude_code_quickstart/guide.md",
+    "new": "docs/cookbook/cookbook__ai_coding_tool_guides__claude_code_quickstart__guide.md",
+    "category": "cookbook",
+    "language": "en",
+    "lines": 294,
+    "counterpart": "docs/cookbook/cookbook__ai_coding_tool_guides__claude_code_quickstart__guide.zh.md"
+  },
+  {
+    "original": "cookbook/anthropic_agent_sdk/README.md",
+    "new": "docs/cookbook/cookbook__anthropic_agent_sdk__README.md",
+    "category": "cookbook",
+    "language": "en",
+    "lines": 150,
+    "counterpart": "docs/cookbook/cookbook__anthropic_agent_sdk__README.zh.md"
+  },
+  {
+    "original": "cookbook/benchmark/readme.md",
+    "new": "docs/cookbook/cookbook__benchmark__readme.md",
+    "category": "cookbook",
+    "language": "en",
+    "lines": 181,
+    "counterpart": "docs/cookbook/cookbook__benchmark__readme.zh.md"
+  },
+  {
+    "original": "cookbook/gollem_go_agent_framework/README.md",
+    "new": "docs/cookbook/cookbook__gollem_go_agent_framework__README.md",
+    "category": "cookbook",
+    "language": "en",
+    "lines": 119,
+    "counterpart": "docs/cookbook/cookbook__gollem_go_agent_framework__README.zh.md"
+  },
+  {
+    "original": "cookbook/litellm_proxy_server/batch_api/bedrock/README.md",
+    "new": "docs/cookbook/cookbook__litellm_proxy_server__batch_api__bedrock__README.md",
+    "category": "cookbook",
+    "language": "en",
+    "lines": 41,
+    "counterpart": "docs/cookbook/cookbook__litellm_proxy_server__batch_api__bedrock__README.zh.md"
+  },
+  {
+    "original": "cookbook/litellm_proxy_server/braintrust_prompt_wrapper_README.md",
+    "new": "docs/cookbook/cookbook__litellm_proxy_server__braintrust_prompt_wrapper_README.md",
+    "category": "cookbook",
+    "language": "en",
+    "lines": 279,
+    "counterpart": "docs/cookbook/cookbook__litellm_proxy_server__braintrust_prompt_wrapper_README.zh.md"
+  },
+  {
+    "original": "cookbook/litellm_proxy_server/grafana_dashboard/dashboard_all_metrics/readme.md",
+    "new": "docs/cookbook/cookbook__litellm_proxy_server__grafana_dashboard__dashboard_all_metrics__readme.md",
+    "category": "cookbook",
+    "language": "en",
+    "lines": 11,
+    "counterpart": "docs/cookbook/cookbook__litellm_proxy_server__grafana_dashboard__dashboard_all_metrics__readme.zh.md"
+  },
+  {
+    "original": "cookbook/litellm_proxy_server/grafana_dashboard/dashboard_genai_otel/readme.md",
+    "new": "docs/cookbook/cookbook__litellm_proxy_server__grafana_dashboard__dashboard_genai_otel__readme.md",
+    "category": "cookbook",
+    "language": "en",
+    "lines": 35,
+    "counterpart": "docs/cookbook/cookbook__litellm_proxy_server__grafana_dashboard__dashboard_genai_otel__readme.zh.md"
+  },
+  {
+    "original": "cookbook/litellm_proxy_server/grafana_dashboard/readme.md",
+    "new": "docs/cookbook/cookbook__litellm_proxy_server__grafana_dashboard__readme.md",
+    "category": "cookbook",
+    "language": "en",
+    "lines": 24,
+    "counterpart": "docs/cookbook/cookbook__litellm_proxy_server__grafana_dashboard__readme.zh.md"
+  },
+  {
+    "original": "cookbook/litellm_proxy_server/readme.md",
+    "new": "docs/cookbook/cookbook__litellm_proxy_server__readme.md",
+    "category": "cookbook",
+    "language": "en",
+    "lines": 177,
+    "counterpart": "docs/cookbook/cookbook__litellm_proxy_server__readme.zh.md"
+  },
+  {
+    "original": "cookbook/livekit_agent_sdk/README.md",
+    "new": "docs/cookbook/cookbook__livekit_agent_sdk__README.md",
+    "category": "cookbook",
+    "language": "en",
+    "lines": 116,
+    "counterpart": "docs/cookbook/cookbook__livekit_agent_sdk__README.zh.md"
+  },
+  {
+    "original": "cookbook/misc/RELEASE_NOTES_GENERATION_INSTRUCTIONS.md",
+    "new": "docs/cookbook/cookbook__misc__RELEASE_NOTES_GENERATION_INSTRUCTIONS.md",
+    "category": "cookbook",
+    "language": "en",
+    "lines": 543,
+    "counterpart": "docs/cookbook/cookbook__misc__RELEASE_NOTES_GENERATION_INSTRUCTIONS.zh.md"
+  },
+  {
+    "original": "cookbook/mock_prompt_management_server/README.md",
+    "new": "docs/cookbook/cookbook__mock_prompt_management_server__README.md",
+    "category": "cookbook",
+    "language": "en",
+    "lines": 292,
+    "counterpart": "docs/cookbook/cookbook__mock_prompt_management_server__README.zh.md"
+  },
+  {
+    "original": "cookbook/skill_scanner/README.md",
+    "new": "docs/cookbook/cookbook__skill_scanner__README.md",
+    "category": "cookbook",
+    "language": "en",
+    "lines": 60,
+    "counterpart": "docs/cookbook/cookbook__skill_scanner__README.zh.md"
+  },
+  {
+    "original": "custom/README.md",
+    "new": "docs/modules/custom__README.md",
+    "category": "modules",
+    "language": "en",
+    "lines": 7,
+    "counterpart": "docs/modules/custom__README.zh.md"
+  },
+  {
+    "original": "deploy/SPLIT_IMAGES.md",
+    "new": "docs/deployment/deploy__SPLIT_IMAGES.md",
+    "category": "deployment",
+    "language": "zh",
+    "lines": 49,
+    "counterpart": null
+  },
+  {
+    "original": "deploy/dev-isolated/README.md",
+    "new": "docs/deployment/deploy__dev-isolated__README.md",
+    "category": "deployment",
+    "language": "zh",
+    "lines": 57,
+    "counterpart": null
+  },
+  {
+    "original": "deploy/offline-release/README.md",
+    "new": "docs/deployment/deploy__offline-release__README.md",
+    "category": "deployment",
+    "language": "zh",
+    "lines": 9,
+    "counterpart": null
+  },
+  {
+    "original": "deploy/offline-release/SPLIT_IMAGES.md",
+    "new": "docs/deployment/deploy__offline-release__SPLIT_IMAGES.md",
+    "category": "deployment",
+    "language": "zh",
+    "lines": 49,
+    "counterpart": null
+  },
+  {
+    "original": "docker/README.md",
+    "new": "docs/deployment/docker__README.md",
+    "category": "deployment",
+    "language": "en",
+    "lines": 129,
+    "counterpart": "docs/deployment/docker__README.zh.md"
+  },
+  {
+    "original": "docker/build_from_pip/Readme.md",
+    "new": "docs/deployment/docker__build_from_pip__Readme.md",
+    "category": "deployment",
+    "language": "en",
+    "lines": 9,
+    "counterpart": "docs/deployment/docker__build_from_pip__Readme.zh.md"
+  },
+  {
+    "original": "docs/DETAILED_DESIGN.md",
+    "new": "docs/product/docs__DETAILED_DESIGN.md",
+    "category": "product",
+    "language": "zh",
+    "lines": 251,
+    "counterpart": null
+  },
+  {
+    "original": "docs/DEVELOPER_TRAINING.md",
+    "new": "docs/product/docs__DEVELOPER_TRAINING.md",
+    "category": "product",
+    "language": "zh",
+    "lines": 381,
+    "counterpart": null
+  },
+  {
+    "original": "docs/PRODUCT_MANUAL.md",
+    "new": "docs/product/docs__PRODUCT_MANUAL.md",
+    "category": "product",
+    "language": "zh",
+    "lines": 225,
+    "counterpart": null
+  },
+  {
+    "original": "docs/RELEASE_FEATURES.md",
+    "new": "docs/product/docs__RELEASE_FEATURES.md",
+    "category": "product",
+    "language": "zh",
+    "lines": 131,
+    "counterpart": null
+  },
+  {
+    "original": "docs/TECHNICAL_SPECIFICATION.md",
+    "new": "docs/product/docs__TECHNICAL_SPECIFICATION.md",
+    "category": "product",
+    "language": "zh",
+    "lines": 203,
+    "counterpart": null
+  },
+  {
+    "original": "docs/THIRD_PARTY_AGENT_TAKEOVER.md",
+    "new": "docs/product/docs__THIRD_PARTY_AGENT_TAKEOVER.md",
+    "category": "product",
+    "language": "zh",
+    "lines": 148,
+    "counterpart": null
+  },
+  {
+    "original": "docs/adrs/AGENTS.md",
+    "new": "docs/tooling/docs__adrs__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 5,
+    "counterpart": "docs/tooling/docs__adrs__AGENTS.zh.md"
+  },
+  {
+    "original": "docs/adrs/adr_001_provider_usage_fields_ride_as_usage_extras.md",
+    "new": "docs/architecture/docs__adrs__adr_001_provider_usage_fields_ride_as_usage_extras.md",
+    "category": "architecture",
+    "language": "zh",
+    "lines": 39,
+    "counterpart": null
+  },
+  {
+    "original": "docs/guardrails-financial-data.md",
+    "new": "docs/product/docs__guardrails-financial-data.md",
+    "category": "product",
+    "language": "zh",
+    "lines": 180,
+    "counterpart": null
+  },
+  {
+    "original": "examples/bigmodel.md",
+    "new": "docs/modules/examples__bigmodel.md",
+    "category": "modules",
+    "language": "en",
+    "lines": 63,
+    "counterpart": "docs/modules/examples__bigmodel.zh.md"
+  },
+  {
+    "original": "helm/litellm/README.md",
+    "new": "docs/deployment/helm__litellm__README.md",
+    "category": "deployment",
+    "language": "en",
+    "lines": 60,
+    "counterpart": "docs/deployment/helm__litellm__README.zh.md"
+  },
+  {
+    "original": "helm/litellm-helm/README.md",
+    "new": "docs/deployment/helm__litellm-helm__README.md",
+    "category": "deployment",
+    "language": "en",
+    "lines": 266,
+    "counterpart": "docs/deployment/helm__litellm-helm__README.zh.md"
+  },
+  {
+    "original": "identity-platform/CONFIGURATION_MANUAL.md",
+    "new": "docs/identity/identity-platform__CONFIGURATION_MANUAL.md",
+    "category": "identity",
+    "language": "zh",
+    "lines": 390,
+    "counterpart": null
+  },
+  {
+    "original": "identity-platform/DESIGN.md",
+    "new": "docs/identity/identity-platform__DESIGN.md",
+    "category": "identity",
+    "language": "zh",
+    "lines": 485,
+    "counterpart": null
+  },
+  {
+    "original": "identity-platform/GATEWAY_INTEGRATION.md",
+    "new": "docs/identity/identity-platform__GATEWAY_INTEGRATION.md",
+    "category": "identity",
+    "language": "zh",
+    "lines": 184,
+    "counterpart": null
+  },
+  {
+    "original": "identity-platform/INTEGRATION.md",
+    "new": "docs/identity/identity-platform__INTEGRATION.md",
+    "category": "identity",
+    "language": "zh",
+    "lines": 420,
+    "counterpart": null
+  },
+  {
+    "original": "identity-platform/README.md",
+    "new": "docs/identity/identity-platform__README.md",
+    "category": "identity",
+    "language": "zh",
+    "lines": 69,
+    "counterpart": null
+  },
+  {
+    "original": "identity-platform/SOLUTION.md",
+    "new": "docs/identity/identity-platform__SOLUTION.md",
+    "category": "identity",
+    "language": "zh",
+    "lines": 483,
+    "counterpart": null
+  },
+  {
+    "original": "identity-platform/USER_MANUAL.md",
+    "new": "docs/identity/identity-platform__USER_MANUAL.md",
+    "category": "identity",
+    "language": "zh",
+    "lines": 106,
+    "counterpart": null
+  },
+  {
+    "original": "identity-platform/VALIDATION.md",
+    "new": "docs/identity/identity-platform__VALIDATION.md",
+    "category": "identity",
+    "language": "zh",
+    "lines": 119,
+    "counterpart": null
+  },
+  {
+    "original": "identity-platform/WECOM.md",
+    "new": "docs/identity/identity-platform__WECOM.md",
+    "category": "identity",
+    "language": "zh",
+    "lines": 111,
+    "counterpart": null
+  },
+  {
+    "original": "litellm/a2a_protocol/litellm_completion_bridge/README.md",
+    "new": "docs/modules/litellm__a2a_protocol__litellm_completion_bridge__README.md",
+    "category": "modules",
+    "language": "en",
+    "lines": 76,
+    "counterpart": "docs/modules/litellm__a2a_protocol__litellm_completion_bridge__README.zh.md"
+  },
+  {
+    "original": "litellm/anthropic_interface/readme.md",
+    "new": "docs/modules/litellm__anthropic_interface__readme.md",
+    "category": "modules",
+    "language": "en",
+    "lines": 150,
+    "counterpart": "docs/modules/litellm__anthropic_interface__readme.zh.md"
+  },
+  {
+    "original": "litellm/batch_completion/Readme.md",
+    "new": "docs/modules/litellm__batch_completion__Readme.md",
+    "category": "modules",
+    "language": "en",
+    "lines": 11,
+    "counterpart": "docs/modules/litellm__batch_completion__Readme.zh.md"
+  },
+  {
+    "original": "litellm/caching/Readme.md",
+    "new": "docs/modules/litellm__caching__Readme.md",
+    "category": "modules",
+    "language": "en",
+    "lines": 39,
+    "counterpart": "docs/modules/litellm__caching__Readme.zh.md"
+  },
+  {
+    "original": "litellm/completion_extras/README.md",
+    "new": "docs/modules/litellm__completion_extras__README.md",
+    "category": "modules",
+    "language": "en",
+    "lines": 4,
+    "counterpart": "docs/modules/litellm__completion_extras__README.zh.md"
+  },
+  {
+    "original": "litellm/containers/README.md",
+    "new": "docs/modules/litellm__containers__README.md",
+    "category": "modules",
+    "language": "en",
+    "lines": 243,
+    "counterpart": "docs/modules/litellm__containers__README.zh.md"
+  },
+  {
+    "original": "litellm/google_genai/Readme.md",
+    "new": "docs/modules/litellm__google_genai__Readme.md",
+    "category": "modules",
+    "language": "en",
+    "lines": 123,
+    "counterpart": "docs/modules/litellm__google_genai__Readme.zh.md"
+  },
+  {
+    "original": "litellm/integrations/Readme.md",
+    "new": "docs/modules/litellm__integrations__Readme.md",
+    "category": "modules",
+    "language": "en",
+    "lines": 5,
+    "counterpart": "docs/modules/litellm__integrations__Readme.zh.md"
+  },
+  {
+    "original": "litellm/integrations/SlackAlerting/Readme.md",
+    "new": "docs/modules/litellm__integrations__SlackAlerting__Readme.md",
+    "category": "modules",
+    "language": "en",
+    "lines": 46,
+    "counterpart": "docs/modules/litellm__integrations__SlackAlerting__Readme.zh.md"
+  },
+  {
+    "original": "litellm/integrations/arize/README.md",
+    "new": "docs/modules/litellm__integrations__arize__README.md",
+    "category": "modules",
+    "language": "en",
+    "lines": 210,
+    "counterpart": "docs/modules/litellm__integrations__arize__README.zh.md"
+  },
+  {
+    "original": "litellm/integrations/bitbucket/README.md",
+    "new": "docs/modules/litellm__integrations__bitbucket__README.md",
+    "category": "modules",
+    "language": "en",
+    "lines": 317,
+    "counterpart": "docs/modules/litellm__integrations__bitbucket__README.zh.md"
+  },
+  {
+    "original": "litellm/integrations/dotprompt/README.md",
+    "new": "docs/modules/litellm__integrations__dotprompt__README.md",
+    "category": "modules",
+    "language": "en",
+    "lines": 316,
+    "counterpart": "docs/modules/litellm__integrations__dotprompt__README.zh.md"
+  },
+  {
+    "original": "litellm/integrations/gcs_bucket/Readme.md",
+    "new": "docs/modules/litellm__integrations__gcs_bucket__Readme.md",
+    "category": "modules",
+    "language": "en",
+    "lines": 12,
+    "counterpart": "docs/modules/litellm__integrations__gcs_bucket__Readme.zh.md"
+  },
+  {
+    "original": "litellm/integrations/gitlab/README.md",
+    "new": "docs/modules/litellm__integrations__gitlab__README.md",
+    "category": "modules",
+    "language": "en",
+    "lines": 317,
+    "counterpart": "docs/modules/litellm__integrations__gitlab__README.zh.md"
+  },
+  {
+    "original": "litellm/integrations/levo/README.md",
+    "new": "docs/modules/litellm__integrations__levo__README.md",
+    "category": "modules",
+    "language": "en",
+    "lines": 124,
+    "counterpart": "docs/modules/litellm__integrations__levo__README.zh.md"
+  },
+  {
+    "original": "litellm/integrations/otel/README.md",
+    "new": "docs/modules/litellm__integrations__otel__README.md",
+    "category": "modules",
+    "language": "en",
+    "lines": 451,
+    "counterpart": "docs/modules/litellm__integrations__otel__README.zh.md"
+  },
+  {
+    "original": "litellm/integrations/websearch_interception/ARCHITECTURE.md",
+    "new": "docs/modules/litellm__integrations__websearch_interception__ARCHITECTURE.md",
+    "category": "modules",
+    "language": "en",
+    "lines": 348,
+    "counterpart": "docs/modules/litellm__integrations__websearch_interception__ARCHITECTURE.zh.md"
+  },
+  {
+    "original": "litellm/litellm_core_utils/README.md",
+    "new": "docs/modules/litellm__litellm_core_utils__README.md",
+    "category": "modules",
+    "language": "en",
+    "lines": 14,
+    "counterpart": "docs/modules/litellm__litellm_core_utils__README.zh.md"
+  },
+  {
+    "original": "litellm/llms/README.md",
+    "new": "docs/modules/litellm__llms__README.md",
+    "category": "modules",
+    "language": "en",
+    "lines": 12,
+    "counterpart": "docs/modules/litellm__llms__README.zh.md"
+  },
+  {
+    "original": "litellm/llms/a2a/chat/guardrail_translation/README.md",
+    "new": "docs/modules/litellm__llms__a2a__chat__guardrail_translation__README.md",
+    "category": "modules",
+    "language": "en",
+    "lines": 155,
+    "counterpart": "docs/modules/litellm__llms__a2a__chat__guardrail_translation__README.zh.md"
+  },
+  {
+    "original": "litellm/llms/anthropic/messages/architecture.md",
+    "new": "docs/modules/litellm__llms__anthropic__messages__architecture.md",
+    "category": "modules",
+    "language": "en",
+    "lines": 51,
+    "counterpart": "docs/modules/litellm__llms__anthropic__messages__architecture.zh.md"
+  },
+  {
+    "original": "litellm/llms/anthropic/messages/native/interceptors/README.md",
+    "new": "docs/modules/litellm__llms__anthropic__messages__native__interceptors__README.md",
+    "category": "modules",
+    "language": "en",
+    "lines": 62,
+    "counterpart": "docs/modules/litellm__llms__anthropic__messages__native__interceptors__README.zh.md"
+  },
+  {
+    "original": "litellm/llms/anthropic/skills/readme.md",
+    "new": "docs/modules/litellm__llms__anthropic__skills__readme.md",
+    "category": "modules",
+    "language": "en",
+    "lines": 279,
+    "counterpart": "docs/modules/litellm__llms__anthropic__skills__readme.zh.md"
+  },
+  {
+    "original": "litellm/llms/azure_ai/README.md",
+    "new": "docs/modules/litellm__llms__azure_ai__README.md",
+    "category": "modules",
+    "language": "en",
+    "lines": 1,
+    "counterpart": "docs/modules/litellm__llms__azure_ai__README.zh.md"
+  },
+  {
+    "original": "litellm/llms/bedrock/messages/readme.md",
+    "new": "docs/modules/litellm__llms__bedrock__messages__readme.md",
+    "category": "modules",
+    "language": "en",
+    "lines": 3,
+    "counterpart": "docs/modules/litellm__llms__bedrock__messages__readme.zh.md"
+  },
+  {
+    "original": "litellm/llms/cohere/rerank/guardrail_translation/README.md",
+    "new": "docs/modules/litellm__llms__cohere__rerank__guardrail_translation__README.md",
+    "category": "modules",
+    "language": "en",
+    "lines": 229,
+    "counterpart": "docs/modules/litellm__llms__cohere__rerank__guardrail_translation__README.zh.md"
+  },
+  {
+    "original": "litellm/llms/gemini/context_caching/README.md",
+    "new": "docs/modules/litellm__llms__gemini__context_caching__README.md",
+    "category": "modules",
+    "language": "en",
+    "lines": 1,
+    "counterpart": "docs/modules/litellm__llms__gemini__context_caching__README.zh.md"
+  },
+  {
+    "original": "litellm/llms/hosted_vllm/embedding/README.md",
+    "new": "docs/modules/litellm__llms__hosted_vllm__embedding__README.md",
+    "category": "modules",
+    "language": "en",
+    "lines": 15,
+    "counterpart": "docs/modules/litellm__llms__hosted_vllm__embedding__README.zh.md"
+  },
+  {
+    "original": "litellm/llms/litellm_proxy/skills/README.md",
+    "new": "docs/modules/litellm__llms__litellm_proxy__skills__README.md",
+    "category": "modules",
+    "language": "en",
+    "lines": 381,
+    "counterpart": "docs/modules/litellm__llms__litellm_proxy__skills__README.zh.md"
+  },
+  {
+    "original": "litellm/llms/openai/chat/guardrail_translation/README.md",
+    "new": "docs/modules/litellm__llms__openai__chat__guardrail_translation__README.md",
+    "category": "modules",
+    "language": "en",
+    "lines": 3,
+    "counterpart": "docs/modules/litellm__llms__openai__chat__guardrail_translation__README.zh.md"
+  },
+  {
+    "original": "litellm/llms/openai/completion/guardrail_translation/README.md",
+    "new": "docs/modules/litellm__llms__openai__completion__guardrail_translation__README.md",
+    "category": "modules",
+    "language": "en",
+    "lines": 158,
+    "counterpart": "docs/modules/litellm__llms__openai__completion__guardrail_translation__README.zh.md"
+  },
+  {
+    "original": "litellm/llms/openai/image_generation/guardrail_translation/README.md",
+    "new": "docs/modules/litellm__llms__openai__image_generation__guardrail_translation__README.md",
+    "category": "modules",
+    "language": "en",
+    "lines": 106,
+    "counterpart": "docs/modules/litellm__llms__openai__image_generation__guardrail_translation__README.zh.md"
+  },
+  {
+    "original": "litellm/llms/openai/responses/guardrail_translation/README.md",
+    "new": "docs/modules/litellm__llms__openai__responses__guardrail_translation__README.md",
+    "category": "modules",
+    "language": "en",
+    "lines": 119,
+    "counterpart": "docs/modules/litellm__llms__openai__responses__guardrail_translation__README.zh.md"
+  },
+  {
+    "original": "litellm/llms/openai/speech/guardrail_translation/README.md",
+    "new": "docs/modules/litellm__llms__openai__speech__guardrail_translation__README.md",
+    "category": "modules",
+    "language": "en",
+    "lines": 178,
+    "counterpart": "docs/modules/litellm__llms__openai__speech__guardrail_translation__README.zh.md"
+  },
+  {
+    "original": "litellm/llms/openai/transcriptions/guardrail_translation/README.md",
+    "new": "docs/modules/litellm__llms__openai__transcriptions__guardrail_translation__README.md",
+    "category": "modules",
+    "language": "en",
+    "lines": 159,
+    "counterpart": "docs/modules/litellm__llms__openai__transcriptions__guardrail_translation__README.zh.md"
+  },
+  {
+    "original": "litellm/llms/openai_like/README.md",
+    "new": "docs/modules/litellm__llms__openai_like__README.md",
+    "category": "modules",
+    "language": "en",
+    "lines": 184,
+    "counterpart": "docs/modules/litellm__llms__openai_like__README.zh.md"
+  },
+  {
+    "original": "litellm/llms/pass_through/guardrail_translation/README.md",
+    "new": "docs/modules/litellm__llms__pass_through__guardrail_translation__README.md",
+    "category": "modules",
+    "language": "en",
+    "lines": 41,
+    "counterpart": "docs/modules/litellm__llms__pass_through__guardrail_translation__README.zh.md"
+  },
+  {
+    "original": "litellm/llms/vertex_ai/batches/Readme.md",
+    "new": "docs/modules/litellm__llms__vertex_ai__batches__Readme.md",
+    "category": "modules",
+    "language": "en",
+    "lines": 6,
+    "counterpart": "docs/modules/litellm__llms__vertex_ai__batches__Readme.zh.md"
+  },
+  {
+    "original": "litellm/mcp_client/Readme.md",
+    "new": "docs/modules/litellm__mcp_client__Readme.md",
+    "category": "modules",
+    "language": "en",
+    "lines": 40,
+    "counterpart": "docs/modules/litellm__mcp_client__Readme.zh.md"
+  },
+  {
+    "original": "litellm/passthrough/README.md",
+    "new": "docs/modules/litellm__passthrough__README.md",
+    "category": "modules",
+    "language": "en",
+    "lines": 118,
+    "counterpart": "docs/modules/litellm__passthrough__README.zh.md"
+  },
+  {
+    "original": "litellm/proxy/README.md",
+    "new": "docs/modules/litellm__proxy__README.md",
+    "category": "modules",
+    "language": "en",
+    "lines": 44,
+    "counterpart": "docs/modules/litellm__proxy__README.zh.md"
+  },
+  {
+    "original": "litellm/proxy/client/README.md",
+    "new": "docs/modules/litellm__proxy__client__README.md",
+    "category": "modules",
+    "language": "en",
+    "lines": 403,
+    "counterpart": "docs/modules/litellm__proxy__client__README.zh.md"
+  },
+  {
+    "original": "litellm/proxy/client/cli/README.md",
+    "new": "docs/modules/litellm__proxy__client__cli__README.md",
+    "category": "modules",
+    "language": "en",
+    "lines": 793,
+    "counterpart": "docs/modules/litellm__proxy__client__cli__README.zh.md"
+  },
+  {
+    "original": "litellm/proxy/common_utils/codex_base_instructions.md",
+    "new": "docs/modules/litellm__proxy__common_utils__codex_base_instructions.md",
+    "category": "modules",
+    "language": "en",
+    "lines": 275,
+    "counterpart": "docs/modules/litellm__proxy__common_utils__codex_base_instructions.zh.md"
+  },
+  {
+    "original": "litellm/proxy/discovery_endpoints/README.md",
+    "new": "docs/modules/litellm__proxy__discovery_endpoints__README.md",
+    "category": "modules",
+    "language": "en",
+    "lines": 12,
+    "counterpart": "docs/modules/litellm__proxy__discovery_endpoints__README.zh.md"
+  },
+  {
+    "original": "litellm/proxy/guardrails/guardrail_hooks/ibm_guardrails/README.md",
+    "new": "docs/modules/litellm__proxy__guardrails__guardrail_hooks__ibm_guardrails__README.md",
+    "category": "modules",
+    "language": "en",
+    "lines": 199,
+    "counterpart": "docs/modules/litellm__proxy__guardrails__guardrail_hooks__ibm_guardrails__README.zh.md"
+  },
+  {
+    "original": "litellm/proxy/guardrails/guardrail_hooks/litellm_content_filter/examples/README.md",
+    "new": "docs/modules/litellm__proxy__guardrails__guardrail_hooks__litellm_content_filter__examples__README.md",
+    "category": "modules",
+    "language": "en",
+    "lines": 58,
+    "counterpart": "docs/modules/litellm__proxy__guardrails__guardrail_hooks__litellm_content_filter__examples__README.zh.md"
+  },
+  {
+    "original": "litellm/proxy/guardrails/guardrail_hooks/litellm_content_filter/guardrail_benchmarks/results/BENCHMARKS.md",
+    "new": "docs/modules/litellm__proxy__guardrails__guardrail_hooks__litellm_content_filter__guardrail_benchmarks__results__BENCHMARKS.md",
+    "category": "modules",
+    "language": "en",
+    "lines": 66,
+    "counterpart": "docs/modules/litellm__proxy__guardrails__guardrail_hooks__litellm_content_filter__guardrail_benchmarks__results__BENCHMARKS.zh.md"
+  },
+  {
+    "original": "litellm/proxy/hooks/README.dynamic_rate_limiter_v3.md",
+    "new": "docs/modules/litellm__proxy__hooks__README.dynamic_rate_limiter_v3.md",
+    "category": "modules",
+    "language": "en",
+    "lines": 170,
+    "counterpart": "docs/modules/litellm__proxy__hooks__README.dynamic_rate_limiter_v3.zh.md"
+  },
+  {
+    "original": "litellm/proxy/hooks/mcp_semantic_filter/ARCHITECTURE.md",
+    "new": "docs/modules/litellm__proxy__hooks__mcp_semantic_filter__ARCHITECTURE.md",
+    "category": "modules",
+    "language": "en",
+    "lines": 96,
+    "counterpart": "docs/modules/litellm__proxy__hooks__mcp_semantic_filter__ARCHITECTURE.zh.md"
+  },
+  {
+    "original": "litellm/proxy/management_endpoints/scim/README_SCIM.md",
+    "new": "docs/modules/litellm__proxy__management_endpoints__scim__README_SCIM.md",
+    "category": "modules",
+    "language": "en",
+    "lines": 118,
+    "counterpart": "docs/modules/litellm__proxy__management_endpoints__scim__README_SCIM.zh.md"
+  },
+  {
+    "original": "litellm/proxy/mcp_server/AGENTS.md",
+    "new": "docs/tooling/litellm__proxy__mcp_server__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 110,
+    "counterpart": "docs/tooling/litellm__proxy__mcp_server__AGENTS.zh.md"
+  },
+  {
+    "original": "litellm/proxy/mcp_server/README.md",
+    "new": "docs/modules/litellm__proxy__mcp_server__README.md",
+    "category": "modules",
+    "language": "en",
+    "lines": 32,
+    "counterpart": "docs/modules/litellm__proxy__mcp_server__README.zh.md"
+  },
+  {
+    "original": "litellm/proxy/pass_through_endpoints/architecture.md",
+    "new": "docs/modules/litellm__proxy__pass_through_endpoints__architecture.md",
+    "category": "modules",
+    "language": "en",
+    "lines": 71,
+    "counterpart": "docs/modules/litellm__proxy__pass_through_endpoints__architecture.zh.md"
+  },
+  {
+    "original": "litellm/proxy/policy_engine/architecture.md",
+    "new": "docs/modules/litellm__proxy__policy_engine__architecture.md",
+    "category": "modules",
+    "language": "en",
+    "lines": 54,
+    "counterpart": "docs/modules/litellm__proxy__policy_engine__architecture.zh.md"
+  },
+  {
+    "original": "litellm/proxy/roi_calculator/README.md",
+    "new": "docs/modules/litellm__proxy__roi_calculator__README.md",
+    "category": "modules",
+    "language": "en",
+    "lines": 5,
+    "counterpart": "docs/modules/litellm__proxy__roi_calculator__README.zh.md"
+  },
+  {
+    "original": "litellm/proxy/types_utils/README.md",
+    "new": "docs/modules/litellm__proxy__types_utils__README.md",
+    "category": "modules",
+    "language": "en",
+    "lines": 1,
+    "counterpart": "docs/modules/litellm__proxy__types_utils__README.zh.md"
+  },
+  {
+    "original": "litellm/proxy/workflows/README.md",
+    "new": "docs/modules/litellm__proxy__workflows__README.md",
+    "category": "modules",
+    "language": "en",
+    "lines": 150,
+    "counterpart": "docs/modules/litellm__proxy__workflows__README.zh.md"
+  },
+  {
+    "original": "litellm/realtime_api/README.md",
+    "new": "docs/modules/litellm__realtime_api__README.md",
+    "category": "modules",
+    "language": "en",
+    "lines": 9,
+    "counterpart": "docs/modules/litellm__realtime_api__README.zh.md"
+  },
+  {
+    "original": "litellm/router_rust/invoke/README.md",
+    "new": "docs/modules/litellm__router_rust__invoke__README.md",
+    "category": "modules",
+    "language": "en",
+    "lines": 13,
+    "counterpart": "docs/modules/litellm__router_rust__invoke__README.zh.md"
+  },
+  {
+    "original": "litellm/router_rust/steps/README.md",
+    "new": "docs/modules/litellm__router_rust__steps__README.md",
+    "category": "modules",
+    "language": "en",
+    "lines": 12,
+    "counterpart": "docs/modules/litellm__router_rust__steps__README.zh.md"
+  },
+  {
+    "original": "litellm/router_rust/surface/README.md",
+    "new": "docs/modules/litellm__router_rust__surface__README.md",
+    "category": "modules",
+    "language": "en",
+    "lines": 14,
+    "counterpart": "docs/modules/litellm__router_rust__surface__README.zh.md"
+  },
+  {
+    "original": "litellm/router_strategy/adaptive_router/README.md",
+    "new": "docs/modules/litellm__router_strategy__adaptive_router__README.md",
+    "category": "modules",
+    "language": "en",
+    "lines": 88,
+    "counterpart": "docs/modules/litellm__router_strategy__adaptive_router__README.zh.md"
+  },
+  {
+    "original": "litellm/router_strategy/complexity_router/README.md",
+    "new": "docs/modules/litellm__router_strategy__complexity_router__README.md",
+    "category": "modules",
+    "language": "en",
+    "lines": 751,
+    "counterpart": "docs/modules/litellm__router_strategy__complexity_router__README.zh.md"
+  },
+  {
+    "original": "litellm/rust_bridge/AGENTS.md",
+    "new": "docs/tooling/litellm__rust_bridge__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 59,
+    "counterpart": "docs/tooling/litellm__rust_bridge__AGENTS.zh.md"
+  },
+  {
+    "original": "litellm/rust_bridge/host/AGENTS.md",
+    "new": "docs/tooling/litellm__rust_bridge__host__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 11,
+    "counterpart": "docs/tooling/litellm__rust_bridge__host__AGENTS.zh.md"
+  },
+  {
+    "original": "litellm/secret_managers/Readme.md",
+    "new": "docs/modules/litellm__secret_managers__Readme.md",
+    "category": "modules",
+    "language": "en",
+    "lines": 3,
+    "counterpart": "docs/modules/litellm__secret_managers__Readme.zh.md"
+  },
+  {
+    "original": "litellm/tracing/AGENTS.md",
+    "new": "docs/tooling/litellm__tracing__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 9,
+    "counterpart": "docs/tooling/litellm__tracing__AGENTS.zh.md"
+  },
+  {
+    "original": "litellm/types/interactions/README.md",
+    "new": "docs/modules/litellm__types__interactions__README.md",
+    "category": "modules",
+    "language": "en",
+    "lines": 67,
+    "counterpart": "docs/modules/litellm__types__interactions__README.zh.md"
+  },
+  {
+    "original": "litellm/types/proxy/README.md",
+    "new": "docs/modules/litellm__types__proxy__README.md",
+    "category": "modules",
+    "language": "en",
+    "lines": 3,
+    "counterpart": "docs/modules/litellm__types__proxy__README.zh.md"
+  },
+  {
+    "original": "litellm-proxy-extras/README.md",
+    "new": "docs/modules/litellm-proxy-extras__README.md",
+    "category": "modules",
+    "language": "en",
+    "lines": 20,
+    "counterpart": "docs/modules/litellm-proxy-extras__README.zh.md"
+  },
+  {
+    "original": "litellm-proxy-extras/build_and_publish.md",
+    "new": "docs/modules/litellm-proxy-extras__build_and_publish.md",
+    "category": "modules",
+    "language": "en",
+    "lines": 117,
+    "counterpart": "docs/modules/litellm-proxy-extras__build_and_publish.zh.md"
+  },
+  {
+    "original": "litellm-proxy-extras/migration_runbook.md",
+    "new": "docs/modules/litellm-proxy-extras__migration_runbook.md",
+    "category": "modules",
+    "language": "en",
+    "lines": 126,
+    "counterpart": "docs/modules/litellm-proxy-extras__migration_runbook.zh.md"
+  },
+  {
+    "original": "litellm-rust/.agents/skills/rust-error/SKILL.md",
+    "new": "docs/tooling/litellm-rust__.agents__skills__rust-error__SKILL.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 38,
+    "counterpart": "docs/tooling/litellm-rust__.agents__skills__rust-error__SKILL.zh.md"
+  },
+  {
+    "original": "litellm-rust/.agents/skills/rust-error/references/boundaries.md",
+    "new": "docs/tooling/litellm-rust__.agents__skills__rust-error__references__boundaries.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 45,
+    "counterpart": "docs/tooling/litellm-rust__.agents__skills__rust-error__references__boundaries.zh.md"
+  },
+  {
+    "original": "litellm-rust/.agents/skills/rust-error/references/classification.md",
+    "new": "docs/tooling/litellm-rust__.agents__skills__rust-error__references__classification.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 66,
+    "counterpart": "docs/tooling/litellm-rust__.agents__skills__rust-error__references__classification.zh.md"
+  },
+  {
+    "original": "litellm-rust/.agents/skills/rust-error/references/conversions.md",
+    "new": "docs/tooling/litellm-rust__.agents__skills__rust-error__references__conversions.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 92,
+    "counterpart": "docs/tooling/litellm-rust__.agents__skills__rust-error__references__conversions.zh.md"
+  },
+  {
+    "original": "litellm-rust/.agents/skills/rust-error/references/gateway.md",
+    "new": "docs/tooling/litellm-rust__.agents__skills__rust-error__references__gateway.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 56,
+    "counterpart": "docs/tooling/litellm-rust__.agents__skills__rust-error__references__gateway.zh.md"
+  },
+  {
+    "original": "litellm-rust/.agents/skills/rust-error/references/messages-and-causes.md",
+    "new": "docs/tooling/litellm-rust__.agents__skills__rust-error__references__messages-and-causes.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 112,
+    "counterpart": "docs/tooling/litellm-rust__.agents__skills__rust-error__references__messages-and-causes.zh.md"
+  },
+  {
+    "original": "litellm-rust/.agents/skills/rust-error/references/pyo3.md",
+    "new": "docs/tooling/litellm-rust__.agents__skills__rust-error__references__pyo3.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 76,
+    "counterpart": "docs/tooling/litellm-rust__.agents__skills__rust-error__references__pyo3.zh.md"
+  },
+  {
+    "original": "litellm-rust/.agents/skills/rust-error/references/recipes.md",
+    "new": "docs/tooling/litellm-rust__.agents__skills__rust-error__references__recipes.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 64,
+    "counterpart": "docs/tooling/litellm-rust__.agents__skills__rust-error__references__recipes.zh.md"
+  },
+  {
+    "original": "litellm-rust/.agents/skills/rust-error/references/shape.md",
+    "new": "docs/tooling/litellm-rust__.agents__skills__rust-error__references__shape.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 105,
+    "counterpart": "docs/tooling/litellm-rust__.agents__skills__rust-error__references__shape.zh.md"
+  },
+  {
+    "original": "litellm-rust/.agents/skills/rust-error/references/testing.md",
+    "new": "docs/tooling/litellm-rust__.agents__skills__rust-error__references__testing.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 37,
+    "counterpart": "docs/tooling/litellm-rust__.agents__skills__rust-error__references__testing.zh.md"
+  },
+  {
+    "original": "litellm-rust/.agents/skills/rust-gateway/SKILL.md",
+    "new": "docs/tooling/litellm-rust__.agents__skills__rust-gateway__SKILL.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 22,
+    "counterpart": "docs/tooling/litellm-rust__.agents__skills__rust-gateway__SKILL.zh.md"
+  },
+  {
+    "original": "litellm-rust/.agents/skills/rust-gateway/references/requests.md",
+    "new": "docs/tooling/litellm-rust__.agents__skills__rust-gateway__references__requests.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 34,
+    "counterpart": "docs/tooling/litellm-rust__.agents__skills__rust-gateway__references__requests.zh.md"
+  },
+  {
+    "original": "litellm-rust/.agents/skills/rust-gateway/references/surfaces.md",
+    "new": "docs/tooling/litellm-rust__.agents__skills__rust-gateway__references__surfaces.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 20,
+    "counterpart": "docs/tooling/litellm-rust__.agents__skills__rust-gateway__references__surfaces.zh.md"
+  },
+  {
+    "original": "litellm-rust/.agents/skills/rust-gateway/references/testing.md",
+    "new": "docs/tooling/litellm-rust__.agents__skills__rust-gateway__references__testing.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 9,
+    "counterpart": "docs/tooling/litellm-rust__.agents__skills__rust-gateway__references__testing.zh.md"
+  },
+  {
+    "original": "litellm-rust/.agents/skills/rust-python-boundary/SKILL.md",
+    "new": "docs/tooling/litellm-rust__.agents__skills__rust-python-boundary__SKILL.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 53,
+    "counterpart": "docs/tooling/litellm-rust__.agents__skills__rust-python-boundary__SKILL.zh.md"
+  },
+  {
+    "original": "litellm-rust/.agents/skills/rust-redaction/SKILL.md",
+    "new": "docs/tooling/litellm-rust__.agents__skills__rust-redaction__SKILL.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 43,
+    "counterpart": "docs/tooling/litellm-rust__.agents__skills__rust-redaction__SKILL.zh.md"
+  },
+  {
+    "original": "litellm-rust/.agents/skills/rust-string-enums/SKILL.md",
+    "new": "docs/tooling/litellm-rust__.agents__skills__rust-string-enums__SKILL.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 68,
+    "counterpart": "docs/tooling/litellm-rust__.agents__skills__rust-string-enums__SKILL.zh.md"
+  },
+  {
+    "original": "litellm-rust/.agents/skills/rust-tracing/SKILL.md",
+    "new": "docs/tooling/litellm-rust__.agents__skills__rust-tracing__SKILL.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 24,
+    "counterpart": "docs/tooling/litellm-rust__.agents__skills__rust-tracing__SKILL.zh.md"
+  },
+  {
+    "original": "litellm-rust/AGENTS.md",
+    "new": "docs/tooling/litellm-rust__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 34,
+    "counterpart": "docs/tooling/litellm-rust__AGENTS.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/cache-response/AGENTS.md",
+    "new": "docs/tooling/litellm-rust__crates__cache-response__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 29,
+    "counterpart": "docs/tooling/litellm-rust__crates__cache-response__AGENTS.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/callbacks-legacy-python/AGENTS.md",
+    "new": "docs/tooling/litellm-rust__crates__callbacks-legacy-python__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 20,
+    "counterpart": "docs/tooling/litellm-rust__crates__callbacks-legacy-python__AGENTS.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/circuit-breaker/AGENTS.md",
+    "new": "docs/tooling/litellm-rust__crates__circuit-breaker__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 15,
+    "counterpart": "docs/tooling/litellm-rust__crates__circuit-breaker__AGENTS.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/config/AGENTS.md",
+    "new": "docs/tooling/litellm-rust__crates__config__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 3,
+    "counterpart": "docs/tooling/litellm-rust__crates__config__AGENTS.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/coroutine/AGENTS.md",
+    "new": "docs/tooling/litellm-rust__crates__coroutine__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 31,
+    "counterpart": "docs/tooling/litellm-rust__crates__coroutine__AGENTS.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/cost/AGENTS.md",
+    "new": "docs/tooling/litellm-rust__crates__cost__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 1,
+    "counterpart": "docs/tooling/litellm-rust__crates__cost__AGENTS.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/cost/README.md",
+    "new": "docs/modules/litellm-rust__crates__cost__README.md",
+    "category": "modules",
+    "language": "en",
+    "lines": 3,
+    "counterpart": "docs/modules/litellm-rust__crates__cost__README.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/db/AGENTS.md",
+    "new": "docs/tooling/litellm-rust__crates__db__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 25,
+    "counterpart": "docs/tooling/litellm-rust__crates__db__AGENTS.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/gateway/AGENTS.md",
+    "new": "docs/tooling/litellm-rust__crates__gateway__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 15,
+    "counterpart": "docs/tooling/litellm-rust__crates__gateway__AGENTS.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/gateway/README.md",
+    "new": "docs/modules/litellm-rust__crates__gateway__README.md",
+    "category": "modules",
+    "language": "en",
+    "lines": 43,
+    "counterpart": "docs/modules/litellm-rust__crates__gateway__README.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/gateway-auth/AGENTS.md",
+    "new": "docs/tooling/litellm-rust__crates__gateway-auth__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 29,
+    "counterpart": "docs/tooling/litellm-rust__crates__gateway-auth__AGENTS.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/gateway-forward/AGENTS.md",
+    "new": "docs/tooling/litellm-rust__crates__gateway-forward__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 37,
+    "counterpart": "docs/tooling/litellm-rust__crates__gateway-forward__AGENTS.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/gateway-forward/FORWARDING.md",
+    "new": "docs/modules/litellm-rust__crates__gateway-forward__FORWARDING.md",
+    "category": "modules",
+    "language": "en",
+    "lines": 31,
+    "counterpart": "docs/modules/litellm-rust__crates__gateway-forward__FORWARDING.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/gateway-inference/AGENTS.md",
+    "new": "docs/tooling/litellm-rust__crates__gateway-inference__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 6,
+    "counterpart": "docs/tooling/litellm-rust__crates__gateway-inference__AGENTS.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/gateway-management/README.md",
+    "new": "docs/modules/litellm-rust__crates__gateway-management__README.md",
+    "category": "modules",
+    "language": "en",
+    "lines": 19,
+    "counterpart": "docs/modules/litellm-rust__crates__gateway-management__README.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/gateway-mcp/AGENTS.md",
+    "new": "docs/tooling/litellm-rust__crates__gateway-mcp__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 52,
+    "counterpart": "docs/tooling/litellm-rust__crates__gateway-mcp__AGENTS.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/gateway-ui/README.md",
+    "new": "docs/modules/litellm-rust__crates__gateway-ui__README.md",
+    "category": "modules",
+    "language": "en",
+    "lines": 53,
+    "counterpart": "docs/modules/litellm-rust__crates__gateway-ui__README.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/host/AGENTS.md",
+    "new": "docs/tooling/litellm-rust__crates__host__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 29,
+    "counterpart": "docs/tooling/litellm-rust__crates__host__AGENTS.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/host/src/machine/AGENTS.md",
+    "new": "docs/tooling/litellm-rust__crates__host__src__machine__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 32,
+    "counterpart": "docs/tooling/litellm-rust__crates__host__src__machine__AGENTS.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/host-http/AGENTS.md",
+    "new": "docs/tooling/litellm-rust__crates__host-http__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 9,
+    "counterpart": "docs/tooling/litellm-rust__crates__host-http__AGENTS.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/host-native/AGENTS.md",
+    "new": "docs/tooling/litellm-rust__crates__host-native__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 7,
+    "counterpart": "docs/tooling/litellm-rust__crates__host-native__AGENTS.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/host-python/AGENTS.md",
+    "new": "docs/tooling/litellm-rust__crates__host-python__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 44,
+    "counterpart": "docs/tooling/litellm-rust__crates__host-python__AGENTS.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/http/AGENTS.md",
+    "new": "docs/tooling/litellm-rust__crates__http__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 7,
+    "counterpart": "docs/tooling/litellm-rust__crates__http__AGENTS.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/inference/AGENTS.md",
+    "new": "docs/tooling/litellm-rust__crates__inference__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 83,
+    "counterpart": "docs/tooling/litellm-rust__crates__inference__AGENTS.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/inference-chat/AGENTS.md",
+    "new": "docs/tooling/litellm-rust__crates__inference-chat__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 3,
+    "counterpart": "docs/tooling/litellm-rust__crates__inference-chat__AGENTS.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/inference-messages/AGENTS.md",
+    "new": "docs/tooling/litellm-rust__crates__inference-messages__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 14,
+    "counterpart": "docs/tooling/litellm-rust__crates__inference-messages__AGENTS.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/inference-ocr/AGENTS.md",
+    "new": "docs/tooling/litellm-rust__crates__inference-ocr__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 6,
+    "counterpart": "docs/tooling/litellm-rust__crates__inference-ocr__AGENTS.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/inference-responses/AGENTS.md",
+    "new": "docs/tooling/litellm-rust__crates__inference-responses__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 5,
+    "counterpart": "docs/tooling/litellm-rust__crates__inference-responses__AGENTS.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/inference-testing/README.md",
+    "new": "docs/modules/litellm-rust__crates__inference-testing__README.md",
+    "category": "modules",
+    "language": "en",
+    "lines": 46,
+    "counterpart": "docs/modules/litellm-rust__crates__inference-testing__README.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/inference-transcription/AGENTS.md",
+    "new": "docs/tooling/litellm-rust__crates__inference-transcription__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 3,
+    "counterpart": "docs/tooling/litellm-rust__crates__inference-transcription__AGENTS.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/llms/AGENTS.md",
+    "new": "docs/tooling/litellm-rust__crates__llms__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 79,
+    "counterpart": "docs/tooling/litellm-rust__crates__llms__AGENTS.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/llms/src/anthropic/AGENTS.md",
+    "new": "docs/tooling/litellm-rust__crates__llms__src__anthropic__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 11,
+    "counterpart": "docs/tooling/litellm-rust__crates__llms__src__anthropic__AGENTS.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/llms/src/anthropic/batches/AGENTS.md",
+    "new": "docs/tooling/litellm-rust__crates__llms__src__anthropic__batches__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 7,
+    "counterpart": "docs/tooling/litellm-rust__crates__llms__src__anthropic__batches__AGENTS.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/llms/src/anthropic/chat/AGENTS.md",
+    "new": "docs/tooling/litellm-rust__crates__llms__src__anthropic__chat__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 4,
+    "counterpart": "docs/tooling/litellm-rust__crates__llms__src__anthropic__chat__AGENTS.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/llms/src/anthropic/count_tokens/AGENTS.md",
+    "new": "docs/tooling/litellm-rust__crates__llms__src__anthropic__count_tokens__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 7,
+    "counterpart": "docs/tooling/litellm-rust__crates__llms__src__anthropic__count_tokens__AGENTS.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/llms/src/anthropic/messages/AGENTS.md",
+    "new": "docs/tooling/litellm-rust__crates__llms__src__anthropic__messages__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 5,
+    "counterpart": "docs/tooling/litellm-rust__crates__llms__src__anthropic__messages__AGENTS.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/llms/src/aws_textract/ocr/AGENTS.md",
+    "new": "docs/tooling/litellm-rust__crates__llms__src__aws_textract__ocr__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 18,
+    "counterpart": "docs/tooling/litellm-rust__crates__llms__src__aws_textract__ocr__AGENTS.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/llms/src/azure_ai/messages/AGENTS.md",
+    "new": "docs/tooling/litellm-rust__crates__llms__src__azure_ai__messages__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 7,
+    "counterpart": "docs/tooling/litellm-rust__crates__llms__src__azure_ai__messages__AGENTS.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/llms/src/azure_ai/ocr/AGENTS.md",
+    "new": "docs/tooling/litellm-rust__crates__llms__src__azure_ai__ocr__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 9,
+    "counterpart": "docs/tooling/litellm-rust__crates__llms__src__azure_ai__ocr__AGENTS.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/llms/src/base_llm/messages/AGENTS.md",
+    "new": "docs/tooling/litellm-rust__crates__llms__src__base_llm__messages__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 7,
+    "counterpart": "docs/tooling/litellm-rust__crates__llms__src__base_llm__messages__AGENTS.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/llms/src/bedrock/AGENTS.md",
+    "new": "docs/tooling/litellm-rust__crates__llms__src__bedrock__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 9,
+    "counterpart": "docs/tooling/litellm-rust__crates__llms__src__bedrock__AGENTS.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/llms/src/bedrock/audio_transcription/AGENTS.md",
+    "new": "docs/tooling/litellm-rust__crates__llms__src__bedrock__audio_transcription__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 8,
+    "counterpart": "docs/tooling/litellm-rust__crates__llms__src__bedrock__audio_transcription__AGENTS.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/llms/src/bedrock/chat/AGENTS.md",
+    "new": "docs/tooling/litellm-rust__crates__llms__src__bedrock__chat__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 5,
+    "counterpart": "docs/tooling/litellm-rust__crates__llms__src__bedrock__chat__AGENTS.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/llms/src/bedrock/claude_platform/messages/AGENTS.md",
+    "new": "docs/tooling/litellm-rust__crates__llms__src__bedrock__claude_platform__messages__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 11,
+    "counterpart": "docs/tooling/litellm-rust__crates__llms__src__bedrock__claude_platform__messages__AGENTS.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/llms/src/bedrock/messages/AGENTS.md",
+    "new": "docs/tooling/litellm-rust__crates__llms__src__bedrock__messages__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 8,
+    "counterpart": "docs/tooling/litellm-rust__crates__llms__src__bedrock__messages__AGENTS.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/llms/src/bedrock_mantle/messages/AGENTS.md",
+    "new": "docs/tooling/litellm-rust__crates__llms__src__bedrock_mantle__messages__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 10,
+    "counterpart": "docs/tooling/litellm-rust__crates__llms__src__bedrock_mantle__messages__AGENTS.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/llms/src/cohere/ocr/AGENTS.md",
+    "new": "docs/tooling/litellm-rust__crates__llms__src__cohere__ocr__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 7,
+    "counterpart": "docs/tooling/litellm-rust__crates__llms__src__cohere__ocr__AGENTS.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/llms/src/deepseek/messages/AGENTS.md",
+    "new": "docs/tooling/litellm-rust__crates__llms__src__deepseek__messages__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 9,
+    "counterpart": "docs/tooling/litellm-rust__crates__llms__src__deepseek__messages__AGENTS.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/llms/src/minimax/messages/AGENTS.md",
+    "new": "docs/tooling/litellm-rust__crates__llms__src__minimax__messages__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 9,
+    "counterpart": "docs/tooling/litellm-rust__crates__llms__src__minimax__messages__AGENTS.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/llms/src/mistral/ocr/AGENTS.md",
+    "new": "docs/tooling/litellm-rust__crates__llms__src__mistral__ocr__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 8,
+    "counterpart": "docs/tooling/litellm-rust__crates__llms__src__mistral__ocr__AGENTS.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/llms/src/openai/responses/AGENTS.md",
+    "new": "docs/tooling/litellm-rust__crates__llms__src__openai__responses__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 8,
+    "counterpart": "docs/tooling/litellm-rust__crates__llms__src__openai__responses__AGENTS.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/llms/src/openai_like/chat/AGENTS.md",
+    "new": "docs/tooling/litellm-rust__crates__llms__src__openai_like__chat__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 5,
+    "counterpart": "docs/tooling/litellm-rust__crates__llms__src__openai_like__chat__AGENTS.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/llms/src/openrouter/messages/AGENTS.md",
+    "new": "docs/tooling/litellm-rust__crates__llms__src__openrouter__messages__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 10,
+    "counterpart": "docs/tooling/litellm-rust__crates__llms__src__openrouter__messages__AGENTS.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/llms/src/openrouter/responses/AGENTS.md",
+    "new": "docs/tooling/litellm-rust__crates__llms__src__openrouter__responses__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 10,
+    "counterpart": "docs/tooling/litellm-rust__crates__llms__src__openrouter__responses__AGENTS.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/llms/src/reducto/ocr/AGENTS.md",
+    "new": "docs/tooling/litellm-rust__crates__llms__src__reducto__ocr__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 9,
+    "counterpart": "docs/tooling/litellm-rust__crates__llms__src__reducto__ocr__AGENTS.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/llms/src/tencent/messages/AGENTS.md",
+    "new": "docs/tooling/litellm-rust__crates__llms__src__tencent__messages__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 11,
+    "counterpart": "docs/tooling/litellm-rust__crates__llms__src__tencent__messages__AGENTS.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/llms/src/vertex_ai/messages/AGENTS.md",
+    "new": "docs/tooling/litellm-rust__crates__llms__src__vertex_ai__messages__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 9,
+    "counterpart": "docs/tooling/litellm-rust__crates__llms__src__vertex_ai__messages__AGENTS.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/llms/src/vertex_ai/ocr/AGENTS.md",
+    "new": "docs/tooling/litellm-rust__crates__llms__src__vertex_ai__ocr__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 9,
+    "counterpart": "docs/tooling/litellm-rust__crates__llms__src__vertex_ai__ocr__AGENTS.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/llms-types/AGENTS.md",
+    "new": "docs/tooling/litellm-rust__crates__llms-types__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 63,
+    "counterpart": "docs/tooling/litellm-rust__crates__llms-types__AGENTS.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/llms-types/src/formats/audio_transcription/AGENTS.md",
+    "new": "docs/tooling/litellm-rust__crates__llms-types__src__formats__audio_transcription__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 9,
+    "counterpart": "docs/tooling/litellm-rust__crates__llms-types__src__formats__audio_transcription__AGENTS.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/llms-types/src/formats/batches/AGENTS.md",
+    "new": "docs/tooling/litellm-rust__crates__llms-types__src__formats__batches__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 9,
+    "counterpart": "docs/tooling/litellm-rust__crates__llms-types__src__formats__batches__AGENTS.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/llms-types/src/formats/chat_completions/AGENTS.md",
+    "new": "docs/tooling/litellm-rust__crates__llms-types__src__formats__chat_completions__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 15,
+    "counterpart": "docs/tooling/litellm-rust__crates__llms-types__src__formats__chat_completions__AGENTS.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/llms-types/src/formats/messages/AGENTS.md",
+    "new": "docs/tooling/litellm-rust__crates__llms-types__src__formats__messages__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 25,
+    "counterpart": "docs/tooling/litellm-rust__crates__llms-types__src__formats__messages__AGENTS.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/llms-types/src/formats/ocr/AGENTS.md",
+    "new": "docs/tooling/litellm-rust__crates__llms-types__src__formats__ocr__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 12,
+    "counterpart": "docs/tooling/litellm-rust__crates__llms-types__src__formats__ocr__AGENTS.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/llms-types/src/formats/responses/AGENTS.md",
+    "new": "docs/tooling/litellm-rust__crates__llms-types__src__formats__responses__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 15,
+    "counterpart": "docs/tooling/litellm-rust__crates__llms-types__src__formats__responses__AGENTS.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/llms-types/src/providers/anthropic/AGENTS.md",
+    "new": "docs/tooling/litellm-rust__crates__llms-types__src__providers__anthropic__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 9,
+    "counterpart": "docs/tooling/litellm-rust__crates__llms-types__src__providers__anthropic__AGENTS.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/llms-types/src/providers/bedrock/AGENTS.md",
+    "new": "docs/tooling/litellm-rust__crates__llms-types__src__providers__bedrock__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 10,
+    "counterpart": "docs/tooling/litellm-rust__crates__llms-types__src__providers__bedrock__AGENTS.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/llms-types/src/providers/minimax/AGENTS.md",
+    "new": "docs/tooling/litellm-rust__crates__llms-types__src__providers__minimax__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 9,
+    "counterpart": "docs/tooling/litellm-rust__crates__llms-types__src__providers__minimax__AGENTS.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/llms-types/src/providers/vertex_ai/AGENTS.md",
+    "new": "docs/tooling/litellm-rust__crates__llms-types__src__providers__vertex_ai__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 8,
+    "counterpart": "docs/tooling/litellm-rust__crates__llms-types__src__providers__vertex_ai__AGENTS.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/model-catalog/AGENTS.md",
+    "new": "docs/tooling/litellm-rust__crates__model-catalog__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 65,
+    "counterpart": "docs/tooling/litellm-rust__crates__model-catalog__AGENTS.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/model-catalog/src/store/AGENTS.md",
+    "new": "docs/tooling/litellm-rust__crates__model-catalog__src__store__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 35,
+    "counterpart": "docs/tooling/litellm-rust__crates__model-catalog__src__store__AGENTS.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/python-bridge/AGENTS.md",
+    "new": "docs/tooling/litellm-rust__crates__python-bridge__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 136,
+    "counterpart": "docs/tooling/litellm-rust__crates__python-bridge__AGENTS.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/python-bridge/src/cache/AGENTS.md",
+    "new": "docs/tooling/litellm-rust__crates__python-bridge__src__cache__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 7,
+    "counterpart": "docs/tooling/litellm-rust__crates__python-bridge__src__cache__AGENTS.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/python-bridge/src/cache/python/AGENTS.md",
+    "new": "docs/tooling/litellm-rust__crates__python-bridge__src__cache__python__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 9,
+    "counterpart": "docs/tooling/litellm-rust__crates__python-bridge__src__cache__python__AGENTS.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/python-bridge/src/routes/AGENTS.md",
+    "new": "docs/tooling/litellm-rust__crates__python-bridge__src__routes__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 17,
+    "counterpart": "docs/tooling/litellm-rust__crates__python-bridge__src__routes__AGENTS.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/python-compat/AGENTS.md",
+    "new": "docs/tooling/litellm-rust__crates__python-compat__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 23,
+    "counterpart": "docs/tooling/litellm-rust__crates__python-compat__AGENTS.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/redis-client/AGENTS.md",
+    "new": "docs/tooling/litellm-rust__crates__redis-client__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 77,
+    "counterpart": "docs/tooling/litellm-rust__crates__redis-client__AGENTS.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/redis-connect/AGENTS.md",
+    "new": "docs/tooling/litellm-rust__crates__redis-connect__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 11,
+    "counterpart": "docs/tooling/litellm-rust__crates__redis-connect__AGENTS.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/redis-resolve/AGENTS.md",
+    "new": "docs/tooling/litellm-rust__crates__redis-resolve__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 31,
+    "counterpart": "docs/tooling/litellm-rust__crates__redis-resolve__AGENTS.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/redis-store/AGENTS.md",
+    "new": "docs/tooling/litellm-rust__crates__redis-store__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 13,
+    "counterpart": "docs/tooling/litellm-rust__crates__redis-store__AGENTS.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/redis-testing/AGENTS.md",
+    "new": "docs/tooling/litellm-rust__crates__redis-testing__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 13,
+    "counterpart": "docs/tooling/litellm-rust__crates__redis-testing__AGENTS.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/redis-types/AGENTS.md",
+    "new": "docs/tooling/litellm-rust__crates__redis-types__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 2,
+    "counterpart": "docs/tooling/litellm-rust__crates__redis-types__AGENTS.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/router/README.md",
+    "new": "docs/modules/litellm-rust__crates__router__README.md",
+    "category": "modules",
+    "language": "en",
+    "lines": 5,
+    "counterpart": "docs/modules/litellm-rust__crates__router__README.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/secrets/PARITY.md",
+    "new": "docs/modules/litellm-rust__crates__secrets__PARITY.md",
+    "category": "modules",
+    "language": "en",
+    "lines": 277,
+    "counterpart": "docs/modules/litellm-rust__crates__secrets__PARITY.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/secrets/README.md",
+    "new": "docs/modules/litellm-rust__crates__secrets__README.md",
+    "category": "modules",
+    "language": "en",
+    "lines": 43,
+    "counterpart": "docs/modules/litellm-rust__crates__secrets__README.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/secrets-aws/AGENTS.md",
+    "new": "docs/tooling/litellm-rust__crates__secrets-aws__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 1,
+    "counterpart": "docs/tooling/litellm-rust__crates__secrets-aws__AGENTS.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/secrets-azure/AGENTS.md",
+    "new": "docs/tooling/litellm-rust__crates__secrets-azure__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 1,
+    "counterpart": "docs/tooling/litellm-rust__crates__secrets-azure__AGENTS.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/secrets-cyberark/AGENTS.md",
+    "new": "docs/tooling/litellm-rust__crates__secrets-cyberark__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 1,
+    "counterpart": "docs/tooling/litellm-rust__crates__secrets-cyberark__AGENTS.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/secrets-google/AGENTS.md",
+    "new": "docs/tooling/litellm-rust__crates__secrets-google__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 1,
+    "counterpart": "docs/tooling/litellm-rust__crates__secrets-google__AGENTS.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/secrets-hashicorp/AGENTS.md",
+    "new": "docs/tooling/litellm-rust__crates__secrets-hashicorp__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 1,
+    "counterpart": "docs/tooling/litellm-rust__crates__secrets-hashicorp__AGENTS.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/storage-clickhouse/AGENTS.md",
+    "new": "docs/tooling/litellm-rust__crates__storage-clickhouse__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 9,
+    "counterpart": "docs/tooling/litellm-rust__crates__storage-clickhouse__AGENTS.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/token-counter/README.md",
+    "new": "docs/modules/litellm-rust__crates__token-counter__README.md",
+    "category": "modules",
+    "language": "en",
+    "lines": 29,
+    "counterpart": "docs/modules/litellm-rust__crates__token-counter__README.zh.md"
+  },
+  {
+    "original": "litellm-rust/crates/tracing/README.md",
+    "new": "docs/modules/litellm-rust__crates__tracing__README.md",
+    "category": "modules",
+    "language": "en",
+    "lines": 28,
+    "counterpart": "docs/modules/litellm-rust__crates__tracing__README.zh.md"
+  },
+  {
+    "original": "litellm-rust/docs/adrs/AGENTS.md",
+    "new": "docs/tooling/litellm-rust__docs__adrs__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 38,
+    "counterpart": "docs/tooling/litellm-rust__docs__adrs__AGENTS.zh.md"
+  },
+  {
+    "original": "litellm-rust/docs/adrs/adr_001_only_type_inference_inside_rust.md",
+    "new": "docs/architecture/litellm-rust__docs__adrs__adr_001_only_type_inference_inside_rust.md",
+    "category": "architecture",
+    "language": "en",
+    "lines": 15,
+    "counterpart": "docs/architecture/litellm-rust__docs__adrs__adr_001_only_type_inference_inside_rust.zh.md"
+  },
+  {
+    "original": "packaging/homebrew/README.md",
+    "new": "docs/deployment/packaging__homebrew__README.md",
+    "category": "deployment",
+    "language": "en",
+    "lines": 27,
+    "counterpart": "docs/deployment/packaging__homebrew__README.zh.md"
+  },
+  {
+    "original": "scripts/adaptive_router_demo/README.md",
+    "new": "docs/deployment/scripts__adaptive_router_demo__README.md",
+    "category": "deployment",
+    "language": "en",
+    "lines": 159,
+    "counterpart": "docs/deployment/scripts__adaptive_router_demo__README.zh.md"
+  },
+  {
+    "original": "scripts/health_check/health_check_client_README.md",
+    "new": "docs/deployment/scripts__health_check__health_check_client_README.md",
+    "category": "deployment",
+    "language": "en",
+    "lines": 316,
+    "counterpart": "docs/deployment/scripts__health_check__health_check_client_README.zh.md"
+  },
+  {
+    "original": "scripts/trace_codegen/README.md",
+    "new": "docs/deployment/scripts__trace_codegen__README.md",
+    "category": "deployment",
+    "language": "en",
+    "lines": 9,
+    "counterpart": "docs/deployment/scripts__trace_codegen__README.zh.md"
+  },
+  {
+    "original": "skills/litellm-setup/SKILL.md",
+    "new": "docs/tooling/skills__litellm-setup__SKILL.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 205,
+    "counterpart": "docs/tooling/skills__litellm-setup__SKILL.zh.md"
+  },
+  {
+    "original": "terraform/litellm/README.md",
+    "new": "docs/deployment/terraform__litellm__README.md",
+    "category": "deployment",
+    "language": "en",
+    "lines": 265,
+    "counterpart": "docs/deployment/terraform__litellm__README.zh.md"
+  },
+  {
+    "original": "terraform/litellm/aws/README.md",
+    "new": "docs/deployment/terraform__litellm__aws__README.md",
+    "category": "deployment",
+    "language": "en",
+    "lines": 576,
+    "counterpart": "docs/deployment/terraform__litellm__aws__README.zh.md"
+  },
+  {
+    "original": "terraform/litellm/gcp/README.md",
+    "new": "docs/deployment/terraform__litellm__gcp__README.md",
+    "category": "deployment",
+    "language": "en",
+    "lines": 615,
+    "counterpart": "docs/deployment/terraform__litellm__gcp__README.zh.md"
+  },
+  {
+    "original": "terraform/litellm/gcp/examples/default/TUTORIAL.md",
+    "new": "docs/deployment/terraform__litellm__gcp__examples__default__TUTORIAL.md",
+    "category": "deployment",
+    "language": "en",
+    "lines": 134,
+    "counterpart": "docs/deployment/terraform__litellm__gcp__examples__default__TUTORIAL.zh.md"
+  },
+  {
+    "original": "terraform/provider/CHANGELOG.md",
+    "new": "docs/deployment/terraform__provider__CHANGELOG.md",
+    "category": "deployment",
+    "language": "en",
+    "lines": 376,
+    "counterpart": "docs/deployment/terraform__provider__CHANGELOG.zh.md"
+  },
+  {
+    "original": "terraform/provider/README.md",
+    "new": "docs/deployment/terraform__provider__README.md",
+    "category": "deployment",
+    "language": "en",
+    "lines": 241,
+    "counterpart": "docs/deployment/terraform__provider__README.zh.md"
+  },
+  {
+    "original": "terraform/provider/RELEASING.md",
+    "new": "docs/deployment/terraform__provider__RELEASING.md",
+    "category": "deployment",
+    "language": "en",
+    "lines": 156,
+    "counterpart": "docs/deployment/terraform__provider__RELEASING.zh.md"
+  },
+  {
+    "original": "terraform/provider/docs/data-sources/access_group.md",
+    "new": "docs/deployment/terraform__provider__docs__data-sources__access_group.md",
+    "category": "deployment",
+    "language": "en",
+    "lines": 34,
+    "counterpart": "docs/deployment/terraform__provider__docs__data-sources__access_group.zh.md"
+  },
+  {
+    "original": "terraform/provider/docs/data-sources/access_groups.md",
+    "new": "docs/deployment/terraform__provider__docs__data-sources__access_groups.md",
+    "category": "deployment",
+    "language": "en",
+    "lines": 33,
+    "counterpart": "docs/deployment/terraform__provider__docs__data-sources__access_groups.zh.md"
+  },
+  {
+    "original": "terraform/provider/docs/data-sources/agent.md",
+    "new": "docs/deployment/terraform__provider__docs__data-sources__agent.md",
+    "category": "deployment",
+    "language": "en",
+    "lines": 43,
+    "counterpart": "docs/deployment/terraform__provider__docs__data-sources__agent.zh.md"
+  },
+  {
+    "original": "terraform/provider/docs/data-sources/agents.md",
+    "new": "docs/tooling/terraform__provider__docs__data-sources__agents.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 42,
+    "counterpart": "docs/tooling/terraform__provider__docs__data-sources__agents.zh.md"
+  },
+  {
+    "original": "terraform/provider/docs/data-sources/budget.md",
+    "new": "docs/deployment/terraform__provider__docs__data-sources__budget.md",
+    "category": "deployment",
+    "language": "en",
+    "lines": 31,
+    "counterpart": "docs/deployment/terraform__provider__docs__data-sources__budget.zh.md"
+  },
+  {
+    "original": "terraform/provider/docs/data-sources/budgets.md",
+    "new": "docs/deployment/terraform__provider__docs__data-sources__budgets.md",
+    "category": "deployment",
+    "language": "en",
+    "lines": 31,
+    "counterpart": "docs/deployment/terraform__provider__docs__data-sources__budgets.zh.md"
+  },
+  {
+    "original": "terraform/provider/docs/data-sources/credential.md",
+    "new": "docs/deployment/terraform__provider__docs__data-sources__credential.md",
+    "category": "deployment",
+    "language": "en",
+    "lines": 153,
+    "counterpart": "docs/deployment/terraform__provider__docs__data-sources__credential.zh.md"
+  },
+  {
+    "original": "terraform/provider/docs/data-sources/fallback.md",
+    "new": "docs/deployment/terraform__provider__docs__data-sources__fallback.md",
+    "category": "deployment",
+    "language": "en",
+    "lines": 38,
+    "counterpart": "docs/deployment/terraform__provider__docs__data-sources__fallback.zh.md"
+  },
+  {
+    "original": "terraform/provider/docs/data-sources/guardrail.md",
+    "new": "docs/deployment/terraform__provider__docs__data-sources__guardrail.md",
+    "category": "deployment",
+    "language": "en",
+    "lines": 27,
+    "counterpart": "docs/deployment/terraform__provider__docs__data-sources__guardrail.zh.md"
+  },
+  {
+    "original": "terraform/provider/docs/data-sources/guardrails.md",
+    "new": "docs/deployment/terraform__provider__docs__data-sources__guardrails.md",
+    "category": "deployment",
+    "language": "en",
+    "lines": 32,
+    "counterpart": "docs/deployment/terraform__provider__docs__data-sources__guardrails.zh.md"
+  },
+  {
+    "original": "terraform/provider/docs/data-sources/key.md",
+    "new": "docs/deployment/terraform__provider__docs__data-sources__key.md",
+    "category": "deployment",
+    "language": "en",
+    "lines": 57,
+    "counterpart": "docs/deployment/terraform__provider__docs__data-sources__key.zh.md"
+  },
+  {
+    "original": "terraform/provider/docs/data-sources/keys.md",
+    "new": "docs/deployment/terraform__provider__docs__data-sources__keys.md",
+    "category": "deployment",
+    "language": "en",
+    "lines": 62,
+    "counterpart": "docs/deployment/terraform__provider__docs__data-sources__keys.zh.md"
+  },
+  {
+    "original": "terraform/provider/docs/data-sources/mcp_server.md",
+    "new": "docs/deployment/terraform__provider__docs__data-sources__mcp_server.md",
+    "category": "deployment",
+    "language": "en",
+    "lines": 58,
+    "counterpart": "docs/deployment/terraform__provider__docs__data-sources__mcp_server.zh.md"
+  },
+  {
+    "original": "terraform/provider/docs/data-sources/mcp_servers.md",
+    "new": "docs/deployment/terraform__provider__docs__data-sources__mcp_servers.md",
+    "category": "deployment",
+    "language": "en",
+    "lines": 50,
+    "counterpart": "docs/deployment/terraform__provider__docs__data-sources__mcp_servers.zh.md"
+  },
+  {
+    "original": "terraform/provider/docs/data-sources/model.md",
+    "new": "docs/deployment/terraform__provider__docs__data-sources__model.md",
+    "category": "deployment",
+    "language": "en",
+    "lines": 51,
+    "counterpart": "docs/deployment/terraform__provider__docs__data-sources__model.zh.md"
+  },
+  {
+    "original": "terraform/provider/docs/data-sources/models.md",
+    "new": "docs/deployment/terraform__provider__docs__data-sources__models.md",
+    "category": "deployment",
+    "language": "en",
+    "lines": 45,
+    "counterpart": "docs/deployment/terraform__provider__docs__data-sources__models.zh.md"
+  },
+  {
+    "original": "terraform/provider/docs/data-sources/organization.md",
+    "new": "docs/deployment/terraform__provider__docs__data-sources__organization.md",
+    "category": "deployment",
+    "language": "en",
+    "lines": 48,
+    "counterpart": "docs/deployment/terraform__provider__docs__data-sources__organization.zh.md"
+  },
+  {
+    "original": "terraform/provider/docs/data-sources/organizations.md",
+    "new": "docs/deployment/terraform__provider__docs__data-sources__organizations.md",
+    "category": "deployment",
+    "language": "en",
+    "lines": 45,
+    "counterpart": "docs/deployment/terraform__provider__docs__data-sources__organizations.zh.md"
+  },
+  {
+    "original": "terraform/provider/docs/data-sources/project.md",
+    "new": "docs/deployment/terraform__provider__docs__data-sources__project.md",
+    "category": "deployment",
+    "language": "en",
+    "lines": 43,
+    "counterpart": "docs/deployment/terraform__provider__docs__data-sources__project.zh.md"
+  },
+  {
+    "original": "terraform/provider/docs/data-sources/projects.md",
+    "new": "docs/deployment/terraform__provider__docs__data-sources__projects.md",
+    "category": "deployment",
+    "language": "en",
+    "lines": 40,
+    "counterpart": "docs/deployment/terraform__provider__docs__data-sources__projects.zh.md"
+  },
+  {
+    "original": "terraform/provider/docs/data-sources/prompt.md",
+    "new": "docs/deployment/terraform__provider__docs__data-sources__prompt.md",
+    "category": "deployment",
+    "language": "en",
+    "lines": 43,
+    "counterpart": "docs/deployment/terraform__provider__docs__data-sources__prompt.zh.md"
+  },
+  {
+    "original": "terraform/provider/docs/data-sources/prompts.md",
+    "new": "docs/deployment/terraform__provider__docs__data-sources__prompts.md",
+    "category": "deployment",
+    "language": "en",
+    "lines": 37,
+    "counterpart": "docs/deployment/terraform__provider__docs__data-sources__prompts.zh.md"
+  },
+  {
+    "original": "terraform/provider/docs/data-sources/search_tool.md",
+    "new": "docs/deployment/terraform__provider__docs__data-sources__search_tool.md",
+    "category": "deployment",
+    "language": "en",
+    "lines": 34,
+    "counterpart": "docs/deployment/terraform__provider__docs__data-sources__search_tool.zh.md"
+  },
+  {
+    "original": "terraform/provider/docs/data-sources/search_tools.md",
+    "new": "docs/deployment/terraform__provider__docs__data-sources__search_tools.md",
+    "category": "deployment",
+    "language": "en",
+    "lines": 34,
+    "counterpart": "docs/deployment/terraform__provider__docs__data-sources__search_tools.zh.md"
+  },
+  {
+    "original": "terraform/provider/docs/data-sources/tag.md",
+    "new": "docs/deployment/terraform__provider__docs__data-sources__tag.md",
+    "category": "deployment",
+    "language": "en",
+    "lines": 38,
+    "counterpart": "docs/deployment/terraform__provider__docs__data-sources__tag.zh.md"
+  },
+  {
+    "original": "terraform/provider/docs/data-sources/tags.md",
+    "new": "docs/deployment/terraform__provider__docs__data-sources__tags.md",
+    "category": "deployment",
+    "language": "en",
+    "lines": 50,
+    "counterpart": "docs/deployment/terraform__provider__docs__data-sources__tags.zh.md"
+  },
+  {
+    "original": "terraform/provider/docs/data-sources/team.md",
+    "new": "docs/deployment/terraform__provider__docs__data-sources__team.md",
+    "category": "deployment",
+    "language": "en",
+    "lines": 52,
+    "counterpart": "docs/deployment/terraform__provider__docs__data-sources__team.zh.md"
+  },
+  {
+    "original": "terraform/provider/docs/data-sources/teams.md",
+    "new": "docs/deployment/terraform__provider__docs__data-sources__teams.md",
+    "category": "deployment",
+    "language": "en",
+    "lines": 49,
+    "counterpart": "docs/deployment/terraform__provider__docs__data-sources__teams.zh.md"
+  },
+  {
+    "original": "terraform/provider/docs/data-sources/unified_access_group.md",
+    "new": "docs/deployment/terraform__provider__docs__data-sources__unified_access_group.md",
+    "category": "deployment",
+    "language": "en",
+    "lines": 52,
+    "counterpart": "docs/deployment/terraform__provider__docs__data-sources__unified_access_group.zh.md"
+  },
+  {
+    "original": "terraform/provider/docs/data-sources/unified_access_groups.md",
+    "new": "docs/deployment/terraform__provider__docs__data-sources__unified_access_groups.md",
+    "category": "deployment",
+    "language": "en",
+    "lines": 30,
+    "counterpart": "docs/deployment/terraform__provider__docs__data-sources__unified_access_groups.zh.md"
+  },
+  {
+    "original": "terraform/provider/docs/data-sources/user.md",
+    "new": "docs/deployment/terraform__provider__docs__data-sources__user.md",
+    "category": "deployment",
+    "language": "en",
+    "lines": 36,
+    "counterpart": "docs/deployment/terraform__provider__docs__data-sources__user.zh.md"
+  },
+  {
+    "original": "terraform/provider/docs/data-sources/users.md",
+    "new": "docs/deployment/terraform__provider__docs__data-sources__users.md",
+    "category": "deployment",
+    "language": "en",
+    "lines": 47,
+    "counterpart": "docs/deployment/terraform__provider__docs__data-sources__users.zh.md"
+  },
+  {
+    "original": "terraform/provider/docs/data-sources/vector_store.md",
+    "new": "docs/deployment/terraform__provider__docs__data-sources__vector_store.md",
+    "category": "deployment",
+    "language": "en",
+    "lines": 225,
+    "counterpart": "docs/deployment/terraform__provider__docs__data-sources__vector_store.zh.md"
+  },
+  {
+    "original": "terraform/provider/docs/index.md",
+    "new": "docs/deployment/terraform__provider__docs__index.md",
+    "category": "deployment",
+    "language": "en",
+    "lines": 118,
+    "counterpart": "docs/deployment/terraform__provider__docs__index.zh.md"
+  },
+  {
+    "original": "terraform/provider/docs/resources/access_group.md",
+    "new": "docs/deployment/terraform__provider__docs__resources__access_group.md",
+    "category": "deployment",
+    "language": "en",
+    "lines": 49,
+    "counterpart": "docs/deployment/terraform__provider__docs__resources__access_group.zh.md"
+  },
+  {
+    "original": "terraform/provider/docs/resources/agent.md",
+    "new": "docs/deployment/terraform__provider__docs__resources__agent.md",
+    "category": "deployment",
+    "language": "en",
+    "lines": 88,
+    "counterpart": "docs/deployment/terraform__provider__docs__resources__agent.zh.md"
+  },
+  {
+    "original": "terraform/provider/docs/resources/budget.md",
+    "new": "docs/deployment/terraform__provider__docs__resources__budget.md",
+    "category": "deployment",
+    "language": "en",
+    "lines": 48,
+    "counterpart": "docs/deployment/terraform__provider__docs__resources__budget.zh.md"
+  },
+  {
+    "original": "terraform/provider/docs/resources/credential.md",
+    "new": "docs/deployment/terraform__provider__docs__resources__credential.md",
+    "category": "deployment",
+    "language": "en",
+    "lines": 179,
+    "counterpart": "docs/deployment/terraform__provider__docs__resources__credential.zh.md"
+  },
+  {
+    "original": "terraform/provider/docs/resources/fallback.md",
+    "new": "docs/deployment/terraform__provider__docs__resources__fallback.md",
+    "category": "deployment",
+    "language": "en",
+    "lines": 48,
+    "counterpart": "docs/deployment/terraform__provider__docs__resources__fallback.zh.md"
+  },
+  {
+    "original": "terraform/provider/docs/resources/guardrail.md",
+    "new": "docs/deployment/terraform__provider__docs__resources__guardrail.md",
+    "category": "deployment",
+    "language": "en",
+    "lines": 57,
+    "counterpart": "docs/deployment/terraform__provider__docs__resources__guardrail.zh.md"
+  },
+  {
+    "original": "terraform/provider/docs/resources/jwt_key_mapping.md",
+    "new": "docs/deployment/terraform__provider__docs__resources__jwt_key_mapping.md",
+    "category": "deployment",
+    "language": "en",
+    "lines": 95,
+    "counterpart": "docs/deployment/terraform__provider__docs__resources__jwt_key_mapping.zh.md"
+  },
+  {
+    "original": "terraform/provider/docs/resources/key.md",
+    "new": "docs/deployment/terraform__provider__docs__resources__key.md",
+    "category": "deployment",
+    "language": "en",
+    "lines": 139,
+    "counterpart": "docs/deployment/terraform__provider__docs__resources__key.zh.md"
+  },
+  {
+    "original": "terraform/provider/docs/resources/key_block.md",
+    "new": "docs/deployment/terraform__provider__docs__resources__key_block.md",
+    "category": "deployment",
+    "language": "en",
+    "lines": 40,
+    "counterpart": "docs/deployment/terraform__provider__docs__resources__key_block.zh.md"
+  },
+  {
+    "original": "terraform/provider/docs/resources/mcp_server.md",
+    "new": "docs/deployment/terraform__provider__docs__resources__mcp_server.md",
+    "category": "deployment",
+    "language": "en",
+    "lines": 239,
+    "counterpart": "docs/deployment/terraform__provider__docs__resources__mcp_server.zh.md"
+  },
+  {
+    "original": "terraform/provider/docs/resources/model.md",
+    "new": "docs/deployment/terraform__provider__docs__resources__model.md",
+    "category": "deployment",
+    "language": "en",
+    "lines": 248,
+    "counterpart": "docs/deployment/terraform__provider__docs__resources__model.zh.md"
+  },
+  {
+    "original": "terraform/provider/docs/resources/project.md",
+    "new": "docs/deployment/terraform__provider__docs__resources__project.md",
+    "category": "deployment",
+    "language": "en",
+    "lines": 71,
+    "counterpart": "docs/deployment/terraform__provider__docs__resources__project.zh.md"
+  },
+  {
+    "original": "terraform/provider/docs/resources/prompt.md",
+    "new": "docs/deployment/terraform__provider__docs__resources__prompt.md",
+    "category": "deployment",
+    "language": "en",
+    "lines": 61,
+    "counterpart": "docs/deployment/terraform__provider__docs__resources__prompt.zh.md"
+  },
+  {
+    "original": "terraform/provider/docs/resources/search_tool.md",
+    "new": "docs/deployment/terraform__provider__docs__resources__search_tool.md",
+    "category": "deployment",
+    "language": "en",
+    "lines": 46,
+    "counterpart": "docs/deployment/terraform__provider__docs__resources__search_tool.zh.md"
+  },
+  {
+    "original": "terraform/provider/docs/resources/tag.md",
+    "new": "docs/deployment/terraform__provider__docs__resources__tag.md",
+    "category": "deployment",
+    "language": "en",
+    "lines": 49,
+    "counterpart": "docs/deployment/terraform__provider__docs__resources__tag.zh.md"
+  },
+  {
+    "original": "terraform/provider/docs/resources/team.md",
+    "new": "docs/deployment/terraform__provider__docs__resources__team.md",
+    "category": "deployment",
+    "language": "en",
+    "lines": 201,
+    "counterpart": "docs/deployment/terraform__provider__docs__resources__team.zh.md"
+  },
+  {
+    "original": "terraform/provider/docs/resources/team_block.md",
+    "new": "docs/deployment/terraform__provider__docs__resources__team_block.md",
+    "category": "deployment",
+    "language": "en",
+    "lines": 38,
+    "counterpart": "docs/deployment/terraform__provider__docs__resources__team_block.zh.md"
+  },
+  {
+    "original": "terraform/provider/docs/resources/team_member.md",
+    "new": "docs/deployment/terraform__provider__docs__resources__team_member.md",
+    "category": "deployment",
+    "language": "en",
+    "lines": 54,
+    "counterpart": "docs/deployment/terraform__provider__docs__resources__team_member.zh.md"
+  },
+  {
+    "original": "terraform/provider/docs/resources/team_member_add.md",
+    "new": "docs/deployment/terraform__provider__docs__resources__team_member_add.md",
+    "category": "deployment",
+    "language": "en",
+    "lines": 171,
+    "counterpart": "docs/deployment/terraform__provider__docs__resources__team_member_add.zh.md"
+  },
+  {
+    "original": "terraform/provider/docs/resources/unified_access_group.md",
+    "new": "docs/deployment/terraform__provider__docs__resources__unified_access_group.md",
+    "category": "deployment",
+    "language": "en",
+    "lines": 64,
+    "counterpart": "docs/deployment/terraform__provider__docs__resources__unified_access_group.zh.md"
+  },
+  {
+    "original": "terraform/provider/docs/resources/user.md",
+    "new": "docs/deployment/terraform__provider__docs__resources__user.md",
+    "category": "deployment",
+    "language": "en",
+    "lines": 66,
+    "counterpart": "docs/deployment/terraform__provider__docs__resources__user.zh.md"
+  },
+  {
+    "original": "terraform/provider/docs/resources/vector_store.md",
+    "new": "docs/deployment/terraform__provider__docs__resources__vector_store.md",
+    "category": "deployment",
+    "language": "en",
+    "lines": 274,
+    "counterpart": "docs/deployment/terraform__provider__docs__resources__vector_store.zh.md"
+  },
+  {
+    "original": "tests/AGENTS.md",
+    "new": "docs/tooling/tests__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 39,
+    "counterpart": "docs/tooling/tests__AGENTS.zh.md"
+  },
+  {
+    "original": "tests/VCR_TESTING.md",
+    "new": "docs/testing/tests__VCR_TESTING.md",
+    "category": "testing",
+    "language": "en",
+    "lines": 70,
+    "counterpart": "docs/testing/tests__VCR_TESTING.zh.md"
+  },
+  {
+    "original": "tests/e2e/AGENTS.md",
+    "new": "docs/tooling/tests__e2e__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 337,
+    "counterpart": "docs/tooling/tests__e2e__AGENTS.zh.md"
+  },
+  {
+    "original": "tests/e2e/CONTRIBUTING.md",
+    "new": "docs/testing/tests__e2e__CONTRIBUTING.md",
+    "category": "testing",
+    "language": "en",
+    "lines": 252,
+    "counterpart": "docs/testing/tests__e2e__CONTRIBUTING.zh.md"
+  },
+  {
+    "original": "tests/e2e/PROVIDER_CACHE.md",
+    "new": "docs/testing/tests__e2e__PROVIDER_CACHE.md",
+    "category": "testing",
+    "language": "en",
+    "lines": 65,
+    "counterpart": "docs/testing/tests__e2e__PROVIDER_CACHE.zh.md"
+  },
+  {
+    "original": "tests/e2e/batches/COVERAGE.md",
+    "new": "docs/testing/tests__e2e__batches__COVERAGE.md",
+    "category": "testing",
+    "language": "en",
+    "lines": 191,
+    "counterpart": "docs/testing/tests__e2e__batches__COVERAGE.zh.md"
+  },
+  {
+    "original": "tests/e2e/claude_code/cron_vm/README.md",
+    "new": "docs/testing/tests__e2e__claude_code__cron_vm__README.md",
+    "category": "testing",
+    "language": "en",
+    "lines": 250,
+    "counterpart": "docs/testing/tests__e2e__claude_code__cron_vm__README.zh.md"
+  },
+  {
+    "original": "tests/e2e/coverage_registry/README.md",
+    "new": "docs/testing/tests__e2e__coverage_registry__README.md",
+    "category": "testing",
+    "language": "en",
+    "lines": 110,
+    "counterpart": "docs/testing/tests__e2e__coverage_registry__README.zh.md"
+  },
+  {
+    "original": "tests/e2e/llm_translation/LLM_TRANSLATION_COVERAGE_MATRIX.md",
+    "new": "docs/testing/tests__e2e__llm_translation__LLM_TRANSLATION_COVERAGE_MATRIX.md",
+    "category": "testing",
+    "language": "en",
+    "lines": 97,
+    "counterpart": "docs/testing/tests__e2e__llm_translation__LLM_TRANSLATION_COVERAGE_MATRIX.zh.md"
+  },
+  {
+    "original": "tests/e2e/llm_translation/realtime/REALTIME_COVERAGE_MATRIX.md",
+    "new": "docs/testing/tests__e2e__llm_translation__realtime__REALTIME_COVERAGE_MATRIX.md",
+    "category": "testing",
+    "language": "en",
+    "lines": 77,
+    "counterpart": "docs/testing/tests__e2e__llm_translation__realtime__REALTIME_COVERAGE_MATRIX.zh.md"
+  },
+  {
+    "original": "tests/e2e/perf/UI_QUERIES.md",
+    "new": "docs/testing/tests__e2e__perf__UI_QUERIES.md",
+    "category": "testing",
+    "language": "en",
+    "lines": 59,
+    "counterpart": "docs/testing/tests__e2e__perf__UI_QUERIES.zh.md"
+  },
+  {
+    "original": "tests/e2e/perf/setup/corpus/system_prompt.md",
+    "new": "docs/testing/tests__e2e__perf__setup__corpus__system_prompt.md",
+    "category": "testing",
+    "language": "en",
+    "lines": 132,
+    "counterpart": "docs/testing/tests__e2e__perf__setup__corpus__system_prompt.zh.md"
+  },
+  {
+    "original": "tests/e2e/quota_management/budgets/BUDGET_CODE_MATRIX.md",
+    "new": "docs/testing/tests__e2e__quota_management__budgets__BUDGET_CODE_MATRIX.md",
+    "category": "testing",
+    "language": "en",
+    "lines": 93,
+    "counterpart": "docs/testing/tests__e2e__quota_management__budgets__BUDGET_CODE_MATRIX.zh.md"
+  },
+  {
+    "original": "tests/e2e/quota_management/budgets/BUDGET_TEST_COVERAGE_MATRIX.md",
+    "new": "docs/testing/tests__e2e__quota_management__budgets__BUDGET_TEST_COVERAGE_MATRIX.md",
+    "category": "testing",
+    "language": "en",
+    "lines": 78,
+    "counterpart": "docs/testing/tests__e2e__quota_management__budgets__BUDGET_TEST_COVERAGE_MATRIX.zh.md"
+  },
+  {
+    "original": "tests/e2e/quota_management/spend_tracking/SPEND_TRACKING_COVERAGE_MATRIX.md",
+    "new": "docs/testing/tests__e2e__quota_management__spend_tracking__SPEND_TRACKING_COVERAGE_MATRIX.md",
+    "category": "testing",
+    "language": "en",
+    "lines": 85,
+    "counterpart": "docs/testing/tests__e2e__quota_management__spend_tracking__SPEND_TRACKING_COVERAGE_MATRIX.zh.md"
+  },
+  {
+    "original": "tests/e2e/ui/tests/migration/README.md",
+    "new": "docs/testing/tests__e2e__ui__tests__migration__README.md",
+    "category": "testing",
+    "language": "en",
+    "lines": 47,
+    "counterpart": "docs/testing/tests__e2e__ui__tests__migration__README.zh.md"
+  },
+  {
+    "original": "tests/e2e_harness/AGENTS.md",
+    "new": "docs/tooling/tests__e2e_harness__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 17,
+    "counterpart": "docs/tooling/tests__e2e_harness__AGENTS.zh.md"
+  },
+  {
+    "original": "tests/integration/AGENTS.md",
+    "new": "docs/tooling/tests__integration__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 53,
+    "counterpart": "docs/tooling/tests__integration__AGENTS.zh.md"
+  },
+  {
+    "original": "tests/integration/README.md",
+    "new": "docs/testing/tests__integration__README.md",
+    "category": "testing",
+    "language": "en",
+    "lines": 65,
+    "counterpart": "docs/testing/tests__integration__README.zh.md"
+  },
+  {
+    "original": "tests/integration/translation/AGENTS.md",
+    "new": "docs/tooling/tests__integration__translation__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 30,
+    "counterpart": "docs/tooling/tests__integration__translation__AGENTS.zh.md"
+  },
+  {
+    "original": "tests/integration/translation/README.md",
+    "new": "docs/testing/tests__integration__translation__README.md",
+    "category": "testing",
+    "language": "en",
+    "lines": 40,
+    "counterpart": "docs/testing/tests__integration__translation__README.zh.md"
+  },
+  {
+    "original": "tests/integration/translation/chat_completions/cross_model/README.md",
+    "new": "docs/testing/tests__integration__translation__chat_completions__cross_model__README.md",
+    "category": "testing",
+    "language": "en",
+    "lines": 59,
+    "counterpart": "docs/testing/tests__integration__translation__chat_completions__cross_model__README.zh.md"
+  },
+  {
+    "original": "tests/rust-python-harness/AGENTS.md",
+    "new": "docs/tooling/tests__rust-python-harness__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 67,
+    "counterpart": "docs/tooling/tests__rust-python-harness__AGENTS.zh.md"
+  },
+  {
+    "original": "tests/rust-python-harness/shared/parity/README.md",
+    "new": "docs/testing/tests__rust-python-harness__shared__parity__README.md",
+    "category": "testing",
+    "language": "en",
+    "lines": 91,
+    "counterpart": "docs/testing/tests__rust-python-harness__shared__parity__README.zh.md"
+  },
+  {
+    "original": "tests/rust-python-harness/strategies/e2e_parity/AGENTS.md",
+    "new": "docs/tooling/tests__rust-python-harness__strategies__e2e_parity__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 1,
+    "counterpart": "docs/tooling/tests__rust-python-harness__strategies__e2e_parity__AGENTS.zh.md"
+  },
+  {
+    "original": "tests/rust-python-harness/strategies/trace_parity/AGENTS.md",
+    "new": "docs/tooling/tests__rust-python-harness__strategies__trace_parity__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 1,
+    "counterpart": "docs/tooling/tests__rust-python-harness__strategies__trace_parity__AGENTS.zh.md"
+  },
+  {
+    "original": "tests/rust-python-harness/strategies/unit_tests_parity/AGENTS.md",
+    "new": "docs/tooling/tests__rust-python-harness__strategies__unit_tests_parity__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 1,
+    "counterpart": "docs/tooling/tests__rust-python-harness__strategies__unit_tests_parity__AGENTS.zh.md"
+  },
+  {
+    "original": "tests/rust-python-harness/strategies/unit_tests_rust/AGENTS.md",
+    "new": "docs/tooling/tests__rust-python-harness__strategies__unit_tests_rust__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 1,
+    "counterpart": "docs/tooling/tests__rust-python-harness__strategies__unit_tests_rust__AGENTS.zh.md"
+  },
+  {
+    "original": "tests/test_litellm_rust/AGENTS.md",
+    "new": "docs/tooling/tests__test_litellm_rust__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 62,
+    "counterpart": "docs/tooling/tests__test_litellm_rust__AGENTS.zh.md"
+  },
+  {
+    "original": "tests/unit/AGENTS.md",
+    "new": "docs/tooling/tests__unit__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 50,
+    "counterpart": "docs/tooling/tests__unit__AGENTS.zh.md"
+  },
+  {
+    "original": "tests/unit/fixtures/together_ai_sync/deprecations.md",
+    "new": "docs/testing/tests__unit__fixtures__together_ai_sync__deprecations.md",
+    "category": "testing",
+    "language": "en",
+    "lines": 442,
+    "counterpart": "docs/testing/tests__unit__fixtures__together_ai_sync__deprecations.zh.md"
+  },
+  {
+    "original": "tests/unit/llms/openai/realtime/README.md",
+    "new": "docs/testing/tests__unit__llms__openai__realtime__README.md",
+    "category": "testing",
+    "language": "en",
+    "lines": 82,
+    "counterpart": "docs/testing/tests__unit__llms__openai__realtime__README.zh.md"
+  },
+  {
+    "original": "tests/unit/rust_bridge/AGENTS.md",
+    "new": "docs/tooling/tests__unit__rust_bridge__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 9,
+    "counterpart": "docs/tooling/tests__unit__rust_bridge__AGENTS.zh.md"
+  },
+  {
+    "original": "tests/unit/skills/test_skills_data/slack-gif-creator/SKILL.md",
+    "new": "docs/testing/tests__unit__skills__test_skills_data__slack-gif-creator__SKILL.md",
+    "category": "testing",
+    "language": "en",
+    "lines": 255,
+    "counterpart": "docs/testing/tests__unit__skills__test_skills_data__slack-gif-creator__SKILL.zh.md"
+  },
+  {
+    "original": "tests/unit/skills/test_skills_data/test-delete-skill/SKILL.md",
+    "new": "docs/testing/tests__unit__skills__test_skills_data__test-delete-skill__SKILL.md",
+    "category": "testing",
+    "language": "en",
+    "lines": 11,
+    "counterpart": "docs/testing/tests__unit__skills__test_skills_data__test-delete-skill__SKILL.zh.md"
+  },
+  {
+    "original": "tests/unit/skills/test_skills_data/test-skill-litellm/SKILL.md",
+    "new": "docs/testing/tests__unit__skills__test_skills_data__test-skill-litellm__SKILL.md",
+    "category": "testing",
+    "language": "en",
+    "lines": 11,
+    "counterpart": "docs/testing/tests__unit__skills__test_skills_data__test-skill-litellm__SKILL.zh.md"
+  },
+  {
+    "original": "ui/litellm-dashboard/.agents/skills/url-state/SKILL.md",
+    "new": "docs/tooling/ui__litellm-dashboard__.agents__skills__url-state__SKILL.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 22,
+    "counterpart": "docs/tooling/ui__litellm-dashboard__.agents__skills__url-state__SKILL.zh.md"
+  },
+  {
+    "original": "ui/litellm-dashboard/AGENTS.md",
+    "new": "docs/tooling/ui__litellm-dashboard__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 41,
+    "counterpart": "docs/tooling/ui__litellm-dashboard__AGENTS.zh.md"
+  },
+  {
+    "original": "ui/litellm-dashboard/README.md",
+    "new": "docs/modules/ui__litellm-dashboard__README.md",
+    "category": "modules",
+    "language": "en",
+    "lines": 36,
+    "counterpart": "docs/modules/ui__litellm-dashboard__README.zh.md"
+  },
+  {
+    "original": "ui/litellm-dashboard/src/app/(dashboard)/README.md",
+    "new": "docs/modules/ui__litellm-dashboard__src__app__-dashboard-__README.md",
+    "category": "modules",
+    "language": "en",
+    "lines": 55,
+    "counterpart": "docs/modules/ui__litellm-dashboard__src__app__-dashboard-__README.zh.md"
+  },
+  {
+    "original": "ui/litellm-dashboard/src/app/(dashboard)/guardrails/_components/README.md",
+    "new": "docs/modules/ui__litellm-dashboard__src__app__-dashboard-__guardrails___components__README.md",
+    "category": "modules",
+    "language": "en",
+    "lines": 125,
+    "counterpart": "docs/modules/ui__litellm-dashboard__src__app__-dashboard-__guardrails___components__README.zh.md"
+  },
+  {
+    "original": "ui/litellm-dashboard/src/app/(dashboard)/prompts/_components/README.md",
+    "new": "docs/modules/ui__litellm-dashboard__src__app__-dashboard-__prompts___components__README.md",
+    "category": "modules",
+    "language": "en",
+    "lines": 77,
+    "counterpart": "docs/modules/ui__litellm-dashboard__src__app__-dashboard-__prompts___components__README.zh.md"
+  },
+  {
+    "original": "ui/litellm-dashboard/src/components/chat/AGENTS.md",
+    "new": "docs/tooling/ui__litellm-dashboard__src__components__chat__AGENTS.md",
+    "category": "tooling",
+    "language": "en",
+    "lines": 47,
+    "counterpart": "docs/tooling/ui__litellm-dashboard__src__components__chat__AGENTS.zh.md"
+  },
+  {
+    "original": "ui/litellm-dashboard/src/components/chat/design.md",
+    "new": "docs/modules/ui__litellm-dashboard__src__components__chat__design.md",
+    "category": "modules",
+    "language": "en",
+    "lines": 224,
+    "counterpart": "docs/modules/ui__litellm-dashboard__src__components__chat__design.zh.md"
+  },
+  {
+    "original": "vscode-extension/README.md",
+    "new": "docs/modules/vscode-extension__README.md",
+    "category": "modules",
+    "language": "en",
+    "lines": 31,
+    "counterpart": "docs/modules/vscode-extension__README.zh.md"
+  },
+  {
+    "original": "docs/INDEX.md",
+    "new": "docs/INDEX.md",
+    "category": "product",
+    "language": "zh",
+    "lines": 0,
+    "counterpart": null
+  }
+]

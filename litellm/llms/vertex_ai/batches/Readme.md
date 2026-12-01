@@ -1,6 +1,1 @@
-# Vertex AI Batch Prediction Jobs
-
-Implementation to call VertexAI Batch endpoints in OpenAI Batch API spec
-
-Vertex Docs: https://cloud.google.com/vertex-ai/generative-ai/docs/multimodal/batch-prediction-gemini
-
+../../../../docs/modules/litellm__llms__vertex_ai__batches__Readme.md

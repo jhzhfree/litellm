@@ -1,1 +1,1 @@
-- https://developer.hashicorp.com/vault/api-docs/secret/kv/kv-v2
+../../../docs/tooling/litellm-rust__crates__secrets-hashicorp__AGENTS.md

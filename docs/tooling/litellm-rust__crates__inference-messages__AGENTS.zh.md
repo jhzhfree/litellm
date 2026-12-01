@@ -1,0 +1,14 @@
+- 共享的基础与分层规则：[`../inference/AGENTS.md`](../../litellm-rust/crates/inference/AGENTS.md)
+- 本 crate 负责与提供商无关的 Messages 调用编排：入口、调用信封、提供商选择、凭据解析、传输协调、钩子以及流式生命周期
+  - 共享的 API 数据契约位于 `litellm-llms-types::formats::messages`
+  - 适配器契约与执行输入位于 `llms/src/base_llm/messages`
+  - 提供商实现位于 `llms/src/<provider>/messages`
+- 选择具体的提供商适配器并调用其契约
+  - 将认证策略、beta 选择、载荷重写和响应解释委托给这些适配器
+  - 将提供商策略排除在请求准备和传输处理器之外
+  - 为每个提供商调用一个具体的提供商辅助函数仍然是一种策略依赖
+- 诸如 `MessagesCall`、提供商调用以及包含活动流的响应包装等路由类型用于描述执行。在其中复用共享的 Messages 载荷类型，而不要在此定义另一套请求或响应模式
+- 路由返回 `litellm_host::call::CallOutput`：一个已完成的响应，或一个流头及其分块
+- 每次调用的依赖分组在 `litellm_inference::context::CallContext` 中。`handler::execute` 按 Python 处理器的顺序显式编排提供商调用构建、缓存查找、提供商执行、结果接受（`CallContext::result_ready`）以及缓存存储
+- 当验证、规范化、调用方请求的参数移除和提供商转换的顺序会影响可观察行为时，保持该顺序
+- 通过行为而非源码结构来测试提供商分派、认证优先级、请求头处理、转换和响应

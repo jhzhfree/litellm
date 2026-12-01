@@ -1,0 +1,1 @@
+../../../docs/deployment/terraform__provider__docs__index.zh.md

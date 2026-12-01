@@ -1,0 +1,1 @@
+../docs/modules/vscode-extension__README.zh.md

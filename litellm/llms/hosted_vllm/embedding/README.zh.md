@@ -1,0 +1,1 @@
+../../../../docs/modules/litellm__llms__hosted_vllm__embedding__README.zh.md

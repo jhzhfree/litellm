@@ -1,0 +1,1 @@
+docs/product/ARCHITECTURE.zh.md

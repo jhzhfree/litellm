@@ -1,0 +1,1 @@
+../../docs/tooling/tests__e2e__AGENTS.zh.md

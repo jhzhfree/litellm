@@ -1,0 +1,1 @@
+../../../../docs/tooling/terraform__provider__docs__data-sources__agents.zh.md

@@ -1,0 +1,1 @@
+../../../docs/architecture/litellm-rust__docs__adrs__adr_001_only_type_inference_inside_rust.zh.md

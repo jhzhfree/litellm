@@ -1,0 +1,1 @@
+../../docs/deployment/scripts__adaptive_router_demo__README.zh.md

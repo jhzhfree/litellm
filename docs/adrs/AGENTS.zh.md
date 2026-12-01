@@ -1,0 +1,1 @@
+../tooling/docs__adrs__AGENTS.zh.md

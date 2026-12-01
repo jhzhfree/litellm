@@ -1,0 +1,1 @@
+../../docs/cookbook/cookbook__misc__RELEASE_NOTES_GENERATION_INSTRUCTIONS.zh.md

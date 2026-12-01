@@ -1,0 +1,1 @@
+../../../../../../docs/tooling/litellm-rust__crates__llms-types__src__providers__bedrock__AGENTS.zh.md

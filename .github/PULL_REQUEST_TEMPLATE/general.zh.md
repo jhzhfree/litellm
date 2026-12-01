@@ -1,0 +1,1 @@
+../../docs/tooling/dot-github__PULL_REQUEST_TEMPLATE__general.zh.md

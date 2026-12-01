@@ -1,0 +1,1 @@
+../docs/deployment/ci_cd__TEST_KEY_PATTERNS.zh.md

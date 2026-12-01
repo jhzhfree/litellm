@@ -1,0 +1,1 @@
+../../../docs/testing/tests__e2e__coverage_registry__README.zh.md

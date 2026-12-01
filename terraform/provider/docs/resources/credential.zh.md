@@ -1,0 +1,1 @@
+../../../../docs/deployment/terraform__provider__docs__resources__credential.zh.md

@@ -1,0 +1,1 @@
+../../../docs/testing/tests__e2e__batches__COVERAGE.zh.md

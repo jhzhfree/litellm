@@ -1,0 +1,1 @@
+../docs/tooling/tests__AGENTS.zh.md

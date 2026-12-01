@@ -1,0 +1,1 @@
+../../../docs/testing/tests__integration__translation__README.zh.md

@@ -1,0 +1,1 @@
+../../docs/deployment/scripts__health_check__health_check_client_README.zh.md

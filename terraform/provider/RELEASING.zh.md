@@ -1,0 +1,1 @@
+../../docs/deployment/terraform__provider__RELEASING.zh.md

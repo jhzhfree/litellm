@@ -1,0 +1,1 @@
+../../docs/cookbook/cookbook__ai_coding_tool_guides__chatgpt_subscription_passthrough.zh.md

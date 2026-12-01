@@ -1,0 +1,1 @@
+../../../../../../docs/tooling/litellm-rust__crates__llms__src__bedrock__chat__AGENTS.zh.md

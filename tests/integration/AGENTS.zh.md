@@ -1,0 +1,1 @@
+../../docs/tooling/tests__integration__AGENTS.zh.md

@@ -1,0 +1,1 @@
+../../docs/cookbook/cookbook__mock_prompt_management_server__README.zh.md

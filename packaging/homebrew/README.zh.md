@@ -1,0 +1,1 @@
+../../docs/deployment/packaging__homebrew__README.zh.md

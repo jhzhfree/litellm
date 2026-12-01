@@ -1,0 +1,1 @@
+../../../../../docs/testing/tests__unit__skills__test_skills_data__slack-gif-creator__SKILL.zh.md

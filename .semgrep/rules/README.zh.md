@@ -1,0 +1,1 @@
+../../docs/other/dot-semgrep__rules__README.zh.md

@@ -121,7 +121,7 @@ async function testFallbackModelResponse(selectedModel: string, accessToken: str
               <a
                 href="#"
                 onClick={() => window.open("/docs", "_blank")}
-                style={{ textDecoration: "underline", color: "blue" }}
+                className="text-primary underline"
               />
             ),
           }}

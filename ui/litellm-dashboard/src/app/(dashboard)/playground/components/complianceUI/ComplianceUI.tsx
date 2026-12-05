@@ -1336,7 +1336,7 @@ export default function ComplianceUI({
                           )}
                           {msg.text}
                           {msg.type === "system" && msg.returnedText != null && (
-                            <span className="block mt-1.5 pt-1.5 border-t border-gray-200/60">
+                            <span className="block mt-1.5 pt-1.5 border-t border-border/60">
                               <span className="text-muted-foreground">
                                 {t("playground.compliance.quickTest.returned")}
                               </span>
@@ -1453,7 +1453,7 @@ export default function ComplianceUI({
                             key={filter}
                             type="button"
                             onClick={() => setResultFilter(filter)}
-                            className={`text-[11px] font-medium px-2.5 py-1 rounded-md transition-colors capitalize ${resultFilter === filter ? "bg-gray-900 text-white" : "text-muted-foreground hover:bg-accent"}`}
+                            className={`text-[11px] font-medium px-2.5 py-1 rounded-md transition-colors capitalize ${resultFilter === filter ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-accent"}`}
                           >
                             {filter} ({count})
                           </button>

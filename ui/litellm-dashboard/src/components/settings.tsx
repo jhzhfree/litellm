@@ -4,6 +4,7 @@ import { Controller, FormProvider, useForm, useFormContext } from "react-hook-fo
 import { Trans, useTranslation } from "react-i18next";
 
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
+import { Page } from "@/components/shared/Page";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import {
@@ -611,9 +612,8 @@ const Settings: React.FC<SettingsPageProps> = ({ accessToken, userRole, userID, 
   }
 
   return (
-    <div className="mx-4">
-      <div className="grid grid-cols-1 gap-2 p-8 w-full mt-2">
-        <Tabs value={activeTab} onValueChange={(value) => setActiveTab(value as SettingsTab)}>
+    <Page className="h-full">
+      <Tabs value={activeTab} onValueChange={(value) => setActiveTab(value as SettingsTab)}>
           <TabsList variant="line">
             <TabsTrigger value="logging-callbacks">{t("loggingAndAlerts.page.tabs.loggingCallbacks")}</TabsTrigger>
             <TabsTrigger value="cloudzero-cost-tracking">{t("loggingAndAlerts.page.tabs.cloudZero")}</TabsTrigger>
@@ -655,7 +655,7 @@ const Settings: React.FC<SettingsPageProps> = ({ accessToken, userRole, userID, 
                   i18nKey="loggingAndAlerts.alertTypes.intro"
                   components={{
                     docs: (
-                      <a href="https://api.slack.com/messaging/webhooks" target="_blank" style={{ color: "blue" }} />
+                      <a href="https://api.slack.com/messaging/webhooks" target="_blank" className="text-primary underline" />
                     ),
                   }}
                 />
@@ -747,7 +747,6 @@ const Settings: React.FC<SettingsPageProps> = ({ accessToken, userRole, userID, 
             <MSTeamsSettings accessToken={accessToken} userID={userID} userRole={userRole} alerts={alerts} />
           </TabsContent>
         </Tabs>
-      </div>
 
       <Dialog open={showAddCallbacksModal} onOpenChange={(open) => !open && closeAddCallbackModal()}>
         <DialogContent className="max-h-[calc(100dvh-2rem)] overflow-y-auto sm:max-w-[800px]">
@@ -756,9 +755,8 @@ const Settings: React.FC<SettingsPageProps> = ({ accessToken, userRole, userID, 
           </DialogHeader>
           <a
             href="/docs"
-            className="mb-8 mt-4"
+            className="text-primary underline mb-8 mt-4"
             target="_blank"
-            style={{ color: "blue" }}
           >
             {" "}
             {t("loggingAndAlerts.loggingCallbacks.addDialog.docsLink")}
@@ -855,7 +853,7 @@ const Settings: React.FC<SettingsPageProps> = ({ accessToken, userRole, userID, 
         onOk={confirmDeleteCallback}
         confirmLoading={isDeletingCallback}
       />
-    </div>
+    </Page>
   );
 };
 

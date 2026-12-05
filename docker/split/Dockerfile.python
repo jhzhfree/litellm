@@ -78,6 +78,9 @@ COPY docker/ docker/
 COPY schema.prisma ./
 COPY README.md LICENSE ./
 COPY model_prices_and_context_window.json ./
+# litellm-proxy-extras 与 custom 包内的 README 是指向 docs/modules 的软链，
+# uv_build 打包要求其可读，需随上下文一并复制（上下文里仅含白名单放行的 3 个文件）
+COPY docs/modules/ docs/modules/
 
 RUN --mount=type=cache,target=/root/.cache/uv \
     uv sync --frozen --no-install-project --no-install-package litellm-proxy --no-default-groups --no-editable \

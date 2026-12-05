@@ -1,4 +1,12 @@
-docs
+docs/*
+!docs/product
+docs/product/*
+!docs/product/README.md
+!docs/modules
+docs/modules/*
+!docs/modules/litellm-proxy-extras__README.md
+!docs/modules/custom__README.md
+!docs/modules/custom__README.zh.md
 cookbook
 .circleci
 .github

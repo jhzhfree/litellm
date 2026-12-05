@@ -4,6 +4,7 @@ import { useDebouncedValue } from "@tanstack/react-pacer/debouncer";
 import { useQuery, type UseQueryOptions } from "@tanstack/react-query";
 import type { ColumnFiltersState, OnChangeFn, PaginationState, SortingState } from "@tanstack/react-table";
 import moment from "moment";
+import { parseAsString, useQueryState } from "nuqs";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -23,11 +24,12 @@ import {
   type PaginatedResponse,
   useLogFilterLogic,
 } from "./useLogFilterLogic";
-import { useLogDetailRouting } from "./logDetailRouting";
+import { LOG_FILTER_QUERY_PARAMS, useLogDetailRouting } from "./logDetailRouting";
 import { LogDetailsDrawer } from "../detail";
 import {
   defaultLogsTimeRange,
   type LogsTimeRange,
+  logsTimeRangeForParam,
   LogsTimeRangePicker,
   LogsToolbar,
   LogsToolbarSwitch,
@@ -51,10 +53,16 @@ export default function RequestLogsPanel({ accessToken, token, userRole, userID,
   const { t } = useTranslation();
   const [pagination, setPagination] = useState<PaginationState>({ pageIndex: 0, pageSize: PAGE_SIZE });
   const [sorting, setSorting] = useState<SortingState>(DEFAULT_LOGS_SORTING);
-  const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
+  const [modelGroupParam] = useQueryState(LOG_FILTER_QUERY_PARAMS.modelGroup, parseAsString);
+  const [rangeParam] = useQueryState(LOG_FILTER_QUERY_PARAMS.range, parseAsString);
+  const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>(() =>
+    modelGroupParam ? [{ id: LOG_FILTER_IDS.MODEL_GROUP, value: modelGroupParam }] : [],
+  );
   const [sessionCursors, setSessionCursors] = useState<Record<number, string>>({});
 
-  const [timeRange, setTimeRange] = useState<LogsTimeRange>(defaultLogsTimeRange);
+  const [timeRange, setTimeRange] = useState<LogsTimeRange>(
+    () => logsTimeRangeForParam(rangeParam) ?? defaultLogsTimeRange(),
+  );
   const { startTime, endTime, isCustomDate } = timeRange;
 
   const [selectedKeyIdInfoView, setSelectedKeyIdInfoView] = useState<string | null>(null);

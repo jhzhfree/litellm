@@ -499,6 +499,14 @@ export function RequestLogsFilters({ get, set, teams, logsWindow }: RequestLogsF
 
       <ModelFilterField value={valueOf(LOG_FILTER_IDS.MODEL_ID)} onChange={setter(LOG_FILTER_IDS.MODEL_ID)} />
 
+      <DataTableFilterField label={t("logs.request.filters.modelGroup")}>
+        <Input
+          value={valueOf(LOG_FILTER_IDS.MODEL_GROUP)}
+          onChange={(event) => set(LOG_FILTER_IDS.MODEL_GROUP, emptyToUndefined(event.target.value))}
+          placeholder={t("logs.request.filters.modelGroupPlaceholder")}
+        />
+      </DataTableFilterField>
+
       <DataTableFilterField label={t("logs.request.filters.publicModelOrSearchTool")}>
         <Input
           value={valueOf(LOG_FILTER_IDS.PUBLIC_MODEL_OR_SEARCH_TOOL)}

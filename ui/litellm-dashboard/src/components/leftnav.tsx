@@ -1,9 +1,7 @@
-import { SidebarBrand } from "@/components/shared/SidebarBrand";
-import { canViewProjectsPage, projectReaderRoles } from "@/app/(dashboard)/hooks/projects/projectAccess";
-import { useTeams } from "@/app/(dashboard)/hooks/teams/useTeams";
+"use client";
+
 import useProxySettings from "@/app/(dashboard)/hooks/proxySettings/useProxySettings";
 import useAuthorized from "@/app/(dashboard)/hooks/useAuthorized";
-import useIsOrgAdmin from "@/app/(dashboard)/hooks/useIsOrgAdmin";
 import { useLogout } from "@/app/(dashboard)/hooks/useLogout";
 import { useTerminology } from "@/contexts/TerminologyContext";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -12,6 +10,7 @@ import {
   SidebarFooter,
   SidebarGroup,
   SidebarGroupLabel,
+  SidebarHeader,
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
@@ -19,583 +18,59 @@ import {
   SidebarSeparator,
   sidebarMenuButtonVariants,
 } from "@/components/shared/Sidebar";
-import {
-  Activity,
-  Aperture,
-  BarChart3,
-  Bell,
-  Blocks,
-  Bot,
-  BookOpen,
-  Building2,
-  Boxes,
-  ChevronRight,
-  Code2,
-  Database,
-  ExternalLink,
-  FileText,
-  FlaskConical,
-  Folder,
-  HeartPulse,
-  House,
-  KeyRound,
-  LayoutGrid,
-  Network,
-  Palette,
-  PiggyBank,
-  PlayCircle,
-  Route,
-  ScrollText,
-  Search,
-  Server,
-  Settings as SettingsIcon,
-  Shield,
-  ShieldCheck,
-  Tags,
-  Terminal,
-  Trophy,
-  User,
-  Users,
-  Wallet,
-  Wrench,
-  Workflow,
-} from "lucide-react";
+import { ChevronRight, ExternalLink, PanelLeftClose, PanelLeftOpen, ShieldCheck, Activity } from "lucide-react";
 import Link from "next/link";
 import ViewSwitcher from "@/components/Navbar/ViewSwitcher";
 import { AriaSidebarLink } from "@/components/liteadmin/LiteAdmin";
 import { usePathname } from "next/navigation";
 import { useMemo, useState } from "react";
-import { Trans, useTranslation } from "react-i18next";
-import type { ParseKeys } from "i18next";
-import i18n from "@/i18n/i18n";
+import { useTranslation } from "react-i18next";
 import { cn } from "@/lib/cva.config";
-import { rolesWithCapability } from "../utils/capabilities";
-import {
-  all_admin_roles,
-  formatUserRole,
-  internalUserRoles,
-  isAdminRole,
-  isProxyAdminRole,
-  isUserTeamAdminForAnyTeam,
-  rolesAllowedToViewWriteScopedPages,
-  rolesWithWriteAccess,
-  proxyAdminTierRoles,
-} from "../utils/roles";
-import BetaBadge from "./BetaBadge";
 import SidebarAccountMenu from "./SidebarAccountMenu/SidebarAccountMenu";
 import SidebarUsageCard from "./SidebarUsageCard";
-import { routeSegmentForPathname, uiHref } from "@/utils/uiHref";
-import { ENTERPRISE_NAV_KEYS } from "@/config/enterpriseFeatures";
-import { useEnterpriseFeatures } from "@/app/(dashboard)/hooks/enterpriseFeatures/useEnterpriseFeatures";
+import { SidebarBrand } from "@/components/shared/SidebarBrand";
+import { uiHref } from "@/utils/uiHref";
+import { useVisibleMenuGroups } from "@/components/nav/useVisibleMenuGroups";
+import {
+  findMenuItemKey,
+  findParentKey,
+  getBreadcrumb,
+  groupText,
+  labelText,
+  menuGroups,
+  NAV_REGION_GROUPS,
+  routeForPathname,
+  routeOf,
+  sectionText,
+  visibleMenuGroups,
+  type MenuGroup,
+  type MenuItem,
+  type MenuVisibilityContext,
+  type NavRegionKey,
+} from "@/components/nav/MenuConfig";
+import { isAdminRole, isProxyAdminRole } from "@/utils/roles";
 
-const ICON = { strokeWidth: 1.75 } as const;
+export type { MenuItem, MenuGroup, MenuVisibilityContext, NavRegionKey };
+export { menuGroups, visibleMenuGroups, getBreadcrumb, groupText, labelText, sectionText, routeOf };
 
 interface SidebarProps {
   collapsed?: boolean;
   onToggleCollapsed?: () => void;
+  regionKey?: NavRegionKey | null;
+  showBrand?: boolean;
   enabledPagesInternalUsers?: string[] | null;
   enableProjectsUI?: boolean;
   disableAgentsForInternalUsers?: boolean;
   allowAgentsForTeamAdmins?: boolean;
   disableVectorStoresForInternalUsers?: boolean;
   allowVectorStoresForTeamAdmins?: boolean;
-  enterpriseEnabled?: boolean;
 }
-
-export interface MenuItem {
-  key: string;
-  page: string;
-  route?: string;
-  label: string | React.ReactNode;
-  roles?: string[];
-  children?: MenuItem[];
-  icon?: React.ReactNode;
-  external_url?: string;
-}
-
-export interface MenuGroup {
-  groupLabel: string;
-  items: MenuItem[];
-  roles?: string[];
-}
-
-export interface MenuVisibilityContext {
-  userRole: string;
-  isViewOnly: boolean;
-  isOrgAdmin: boolean;
-  isTeamAdmin: boolean;
-  enabledPagesInternalUsers?: string[] | null;
-  enableProjectsUI?: boolean;
-  disableAgentsForInternalUsers?: boolean;
-  allowAgentsForTeamAdmins?: boolean;
-  disableVectorStoresForInternalUsers?: boolean;
-  allowVectorStoresForTeamAdmins?: boolean;
-  enterpriseEnabled?: boolean;
-}
-
-const adminPageVisibility = (item: MenuItem, context: MenuVisibilityContext, isAdmin: boolean): boolean | null => {
-  if (item.key !== "organizations" && item.key !== "users") return null;
-  const hasRoleAccess = !item.roles || item.roles.includes(context.userRole) || context.isOrgAdmin;
-  if (!hasRoleAccess) return false;
-  if (!isAdmin && context.enabledPagesInternalUsers != null) {
-    return context.enabledPagesInternalUsers.includes(item.page);
-  }
-  return true;
-};
-
-const projectPageIsVisible = (item: MenuItem, context: MenuVisibilityContext): boolean => {
-  if (item.key !== "projects") return true;
-  if (!context.enableProjectsUI) return false;
-  return canViewProjectsPage({
-    userRole: context.userRole,
-    isOrgAdmin: context.isOrgAdmin,
-    isTeamAdmin: context.isTeamAdmin,
-  });
-};
-
-const pageIsDisabledForInternalUsers = (
-  item: MenuItem,
-  pageKey: "agents" | "vector-stores",
-  isAdmin: boolean,
-  context: MenuVisibilityContext,
-): boolean => {
-  const isDisabled =
-    pageKey === "agents" ? context.disableAgentsForInternalUsers : context.disableVectorStoresForInternalUsers;
-  const allowedForTeamAdmins =
-    pageKey === "agents" ? context.allowAgentsForTeamAdmins : context.allowVectorStoresForTeamAdmins;
-  if (item.key !== pageKey || isAdmin || !isDisabled) return false;
-  return !(allowedForTeamAdmins && context.isTeamAdmin);
-};
-
-const pageIsEnabledForInternalUser = (item: MenuItem, context: MenuVisibilityContext): boolean => {
-  const enabledPages = context.enabledPagesInternalUsers;
-  if (enabledPages == null) return true;
-  if (item.children?.some((child) => enabledPages.includes(child.page))) return true;
-  return enabledPages.includes(item.page);
-};
-
-const menuItemIsVisible = (item: MenuItem, context: MenuVisibilityContext, isAdmin: boolean): boolean => {
-  if (item.children && item.children.length === 0) return false;
-  if (item.key === "llm-playground" && context.isViewOnly) return false;
-  const adminVisibility = adminPageVisibility(item, context, isAdmin);
-  if (adminVisibility !== null) return adminVisibility;
-  if (!projectPageIsVisible(item, context)) return false;
-  if (pageIsDisabledForInternalUsers(item, "agents", isAdmin, context)) return false;
-  if (pageIsDisabledForInternalUsers(item, "vector-stores", isAdmin, context)) return false;
-  if (item.roles && !item.roles.includes(context.userRole)) return false;
-  if (!isAdmin && context.enabledPagesInternalUsers != null) return pageIsEnabledForInternalUser(item, context);
-  return true;
-};
-
-export const visibleMenuGroups = (groups: readonly MenuGroup[], context: MenuVisibilityContext): MenuGroup[] => {
-  const isAdmin = isAdminRole(context.userRole);
-  const filterItems = (items: MenuItem[]): MenuItem[] =>
-    items
-      .map((item) => ({ ...item, children: item.children ? filterItems(item.children) : undefined }))
-      .filter((item) => context.enterpriseEnabled || !ENTERPRISE_NAV_KEYS.has(item.key))
-      .filter((item) => menuItemIsVisible(item, context, isAdmin));
-
-  return groups
-    .filter((group) => !group.roles || group.roles.includes(context.userRole))
-    .map((group) => ({ groupLabel: group.groupLabel, items: filterItems(group.items) }))
-    .filter((group) => group.items.length > 0);
-};
-
-// Menu groups organized by category - defined outside component for export.
-// Shape (key/page/label/roles/children) is consumed by page_utils.ts; only the
-// icons changed to lucide as part of the sidebar redesign.
-const menuGroups: MenuGroup[] = [
-  {
-    groupLabel: "AI GATEWAY",
-    items: [
-      { key: "home", page: "home", label: "shell.nav.items.home", icon: <House {...ICON} /> },
-      { key: "api-keys", page: "api-keys", label: "shell.nav.items.virtualKeys", icon: <KeyRound {...ICON} /> },
-      {
-        key: "llm-playground",
-        page: "llm-playground",
-        route: "playground",
-        label: "shell.nav.items.playground",
-        icon: <PlayCircle {...ICON} />,
-        roles: rolesWithWriteAccess,
-      },
-      {
-        key: "models",
-        page: "models",
-        route: "models-and-endpoints",
-        label: "shell.nav.items.modelsAndEndpoints",
-        icon: <Network {...ICON} />,
-        roles: rolesAllowedToViewWriteScopedPages,
-      },
-      {
-        key: "agentic",
-        page: "agentic",
-        label: "shell.nav.items.agentic",
-        icon: <Bot {...ICON} />,
-        children: [
-          {
-            key: "agents",
-            page: "agents",
-            label: "shell.nav.items.agents",
-            icon: <Bot {...ICON} />,
-            roles: rolesAllowedToViewWriteScopedPages,
-          },
-          {
-            key: "workflows",
-            page: "workflows",
-            label: "shell.nav.items.workflowRuns",
-            icon: <Workflow {...ICON} />,
-            roles: rolesWithCapability("viewWorkflowRuns"),
-          },
-          {
-            key: "memory",
-            page: "memory",
-            label: "shell.nav.items.memory",
-            icon: <Database {...ICON} />,
-            roles: rolesWithCapability("viewMemory"),
-          },
-        ],
-      },
-      { key: "mcp-servers", page: "mcp-servers", label: "shell.nav.items.mcpServers", icon: <Server {...ICON} /> },
-      {
-        key: "skills",
-        page: "skills",
-        label: "shell.nav.items.skills",
-        icon: <Blocks {...ICON} />,
-        roles: [...all_admin_roles, ...internalUserRoles, formatUserRole("org_admin")],
-      },
-      { key: "guardrails", page: "guardrails", label: "shell.nav.items.guardrails", icon: <Shield {...ICON} /> },
-      {
-        key: "policies",
-        page: "policies",
-        label: "shell.nav.items.policies",
-        icon: <ScrollText {...ICON} />,
-        roles: rolesWithCapability("viewPolicies"),
-      },
-      {
-        key: "tools",
-        page: "tools",
-        label: "shell.nav.items.tools",
-        icon: <Wrench {...ICON} />,
-        children: [
-          {
-            key: "search-tools",
-            page: "search-tools",
-            label: "shell.nav.items.searchTools",
-            icon: <Search {...ICON} />,
-          },
-          {
-            key: "vector-stores",
-            page: "vector-stores",
-            label: "shell.nav.items.vectorStores",
-            icon: <Database {...ICON} />,
-          },
-          {
-            key: "tool-policies",
-            page: "tool-policies",
-            label: "shell.nav.items.toolPolicies",
-            icon: <ShieldCheck {...ICON} />,
-            roles: rolesWithCapability("viewToolPolicies"),
-          },
-        ],
-      },
-    ],
-  },
-  {
-    groupLabel: "OBSERVABILITY",
-    items: [
-      {
-        key: "new_usage",
-        page: "new_usage",
-        route: "usage",
-        icon: <BarChart3 {...ICON} />,
-        roles: [...all_admin_roles, ...internalUserRoles],
-        label: "shell.nav.items.usage",
-      },
-      {
-        key: "alerts",
-        page: "alerts",
-        label: "shell.nav.items.alerts",
-        icon: <Bell {...ICON} />,
-        roles: rolesWithCapability("viewGlobalSpend"),
-      },
-      {
-        key: "model-insights",
-        page: "model-insights",
-        icon: <Trophy {...ICON} />,
-        roles: all_admin_roles,
-        label: (
-          <span className="flex items-center gap-2">
-            <Trans i18nKey="shell.nav.items.modelLeaderboard" /> <BetaBadge />
-          </span>
-        ),
-      },
-      {
-        key: "cost-optimization",
-        page: "cost-optimization",
-        icon: <PiggyBank {...ICON} />,
-        roles: [...all_admin_roles, ...internalUserRoles],
-        label: "shell.nav.items.costOptimization",
-      },
-      { key: "logs", page: "logs", label: "shell.nav.items.logs", icon: <Activity {...ICON} /> },
-      {
-        key: "lens",
-        page: "lens",
-        label: (
-          <span className="flex items-center gap-2">
-            <Trans i18nKey="shell.nav.items.lens" /> <BetaBadge />
-          </span>
-        ),
-        icon: <Aperture {...ICON} />,
-      },
-      {
-        key: "guardrails-monitor",
-        page: "guardrails-monitor",
-        label: "shell.nav.items.guardrailsMonitor",
-        icon: <HeartPulse {...ICON} />,
-        roles: rolesWithCapability("viewGuardrailUsage"),
-      },
-    ],
-  },
-  {
-    groupLabel: "ACCESS CONTROL",
-    items: [
-      { key: "teams", page: "teams", label: "shell.nav.items.teams", icon: <Users {...ICON} /> },
-      {
-        key: "projects",
-        page: "projects",
-        label: (
-          <span className="flex items-center gap-2">
-            <Trans i18nKey="shell.nav.items.projects" /> <BetaBadge />
-          </span>
-        ),
-        icon: <Folder {...ICON} />,
-        roles: [...projectReaderRoles],
-      },
-      {
-        key: "users",
-        page: "users",
-        label: "shell.nav.items.internalUsers",
-        icon: <User {...ICON} />,
-        roles: all_admin_roles,
-      },
-      {
-        key: "organizations",
-        page: "organizations",
-        label: "shell.nav.items.organizations",
-        icon: <Building2 {...ICON} />,
-        roles: all_admin_roles,
-      },
-      {
-        key: "access-groups",
-        page: "access-groups",
-        label: "shell.nav.items.accessGroups",
-        icon: <Boxes {...ICON} />,
-        roles: all_admin_roles,
-      },
-      {
-        key: "budgets",
-        page: "budgets",
-        label: "shell.nav.items.budgets",
-        icon: <Wallet {...ICON} />,
-        roles: all_admin_roles,
-      },
-    ],
-  },
-  {
-    groupLabel: "DEVELOPER TOOLS",
-    items: [
-      {
-        key: "api_ref",
-        page: "api_ref",
-        route: "api-reference",
-        label: "shell.nav.items.apiReference",
-        icon: <Code2 {...ICON} />,
-      },
-      {
-        key: "model-hub-table",
-        page: "model-hub-table",
-        label: "shell.nav.items.aiHub",
-        icon: <LayoutGrid {...ICON} />,
-      },
-      {
-        key: "learning-resources",
-        page: "learning-resources",
-        label: "shell.nav.items.learningResources",
-        icon: <BookOpen {...ICON} />,
-        external_url: "/docs",
-      },
-      {
-        key: "caching",
-        page: "caching",
-        label: "shell.nav.items.responseCache",
-        icon: <Database {...ICON} />,
-        roles: all_admin_roles,
-      },
-      {
-        key: "experimental",
-        page: "experimental",
-        label: "shell.nav.items.experimental",
-        icon: <FlaskConical {...ICON} />,
-        children: [
-          {
-            key: "prompts",
-            page: "prompts",
-            label: "shell.nav.items.prompts",
-            icon: <FileText {...ICON} />,
-            roles: rolesWithCapability("viewPrompts"),
-          },
-          {
-            key: "transform-request",
-            page: "transform-request",
-            label: "shell.nav.items.apiPlayground",
-            icon: <Terminal {...ICON} />,
-            roles: [...all_admin_roles, ...internalUserRoles],
-          },
-          {
-            key: "tag-management",
-            page: "tag-management",
-            label: "shell.nav.items.tagManagement",
-            icon: <Tags {...ICON} />,
-            roles: all_admin_roles,
-          },
-        ],
-      },
-    ],
-  },
-  {
-    groupLabel: "SETTINGS",
-    roles: all_admin_roles,
-    items: [
-      {
-        key: "settings",
-        page: "settings",
-        label: "shell.nav.items.settings",
-        icon: <SettingsIcon {...ICON} />,
-        roles: all_admin_roles,
-        children: [
-          {
-            key: "router-settings",
-            page: "router-settings",
-            label: "shell.nav.items.routerSettings",
-            icon: <Route {...ICON} />,
-            roles: all_admin_roles,
-          },
-          {
-            key: "logging-and-alerts",
-            page: "logging-and-alerts",
-            label: "shell.nav.items.loggingAndAlerts",
-            icon: <Bell {...ICON} />,
-            roles: all_admin_roles,
-          },
-          {
-            key: "admin-panel",
-            page: "admin-panel",
-            label: "shell.nav.items.adminSettings",
-            icon: <SettingsIcon {...ICON} />,
-            roles: all_admin_roles,
-          },
-          {
-            key: "cost-tracking",
-            page: "cost-tracking",
-            label: "shell.nav.items.costTracking",
-            icon: <BarChart3 {...ICON} />,
-            roles: all_admin_roles,
-          },
-          {
-            key: "ui-theme",
-            page: "ui-theme",
-            label: "shell.nav.items.uiTheme",
-            icon: <Palette {...ICON} />,
-            roles: all_admin_roles,
-          },
-          {
-            key: "telemetry",
-            page: "telemetry",
-            label: "shell.nav.items.telemetry",
-            icon: <Activity {...ICON} />,
-            roles: proxyAdminTierRoles,
-          },
-        ],
-      },
-    ],
-  },
-];
-
-const HOME_ROUTE = "home";
-
-export const routeOf = (item: MenuItem): string => item.route ?? item.page;
-
-const routeForPathname = (pathname: string): string => routeSegmentForPathname(pathname) || HOME_ROUTE;
-
-const findParentKey = (route: string): string | null => {
-  for (const group of menuGroups) {
-    for (const item of group.items) {
-      if (item.children?.some((c) => routeOf(c) === route)) return item.key;
-    }
-  }
-  return null;
-};
-
-const findMenuItemKey = (route: string): string => {
-  for (const group of menuGroups) {
-    for (const item of group.items) {
-      if (routeOf(item) === route) return item.key;
-      const child = item.children?.find((c) => routeOf(c) === route);
-      if (child) return child.key;
-    }
-  }
-  return HOME_ROUTE;
-};
-
-const GROUP_LABELS: Record<string, ParseKeys> = {
-  "AI GATEWAY": "shell.nav.groups.aiGateway",
-  OBSERVABILITY: "shell.nav.groups.observability",
-  "ACCESS CONTROL": "shell.nav.groups.accessControl",
-  "DEVELOPER TOOLS": "shell.nav.groups.developerTools",
-  SETTINGS: "shell.nav.groups.settings",
-};
-
-export const groupText = (groupLabel: string): string =>
-  Object.hasOwn(GROUP_LABELS, groupLabel) ? i18n.t(GROUP_LABELS[groupLabel]) : groupLabel;
-
-const SECTION_DISPLAY: Record<string, ParseKeys> = {
-  "AI GATEWAY": "shell.nav.sections.aiGateway",
-  OBSERVABILITY: "shell.nav.sections.observability",
-  "ACCESS CONTROL": "shell.nav.sections.accessControl",
-  "DEVELOPER TOOLS": "shell.nav.sections.developerTools",
-  SETTINGS: "shell.nav.sections.settings",
-};
-
-export const sectionText = (groupLabel: string): string =>
-  Object.hasOwn(SECTION_DISPLAY, groupLabel) ? i18n.t(SECTION_DISPLAY[groupLabel]) : groupLabel;
-
-const prettify = (key: string): string =>
-  key
-    .split(/[-_]/)
-    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
-    .join(" ");
-
-export const labelText = (item: MenuItem): string =>
-  typeof item.label === "string" ? i18n.t(item.label as ParseKeys) : prettify(item.key);
-
-// Breadcrumb ("Section" / "Page") for the top bar, derived from the same nav config.
-export const getBreadcrumb = (pathname: string): { section: string | null; title: string } => {
-  const route = routeForPathname(pathname);
-  if (route === "aria") return { section: null, title: "原生agent" };
-  for (const group of menuGroups) {
-    for (const item of group.items) {
-      const section = sectionText(group.groupLabel);
-      if (routeOf(item) === route) return { section, title: labelText(item) };
-      const child = item.children?.find((c) => routeOf(c) === route);
-      if (child) return { section, title: labelText(child) };
-    }
-  }
-  return { section: null, title: prettify(route) };
-};
 
 const Sidebar_: React.FC<SidebarProps> = ({
   collapsed = false,
   onToggleCollapsed,
+  regionKey = null,
+  showBrand = true,
   enabledPagesInternalUsers,
   enableProjectsUI,
   disableAgentsForInternalUsers,
@@ -603,17 +78,14 @@ const Sidebar_: React.FC<SidebarProps> = ({
   disableVectorStoresForInternalUsers,
   allowVectorStoresForTeamAdmins,
 }) => {
+  const { t } = useTranslation();
   const { userId, accessToken, userRole, isViewOnly } = useAuthorized();
-  const enterpriseEnabled = useEnterpriseFeatures();
   const canManageSystems = isProxyAdminRole(userRole) && !isViewOnly;
   const settings = useProxySettings(canManageSystems ? accessToken : null);
   const identityAdminUrl = settings.LITELLM_UI_IDENTITY_ADMIN_URL ?? settings.AI_GATEWAY_UI_IDENTITY_ADMIN_URL;
   const prometheusUrl = settings.LITELLM_UI_PROMETHEUS_URL ?? settings.AI_GATEWAY_UI_PROMETHEUS_URL;
-  const { t } = useTranslation();
   const term = useTerminology();
   const labelOf = (item: MenuItem) => (typeof item.label === "string" ? term(labelText(item)) : item.label);
-  const isOrgAdmin = useIsOrgAdmin();
-  const { data: teams } = useTeams();
   const logout = useLogout(accessToken);
 
   const currentRoute = routeForPathname(usePathname());
@@ -636,41 +108,35 @@ const Sidebar_: React.FC<SidebarProps> = ({
     }
   }
 
-  const isTeamAdmin = useMemo(() => isUserTeamAdminForAnyTeam(teams ?? null, userId ?? ""), [teams, userId]);
+  const sidebarVisibilityOverrides: Partial<MenuVisibilityContext> = {
+    enabledPagesInternalUsers,
+    enableProjectsUI,
+    disableAgentsForInternalUsers,
+    allowAgentsForTeamAdmins,
+    disableVectorStoresForInternalUsers,
+    allowVectorStoresForTeamAdmins,
+  };
+  const visibleGroups = useVisibleMenuGroups(sidebarVisibilityOverrides);
 
-  const visibleGroups = useMemo(() => {
-    const context: MenuVisibilityContext = {
-      userRole,
-      isViewOnly,
-      isOrgAdmin,
-      isTeamAdmin,
-      enabledPagesInternalUsers,
-      enableProjectsUI,
-      disableAgentsForInternalUsers,
-      allowAgentsForTeamAdmins,
-      disableVectorStoresForInternalUsers,
-      allowVectorStoresForTeamAdmins,
-      enterpriseEnabled,
-    };
-    const groups = visibleMenuGroups(menuGroups, context);
-    if (!canManageSystems) return groups;
+  const groupsWithManagementLinks = useMemo(() => {
+    if (!canManageSystems) return visibleGroups;
     const managementLinks: MenuItem[] = [
       {
         key: "identity-platform-console",
         page: "identity-platform-console",
         label: "shell.nav.items.identityPlatform",
-        icon: <ShieldCheck {...ICON} />,
+        icon: <ShieldCheck strokeWidth={1.75} />,
         external_url: identityAdminUrl ?? undefined,
       },
       {
         key: "prometheus-console",
         page: "prometheus-console",
         label: "shell.nav.items.prometheus",
-        icon: <Activity {...ICON} />,
+        icon: <Activity strokeWidth={1.75} />,
         external_url: prometheusUrl ?? undefined,
       },
     ].filter((item) => item.external_url);
-    return groups.map((group) =>
+    return visibleGroups.map((group) =>
       group.groupLabel === "SETTINGS"
         ? {
             ...group,
@@ -680,22 +146,18 @@ const Sidebar_: React.FC<SidebarProps> = ({
           }
         : group,
     );
-  }, [
-    allowAgentsForTeamAdmins,
-    allowVectorStoresForTeamAdmins,
-    disableAgentsForInternalUsers,
-    disableVectorStoresForInternalUsers,
-    enableProjectsUI,
-    enabledPagesInternalUsers,
-    enterpriseEnabled,
-    canManageSystems,
-    identityAdminUrl,
-    prometheusUrl,
-    isOrgAdmin,
-    isTeamAdmin,
-    isViewOnly,
-    userRole,
-  ]);
+  }, [canManageSystems, identityAdminUrl, prometheusUrl, visibleGroups]);
+
+  const regionGroups: readonly string[] | null =
+    regionKey && regionKey !== "home" ? NAV_REGION_GROUPS[regionKey] : null;
+
+  const groupsToRender = useMemo(
+    () =>
+      regionGroups
+        ? groupsWithManagementLinks.filter((group) => regionGroups.includes(group.groupLabel))
+        : groupsWithManagementLinks,
+    [regionGroups, groupsWithManagementLinks],
+  );
 
   const toggleGroup = (key: string) => {
     if (collapsed) {
@@ -784,14 +246,34 @@ const Sidebar_: React.FC<SidebarProps> = ({
     );
   };
 
+  const collapsedToggle = onToggleCollapsed && !showBrand && (
+    <SidebarHeader className="h-14 border-b border-border">
+      <div className="flex items-center justify-end px-3">
+        <button
+          type="button"
+          onClick={onToggleCollapsed}
+          aria-expanded={!collapsed}
+          aria-label={collapsed ? t("shell.navbar.expandSidebar") : t("shell.navbar.collapseSidebar")}
+          className="flex size-8 items-center justify-center rounded-md text-muted-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
+        >
+          {collapsed ? <PanelLeftOpen className="size-4" /> : <PanelLeftClose className="size-4" />}
+        </button>
+      </div>
+    </SidebarHeader>
+  );
+
   return (
     <Sidebar collapsed={collapsed}>
-      <SidebarBrand
-        accessToken={accessToken}
-        homeLabel={t("shell.nav.homeLink")}
-        collapsed={collapsed}
-        onToggleCollapsed={onToggleCollapsed}
-      />
+      {showBrand ? (
+        <SidebarBrand
+          accessToken={accessToken}
+          homeLabel={t("shell.nav.homeLink")}
+          collapsed={collapsed}
+          onToggleCollapsed={onToggleCollapsed}
+        />
+      ) : (
+        collapsedToggle
+      )}
 
       <div className="space-y-1 px-3 pt-3 pb-1">
         <ViewSwitcher className="h-9 w-full max-w-none justify-start shadow-none group-data-[collapsed=true]/sidebar:size-9 group-data-[collapsed=true]/sidebar:justify-center group-data-[collapsed=true]/sidebar:p-0 [&_[data-slot=workspace-label]]:flex-1 [&_[data-slot=workspace-label]]:text-left group-data-[collapsed=true]/sidebar:[&_[data-slot=workspace-label]]:hidden" />
@@ -799,7 +281,7 @@ const Sidebar_: React.FC<SidebarProps> = ({
       </div>
       <ScrollArea className="min-h-0 flex-1">
         <nav className="flex flex-col gap-0.5 px-3 pb-3">
-          {visibleGroups.map((group, gi) => (
+          {groupsToRender.map((group, gi) => (
             <SidebarGroup key={group.groupLabel}>
               {gi > 0 && <SidebarSeparator className="hidden group-data-[collapsed=true]/sidebar:block" />}
               <SidebarGroupLabel>{term(groupText(group.groupLabel))}</SidebarGroupLabel>
@@ -824,5 +306,3 @@ const Sidebar_: React.FC<SidebarProps> = ({
 };
 
 export default Sidebar_;
-
-export { menuGroups };

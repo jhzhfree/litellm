@@ -4,6 +4,8 @@ import { useCallback } from "react";
 export const LOG_ID_QUERY_PARAM = "log_id";
 export const SESSION_ID_QUERY_PARAM = "session_id";
 
+export const LOG_FILTER_QUERY_PARAMS = { modelGroup: "model_group", range: "range" } as const;
+
 export interface LogDetailRouting {
   logId: string | null;
   sessionId: string | null;

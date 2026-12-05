@@ -525,6 +525,37 @@ describe("RequestLogsPanel", () => {
     });
   });
 
+  describe("deep link filters (?model_group=&range=)", () => {
+    it("starts with the model group filter and 7 day window from the URL", async () => {
+      renderPanel("model_group=claude-sonnet-5-5&range=7d");
+
+      await waitFor(() => expect(uiSpendLogsCall).toHaveBeenCalled());
+      expect(lastCall()?.params?.model_group).toBe("claude-sonnet-5-5");
+      const call = lastCall();
+      if (!call) throw new Error("no call");
+      const windowSeconds = moment
+        .utc(call.end_date, "YYYY-MM-DD HH:mm:ss")
+        .diff(moment.utc(call.start_date, "YYYY-MM-DD HH:mm:ss"), "seconds");
+      expect(windowSeconds).toBeGreaterThanOrEqual(7 * 24 * 60 * 60);
+      expect(windowSeconds).toBeLessThanOrEqual(7 * 24 * 60 * 60 + 60);
+      expect(await screen.findByRole("button", { name: /Last 7 Days/i })).toBeInTheDocument();
+    });
+
+    it("keeps the default window and sends no model group without URL params", async () => {
+      renderPanel();
+
+      await waitFor(() => expect(uiSpendLogsCall).toHaveBeenCalled());
+      expect(lastCall()?.params?.model_group).toBeUndefined();
+    });
+
+    it("ignores an unknown range value", async () => {
+      renderPanel("range=forever");
+
+      await waitFor(() => expect(uiSpendLogsCall).toHaveBeenCalled());
+      expect(await screen.findByRole("button", { name: /Last 24 Hours/i })).toBeInTheDocument();
+    });
+  });
+
   describe("shareable log links (?log_id=)", () => {
     const drawer = () => screen.getByTestId("log-details-drawer");
 

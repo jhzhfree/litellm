@@ -34,6 +34,19 @@ const relativeTimeRange = (interval: LogsTimeRange["interval"]): LogsTimeRange =
 
 export const defaultLogsTimeRange = (): LogsTimeRange => relativeTimeRange({ value: 24, unit: "hours" });
 
+const RANGE_PARAMS: Record<string, LogsTimeRange["interval"]> = {
+  "1h": { value: 1, unit: "hours" },
+  "4h": { value: 4, unit: "hours" },
+  "24h": { value: 24, unit: "hours" },
+  "7d": { value: 7, unit: "days" },
+};
+
+/** Time range for a `range` deep-link param such as "24h" or "7d", null when the value is unknown. */
+export const logsTimeRangeForParam = (value: string | null): LogsTimeRange | null => {
+  const interval = value === null ? undefined : RANGE_PARAMS[value];
+  return interval === undefined ? null : relativeTimeRange(interval);
+};
+
 export function LogsToolbar({ className, ...props }: ComponentProps<"div">) {
   return <div className={cn("flex flex-wrap items-center gap-2", className)} {...props} />;
 }

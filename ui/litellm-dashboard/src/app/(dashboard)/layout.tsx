@@ -36,6 +36,9 @@ import { CommandPaletteProvider } from "@/components/CommandPalette/CommandPalet
 import { recordUiEvent } from "@/lib/telemetry/uiEvents";
 import TelemetryEnvBanner from "@/app/(dashboard)/telemetry/_components/TelemetryEnvBanner";
 import { BottomToolbar } from "@/components/shared/BottomToolbar";
+import { TopNav } from "@/components/nav/TopNav";
+import { useVisibleMenuGroups } from "@/components/nav/useVisibleMenuGroups";
+import { regionForRoute, routeForPathname } from "@/components/nav/MenuConfig";
 
 const pluginApiClient = createApiClient({ getBaseUrl: () => getProxyBaseUrl() ?? "" });
 
@@ -146,6 +149,10 @@ function DashboardShell({ children }: { children: React.ReactNode }) {
 
   const isGateway = mode === "ai-gateway";
 
+  // Regions scope the left rail to one role area; the home workbench is
+  // full-width and hides the rail entirely.
+  const region = regionForRoute(useVisibleMenuGroups(), routeForPathname(pathname));
+
   // Non-gateway (agent control plane) mode keeps the original full-width Navbar,
   // which carries the account menu; the redesigned sidebar + header shell is
   // scoped to the ai-gateway dashboard. Chat and the public model hub are
@@ -170,69 +177,79 @@ function DashboardShell({ children }: { children: React.ReactNode }) {
   }
 
   // Standard app shell: the viewport is fixed height and never scrolls. The
-  // sidebar owns its own scroll and the content column scrolls independently,
-  // so the page can't be dragged past the end of the nav.
+  // top bar owns the region tabs and the rail owns its own scroll, so the page
+  // can't be dragged past the end of the nav.
   return (
     <LiteAdminFrame>
-      <div className="flex h-screen overflow-hidden bg-background max-md:h-dvh">
-        <div className="hidden h-full md:flex">
-          <SidebarProvider sidebarCollapsed={sidebarCollapsed} onToggleCollapsed={toggleSidebar} />
-        </div>
-        <Sheet
-          handle={mobileNavigationHandle}
-          open={mobileNavigationOpen}
-          onOpenChange={(open) => setMobileNavigationKey(open ? navigationKey : null)}
-        >
-          <SheetContent
-            side="left"
-            showCloseButton={false}
-            className="gap-0 p-0 data-[side=left]:w-[min(280px,calc(100vw-3rem))] [&_[data-slot=sidebar]]:w-full"
-            onClickCapture={(event) => {
-              if (event.target instanceof Element && event.target.closest("a[href]")) setMobileNavigationKey(null);
-            }}
+      <div className="flex h-screen flex-col overflow-hidden bg-background max-md:h-dvh">
+        <TopNav className="max-md:hidden" />
+        <div className="flex min-h-0 min-w-0 flex-1 overflow-hidden">
+          {region !== "home" && (
+            <div className="hidden h-full md:flex">
+              <SidebarProvider
+                sidebarCollapsed={sidebarCollapsed}
+                onToggleCollapsed={toggleSidebar}
+                regionKey={region}
+                showBrand={false}
+              />
+            </div>
+          )}
+          <Sheet
+            handle={mobileNavigationHandle}
+            open={mobileNavigationOpen}
+            onOpenChange={(open) => setMobileNavigationKey(open ? navigationKey : null)}
           >
-            <SheetTitle className="sr-only">{t("shell.dashboardShell.navigation")}</SheetTitle>
-            <SidebarProvider sidebarCollapsed={false} onToggleCollapsed={() => setMobileNavigationKey(null)} />
-          </SheetContent>
-        </Sheet>
-        <CommandPaletteProvider>
-          <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
-            <DashboardHeader
-              accessToken={accessToken}
-              navigationTrigger={
-                <SheetTrigger
-                  handle={mobileNavigationHandle}
-                  render={
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      className="size-11 md:hidden"
-                      aria-label={t("shell.dashboardShell.openNavigation")}
-                    />
-                  }
-                >
-                  <Menu />
-                </SheetTrigger>
-              }
-              deploymentHealth={<DeploymentHealthIcon handle={deploymentHealthHandle} />}
-              deploymentHealthLink={<DeploymentHealthLink handle={deploymentHealthHandle} />}
-            />
-            <DeploymentHealthBanner handle={deploymentHealthHandle} />
-            <DeploymentHealthPanel handle={deploymentHealthHandle} />
-            <UserBanner accessToken={accessToken} />
-            <main
-              className={
-                routeSegment === "aria"
-                  ? "flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden"
-                  : "min-h-0 min-w-0 flex-1 overflow-y-auto"
-              }
+            <SheetContent
+              side="left"
+              showCloseButton={false}
+              className="gap-0 p-0 data-[side=left]:w-[min(280px,calc(100vw-3rem))] [&_[data-slot=sidebar]]:w-full"
+              onClickCapture={(event) => {
+                if (event.target instanceof Element && event.target.closest("a[href]")) setMobileNavigationKey(null);
+              }}
             >
-              <TelemetryEnvBanner />
-              {children}
-            </main>
-            <BottomToolbar />
-          </div>
-        </CommandPaletteProvider>
+              <SheetTitle className="sr-only">{t("shell.dashboardShell.navigation")}</SheetTitle>
+              <SidebarProvider sidebarCollapsed={false} onToggleCollapsed={() => setMobileNavigationKey(null)} />
+            </SheetContent>
+          </Sheet>
+          <CommandPaletteProvider>
+            <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
+              <DashboardHeader
+                accessToken={accessToken}
+                navigationTrigger={
+                  <SheetTrigger
+                    handle={mobileNavigationHandle}
+                    render={
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="size-11 md:hidden"
+                        aria-label={t("shell.dashboardShell.openNavigation")}
+                      />
+                    }
+                  >
+                    <Menu />
+                  </SheetTrigger>
+                }
+                deploymentHealth={<DeploymentHealthIcon handle={deploymentHealthHandle} />}
+                deploymentHealthLink={<DeploymentHealthLink handle={deploymentHealthHandle} />}
+              />
+              <DeploymentHealthBanner handle={deploymentHealthHandle} />
+              <DeploymentHealthPanel handle={deploymentHealthHandle} />
+              <UserBanner accessToken={accessToken} />
+              <main
+                className={
+                  routeSegment === "aria"
+                    ? "flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden"
+                    : "min-h-0 min-w-0 flex-1 overflow-y-auto"
+                }
+              >
+                <TelemetryEnvBanner />
+                {children}
+              </main>
+              <BottomToolbar />
+            </div>
+          </CommandPaletteProvider>
+        </div>
       </div>
     </LiteAdminFrame>
   );

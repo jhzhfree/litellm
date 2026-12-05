@@ -57,6 +57,7 @@ vi.mock("@/components/UserBanner", () => ({
 
 vi.mock("@/contexts/ThemeContext", () => ({
   ThemeProvider: ({ children }: { children: React.ReactNode }) => <>{children}</>,
+  useTheme: () => ({ logoUrl: null, logoUrlDark: null }),
 }));
 
 vi.mock("@/components/common_components/LoadingScreen", () => ({

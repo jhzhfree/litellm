@@ -66,7 +66,14 @@
         "uiTheme": "界面主题",
         "telemetry": "遥测"
       },
-      "homeLink": "AI治理网关 首页"
+      "homeLink": "AI治理网关 首页",
+      "regions": {
+        "home": "总览",
+        "runtime": "服务运行",
+        "observability": "用量观测",
+        "governance": "治理管控",
+        "admin": "系统管理"
+      }
     },
     "footer": {
       "copyright": "© {{year}} {{brand}} 版权所有"
@@ -1371,18 +1378,53 @@
       "usageAria": "用量（最近 {{days}} 天）",
       "usageFailed": "用量加载失败",
       "retry": "重试",
-      "whatsNew": "AI治理网关 有哪些新变化？",
       "leaderboard": {
         "title": "排行榜",
         "subtitle": "最近 {{days}} 天的 Token 占比，以及前后半段时间之间的变化"
+      },
+      "quickActions": {
+        "title": "快捷入口",
+        "virtualKeys": {
+          "label": "虚拟密钥",
+          "description": "签发和管理 API 密钥"
+        },
+        "models": {
+          "label": "模型与端点",
+          "description": "接入与配置上游模型"
+        },
+        "usage": {
+          "label": "用量分析",
+          "description": "Token 消耗与成本趋势"
+        },
+        "logs": {
+          "label": "请求日志",
+          "description": "追踪与审计每次调用"
+        },
+        "teams": {
+          "label": "团队管理",
+          "description": "团队与成员权限"
+        },
+        "budgets": {
+          "label": "预算治理",
+          "description": "配额与支出控制"
+        }
+      },
+      "workbench": {
+        "aria": "核心用量指标，最近 {{days}} 天与上一周期对比",
+        "spend": "总花费",
+        "requests": "请求数",
+        "tokens": "Token 用量",
+        "errorRate": "错误率",
+        "vsPrevious": "较上一周期 {{value}}",
+        "previousValue": "上期 {{value}}",
+        "budgetHint": "预算 {{value}}"
+      },
+      "onboarding": {
+        "title": "开始使用",
+        "createKey": "创建虚拟密钥",
+        "configureModel": "配置模型",
+        "sendRequest": "发送第一个请求"
       }
-    },
-    "updatesFeed": {
-      "title": "更新动态",
-      "viewAll": "查看全部",
-      "failed": "帖子加载失败",
-      "retry": "重试",
-      "empty": "暂无帖子"
     }
   },
   "playground": {
@@ -16289,6 +16331,8 @@
         "keyHashPlaceholder": "输入密钥哈希…",
         "sessionId": "会话 ID",
         "sessionIdPlaceholder": "输入会话 ID…",
+        "modelGroup": "模型组",
+        "modelGroupPlaceholder": "输入模型组…",
         "publicModelOrSearchTool": "公开模型 / 搜索工具",
         "publicModelOrSearchToolPlaceholder": "输入公开模型或搜索工具…"
       },

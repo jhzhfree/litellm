@@ -8166,7 +8166,14 @@
         "uiTheme": "UI Theme",
         "telemetry": "Telemetry"
       },
-      "homeLink": "AI-GovernanceGw home"
+      "homeLink": "AI-GovernanceGw home",
+      "regions": {
+        "home": "Overview",
+        "runtime": "Runtime",
+        "observability": "Usage & Monitoring",
+        "governance": "Governance",
+        "admin": "Administration"
+      }
     },
     "footer": {
       "copyright": "© {{year}} {{brand}} · All rights reserved."
@@ -8667,18 +8674,53 @@
       "usageAria": "Usage, last {{days}} days",
       "usageFailed": "Failed to load usage",
       "retry": "Retry",
-      "whatsNew": "What's new in AI-GovernanceGw?",
       "leaderboard": {
         "title": "Leaderboard",
         "subtitle": "Share of tokens over the last {{days}} days, with the change between the first and second half of the period"
+      },
+      "quickActions": {
+        "title": "Quick actions",
+        "virtualKeys": {
+          "label": "Virtual keys",
+          "description": "Issue and manage API keys"
+        },
+        "models": {
+          "label": "Models & endpoints",
+          "description": "Connect and configure upstream models"
+        },
+        "usage": {
+          "label": "Usage analytics",
+          "description": "Token spend and cost trends"
+        },
+        "logs": {
+          "label": "Request logs",
+          "description": "Trace and audit every call"
+        },
+        "teams": {
+          "label": "Teams",
+          "description": "Team and member access"
+        },
+        "budgets": {
+          "label": "Budgets",
+          "description": "Quota and spend governance"
+        }
+      },
+      "workbench": {
+        "aria": "Key usage metrics, last {{days}} days vs the previous period",
+        "spend": "Total spend",
+        "requests": "Requests",
+        "tokens": "Token usage",
+        "errorRate": "Error rate",
+        "vsPrevious": "{{value}} vs the previous period",
+        "previousValue": "Previous period {{value}}",
+        "budgetHint": "Budget {{value}}"
+      },
+      "onboarding": {
+        "title": "Get started",
+        "createKey": "Create a virtual key",
+        "configureModel": "Configure a model",
+        "sendRequest": "Send your first request"
       }
-    },
-    "updatesFeed": {
-      "title": "Updates",
-      "viewAll": "View all",
-      "failed": "Failed to load posts",
-      "retry": "Retry",
-      "empty": "No posts yet"
     }
   },
   "apiReference": {
@@ -14994,6 +15036,8 @@
         "keyHashPlaceholder": "Enter key hash…",
         "sessionId": "Session ID",
         "sessionIdPlaceholder": "Enter session ID…",
+        "modelGroup": "Model group",
+        "modelGroupPlaceholder": "Enter model group…",
         "publicModelOrSearchTool": "Public model / search tool",
         "publicModelOrSearchToolPlaceholder": "Enter public model or search tool…"
       },

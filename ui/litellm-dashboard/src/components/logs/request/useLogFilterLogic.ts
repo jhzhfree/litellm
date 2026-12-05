@@ -33,6 +33,7 @@ export const LOG_FILTER_IDS = {
   KEY_HASH: "key_hash",
   SESSION_ID: "session_id",
   MODEL_ID: "model_id",
+  MODEL_GROUP: "model_group",
   PUBLIC_MODEL_OR_SEARCH_TOOL: "model",
   REQUEST_ID: "request_id",
   USER_ID: "user_id",
@@ -53,6 +54,7 @@ export const LOG_FILTER_LABELS: Record<string, ParseKeys> = {
   [LOG_FILTER_IDS.KEY_HASH]: "logs.request.filters.keyHash",
   [LOG_FILTER_IDS.SESSION_ID]: "logs.request.filters.sessionId",
   [LOG_FILTER_IDS.MODEL_ID]: "logs.request.filters.model",
+  [LOG_FILTER_IDS.MODEL_GROUP]: "logs.request.filters.modelGroup",
   [LOG_FILTER_IDS.PUBLIC_MODEL_OR_SEARCH_TOOL]: "logs.request.filters.publicModelOrSearchTool",
   [LOG_FILTER_IDS.SEARCH]: "logs.request.filters.search",
 };
@@ -191,6 +193,7 @@ export function useLogFilterLogic({
           used_client_oauth_token: getFilterValue(columnFilters, LOG_FILTER_IDS.CREDENTIAL),
           span_type: getFilterValue(columnFilters, LOG_FILTER_IDS.SPAN_TYPE),
           model_id: getFilterValue(columnFilters, LOG_FILTER_IDS.MODEL_ID),
+          model_group: getFilterValue(columnFilters, LOG_FILTER_IDS.MODEL_GROUP),
           model: getFilterValue(columnFilters, LOG_FILTER_IDS.PUBLIC_MODEL_OR_SEARCH_TOOL),
           key_alias: getFilterValue(columnFilters, LOG_FILTER_IDS.KEY_ALIAS),
           error_code: getFilterValue(columnFilters, LOG_FILTER_IDS.ERROR_CODE),

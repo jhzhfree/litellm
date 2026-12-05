@@ -127,6 +127,7 @@ export function Leaderboard({
   columns = 1,
   dense = false,
   colorByKey,
+  rowHref,
 }: {
   ranking: readonly LeaderRow[];
   series: Series;
@@ -136,6 +137,7 @@ export function Leaderboard({
   columns?: 1 | 2;
   dense?: boolean;
   colorByKey?: ReadonlyMap<string, string>;
+  rowHref?: (key: string) => string;
 }) {
   const { t } = useTranslation();
   const colorOf = (name: string) => {
@@ -170,7 +172,13 @@ export function Leaderboard({
                   <ModelMark model={row.key} color={colorOf(row.key)} />
                 )}
                 <span className="min-w-0">
-                  <span className="block truncate text-sm font-medium text-foreground">{row.key}</span>
+                  {rowHref ? (
+                    <a href={rowHref(row.key)} className="block truncate text-sm font-medium text-foreground hover:underline">
+                      {row.key}
+                    </a>
+                  ) : (
+                    <span className="block truncate text-sm font-medium text-foreground">{row.key}</span>
+                  )}
                   {providerForModel(row.key) && (
                     <span className="block truncate text-xs text-muted-foreground">
                       {t("usage.breakdown.byProvider", { provider: providerForModel(row.key) })}

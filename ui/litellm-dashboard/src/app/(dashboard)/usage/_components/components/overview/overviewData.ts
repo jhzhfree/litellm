@@ -237,6 +237,13 @@ export const dailyTotals = (results: readonly DailyData[]): SeriesDay[] =>
     tokens: day.metrics.total_tokens,
   }));
 
+export const dailyErrorRates = (results: readonly DailyData[]): SeriesDay[] =>
+  sortByDate(results).map((day) => ({
+    date: day.date,
+    label: formatDayLabel(day.date),
+    errorRate: day.metrics.api_requests > 0 ? day.metrics.failed_requests / day.metrics.api_requests : 0,
+  }));
+
 export const formatUsd = (value: number, digits = 2): string =>
   `${currentCurrencySymbol()}${currentDisplayAmount(value).toLocaleString("en-US", { minimumFractionDigits: digits, maximumFractionDigits: digits })}`;
 

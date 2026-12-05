@@ -647,7 +647,7 @@ const UsagePage: React.FC<UsagePageProps> = ({ teams, organizations, teamsLoadin
                   {trimmedModelQuery !== "" &&
                   Object.keys(modelMetrics).length > 0 &&
                   Object.keys(filteredModelMetrics).length === 0 ? (
-                    <p className="rounded-lg border p-6 text-center text-sm text-muted-foreground">
+                    <p className="rounded-xl border p-6 text-center text-sm text-muted-foreground">
                       {t("usage.pageView.modelSearch.noMatch", { query: trimmedModelQuery })}
                     </p>
                   ) : (

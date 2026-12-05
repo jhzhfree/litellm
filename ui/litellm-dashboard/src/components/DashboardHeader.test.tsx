@@ -68,7 +68,7 @@ describe("DashboardHeader breadcrumb", () => {
   it("names the Aria workspace in the header", () => {
     state.pathname = "/ui/aria";
     renderDashboardHeader();
-    expect(screen.getByRole("heading", { name: "小恒" })).toBeInTheDocument();
+    expect(screen.getByText("小恒")).toBeInTheDocument();
   });
 
   it("keeps the scoped key search available", () => {

@@ -540,9 +540,9 @@ export default function ModelInfoView({
             <ArrowLeft className="size-4" />
             {t("modelInfoView.backToModels")}
           </Button>
-          <h2 className="text-xl font-semibold">
+          <h1 className="text-2xl font-semibold">
             {t("modelInfoView.header.publicModelName", { name: getDisplayModelName(modelData) })}
-          </h2>
+          </h1>
           <div className="flex items-center cursor-pointer">
             <span className="text-sm text-muted-foreground font-mono">{modelData.model_info.id}</span>
             <Button

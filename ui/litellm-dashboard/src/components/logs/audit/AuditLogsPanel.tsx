@@ -103,21 +103,13 @@ export default function AuditLogsPanel({
   if (!premiumUser) {
     return (
       <div className="flex min-h-0 flex-1 flex-col items-center justify-center overflow-y-auto text-center">
-        <h1 style={{ display: "block", marginBottom: "10px" }}>{t("logs.audit.panel.enterpriseTitle")}</h1>
-        <p style={{ display: "block", marginBottom: "10px" }}>{t("logs.audit.panel.enterpriseDescription")}</p>
-        <p style={{ display: "block", marginBottom: "20px", fontStyle: "italic" }}>
-          {t("logs.audit.panel.previewIntro")}
-        </p>
+        <h2 className="mb-2.5 text-2xl font-semibold">{t("logs.audit.panel.enterpriseTitle")}</h2>
+        <p className="mb-2.5 text-sm text-muted-foreground">{t("logs.audit.panel.enterpriseDescription")}</p>
+        <p className="mb-5 text-sm italic text-muted-foreground">{t("logs.audit.panel.previewIntro")}</p>
         <img
           src={resolveLogoSrc(auditLogsPreviewImg)}
           alt={t("logs.audit.panel.previewAlt")}
-          style={{
-            maxWidth: "100%",
-            maxHeight: "700px",
-            borderRadius: "8px",
-            boxShadow: "0 4px 8px rgba(0,0,0,0.1)",
-            margin: "0 auto",
-          }}
+          className="mx-auto max-h-[700px] w-auto max-w-full rounded-lg shadow-sm"
           onError={(e) => {
             (e.target as HTMLImageElement).style.display = "none";
           }}

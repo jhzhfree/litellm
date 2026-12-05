@@ -236,7 +236,7 @@ export default function ClientUsagePanel({
             </div>
           )}
           {error && (
-            <div role="alert" className="rounded-lg border p-4">
+            <div role="alert" className="rounded-xl border p-4">
               <p className="font-medium">{t("usage.clientPanel.errors.loadFailed")}</p>
               <p className="mt-1 text-muted-foreground">{error}</p>
               {canRetry && (
@@ -258,7 +258,7 @@ export default function ClientUsagePanel({
             </div>
           )}
           {ready && !summary && (
-            <p className="rounded-lg border p-4 text-muted-foreground">
+            <p className="rounded-xl border p-4 text-muted-foreground">
               {t("usage.clientPanel.noUsage", { client: label })}
             </p>
           )}
@@ -289,7 +289,7 @@ export default function ClientUsagePanel({
                     />
                   )}
                   {chartError && (
-                    <div className="rounded-lg border p-4">
+                    <div className="rounded-xl border p-4">
                       <p role="status" className="text-xs text-muted-foreground">
                         {chartError}
                       </p>
@@ -357,7 +357,7 @@ function TokenExplanation({ total, breakdown }: { total: number; breakdown: Clie
           {t("usage.clientPanel.tokenBreakdown.cacheShare", { percent: ((cacheReadTokens / total) * 100).toFixed(1) })}
         </p>
       )}
-      <dl className="divide-y rounded-lg border px-3 text-xs">
+      <dl className="divide-y rounded-xl border px-3 text-xs">
         {rows.map((row) => (
           <div key={row.label} className="flex items-center justify-between gap-3 py-2.5">
             <dt className="flex items-center gap-2 text-muted-foreground">

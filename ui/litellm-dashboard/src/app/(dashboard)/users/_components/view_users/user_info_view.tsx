@@ -437,7 +437,7 @@ export default function UserInfoView({
             <ArrowLeft />
             {t("users.userInfo.backToUsers")}
           </Button>
-          <h2 className="text-xl font-semibold">{userData.user_email || t("users.userInfo.fallbackTitle")}</h2>
+          <h1 className="text-2xl font-semibold">{userData.user_email || t("users.userInfo.fallbackTitle")}</h1>
           <div className="flex items-center cursor-pointer">
             <span className="text-sm text-muted-foreground font-mono">{userData.user_id}</span>
             <Button

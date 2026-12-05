@@ -44,7 +44,7 @@ export function DashboardHeader({
       <div className="flex h-full items-center gap-3">
         <div className="flex min-w-0 flex-1 items-center gap-2">
           {navigationTrigger}
-          <h1 className="truncate text-sm font-medium">{pageTitle ?? term(title)}</h1>
+          <p className="truncate text-sm font-medium">{pageTitle ?? term(title)}</p>
         </div>
         {workspace === "gateway" && (
           <CommandPaletteTrigger className="hidden w-56 @min-[640px]:flex @min-[1000px]:w-80" />

@@ -1,7 +1,7 @@
 import { useTerminology } from "@/contexts/TerminologyContext";
 import type { ParseKeys } from "i18next";
 import { useTranslation } from "react-i18next";
-import { BarChart3, Bot, Building2, Globe, LineChart, ShoppingCart, Tags, User, Users } from "lucide-react";
+import { Bot, Building2, Globe, LineChart, ShoppingCart, Tags, User, Users } from "lucide-react";
 import React from "react";
 import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -24,7 +24,6 @@ export interface UsageViewSelectProps {
   userRole: string | null;
   canViewTagUsage?: boolean;
   isOrgAdmin?: boolean;
-  title?: string;
   description?: string;
   "data-id"?: string;
 }
@@ -135,7 +134,6 @@ export const UsageViewSelect: React.FC<UsageViewSelectProps> = ({
   userRole,
   canViewTagUsage = false,
   isOrgAdmin = false,
-  title = i18n.t("usage.viewSelect.title"),
   description = i18n.t("usage.viewSelect.description"),
   "data-id": dataId,
 }) => {
@@ -164,11 +162,7 @@ export const UsageViewSelect: React.FC<UsageViewSelectProps> = ({
   const filteredOptions = getFilteredOptions();
   const selectedOption = filteredOptions.find((option) => option.value === value);
   return (
-    <div className="flex items-center gap-3" data-id={dataId}>
-      <h1 className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
-        <BarChart3 aria-hidden="true" className="size-4" strokeWidth={2} />
-        {title}
-      </h1>
+    <div className="flex items-center" data-id={dataId}>
       <Select
         value={value}
         onValueChange={(next: UsageOption | null) => {

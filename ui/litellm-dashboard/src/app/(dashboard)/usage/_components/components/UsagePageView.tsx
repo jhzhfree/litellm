@@ -6,7 +6,7 @@
  * Works at 1m+ spend logs, by querying an aggregate table instead.
  */
 
-import { Download, Link2, Search, X } from "lucide-react";
+import { BarChart3, Download, Link2, Search, X } from "lucide-react";
 import { useQueryStates } from "nuqs";
 import type { DateRangePickerValue } from "@/components/shared/date_picker_types";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -18,6 +18,8 @@ import { ErrorState } from "@/components/shared/ErrorState";
 import { Button } from "@/components/ui/button";
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/components/ui/input-group";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Page } from "@/components/shared/Page";
+import { PageHeader, PageHeaderControls, PageHeaderTitle } from "@/components/shared/PageHeader";
 
 import { useAgents } from "@/app/(dashboard)/hooks/agents/useAgents";
 import useAuthorized from "@/app/(dashboard)/hooks/useAuthorized";
@@ -107,7 +109,7 @@ import { useTagSummary } from "@/app/(dashboard)/hooks/tags/useTagSummary";
 import { Panel } from "./overview/Primitives";
 import UsageOverview from "./overview/UsageOverview";
 
-const GATEWAY_ENDPOINT_COLORS = ["#2b3fd6", "#ef4444"];
+const GATEWAY_ENDPOINT_COLORS = ["var(--chart-brand)", "#ef4444"];
 
 interface UsagePageProps {
   teams: Team[];
@@ -457,16 +459,20 @@ const UsagePage: React.FC<UsagePageProps> = ({ teams, organizations, teamsLoadin
   );
 
   return (
-    <div ref={pageRef} className="relative w-full px-4 pt-3 pb-8 sm:px-6">
-      <header className="mb-3 flex w-full flex-wrap items-center justify-between gap-3 border-b pb-3">
-        <UsageViewSelect
-          value={usageView}
-          onChange={(value) => void setUrlParams(usageViewPatch(value))}
-          userRole={userRole}
-          canViewTagUsage={canViewTagUsage}
-          isOrgAdmin={isOrgAdmin}
-        />
-        <div className="flex flex-wrap items-center gap-2">
+    <Page ref={pageRef} className="h-full">
+      <PageHeader>
+        <PageHeaderTitle>
+          <BarChart3 />
+          {t("usage.viewSelect.title")}
+        </PageHeaderTitle>
+        <PageHeaderControls className="flex-wrap">
+          <UsageViewSelect
+            value={usageView}
+            onChange={(value) => void setUrlParams(usageViewPatch(value))}
+            userRole={userRole}
+            canViewTagUsage={canViewTagUsage}
+            isOrgAdmin={isOrgAdmin}
+          />
           {isAdmin && usageView === "global" && (
             <div className="flex items-center gap-2">
               <div className="w-64">
@@ -480,23 +486,21 @@ const UsagePage: React.FC<UsagePageProps> = ({ teams, organizations, teamsLoadin
               <ClientUsageSelect value={selectedClient} onChange={openClientPanel} />
             </div>
           )}
-          <div className="flex items-center gap-2">
-            <AdvancedDatePicker
-              value={dateValue}
-              onValueChange={handleDateChange}
-              presetShortLabel={presetShortLabel}
-              triggerClassName="w-[420px]"
-            />
-            <Button
-              variant="outline"
-              onClick={() => void copyToClipboard(window.location.href, t("usage.pageView.linkCopied"))}
-            >
-              <Link2 />
-              {t("usage.pageView.copyShareLink")}
-            </Button>
-          </div>
-        </div>
-      </header>
+          <AdvancedDatePicker
+            value={dateValue}
+            onValueChange={handleDateChange}
+            presetShortLabel={presetShortLabel}
+            triggerClassName="w-[420px]"
+          />
+          <Button
+            variant="outline"
+            onClick={() => void copyToClipboard(window.location.href, t("usage.pageView.linkCopied"))}
+          >
+            <Link2 />
+            {t("usage.pageView.copyShareLink")}
+          </Button>
+        </PageHeaderControls>
+      </PageHeader>
       {aggregatedFailed && (
         <ErrorState title={t("usage.pageView.spendLoadFailed")} message={aggregatedError} onRetry={reloadAggregated} />
       )}
@@ -867,7 +871,7 @@ const UsagePage: React.FC<UsagePageProps> = ({ teams, organizations, teamsLoadin
         selectedFilters={[]}
         customTitle={t("usage.pageView.exportTitle")}
       />
-    </div>
+    </Page>
   );
 };
 

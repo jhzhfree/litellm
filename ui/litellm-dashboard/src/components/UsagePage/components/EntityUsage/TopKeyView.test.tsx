@@ -210,7 +210,7 @@ describe("TopKeyView", () => {
 
     const bars = chartBars(container);
     expect(bars).toHaveLength(1);
-    expect(bars[0]).toHaveAttribute("fill", "#2b3fd6");
+    expect(bars[0]).toHaveAttribute("fill", "var(--chart-brand)");
     expect(screen.getAllByText("A Very Lon...").length).toBeGreaterThan(0);
 
     fireEvent.click(bars[0]);

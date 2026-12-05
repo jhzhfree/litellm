@@ -126,7 +126,7 @@ describe("TopModelView", () => {
     const bars = container.querySelectorAll("path.recharts-rectangle");
     expect(bars).toHaveLength(2);
     const fills = new Set(Array.from(bars).map((bar) => bar.getAttribute("fill")));
-    expect(fills).toEqual(new Set(["#2b3fd6"]));
+    expect(fills).toEqual(new Set(["var(--chart-brand)"]));
     expect(screen.getAllByText("gpt-4").length).toBeGreaterThan(0);
     expect(screen.getAllByText("claude-3").length).toBeGreaterThan(0);
   });

@@ -1149,7 +1149,7 @@ describe("EntityUsage", () => {
     await waitFor(() => {
       expect(container.querySelectorAll("path.recharts-rectangle")).toHaveLength(1);
     });
-    expect(container.querySelector("path.recharts-rectangle")).toHaveAttribute("fill", "#94a3b8");
+    expect(container.querySelector("path.recharts-rectangle")).toHaveAttribute("fill", "var(--muted-foreground)");
 
     expect(screen.getAllByText("Jan 1").length).toBeGreaterThan(0);
     expect(screen.getAllByText("Tag 1").length).toBeGreaterThan(0);

@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { RefreshCw } from "lucide-react";
+import { Network, RefreshCw } from "lucide-react";
 import { parseAsString, useQueryStates } from "nuqs";
 import { useQueryClient } from "@tanstack/react-query";
 import type { ParseKeys } from "i18next";
@@ -29,7 +29,9 @@ import ModelGroupAliasPanel from "@/app/(dashboard)/models-and-endpoints/panels/
 import AccessGroupBudgetsPanel from "@/app/(dashboard)/models-and-endpoints/panels/AccessGroupBudgetsPanel";
 import PriceDataPanel from "@/app/(dashboard)/models-and-endpoints/panels/PriceDataPanel";
 import { Button } from "@/components/ui/button";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Tabs, TabsContent } from "@/components/ui/tabs";
+import { Page, PageTabsList, PageTabsTrigger } from "@/components/shared/Page";
+import { PageHeader, PageHeaderControls, PageHeaderDescription, PageHeaderTitle } from "@/components/shared/PageHeader";
 
 const MODEL_TAB_SLUGS = [
   "add",
@@ -190,18 +192,48 @@ export default function ModelsAndEndpointsPage() {
   }
 
   return (
-    <div className="mx-4">
-      <div className="mt-2 flex w-full flex-col gap-2 p-8">
-        <div className="mb-4 flex items-center justify-between">
-          <div>
-            <h2 className="text-lg font-semibold">{t("modelsAndEndpoints.page.title")}</h2>
-            {isAdmin ? (
-              <p className="text-sm text-muted-foreground">{t("modelsAndEndpoints.page.adminDescription")}</p>
-            ) : (
-              <p className="text-sm text-muted-foreground">{t("modelsAndEndpoints.page.userDescription")}</p>
-            )}
-          </div>
-        </div>
+    <Page className="h-full">
+      <Tabs value={activeKey} onValueChange={handleTabChange} className="gap-4">
+      <PageHeader>
+        <PageHeaderTitle>
+          <Network />
+          {t("modelsAndEndpoints.page.title")}
+        </PageHeaderTitle>
+        <PageHeaderDescription>
+          {isAdmin ? t("modelsAndEndpoints.page.adminDescription") : t("modelsAndEndpoints.page.userDescription")}
+        </PageHeaderDescription>
+        {!modelId && (
+          <PageHeaderControls>
+            <div className="no-scrollbar scroll-fade-e min-w-0 flex-1 overflow-x-auto">
+              <PageTabsList className="w-max">
+                {visibleSlugs.map((slug) => {
+                  const key = slug || BASE_TAB_KEY;
+                  return (
+                    <PageTabsTrigger key={key} value={key}>
+                      {tabLabel(slug)}
+                    </PageTabsTrigger>
+                  );
+                })}
+              </PageTabsList>
+            </div>
+            <div className="flex shrink-0 items-center gap-2">
+              {lastRefreshed && (
+                <span className="text-xs text-muted-foreground">
+                  {t("modelsAndEndpoints.page.lastRefreshed", { time: lastRefreshed })}
+                </span>
+              )}
+              <Button
+                variant="ghost"
+                size="icon-sm"
+                onClick={handleRefreshClick}
+                aria-label={t("modelsAndEndpoints.page.refreshModels")}
+              >
+                <RefreshCw />
+              </Button>
+            </div>
+          </PageHeaderControls>
+        )}
+      </PageHeader>
 
         {!isViewOnly && <DecisionModelsBanner />}
 
@@ -217,47 +249,16 @@ export default function ModelsAndEndpointsPage() {
             modelAccessGroups={availableModelAccessGroups}
           />
         ) : (
-          <Tabs value={activeKey} onValueChange={handleTabChange}>
-            <div className="flex min-w-0 flex-nowrap items-center gap-3 border-b">
-              <div className="no-scrollbar scroll-fade-e -mb-1.5 min-w-0 flex-1 overflow-x-auto pb-1.5">
-                <TabsList variant="line" className="w-max justify-start">
-                  {visibleSlugs.map((slug) => {
-                    const key = slug || BASE_TAB_KEY;
-                    return (
-                      <TabsTrigger key={key} value={key} className="flex-none">
-                        {tabLabel(slug)}
-                      </TabsTrigger>
-                    );
-                  })}
-                </TabsList>
-              </div>
-              <div className="flex shrink-0 items-center gap-2 pb-1">
-                {lastRefreshed && (
-                  <span className="text-xs text-muted-foreground">
-                    {t("modelsAndEndpoints.page.lastRefreshed", { time: lastRefreshed })}
-                  </span>
-                )}
-                <Button
-                  variant="ghost"
-                  size="icon-sm"
-                  onClick={handleRefreshClick}
-                  aria-label={t("modelsAndEndpoints.page.refreshModels")}
-                >
-                  <RefreshCw />
-                </Button>
-              </div>
-            </div>
-            {visibleSlugs.map((slug) => {
-              const key = slug || BASE_TAB_KEY;
-              return (
-                <TabsContent key={key} value={key} className="pt-4">
-                  {renderPanel(key)}
-                </TabsContent>
-              );
-            })}
-          </Tabs>
+          visibleSlugs.map((slug) => {
+            const key = slug || BASE_TAB_KEY;
+            return (
+              <TabsContent key={key} value={key} className="min-h-0 flex-1 flex-col gap-4">
+                {renderPanel(key)}
+              </TabsContent>
+            );
+          })
         )}
-      </div>
-    </div>
+      </Tabs>
+    </Page>
   );
 }

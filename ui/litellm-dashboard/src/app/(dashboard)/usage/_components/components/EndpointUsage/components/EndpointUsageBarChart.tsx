@@ -10,7 +10,7 @@ interface EndpointUsageBarChartProps {
   endpointData?: Record<string, MetricWithMetadata>;
 }
 
-const SUCCESS_COLOR = "#2b3fd6";
+const SUCCESS_COLOR = "var(--chart-brand)";
 const FAILED_COLOR = "#ef4444";
 const CATEGORIES = ["Successful", "Failed"] as const;
 const CATEGORY_LABELS: Record<(typeof CATEGORIES)[number], ParseKeys> = {

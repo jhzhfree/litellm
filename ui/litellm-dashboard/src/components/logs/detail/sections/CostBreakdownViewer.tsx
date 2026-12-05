@@ -94,7 +94,7 @@ export const CostBreakdownViewer: React.FC<CostBreakdownViewerProps> = ({
   const totalCost = isCached ? 0 : costBreakdown?.total_cost ?? totalSpend;
 
   return (
-    <div className="bg-card rounded-lg shadow-sm w-full max-w-full overflow-hidden mb-6">
+    <div className="rounded-xl border bg-card w-full max-w-full overflow-hidden mb-6">
       <Collapsible open={open} onOpenChange={setOpen}>
         <CollapsibleTrigger className="flex w-full items-center gap-3 px-4 py-3 text-left">
           {open ? (

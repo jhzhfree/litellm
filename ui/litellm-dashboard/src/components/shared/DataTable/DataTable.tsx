@@ -64,7 +64,7 @@ const dataTableRoot = cva("w-full", {
   variants: { fill: { true: "flex h-full min-h-0 flex-1 flex-col", false: null } },
 });
 
-const dataTableFrame = cva("overflow-hidden rounded-lg border border-border", {
+const dataTableFrame = cva("overflow-hidden rounded-xl border bg-card", {
   variants: { fill: { true: "flex min-h-0 flex-1 flex-col", false: null } },
 });
 

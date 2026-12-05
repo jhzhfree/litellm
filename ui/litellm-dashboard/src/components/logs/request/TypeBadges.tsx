@@ -95,7 +95,7 @@ export const McpBadge = ({ count }: { count?: number }) => (
 export const AgentBadge = ({ count }: { count?: number }) => {
   const { t } = useTranslation();
   return (
-    <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-violet-50 text-violet-700 border border-violet-200 rounded-full text-[11px] font-medium whitespace-nowrap dark:bg-violet-950 dark:text-violet-300 dark:border-violet-800">
+    <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-primary/10 text-primary border border-primary/20 rounded-full text-[11px] font-medium whitespace-nowrap">
       <AgentIcon />
       {count != null ? count : t("logs.request.badges.agent")}
     </span>
@@ -105,7 +105,7 @@ export const AgentBadge = ({ count }: { count?: number }) => {
 export const BatchBadge = () => {
   const { t } = useTranslation();
   return (
-    <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-teal-50 text-teal-700 border border-teal-200 rounded-full text-[11px] font-medium whitespace-nowrap dark:bg-teal-950 dark:text-teal-300 dark:border-teal-800">
+    <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-muted text-muted-foreground border border-border rounded-full text-[11px] font-medium whitespace-nowrap">
       <LayersIcon />
       {t("logs.request.badges.batch")}
     </span>

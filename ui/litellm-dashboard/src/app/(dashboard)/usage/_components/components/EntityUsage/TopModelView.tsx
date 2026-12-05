@@ -34,7 +34,7 @@ const VIEW_OPTIONS = [
   { value: "chart", labelKey: "usage.topModelView.viewOptions.chart" },
 ] as const satisfies readonly { value: ViewMode; labelKey: ParseKeys }[];
 
-const BAR_COLOR = "#2b3fd6";
+const BAR_COLOR = "var(--chart-brand)";
 const QUIET_HEADER = { headerClassName: "font-normal" };
 
 function ModelName({ name }: { name: string | undefined }) {

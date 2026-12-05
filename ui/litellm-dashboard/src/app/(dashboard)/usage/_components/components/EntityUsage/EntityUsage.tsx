@@ -59,7 +59,7 @@ import TopModelView from "./TopModelView";
 import TeamUserSpendCard from "./TeamUserSpendCard";
 import { ProviderSpendBreakdown } from "./SpendByProvider";
 
-const BRAND = "#2b3fd6";
+const BRAND = "var(--chart-brand)";
 const FLAT_COST_SERIES: ParseKeys = "usage.entityUsage.chart.flatCostSeries";
 const FLAT_COST_COLOR = "#8b5cf6";
 const METRIC_TITLE: Record<UsageMetric, ParseKeys> = {

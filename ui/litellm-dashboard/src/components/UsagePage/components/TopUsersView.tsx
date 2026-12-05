@@ -90,7 +90,7 @@ const TopUsersView: React.FC<TopUsersViewProps> = ({ fetchUserPage }) => {
               <div aria-hidden="true" className="mt-1 h-1 w-full max-w-xs overflow-hidden rounded-full bg-muted">
                 <div
                   className="h-full rounded-full opacity-80"
-                  style={{ width: `${share}%`, backgroundColor: "#2b3fd6" }}
+                  style={{ width: `${share}%`, backgroundColor: "var(--chart-brand)" }}
                 />
               </div>
             </div>

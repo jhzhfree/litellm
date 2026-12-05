@@ -9,6 +9,8 @@ import DeletedTeamsPage from "@/components/DeletedTeamsPage/DeletedTeamsPage";
 import AuditLogsPanel from "@/components/logs/audit/AuditLogsPanel";
 import RequestLogsPanel from "@/components/logs/request/RequestLogsPanel";
 import { Page, PageTabs, PageTabsList, PageTabsTrigger, PageTabsContent } from "@/components/shared/Page";
+import { PageHeader, PageHeaderControls, PageHeaderDescription, PageHeaderTitle } from "@/components/shared/PageHeader";
+import { ScrollText } from "lucide-react";
 import { UiLoadingSpinner } from "@/components/ui/ui-loading-spinner";
 
 type LogsTab = "request logs" | "audit logs" | "deleted keys" | "deleted teams";
@@ -39,14 +41,23 @@ export default function LogsPage() {
   return (
     <Page className="h-full">
       <PageTabs value={activeTab} onValueChange={(value: LogsTab) => setActiveTab(value)}>
-        <PageTabsList>
-          <PageTabsTrigger value="request logs">{t("logs.page.tabs.requestLogs")}</PageTabsTrigger>
-          {canViewAuditLogs && <PageTabsTrigger value="audit logs">{t("logs.page.tabs.auditLogs")}</PageTabsTrigger>}
-          <PageTabsTrigger value="deleted keys">{t("logs.page.tabs.deletedKeys")}</PageTabsTrigger>
-          {canViewDeletedTeams && (
-            <PageTabsTrigger value="deleted teams">{t("logs.page.tabs.deletedTeams")}</PageTabsTrigger>
-          )}
-        </PageTabsList>
+        <PageHeader>
+          <PageHeaderTitle>
+            <ScrollText />
+            {t("logs.page.title")}
+          </PageHeaderTitle>
+          <PageHeaderDescription>{t("logs.page.description")}</PageHeaderDescription>
+          <PageHeaderControls>
+            <PageTabsList>
+              <PageTabsTrigger value="request logs">{t("logs.page.tabs.requestLogs")}</PageTabsTrigger>
+              {canViewAuditLogs && <PageTabsTrigger value="audit logs">{t("logs.page.tabs.auditLogs")}</PageTabsTrigger>}
+              <PageTabsTrigger value="deleted keys">{t("logs.page.tabs.deletedKeys")}</PageTabsTrigger>
+              {canViewDeletedTeams && (
+                <PageTabsTrigger value="deleted teams">{t("logs.page.tabs.deletedTeams")}</PageTabsTrigger>
+              )}
+            </PageTabsList>
+          </PageHeaderControls>
+        </PageHeader>
 
         <PageTabsContent value="request logs" keepMounted>
           <RequestLogsPanel

@@ -35,7 +35,7 @@ export function ToolsSection({ log }: ToolsSectionProps) {
   const hasMoreTools = tools.length > 2;
 
   return (
-    <div className="mb-6 w-full max-w-full overflow-hidden rounded-lg bg-background shadow-sm">
+    <div className="mb-6 w-full max-w-full overflow-hidden rounded-xl border bg-card">
       <Collapsible open={open} onOpenChange={setOpen}>
         <CollapsibleTrigger className="flex w-full items-center gap-3 px-4 py-3 text-left transition-colors hover:bg-muted">
           {open ? (

@@ -14954,6 +14954,8 @@
       }
     },
     "page": {
+      "title": "Logs",
+      "description": "Trace gateway calls and audit administrative activity",
       "loading": "Loading",
       "tabs": {
         "requestLogs": "Request Logs",
@@ -20404,6 +20406,8 @@
       }
     },
     "page": {
+      "title": "Users",
+      "description": "Manage dashboard users, roles and default settings",
       "toasts": {
         "accessTokenMissing": "Access token not found",
         "generatingResetLink": "Generating password reset link...",

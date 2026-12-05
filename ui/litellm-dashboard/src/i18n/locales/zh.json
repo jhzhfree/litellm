@@ -16249,6 +16249,8 @@
       }
     },
     "page": {
+      "title": "日志",
+      "description": "追踪网关调用并审计管理操作",
       "loading": "加载中",
       "tabs": {
         "requestLogs": "请求日志",
@@ -20404,6 +20406,8 @@
       }
     },
     "page": {
+      "title": "用户",
+      "description": "管理控制台用户、角色与默认设置",
       "toasts": {
         "accessTokenMissing": "未找到访问令牌",
         "generatingResetLink": "正在生成密码重置链接...",

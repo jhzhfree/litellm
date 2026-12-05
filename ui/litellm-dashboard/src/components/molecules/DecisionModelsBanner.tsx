@@ -23,7 +23,7 @@ const DecisionModelsBanner: React.FC = () => {
   }
 
   return (
-    <div className="mb-4 flex items-center gap-4 rounded-lg border bg-muted/40 px-4 py-3">
+    <div className="mb-4 flex items-center gap-4 rounded-xl border bg-muted/40 px-4 py-3">
       <div className="flex size-10 shrink-0 items-center justify-center rounded-full border bg-background">
         <Sparkles className="size-4 text-muted-foreground" />
       </div>

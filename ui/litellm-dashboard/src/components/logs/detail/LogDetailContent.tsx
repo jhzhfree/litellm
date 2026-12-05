@@ -144,7 +144,7 @@ export function LogDetailContent({
       )}
 
       {/* Request Details */}
-      <div className="bg-card rounded-lg shadow-sm w-full max-w-full overflow-hidden mb-6">
+      <div className="rounded-xl border bg-card w-full max-w-full overflow-hidden mb-6">
         <Card size="sm" style={{ marginBottom: 0 }}>
           <CardHeader>
             <CardTitle>{t("logs.detail.content.requestDetails")}</CardTitle>
@@ -230,7 +230,7 @@ export function LogDetailContent({
 
       {/* Request/Response JSON */}
       {isLoadingDetails ? (
-        <div className="bg-card rounded-lg shadow-sm w-full max-w-full overflow-hidden mb-6 p-8 text-center">
+        <div className="rounded-xl border bg-card w-full max-w-full overflow-hidden mb-6 p-8 text-center">
           <UiLoadingSpinner className="inline-block size-5" />
           <div style={{ marginTop: 8, color: "var(--color-muted-foreground)" }}>
             {t("logs.detail.content.loadingDetails")}
@@ -354,7 +354,7 @@ function ErrorDescription({ errorInfo }: { errorInfo: any }) {
 function TagsSection({ tags }: { tags: Record<string, any> }) {
   const { t } = useTranslation();
   return (
-    <div className="bg-card rounded-lg shadow-sm w-full max-w-full overflow-hidden p-4 mb-6">
+    <div className="rounded-xl border bg-card w-full max-w-full overflow-hidden p-4 mb-6">
       <span className="font-semibold" style={{ display: "block", marginBottom: 8, fontSize: 16 }}>
         {t("logs.detail.content.tags")}
       </span>
@@ -458,7 +458,7 @@ function BatchResultsSection({ logEntry, metadata }: { logEntry: LogEntry; metad
   if (!counts && !batchId && !batchModels) return null;
 
   return (
-    <div className="bg-card rounded-lg shadow-sm w-full max-w-full overflow-hidden mb-6">
+    <div className="rounded-xl border bg-card w-full max-w-full overflow-hidden mb-6">
       <Card size="sm" style={{ marginBottom: 0 }}>
         <CardHeader>
           <CardTitle>{t("logs.detail.batch.title")}</CardTitle>
@@ -517,7 +517,7 @@ function MetricsSection({ logEntry, metadata }: { logEntry: LogEntry; metadata: 
   const reasoningTokens = getReasoningTokens(metadata);
 
   return (
-    <div className="bg-card rounded-lg shadow-sm w-full max-w-full overflow-hidden mb-6">
+    <div className="rounded-xl border bg-card w-full max-w-full overflow-hidden mb-6">
       <Card size="sm" style={{ marginBottom: 0 }}>
         <CardHeader>
           <CardTitle>{t("logs.detail.metrics.title")}</CardTitle>
@@ -689,7 +689,7 @@ function RequestResponseSection({
   const outputCost = useCostBreakdown ? costBreakdown!.output_cost ?? 0 : estimatedOutputCost;
 
   return (
-    <div className="bg-card rounded-lg shadow-sm w-full max-w-full overflow-hidden mb-6">
+    <div className="rounded-xl border bg-card w-full max-w-full overflow-hidden mb-6">
       <Collapsible open={open} onOpenChange={setOpen}>
         <Tabs value={viewMode} onValueChange={(value) => setViewMode(value as "pretty" | "json")}>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%" }}>
@@ -830,7 +830,7 @@ function MetadataSection({ metadata }: { metadata: Record<string, any> }) {
   const [open, setOpen] = useState(true);
 
   return (
-    <div className="bg-card rounded-lg shadow-sm w-full max-w-full overflow-hidden mb-6">
+    <div className="rounded-xl border bg-card w-full max-w-full overflow-hidden mb-6">
       <Collapsible open={open} onOpenChange={setOpen}>
         <CollapsibleTrigger className="flex w-full items-center gap-3 px-4 py-3 text-left">
           {open ? (

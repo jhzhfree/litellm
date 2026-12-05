@@ -213,14 +213,14 @@ export function KeyInfoHeader({
       <div className="flex items-start justify-between" style={{ marginBottom: 20 }}>
         <div className="min-w-0">
           <div className="flex items-center gap-2">
-            <h3 className="m-0 flex items-center gap-1 text-2xl font-semibold">
+            <h1 className="m-0 flex items-center gap-1 text-2xl font-semibold">
               {data.keyName}
               <CopyButton
                 value={data.keyName}
                 label={t("keyDetail.keyInfoHeader.copyKeyAlias")}
                 iconClassName="size-4"
               />
-            </h3>
+            </h1>
             {isBlocked && (
               <Badge variant="destructive">
                 <Ban className="size-3" />

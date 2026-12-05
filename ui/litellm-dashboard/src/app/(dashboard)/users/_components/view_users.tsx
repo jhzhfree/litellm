@@ -8,7 +8,9 @@ import BulkCreateUsersButton from "@/components/bulk_create_users_button";
 import { CreateUserButton } from "@/components/CreateUserButton";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Page, PageTabs, PageTabsContent, PageTabsList, PageTabsTrigger } from "@/components/shared/Page";
+import { PageHeader, PageHeaderControls, PageHeaderDescription, PageHeaderTitle } from "@/components/shared/PageHeader";
+import { Users } from "lucide-react";
 import {
   getPossibleUserRoles,
   getProxyBaseUrl,
@@ -319,9 +321,14 @@ const ViewUserDashboard: React.FC<ViewUserDashboardProps> = ({
     />
   );
 
-  return (
-    <div className="w-full overflow-hidden p-8">
-      <div className="mb-4 flex items-center justify-between">
+  const header = (
+    <PageHeader>
+      <PageHeaderTitle>
+        <Users />
+        {t("users.page.title")}
+      </PageHeaderTitle>
+      <PageHeaderDescription>{t("users.page.description")}</PageHeaderDescription>
+      <PageHeaderControls>
         <div className="flex space-x-3">
           {userListQuery.isLoading && (
             <>
@@ -364,24 +371,27 @@ const ViewUserDashboard: React.FC<ViewUserDashboardProps> = ({
             </>
           )}
         </div>
-      </div>
+        {isProxyAdmin && (
+          <PageTabsList>
+            <PageTabsTrigger value="users">{t("users.page.tabs.users")}</PageTabsTrigger>
+            <PageTabsTrigger value="default-settings">{t("users.page.tabs.defaultSettings")}</PageTabsTrigger>
+          </PageTabsList>
+        )}
+      </PageHeaderControls>
+    </PageHeader>
+  );
 
+  return (
+    <Page className="h-full">
       {isProxyAdmin ? (
-        <Tabs defaultValue="users" className="gap-0">
-          <TabsList variant="line" className="mb-4">
-            <TabsTrigger value="users" className="flex-none data-active:text-primary after:bg-primary">
-              {t("users.page.tabs.users")}
-            </TabsTrigger>
-            <TabsTrigger value="default-settings" className="flex-none data-active:text-primary after:bg-primary">
-              {t("users.page.tabs.defaultSettings")}
-            </TabsTrigger>
-          </TabsList>
+        <PageTabs defaultValue="users" className="gap-0">
+          {header}
 
-          <TabsContent value="users" keepMounted>
+          <PageTabsContent value="users" keepMounted>
             {usersTable}
-          </TabsContent>
+          </PageTabsContent>
 
-          <TabsContent value="default-settings" keepMounted>
+          <PageTabsContent value="default-settings" keepMounted>
             {!userID || !userRole || !accessToken ? (
               <div
                 className="flex h-64 items-center justify-center"
@@ -398,10 +408,13 @@ const ViewUserDashboard: React.FC<ViewUserDashboardProps> = ({
             ) : (
               <DefaultUserSettingsForm possibleUIRoles={possibleUIRoles} />
             )}
-          </TabsContent>
-        </Tabs>
+          </PageTabsContent>
+        </PageTabs>
       ) : (
-        usersTable
+        <>
+          {header}
+          {usersTable}
+        </>
       )}
 
       {/* Existing Modals */}
@@ -447,7 +460,7 @@ const ViewUserDashboard: React.FC<ViewUserDashboardProps> = ({
         userModels={userModels}
         allowAllUsers={userRole ? isAdminRole(userRole) : false}
       />
-    </div>
+    </Page>
   );
 };
 

@@ -301,7 +301,7 @@ export function RoutingDecisionCard({
       : null;
 
   return (
-    <div className={cn("mb-6 w-full max-w-full overflow-hidden rounded-lg bg-card shadow-sm", className)}>
+    <div className={cn("mb-6 w-full max-w-full overflow-hidden rounded-xl border bg-card", className)}>
       <div className="border-b px-4 py-2.5 text-sm font-medium">{t("logs.detail.routing.title")}</div>
       <div className="px-4 py-3">
         {routerModelName && (

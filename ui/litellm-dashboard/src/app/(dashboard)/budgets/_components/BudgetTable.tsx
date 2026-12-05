@@ -98,7 +98,7 @@ function EmptyState({ hasQuery }: { hasQuery: boolean }) {
   const { t } = useTranslation();
   return (
     <div className="flex flex-col items-center gap-1 py-6">
-      <div className="mb-1 flex size-10 items-center justify-center rounded-lg bg-muted">
+      <div className="mb-1 flex size-10 items-center justify-center rounded-xl bg-muted">
         <Inbox className="size-5 text-muted-foreground" />
       </div>
       <div className="text-sm font-medium text-foreground">
@@ -116,7 +116,7 @@ function ErrorState({ error }: { error: Error }) {
   const forbidden = error instanceof ApiError && error.status === 403;
   return (
     <div className="flex flex-col items-center gap-1 py-6">
-      <div className="mb-1 flex size-10 items-center justify-center rounded-lg bg-muted">
+      <div className="mb-1 flex size-10 items-center justify-center rounded-xl bg-muted">
         <ShieldAlert className="size-5 text-muted-foreground" />
       </div>
       <div className="text-sm font-medium text-foreground">

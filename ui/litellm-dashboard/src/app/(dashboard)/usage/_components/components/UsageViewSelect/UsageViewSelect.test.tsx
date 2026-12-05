@@ -24,7 +24,6 @@ describe("UsageViewSelect", () => {
     const user = userEvent.setup();
     const { container } = render(<UsageViewSelect value="global" onChange={mockOnChange} userRole="Internal User" />);
 
-    expect(screen.getByRole("heading", { name: "Usage" })).toBeInTheDocument();
     expect(screen.getByRole("combobox", { name: "Select the usage data you want to view" })).toBeInTheDocument();
 
     await openMenu(user);

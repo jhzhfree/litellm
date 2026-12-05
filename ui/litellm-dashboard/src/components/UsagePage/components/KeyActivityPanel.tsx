@@ -27,7 +27,7 @@ import type { ModelActivityData } from "../types";
 const PAGE_SIZE = 50;
 const SEARCH_DEBOUNCE_MS = 300;
 const MIN_SEARCH_LENGTH = 2;
-const BRAND = "#2b3fd6";
+const BRAND = "var(--chart-brand)";
 const KEY_ROW_GRID = "grid w-full grid-cols-[minmax(0,1fr)_5.5rem_5.5rem] items-center gap-4";
 
 type FetchKeyPage = (offset: number, limit: number) => Promise<DailyActivityKeyPageResponse>;

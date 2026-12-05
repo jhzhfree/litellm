@@ -20,6 +20,7 @@ import {
   useComboboxAnchor,
 } from "@/components/ui/combobox";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Page } from "@/components/shared/Page";
 
 import { RefreshCw } from "lucide-react";
 import { cachingHealthCheckCall } from "@/components/networking";
@@ -168,7 +169,8 @@ const CacheDashboard: React.FC<CachePageProps> = ({ accessToken, token, userRole
   ];
 
   return (
-    <Tabs defaultValue="analytics" className="mt-2 mb-8 w-full gap-2 p-8">
+    <Page className="h-full">
+      <Tabs defaultValue="analytics" className="w-full gap-2">
       <div className="mt-2 flex w-full items-center justify-between border-b">
         <TabsList variant="line" className="h-auto rounded-none p-0">
           <TabsTrigger value="analytics" className="flex-none rounded-none px-4 py-2">
@@ -377,7 +379,8 @@ const CacheDashboard: React.FC<CachePageProps> = ({ accessToken, token, userRole
       <TabsContent value="coordination" keepMounted>
         <CoordinationRedisSettings />
       </TabsContent>
-    </Tabs>
+      </Tabs>
+    </Page>
   );
 };
 

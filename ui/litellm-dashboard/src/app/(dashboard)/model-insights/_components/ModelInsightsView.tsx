@@ -128,21 +128,21 @@ export default function ModelInsightsView({ accessToken }: { accessToken: string
 
   if (error) {
     return (
-      <div className="p-8">
+      <Page>
         <Alert variant="destructive">
           <AlertTitle>{t("modelInsights.modelInsightsView.loadError")}</AlertTitle>
           <AlertDescription>{error}</AlertDescription>
         </Alert>
-      </div>
+      </Page>
     );
   }
 
   if (!data) {
     return (
-      <div className="space-y-6 p-8">
+      <Page>
         <Skeleton className="h-16 w-96" />
         <Skeleton className="h-96 w-full" />
-      </div>
+      </Page>
     );
   }
 

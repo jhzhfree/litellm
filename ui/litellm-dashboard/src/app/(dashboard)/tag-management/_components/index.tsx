@@ -10,6 +10,8 @@ import TagTable from "./TagTable";
 import { toast } from "@/lib/toast";
 import DeleteResourceModal from "@/components/common_components/DeleteResourceModal";
 import CreateTagModal, { CreateTagFormValues } from "./components/CreateTagModal";
+import { Page, PageContent } from "@/components/shared/Page";
+import { PageHeader, PageHeaderControls, PageHeaderTitle } from "@/components/shared/PageHeader";
 
 interface ModelInfo {
   model_name: string;
@@ -130,7 +132,7 @@ const TagManagement: React.FC<TagProps> = ({ accessToken, userID, userRole }) =>
   }, [accessToken]);
 
   return (
-    <div className="mx-4 h-full">
+    <Page className="h-full">
       {selectedTagId ? (
         <TagInfoView
           tagId={selectedTagId}
@@ -143,10 +145,10 @@ const TagManagement: React.FC<TagProps> = ({ accessToken, userID, userRole }) =>
           editTag={editTag}
         />
       ) : (
-        <div className="flex h-full w-full flex-col p-8 pt-10">
-          <div className="mt-2 mb-4 flex w-full items-center justify-between">
-            <h1 className="text-2xl font-semibold tracking-tight text-foreground">{t("tagManagement.page.title")}</h1>
-            <div className="flex items-center space-x-2">
+        <PageContent className="h-full">
+          <PageHeader>
+            <PageHeaderTitle>{t("tagManagement.page.title")}</PageHeaderTitle>
+            <PageHeaderControls>
               {lastRefreshed && (
                 <p className="text-sm">
                   {t("tagManagement.page.lastRefreshedPrefix")}
@@ -161,10 +163,10 @@ const TagManagement: React.FC<TagProps> = ({ accessToken, userID, userRole }) =>
               >
                 <RefreshCw />
               </Button>
-            </div>
-          </div>
+            </PageHeaderControls>
+          </PageHeader>
 
-          <div className="mb-4 text-sm">
+          <div className="text-sm">
             {t("tagManagement.page.intro")}
             <p>
               <Trans
@@ -182,11 +184,11 @@ const TagManagement: React.FC<TagProps> = ({ accessToken, userID, userRole }) =>
             </p>
           </div>
 
-          <Button className="mb-4 self-start" onClick={() => setIsCreateModalVisible(true)}>
+          <Button className="self-start" onClick={() => setIsCreateModalVisible(true)}>
             {t("tagManagement.page.create")}
           </Button>
 
-          <div className="mt-2 flex min-h-0 flex-1 flex-col">
+          <div className="flex min-h-0 flex-1 flex-col">
             <TagTable
               data={tags}
               isLoading={isLoadingTags}
@@ -223,9 +225,9 @@ const TagManagement: React.FC<TagProps> = ({ accessToken, userID, userRole }) =>
             onOk={confirmDelete}
             confirmLoading={isDeleting}
           />
-        </div>
+        </PageContent>
       )}
-    </div>
+    </Page>
   );
 };
 

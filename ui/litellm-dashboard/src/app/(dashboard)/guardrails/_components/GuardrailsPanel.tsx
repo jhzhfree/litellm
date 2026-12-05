@@ -22,6 +22,7 @@ import { Guardrail } from "@/components/guardrails/types";
 import { GuardrailDeleteModal } from "./GuardrailDeleteModal";
 import { CustomCodeModal } from "./custom_code";
 import { TeamGuardrailsTab } from "./TeamGuardrailsTab";
+import { Page } from "@/components/shared/Page";
 
 interface GuardrailsPanelProps {
   accessToken: string | null;
@@ -113,7 +114,7 @@ const GuardrailsPanel: React.FC<GuardrailsPanelProps> = ({ accessToken, userRole
   };
 
   return (
-    <div className="w-full mx-auto flex-auto overflow-y-auto m-8 p-2">
+    <Page className="h-full">
       <Tabs defaultValue="guardrails">
         <TabsList variant="line">
           {isAdmin && (
@@ -219,7 +220,7 @@ const GuardrailsPanel: React.FC<GuardrailsPanelProps> = ({ accessToken, userRole
           <TeamGuardrailsTab accessToken={accessToken} />
         </TabsContent>
       </Tabs>
-    </div>
+    </Page>
   );
 };
 

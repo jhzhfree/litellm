@@ -432,7 +432,7 @@ const AgentInfoView: React.FC<AgentInfoViewProps> = ({ agentId, onClose, accessT
                 agent.object_permission.mcp_toolsets?.length ||
                 (agent.object_permission.mcp_tool_permissions &&
                   Object.keys(agent.object_permission.mcp_tool_permissions).length > 0)) && (
-                <div style={{ marginTop: 24 }}>
+                <div className="mt-6">
                   <h3 className="text-lg font-medium">{t("agents.info.mcpPermissions.title")}</h3>
                   <DetailList className="mt-4">
                     {agent.object_permission.mcp_servers && agent.object_permission.mcp_servers.length > 0 && (
@@ -475,7 +475,7 @@ const AgentInfoView: React.FC<AgentInfoViewProps> = ({ agentId, onClose, accessT
             <AgentCostView agent={agent} />
 
             {agent.agent_card_params?.skills && agent.agent_card_params.skills.length > 0 && (
-              <div style={{ marginTop: 24 }}>
+              <div className="mt-6">
                 <h3 className="text-lg font-medium">{t("agents.info.skillsSection.title")}</h3>
                 <DetailList className="mt-4">
                   {agent.agent_card_params.skills.map((skill, index) => (

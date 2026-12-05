@@ -21,6 +21,7 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Page } from "@/components/shared/Page";
 
 const ALL_ENVIRONMENTS_LABEL_KEY: ParseKeys = "prompts.panel.environments.all";
 
@@ -144,7 +145,7 @@ const PromptsPanel: React.FC<PromptsProps> = ({ accessToken, userRole }) => {
   };
 
   return (
-    <div className="w-full mx-auto flex-auto overflow-y-auto m-8 p-2">
+    <Page className="h-full">
       {showEditorView ? (
         <PromptEditorView
           onClose={handleCloseEditor}
@@ -242,7 +243,7 @@ const PromptsPanel: React.FC<PromptsProps> = ({ accessToken, userRole }) => {
           </AlertDialogContent>
         </AlertDialog>
       )}
-    </div>
+    </Page>
   );
 };
 

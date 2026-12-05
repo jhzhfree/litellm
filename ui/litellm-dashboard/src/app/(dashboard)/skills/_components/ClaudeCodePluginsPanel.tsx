@@ -24,6 +24,7 @@ import { toast } from "@/lib/toast";
 import { isPendingSkill, type SkillHubSkill, type SkillMutationResponse } from "@/components/claude_code_plugins/types";
 import { useUrlTab } from "@/hooks/useUrlTab";
 import SkillSubmissions from "./SkillSubmissions";
+import { Page } from "@/components/shared/Page";
 
 interface ClaudeCodePluginsPanelProps {
   accessToken: string | null;
@@ -166,7 +167,7 @@ const SkillsPanelContent: React.FC<ClaudeCodePluginsPanelProps> = ({
   };
 
   return (
-    <div className="w-full mx-auto flex-auto overflow-y-auto m-8 p-2">
+    <Page className="h-full">
       {selectedSkill ? (
         <CatalogSkillDetail
           skill={selectedSkill}
@@ -293,7 +294,7 @@ const SkillsPanelContent: React.FC<ClaudeCodePluginsPanelProps> = ({
           </AlertDialogContent>
         </AlertDialog>
       )}
-    </div>
+    </Page>
   );
 };
 

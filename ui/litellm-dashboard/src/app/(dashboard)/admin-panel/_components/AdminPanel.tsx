@@ -3,6 +3,8 @@
  * Use this to avoid sharing master key with others
  */
 import useAuthorized from "@/app/(dashboard)/hooks/useAuthorized";
+import { Page } from "@/components/shared/Page";
+import { PageHeader, PageHeaderDescription, PageHeaderTitle } from "@/components/shared/PageHeader";
 import { Alert, AlertDescription, AlertTitle } from "@/components/shared/Alert";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -233,28 +235,20 @@ const AdminPanel: React.FC<AdminPanelProps> = ({ proxySettings }) => {
               <AlertTitle>{t("adminPanel.page.security.deprecatedTitle")}</AlertTitle>
               <AlertDescription>{t("adminPanel.page.security.deprecatedDescription")}</AlertDescription>
             </Alert>
-            <div
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                gap: "1rem",
-                marginTop: "1rem",
-                marginLeft: "0.5rem",
-              }}
-            >
+            <div className="mt-4 ml-2 flex flex-col gap-4">
               <div>
-                <Button style={{ width: "150px" }} onClick={() => setIsAddSSOModalVisible(true)}>
+                <Button className="w-[150px]" onClick={() => setIsAddSSOModalVisible(true)}>
                   {ssoConfigured ? t("adminPanel.page.security.editSso") : t("adminPanel.page.security.addSso")}
                 </Button>
               </div>
               <div>
-                <Button style={{ width: "150px" }} onClick={handleShowAllowedIPs}>
+                <Button className="w-[150px]" onClick={handleShowAllowedIPs}>
                   {t("adminPanel.page.security.allowedIps")}
                 </Button>
               </div>
               <div>
                 <Button
-                  style={{ width: "150px" }}
+                  className="w-[150px]"
                   onClick={() =>
                     premiumUser === true
                       ? setIsUIAccessControlModalVisible(true)
@@ -430,9 +424,11 @@ const AdminPanel: React.FC<AdminPanelProps> = ({ proxySettings }) => {
   ];
 
   return (
-    <div className="w-full m-2 mt-2 p-8">
-      <h2 className="mb-2 text-base font-semibold text-foreground">{t("adminPanel.page.title")}</h2>
-      <p className="mb-4 text-sm text-foreground">{t("adminPanel.page.subtitle")}</p>
+    <Page className="h-full">
+      <PageHeader>
+        <PageHeaderTitle>{t("adminPanel.page.title")}</PageHeaderTitle>
+        <PageHeaderDescription>{t("adminPanel.page.subtitle")}</PageHeaderDescription>
+      </PageHeader>
       <Tabs defaultValue={tabItems[0].key}>
         <TabsList variant="line" className="mb-4 h-auto flex-wrap">
           {tabItems.map((item) => (
@@ -447,7 +443,7 @@ const AdminPanel: React.FC<AdminPanelProps> = ({ proxySettings }) => {
           </TabsContent>
         ))}
       </Tabs>
-    </div>
+    </Page>
   );
 };
 

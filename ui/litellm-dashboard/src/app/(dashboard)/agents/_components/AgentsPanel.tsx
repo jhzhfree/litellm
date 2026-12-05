@@ -21,6 +21,8 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
+import { Page, PageContent } from "@/components/shared/Page";
+import { PageHeader, PageHeaderControls, PageHeaderDescription, PageHeaderTitle } from "@/components/shared/PageHeader";
 
 interface AgentsPanelProps {
   accessToken: string | null;
@@ -140,44 +142,46 @@ const AgentsPanel: React.FC<AgentsPanelProps> = ({ accessToken, userRole, teams 
   };
 
   return (
-    <div className="w-full mx-auto flex-auto overflow-y-auto m-8 p-2">
-      <div className="flex flex-col gap-2 mb-4">
-        <h1 className="text-2xl font-semibold tracking-tight">{t("agents.panel.title")}</h1>
-        <p className="text-sm text-muted-foreground">{term(t("agents.panel.description"))}</p>
-        <Alert className="mb-3">
-          <Info />
-          <AlertTitle>{t("agents.panel.authAlert.title")}</AlertTitle>
-          <AlertDescription>{t("agents.panel.authAlert.description")}</AlertDescription>
-        </Alert>
+    <Page className="h-full">
+      <PageHeader>
+        <PageHeaderTitle>{t("agents.panel.title")}</PageHeaderTitle>
+        <PageHeaderDescription>{term(t("agents.panel.description"))}</PageHeaderDescription>
         {isAdmin && (
-          <div className="mt-2 flex items-center gap-4">
+          <PageHeaderControls>
             <Button onClick={handleAddAgent} disabled={!accessToken}>
               <Plus />
               {t("agents.panel.addAgent")}
             </Button>
-          </div>
+          </PageHeaderControls>
         )}
-      </div>
+      </PageHeader>
+      <Alert>
+        <Info />
+        <AlertTitle>{t("agents.panel.authAlert.title")}</AlertTitle>
+        <AlertDescription>{t("agents.panel.authAlert.description")}</AlertDescription>
+      </Alert>
 
-      {selectedAgentId ? (
-        <AgentInfoView
-          agentId={selectedAgentId}
-          onClose={() => setSelectedAgentId(null)}
-          accessToken={accessToken}
-          isAdmin={isAdmin}
-        />
-      ) : (
-        <AgentsTable
-          agents={agentsList}
-          isLoading={isLoading}
-          isAdmin={isAdmin}
-          healthCheckEnabled={healthCheckEnabled}
-          isHealthCheckLoading={isHealthCheckLoading}
-          onHealthCheckToggle={handleHealthCheckToggle}
-          onAgentClick={(id) => setSelectedAgentId(id)}
-          onDeleteClick={handleDeleteClick}
-        />
-      )}
+      <PageContent>
+        {selectedAgentId ? (
+          <AgentInfoView
+            agentId={selectedAgentId}
+            onClose={() => setSelectedAgentId(null)}
+            accessToken={accessToken}
+            isAdmin={isAdmin}
+          />
+        ) : (
+          <AgentsTable
+            agents={agentsList}
+            isLoading={isLoading}
+            isAdmin={isAdmin}
+            healthCheckEnabled={healthCheckEnabled}
+            isHealthCheckLoading={isHealthCheckLoading}
+            onHealthCheckToggle={handleHealthCheckToggle}
+            onAgentClick={(id) => setSelectedAgentId(id)}
+            onDeleteClick={handleDeleteClick}
+          />
+        )}
+      </PageContent>
 
       <AddAgentForm
         visible={isAddModalVisible}
@@ -210,7 +214,7 @@ const AgentsPanel: React.FC<AgentsPanelProps> = ({ accessToken, userRole, teams 
           </AlertDialogContent>
         </AlertDialog>
       )}
-    </div>
+    </Page>
   );
 };
 

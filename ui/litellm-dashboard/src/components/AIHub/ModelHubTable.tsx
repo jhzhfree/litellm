@@ -58,6 +58,8 @@ import {
   isDecisionMode,
 } from "@/lib/decisionModels";
 import DecisionModelGarden from "@/components/AIHub/DecisionModelGarden";
+import { Page } from "@/components/shared/Page";
+import { PageHeader, PageHeaderControls, PageHeaderDescription, PageHeaderTitle } from "@/components/shared/PageHeader";
 import { DeploymentPricingBreakdown } from "@/components/molecules/models/DeploymentPricingBreakdown";
 import { ModelCustomMetadata } from "./ModelCustomMetadata";
 
@@ -74,6 +76,12 @@ interface ModelHubTableProps {
 function isMCPHubVisibilityDisabled(isLoading: boolean, servers: readonly MCPServerData[] | null): boolean {
   return isLoading || servers === null;
 }
+
+const mcpStatusVariant = (status: string): "default" | "destructive" | "outline" => {
+  if (status === "active" || status === "healthy") return "default";
+  if (status === "inactive" || status === "unhealthy") return "destructive";
+  return "outline";
+};
 
 function modelTableEmptyState(
   models: readonly ModelHubData[],
@@ -462,36 +470,32 @@ const ModelHubTable: React.FC<ModelHubTableProps> = ({
     return <PublicModelHub accessToken={accessToken} />;
   }
 
-  return (
-    <div data-slot="model-hub" className={isChat ? "chat-model-hub-catalog" : "mx-4"}>
-      {publicPage == false ? (
-        <div className={isChat ? "chat-model-hub-content" : "w-full m-2 mt-2 p-8"}>
-          {/* Header with Title, Description and URL */}
-          {!isChat && (
-            <div className="flex justify-between items-center mb-6">
-              <div className="flex flex-col items-start">
-                <h2 className="text-center text-xl font-semibold">{term(t("aiHub.modelHubTable.title"))}</h2>
-                {isAdminRole(userRole || "") ? (
-                  <p className="text-sm text-muted-foreground">{t("aiHub.modelHubTable.adminDescription")}</p>
-                ) : (
-                  <p className="text-sm text-muted-foreground">{t("aiHub.modelHubTable.userDescription")}</p>
-                )}
-              </div>
-              <div className="flex items-center space-x-4">
-                <p>{t("aiHub.modelHubTable.hubUrlLabel")}</p>
-                <div className="flex items-center bg-border px-2 py-1 rounded-sm">
-                  <p className="mr-2">{getUiPageUrl(`${getProxyBaseUrl()}/ui/model_hub_table`)}</p>
-                  <button
-                    onClick={() => void copyToClipboard(getUiPageUrl(`${getProxyBaseUrl()}/ui/model_hub_table`))}
-                    className="p-1 hover:bg-accent rounded-sm transition-colors"
-                    title={t("aiHub.modelHubTable.copyUrl")}
-                  >
-                    <Copy size={16} className="text-muted-foreground" />
-                  </button>
-                </div>
-              </div>
+  const hubBody = (
+    <>
+      {/* Header with Title, Description and URL */}
+      {!isChat && (
+        <PageHeader>
+          <PageHeaderTitle>{term(t("aiHub.modelHubTable.title"))}</PageHeaderTitle>
+          <PageHeaderDescription>
+            {isAdminRole(userRole || "")
+              ? t("aiHub.modelHubTable.adminDescription")
+              : t("aiHub.modelHubTable.userDescription")}
+          </PageHeaderDescription>
+          <PageHeaderControls>
+            <p>{t("aiHub.modelHubTable.hubUrlLabel")}</p>
+            <div className="flex items-center bg-border px-2 py-1 rounded-sm">
+              <p className="mr-2">{getUiPageUrl(`${getProxyBaseUrl()}/ui/model_hub_table`)}</p>
+              <button
+                onClick={() => void copyToClipboard(getUiPageUrl(`${getProxyBaseUrl()}/ui/model_hub_table`))}
+                className="p-1 hover:bg-accent rounded-sm transition-colors"
+                title={t("aiHub.modelHubTable.copyUrl")}
+              >
+                <Copy size={16} className="text-muted-foreground" />
+              </button>
             </div>
-          )}
+          </PageHeaderControls>
+        </PageHeader>
+      )}
 
           {/* Useful Links Management Section for Admins */}
           {canModify && (
@@ -731,8 +735,18 @@ const ModelHubTable: React.FC<ModelHubTableProps> = ({
               </TabsContent>
             </div>
           </Tabs>
-        </div>
-      ) : (
+    </>
+  );
+
+  const hubPane = isChat ? (
+    <div className="chat-model-hub-content">{hubBody}</div>
+  ) : (
+    <Page className="h-full">{hubBody}</Page>
+  );
+
+  return (
+    <div data-slot="model-hub" className={isChat ? "chat-model-hub-catalog" : undefined}>
+      {publicPage == false ? hubPane : (
         <Card className="mx-auto max-w-xl mt-10 px-6">
           <p className="text-xl text-center mb-2 text-foreground">{t("aiHub.modelHubTable.publicNotEnabled.title")}</p>
           <p className="text-base text-center text-foreground">{t("aiHub.modelHubTable.publicNotEnabled.body")}</p>
@@ -1105,15 +1119,7 @@ const ModelHubTable: React.FC<ModelHubTableProps> = ({
                   </div>
                   <div>
                     <p className="font-medium">{t("aiHub.modelHubTable.mcpDialog.status")}</p>
-                    <Badge
-                      variant={
-                        selectedMcpServer.status === "active" || selectedMcpServer.status === "healthy"
-                          ? "default"
-                          : selectedMcpServer.status === "inactive" || selectedMcpServer.status === "unhealthy"
-                            ? "destructive"
-                            : "outline"
-                      }
-                    >
+                    <Badge variant={mcpStatusVariant(selectedMcpServer.status)}>
                       {selectedMcpServer.status || t("aiHub.modelHubTable.mcpDialog.statusUnknown")}
                     </Badge>
                   </div>

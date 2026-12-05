@@ -142,7 +142,7 @@ const AgentsPanel: React.FC<AgentsPanelProps> = ({ accessToken, userRole, teams 
   return (
     <div className="w-full mx-auto flex-auto overflow-y-auto m-8 p-2">
       <div className="flex flex-col gap-2 mb-4">
-        <h1 className="text-2xl font-bold">{t("agents.panel.title")}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight">{t("agents.panel.title")}</h1>
         <p className="text-sm text-muted-foreground">{term(t("agents.panel.description"))}</p>
         <Alert className="mb-3">
           <Info />

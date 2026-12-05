@@ -180,7 +180,7 @@ const SkillsPanelContent: React.FC<ClaudeCodePluginsPanelProps> = ({
       ) : (
         <>
           <div className="flex flex-col gap-2 mb-4">
-            <h1 className="text-2xl font-bold">{t("skills.panel.title")}</h1>
+            <h1 className="text-2xl font-semibold tracking-tight">{t("skills.panel.title")}</h1>
             <p className="text-sm text-muted-foreground">{t("skills.panel.intro")}</p>
             <div className="mt-2 flex gap-2">
               <Button onClick={() => setIsAddModalVisible(true)} disabled={!canWrite}>

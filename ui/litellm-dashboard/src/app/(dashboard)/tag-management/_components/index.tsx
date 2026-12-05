@@ -145,7 +145,7 @@ const TagManagement: React.FC<TagProps> = ({ accessToken, userID, userRole }) =>
       ) : (
         <div className="flex h-full w-full flex-col p-8 pt-10">
           <div className="mt-2 mb-4 flex w-full items-center justify-between">
-            <h1>{t("tagManagement.page.title")}</h1>
+            <h1 className="text-2xl font-semibold tracking-tight text-foreground">{t("tagManagement.page.title")}</h1>
             <div className="flex items-center space-x-2">
               {lastRefreshed && (
                 <p className="text-sm">

@@ -11,7 +11,7 @@ interface EndpointUsageBarChartProps {
 }
 
 const SUCCESS_COLOR = "var(--chart-brand)";
-const FAILED_COLOR = "#ef4444";
+const FAILED_COLOR = "var(--destructive)";
 const CATEGORIES = ["Successful", "Failed"] as const;
 const CATEGORY_LABELS: Record<(typeof CATEGORIES)[number], ParseKeys> = {
   Successful: "usage.endpointUsage.barChart.successful",

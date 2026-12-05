@@ -109,7 +109,7 @@ import { useTagSummary } from "@/app/(dashboard)/hooks/tags/useTagSummary";
 import { Panel } from "./overview/Primitives";
 import UsageOverview from "./overview/UsageOverview";
 
-const GATEWAY_ENDPOINT_COLORS = ["var(--chart-brand)", "#ef4444"];
+const GATEWAY_ENDPOINT_COLORS = ["var(--chart-brand)", "var(--destructive)"];
 
 interface UsagePageProps {
   teams: Team[];

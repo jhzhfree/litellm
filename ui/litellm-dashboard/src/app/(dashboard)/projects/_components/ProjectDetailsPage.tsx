@@ -83,7 +83,7 @@ export function ProjectDetail({ projectId, onBack }: ProjectDetailProps) {
           </Button>
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="text-xl font-semibold tracking-tight text-foreground">
+              <h1 className="text-2xl font-semibold tracking-tight text-foreground">
                 {project.project_alias ?? project.project_id}
               </h1>
               <StatusBadge

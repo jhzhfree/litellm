@@ -149,8 +149,8 @@ function DashboardShell({ children }: { children: React.ReactNode }) {
 
   const isGateway = mode === "ai-gateway";
 
-  // Regions scope the left rail to one role area; the home workbench is
-  // full-width and hides the rail entirely.
+  // Regions scope the left rail to one role area. The home workbench and the
+  // aria agent page keep the rail visible and render full groups instead.
   const region = regionForRoute(useVisibleMenuGroups(), routeForPathname(pathname));
 
   // Non-gateway (agent control plane) mode keeps the original full-width Navbar,
@@ -184,16 +184,14 @@ function DashboardShell({ children }: { children: React.ReactNode }) {
       <div className="flex h-screen flex-col overflow-hidden bg-background max-md:h-dvh">
         <TopNav className="max-md:hidden" />
         <div className="flex min-h-0 min-w-0 flex-1 overflow-hidden">
-          {region !== "home" && (
-            <div className="hidden h-full md:flex">
-              <SidebarProvider
-                sidebarCollapsed={sidebarCollapsed}
-                onToggleCollapsed={toggleSidebar}
-                regionKey={region}
-                showBrand={false}
-              />
-            </div>
-          )}
+          <div className="hidden h-full md:flex">
+            <SidebarProvider
+              sidebarCollapsed={sidebarCollapsed}
+              onToggleCollapsed={toggleSidebar}
+              regionKey={region}
+              showBrand={false}
+            />
+          </div>
           <Sheet
             handle={mobileNavigationHandle}
             open={mobileNavigationOpen}

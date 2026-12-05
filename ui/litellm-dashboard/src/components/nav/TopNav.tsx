@@ -37,11 +37,12 @@ export function TopNav({ className }: { className?: string }) {
   };
 
   return (
-    <header className={cn("flex h-12 shrink-0 items-center gap-4 border-b border-border bg-sidebar px-3", className)}>
+    <header className={cn("flex h-12 shrink-0 items-center gap-4 border-b border-border bg-sidebar px-4", className)}>
       <Link href={uiHref("")} aria-label={t("shell.brand.name")} className="flex flex-none items-center gap-2.5">
         <BrandMark />
       </Link>
-      <nav aria-label={t("shell.dashboardShell.navigation")} className="flex min-w-0 items-center gap-1">
+      <div aria-hidden="true" className="h-5 w-px flex-none bg-border" />
+      <nav aria-label={t("shell.dashboardShell.navigation")} className="flex min-w-0 items-center gap-1.5">
         {(["home", ...REGION_TABS] as readonly NavRegionKey[]).map((region) => {
           const active = region === activeRegion;
           const label = regionText(region);
@@ -53,7 +54,7 @@ export function TopNav({ className }: { className?: string }) {
               aria-current={active ? "page" : undefined}
               title={term(label)}
               className={cn(
-                "rounded-md px-3 py-1.5 text-sm font-medium whitespace-nowrap transition-colors",
+                "rounded-md px-3.5 py-1.5 text-sm font-medium whitespace-nowrap transition-colors",
                 active
                   ? "bg-sidebar-accent text-sidebar-accent-foreground"
                   : "text-muted-foreground hover:bg-sidebar-accent/60 hover:text-sidebar-accent-foreground",

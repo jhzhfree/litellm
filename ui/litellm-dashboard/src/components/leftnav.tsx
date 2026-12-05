@@ -66,6 +66,39 @@ interface SidebarProps {
   allowVectorStoresForTeamAdmins?: boolean;
 }
 
+// Keeps parent groups expanded: the active page's parent follows navigation and
+// entering the admin region exposes the settings submenus outright, matching how
+// flat groups like access control render. Uses the "adjust state during render"
+// pattern rather than an effect (avoids a setState-in-effect render cascade).
+function useExpandedGroups(currentRoute: string, regionKey: NavRegionKey | null) {
+  const [openGroups, setOpenGroups] = useState<Set<string>>(() => {
+    const parents = new Set<string>();
+    const parent = findParentKey(currentRoute);
+    if (parent) parents.add(parent);
+    if (regionKey === "admin") parents.add("settings");
+    return parents;
+  });
+
+  const [prevRoute, setPrevRoute] = useState(currentRoute);
+  if (currentRoute !== prevRoute) {
+    setPrevRoute(currentRoute);
+    const parent = findParentKey(currentRoute);
+    if (parent && !openGroups.has(parent)) {
+      setOpenGroups((prev) => new Set(prev).add(parent));
+    }
+  }
+
+  const [prevRegionKey, setPrevRegionKey] = useState<NavRegionKey | null>(regionKey);
+  if (regionKey !== prevRegionKey) {
+    setPrevRegionKey(regionKey);
+    if (regionKey === "admin" && !openGroups.has("settings")) {
+      setOpenGroups((prev) => new Set(prev).add("settings"));
+    }
+  }
+
+  return { openGroups, setOpenGroups };
+}
+
 const Sidebar_: React.FC<SidebarProps> = ({
   collapsed = false,
   onToggleCollapsed,
@@ -91,22 +124,7 @@ const Sidebar_: React.FC<SidebarProps> = ({
   const currentRoute = routeForPathname(usePathname());
   const selectedKey = currentRoute === "aria" ? null : findMenuItemKey(currentRoute);
 
-  const [openGroups, setOpenGroups] = useState<Set<string>>(() => {
-    const parent = findParentKey(currentRoute);
-    return new Set(parent ? [parent] : []);
-  });
-
-  // Keep the active page's parent group expanded as the user navigates, using the
-  // "adjust state during render" pattern rather than an effect (avoids a
-  // setState-in-effect render cascade).
-  const [prevRoute, setPrevRoute] = useState(currentRoute);
-  if (currentRoute !== prevRoute) {
-    setPrevRoute(currentRoute);
-    const parent = findParentKey(currentRoute);
-    if (parent && !openGroups.has(parent)) {
-      setOpenGroups((prev) => new Set(prev).add(parent));
-    }
-  }
+  const { openGroups, setOpenGroups } = useExpandedGroups(currentRoute, regionKey);
 
   const sidebarVisibilityOverrides: Partial<MenuVisibilityContext> = {
     enabledPagesInternalUsers,

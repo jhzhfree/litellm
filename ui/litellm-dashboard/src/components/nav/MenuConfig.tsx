@@ -544,12 +544,14 @@ export const regionForRoute = (groups: readonly MenuGroup[], route: string): Nav
   return (label && REGION_BY_GROUP.get(label)) || "home";
 };
 
-// First page of a region: the entry its top tab navigates to.
+// First page of a region: the entry its top tab navigates to. A parent item
+// (设置) is not itself a page, so its first child's route is used instead.
 export const regionEntryRoute = (groups: readonly MenuGroup[], region: Exclude<NavRegionKey, "home">): string | null => {
   const regionGroups = NAV_REGION_GROUPS[region];
   const group = groups.find((candidate) => regionGroups.includes(candidate.groupLabel));
   const entry = group?.items.find((item) => routeOf(item) !== HOME_ROUTE);
-  return entry ? routeOf(entry) : null;
+  if (!entry) return null;
+  return routeOf(entry.children?.length ? entry.children[0] : entry);
 };
 
 const GROUP_LABELS: Record<string, ParseKeys> = {

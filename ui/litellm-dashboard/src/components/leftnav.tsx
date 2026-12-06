@@ -66,17 +66,13 @@ interface SidebarProps {
   allowVectorStoresForTeamAdmins?: boolean;
 }
 
-// Keeps parent groups expanded: the active page's parent follows navigation and
-// entering the admin region exposes the settings submenus outright, matching how
-// flat groups like access control render. Uses the "adjust state during render"
-// pattern rather than an effect (avoids a setState-in-effect render cascade).
-function useExpandedGroups(currentRoute: string, regionKey: NavRegionKey | null) {
+// Keeps the active page's parent group expanded as the user navigates. Uses the
+// "adjust state during render" pattern rather than an effect (avoids a
+// setState-in-effect render cascade).
+function useExpandedGroups(currentRoute: string) {
   const [openGroups, setOpenGroups] = useState<Set<string>>(() => {
-    const parents = new Set<string>();
     const parent = findParentKey(currentRoute);
-    if (parent) parents.add(parent);
-    if (regionKey === "admin") parents.add("settings");
-    return parents;
+    return new Set(parent ? [parent] : []);
   });
 
   const [prevRoute, setPrevRoute] = useState(currentRoute);
@@ -85,14 +81,6 @@ function useExpandedGroups(currentRoute: string, regionKey: NavRegionKey | null)
     const parent = findParentKey(currentRoute);
     if (parent && !openGroups.has(parent)) {
       setOpenGroups((prev) => new Set(prev).add(parent));
-    }
-  }
-
-  const [prevRegionKey, setPrevRegionKey] = useState<NavRegionKey | null>(regionKey);
-  if (regionKey !== prevRegionKey) {
-    setPrevRegionKey(regionKey);
-    if (regionKey === "admin" && !openGroups.has("settings")) {
-      setOpenGroups((prev) => new Set(prev).add("settings"));
     }
   }
 
@@ -124,7 +112,7 @@ const Sidebar_: React.FC<SidebarProps> = ({
   const currentRoute = routeForPathname(usePathname());
   const selectedKey = currentRoute === "aria" ? null : findMenuItemKey(currentRoute);
 
-  const { openGroups, setOpenGroups } = useExpandedGroups(currentRoute, regionKey);
+  const { openGroups, setOpenGroups } = useExpandedGroups(currentRoute);
 
   const sidebarVisibilityOverrides: Partial<MenuVisibilityContext> = {
     enabledPagesInternalUsers,
@@ -169,13 +157,18 @@ const Sidebar_: React.FC<SidebarProps> = ({
   const regionGroups: readonly string[] | null =
     regionKey && regionKey !== "home" ? NAV_REGION_GROUPS[regionKey] : null;
 
-  const groupsToRender = useMemo(
-    () =>
-      regionGroups
-        ? groupsWithManagementLinks.filter((group) => regionGroups.includes(group.groupLabel))
-        : groupsWithManagementLinks,
-    [regionGroups, groupsWithManagementLinks],
-  );
+  const groupsToRender = useMemo(() => {
+    const scoped = regionGroups
+      ? groupsWithManagementLinks.filter((group) => regionGroups.includes(group.groupLabel))
+      : groupsWithManagementLinks;
+    // The admin region has a single parent item (设置) under its group label;
+    // hoist its children so the rail matches flat groups like access control.
+    if (regionKey !== "admin") return scoped;
+    return scoped.map((group) => ({
+      ...group,
+      items: group.items.flatMap((item) => (item.children?.length ? item.children : [item])),
+    }));
+  }, [regionGroups, groupsWithManagementLinks, regionKey]);
 
   const toggleGroup = (key: string) => {
     if (collapsed) {

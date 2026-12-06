@@ -161,14 +161,15 @@ const Sidebar_: React.FC<SidebarProps> = ({
     const scoped = regionGroups
       ? groupsWithManagementLinks.filter((group) => regionGroups.includes(group.groupLabel))
       : groupsWithManagementLinks;
-    // The admin region has a single parent item (设置) under its group label;
-    // hoist its children so the rail matches flat groups like access control.
-    if (regionKey !== "admin") return scoped;
+    // The settings parent only adds a level between its group label and its
+    // children, so hoist them to the top level like the flat access-control rows.
     return scoped.map((group) => ({
       ...group,
-      items: group.items.flatMap((item) => (item.children?.length ? item.children : [item])),
+      items: group.items.flatMap((item) =>
+        item.key === "settings" && item.children?.length ? item.children : [item],
+      ),
     }));
-  }, [regionGroups, groupsWithManagementLinks, regionKey]);
+  }, [regionGroups, groupsWithManagementLinks]);
 
   const toggleGroup = (key: string) => {
     if (collapsed) {

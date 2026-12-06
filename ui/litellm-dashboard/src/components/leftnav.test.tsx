@@ -162,16 +162,14 @@ describe("Sidebar (leftnav)", () => {
     uiConfig.data = { admin_ui_disabled: false, use_si_terminology: false };
   });
 
-  it("shows configured management consoles under Settings for proxy admins", async () => {
+  it("shows configured management consoles in the settings group for proxy admins", () => {
     mockUseAuthorized.mockReturnValue({ ...mockUseAuthorized(), userRole: "Admin" });
     mockUseProxySettings.mockReturnValue({
       LITELLM_UI_IDENTITY_ADMIN_URL: "https://identity.example/admin/",
       LITELLM_UI_PROMETHEUS_URL: "https://monitor.example/query",
     });
-    const user = userEvent.setup();
     renderWithProviders(<Sidebar {...defaultProps} />);
 
-    await user.click(screen.getByRole("button", { name: "Settings" }));
     const identity = screen.getByRole("link", { name: "Identity Platform" });
     expect(identity).toHaveAttribute("href", "https://identity.example/admin/");
     expect(identity).toHaveAttribute("target", "_blank");
@@ -179,7 +177,7 @@ describe("Sidebar (leftnav)", () => {
     expect(screen.getByRole("link", { name: "Prometheus" })).toHaveAttribute("href", "https://monitor.example/query");
   });
 
-  it("hides management consoles from view-only administrators", async () => {
+  it("hides management consoles from view-only administrators", () => {
     mockUseAuthorized.mockReturnValue({ ...mockUseAuthorized(), userRole: "admin_viewer", isViewOnly: true });
     mockUseProxySettings.mockReturnValue({
       LITELLM_UI_IDENTITY_ADMIN_URL: "https://identity.example/admin/",
@@ -187,7 +185,6 @@ describe("Sidebar (leftnav)", () => {
     });
     renderWithProviders(<Sidebar {...defaultProps} />);
 
-    await userEvent.setup().click(screen.getByRole("button", { name: "Settings" }));
     expect(screen.queryByRole("link", { name: "Identity Platform" })).not.toBeInTheDocument();
     expect(screen.queryByRole("link", { name: "Prometheus" })).not.toBeInTheDocument();
   });

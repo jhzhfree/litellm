@@ -47,82 +47,10 @@ registry_arg = sys.argv[4]
 restart = sys.argv[5] == "1"
 ipaddress.IPv4Address(host_ip)
 
-SSO_TEMPLATE = """# Existing generic SSO configuration; no new login implementation.
-GENERIC_CLIENT_ID=gateway-console
-GENERIC_CLIENT_SECRET=
-GENERIC_AUTHORIZATION_ENDPOINT=${IDENTITY_PUBLIC_URL}/realms/company/protocol/openid-connect/auth
-GENERIC_TOKEN_ENDPOINT=${IDENTITY_PUBLIC_URL}/realms/company/protocol/openid-connect/token
-GENERIC_USERINFO_ENDPOINT=${IDENTITY_PUBLIC_URL}/realms/company/protocol/openid-connect/userinfo
-GENERIC_CLIENT_USE_PKCE=true
-PKCE_STRICT_CACHE_MISS=true
-GENERIC_SCOPE=openid profile email
-GENERIC_USER_ID_ATTRIBUTE=sub
-GENERIC_USER_DISPLAY_NAME_ATTRIBUTE=name
-GENERIC_USER_EMAIL_ATTRIBUTE=email
-PROXY_BASE_URL=${GATEWAY_PUBLIC_URL}
-JWT_ISSUER=${IDENTITY_PUBLIC_URL}/realms/company
-JWT_AUDIENCE=ai-governance-gateway
-JWT_PUBLIC_KEY_URL=${IDENTITY_PUBLIC_URL}/realms/company/protocol/openid-connect/certs
-"""
-
-REALM_TEMPLATE = """{
-  "realm": "company",
-  "displayName": "统一身份管理系统（AOIDC）",
-  "enabled": true,
-  "registrationAllowed": false,
-  "resetPasswordAllowed": false,
-  "sslRequired": "external",
-  "accessTokenLifespan": 300,
-  "internationalizationEnabled": true,
-  "supportedLocales": ["en", "zh-CN"],
-  "defaultLocale": "zh-CN",
-  "loginTheme": "aoidc",
-  "clients": [
-    {
-      "clientId": "gateway-console",
-      "enabled": true,
-      "protocol": "openid-connect",
-      "publicClient": false,
-      "standardFlowEnabled": true,
-      "directAccessGrantsEnabled": false,
-      "redirectUris": [
-        "${GATEWAY_PUBLIC_URL}/sso/callback"
-      ],
-      "attributes": {
-        "pkce.code.challenge.method": "S256"
-      },
-      "defaultClientScopes": [
-        "profile",
-        "email",
-        "roles"
-      ]
-    },
-    {
-      "clientId": "ai-governance-gateway",
-      "enabled": true,
-      "protocol": "openid-connect",
-      "bearerOnly": true,
-      "standardFlowEnabled": false,
-      "directAccessGrantsEnabled": false
-    }
-  ],
-  "roles": {
-    "realm": [
-      {
-        "name": "gateway-user"
-      },
-      {
-        "name": "gateway-agent"
-      }
-    ]
-  }
-}
-"""
-
 
 def read_env(path):
     values = {}
-    if path.exists():
+    if path.is_file():
         for line in path.read_text().splitlines():
             if line and not line.startswith("#") and "=" in line:
                 key, value = line.split("=", 1)
@@ -131,9 +59,11 @@ def read_env(path):
 
 
 def write_env(path, values, order):
+    if not path.is_file():
+        print(f"skip missing {path}", file=sys.stderr)
+        return
     lines = [f"{key}={values[key]}" for key in order if key in values]
     lines += [f"{key}={value}" for key, value in values.items() if key not in order]
-    path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text("\n".join(lines) + "\n")
 
 
@@ -196,25 +126,31 @@ substitution = {
 }
 
 
-def read_template(name, fallback):
+def find_template(name):
     for candidate in (
         identity_dir / name,
         deploy_dir / "identity-platform" / name,
         deploy_dir / "templates" / name,
     ):
         if candidate.is_file():
-            return candidate.read_text()
-    print(f"warning: {name} not found, using built-in fallback", file=sys.stderr)
-    return fallback
+            return candidate
+    print(f"skip {name}: template not found", file=sys.stderr)
+    return None
 
 
-identity_dir.mkdir(parents=True, exist_ok=True)
-(identity_dir / "gateway-sso.env").write_text(
-    string.Template(read_template("gateway-sso.env.example", SSO_TEMPLATE)).safe_substitute(substitution)
-)
-(identity_dir / "realm.generated.json").write_text(
-    string.Template(read_template("realm.json", REALM_TEMPLATE)).safe_substitute(substitution)
-)
+def update_rendered_file(template_path, output_path):
+    if template_path is None:
+        return
+    if not output_path.is_file():
+        print(f"skip missing {output_path}", file=sys.stderr)
+        return
+    output_path.write_text(string.Template(template_path.read_text()).safe_substitute(substitution))
+
+
+sso_template = find_template("gateway-sso.env.example")
+update_rendered_file(sso_template, identity_dir / "gateway-sso.env")
+realm_template = find_template("realm.json")
+update_rendered_file(realm_template, identity_dir / "realm.generated.json")
 
 allowed = f"{host_ip},localhost,127.0.0.1,{host_ip.rsplit('.', 1)[0]}.*"
 write_env(ui_dir / ".env.development.local", {
@@ -227,7 +163,11 @@ print(f"registry {registry_host}, image tag {image_tag}")
 PY
 
 if [[ "$restart" -eq 1 ]]; then
-  docker compose -p ai-tokengw -f "$script_dir/docker-compose.prod.yml" up -d --force-recreate core ui
+  if [[ -f "$script_dir/docker-compose.prod.yml" ]]; then
+    docker compose -p ai-tokengw -f "$script_dir/docker-compose.prod.yml" up -d --force-recreate core ui
+  else
+    echo "skip gateway restart: $script_dir/docker-compose.prod.yml not found" >&2
+  fi
   if [[ -f "$config_root/identity-platform/compose.yaml" ]]; then
     docker compose -p ai-identity-platform -f "$config_root/identity-platform/compose.yaml" up -d --force-recreate identity
   else

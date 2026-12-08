@@ -1,1 +1,0 @@
-../docs/modules/examples__bigmodel.md

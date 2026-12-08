@@ -1,1 +1,0 @@
-../../../docs/tooling/litellm-rust__docs__adrs__AGENTS.md

@@ -1,1 +1,0 @@
-../../../docs/tooling/litellm-rust__crates__circuit-breaker__AGENTS.md

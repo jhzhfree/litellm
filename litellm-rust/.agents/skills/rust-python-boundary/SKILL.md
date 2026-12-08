@@ -1,1 +1,0 @@
-../../../../docs/tooling/litellm-rust__.agents__skills__rust-python-boundary__SKILL.md

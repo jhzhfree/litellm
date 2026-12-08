@@ -1,1 +1,0 @@
-../../../../../../docs/tooling/litellm-rust__crates__llms__src__bedrock__audio_transcription__AGENTS.md

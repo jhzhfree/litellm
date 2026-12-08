@@ -1,5 +1,6 @@
 from collections.abc import Mapping
 from datetime import datetime
+from types import MappingProxyType
 from typing import Final, NoReturn, TypedDict
 from uuid import uuid4
 
@@ -15,6 +16,9 @@ from litellm.types.proxy.agent_identity import (
     AgentIdentityConfig,
     AgentIdentityFailure,
     AgentSubject,
+    EntraIdentityConfig,
+    ExternalOIDCIdentityConfig,
+    OktaIdentityConfig,
 )
 
 _MODE: Final = TypeAdapter(AgentExecutionMode)
@@ -26,6 +30,7 @@ class IdentityFields(TypedDict, total=False):
     client_id: ReadOnly[str]
     issuer: ReadOnly[str]
     service_principal_id: ReadOnly[str | None]
+    workload_principal_id: ReadOnly[str | None]
     required_roles: ReadOnly[tuple[str, ...]]
     required_scopes: ReadOnly[tuple[str, ...]]
     active: ReadOnly[bool]
@@ -55,7 +60,7 @@ class IdentityHistoryEntry(IdentityHistoryKey):
 
 
 class IdentityHistoryWrite(TypedDict):
-    create: ReadOnly[IdentityHistoryEntry]
+    create: ReadOnly[tuple[IdentityHistoryEntry, ...]]
 
 
 class ManagedWriteFields(TypedDict, total=False):
@@ -75,9 +80,15 @@ def _configuration_failure(
     mode: AgentExecutionMode,
     enabling_without_binding: bool,
 ) -> AgentIdentityFailure | None:
-    if identity is not None and identity.provider == "external_oidc" and mode != "autonomous":
+    provider: Final = identity.provider if identity is not None else None
+    service_principal: Final = (
+        identity.service_principal_id
+        if isinstance(identity, (EntraIdentityConfig, ExternalOIDCIdentityConfig, AgentIdentityBinding))
+        else None
+    )
+    if provider == "external_oidc" and mode != "autonomous":
         return AgentIdentityFailure(message="External OIDC delegated identities require verified user enrollment")
-    if identity is not None and mode != "delegated" and not identity.service_principal_id:
+    if provider in ("microsoft_entra", "external_oidc") and mode != "delegated" and not service_principal:
         return AgentIdentityFailure(
             message="Autonomous mode requires the Enterprise application service-principal object ID"
         )
@@ -92,6 +103,7 @@ def managed_write_fields(
     incoming: Mapping[str, object],
     existing: AgentResponse | None,
     updated_by: str,
+    okta_orgs: Mapping[str, str] = MappingProxyType({}),
 ) -> ManagedWriteFields | AgentIdentityFailure:
     try:
         identity: Final = (
@@ -113,7 +125,9 @@ def managed_write_fields(
         if failure is not None:
             return failure
         empty: Final[ManagedWriteFields] = {}
-        identity_fields: Final = _identity_write(identity, existing) if "identity" in incoming else empty
+        identity_fields: Final = _identity_write(identity, existing, okta_orgs) if "identity" in incoming else empty
+        if isinstance(identity_fields, AgentIdentityFailure):
+            return identity_fields
         result: Final[ManagedWriteFields] = {
             **({"enabled": incoming["enabled"] is True} if "enabled" in incoming else {}),
             **({"execution_mode": mode} if "execution_mode" in incoming else {}),
@@ -124,11 +138,25 @@ def managed_write_fields(
         return AgentIdentityFailure(message=f"Invalid agent identity configuration: {exc}")
 
 
-def _identity_fields(identity: AgentIdentityConfig) -> Mapping[str, object]:
-    return identity.model_dump()
+def _tenant(identity: AgentIdentityConfig, okta_orgs: Mapping[str, str]) -> str | AgentIdentityFailure:
+    if isinstance(identity, OktaIdentityConfig):
+        org: Final = okta_orgs.get(identity.issuer)
+        if org is None:
+            return AgentIdentityFailure(
+                message=(
+                    f"Invalid agent identity configuration: issuer {identity.issuer} "
+                    "is not opted in with agent_identity_provider: okta"
+                )
+            )
+        return org
+    return identity.tenant_id
 
 
-def _identity_write(identity: AgentIdentityConfig | None, existing: AgentResponse | None) -> ManagedWriteFields:
+def _identity_write(
+    identity: AgentIdentityConfig | None,
+    existing: AgentResponse | None,
+    okta_orgs: Mapping[str, str],
+) -> ManagedWriteFields | AgentIdentityFailure:
     if identity is None:
         unbind: Final[ManagedWriteFields] = {
             **(
@@ -139,20 +167,34 @@ def _identity_write(identity: AgentIdentityConfig | None, existing: AgentRespons
             **({"identity_managed": True, "enabled": False} if existing and existing.identity_managed else {}),
         }
         return unbind
+    tenant: Final = _tenant(identity, okta_orgs)
+    if isinstance(tenant, AgentIdentityFailure):
+        return tenant
     if (
         existing
         and existing.identity
         and existing.identity.active
-        and all(getattr(existing.identity, name) == value for name, value in _identity_fields(identity).items())
+        and all(
+            getattr(existing.identity, name) == value
+            for name, value in {**identity.model_dump(), "tenant_id": tenant}.items()
+        )
     ):
         unchanged: Final[ManagedWriteFields] = {}
         return unchanged
+    entra: Final = identity if isinstance(identity, (EntraIdentityConfig, ExternalOIDCIdentityConfig)) else None
+    okta: Final = identity if isinstance(identity, OktaIdentityConfig) else None
+    client_ids: Final = (
+        tuple(dict.fromkeys((identity.client_id, okta.workload_principal_id)))
+        if okta is not None and okta.workload_principal_id is not None
+        else (identity.client_id,)
+    )
     binding: Final[IdentityFields] = {
         "provider": identity.provider,
-        "tenant_id": identity.tenant_id,
+        "tenant_id": tenant,
         "client_id": identity.client_id,
-        "service_principal_id": identity.service_principal_id,
-        "required_roles": identity.required_roles,
+        "service_principal_id": entra.service_principal_id if entra else None,
+        "workload_principal_id": okta.workload_principal_id if okta else None,
+        "required_roles": entra.required_roles if entra else (),
         "required_scopes": identity.required_scopes,
         "issuer": identity.issuer,
         "active": True,
@@ -161,12 +203,12 @@ def _identity_write(identity: AgentIdentityConfig | None, existing: AgentRespons
     }
     result: Final[ManagedWriteFields] = {
         "retired_identities": {
-            "create": {
-                "provider": identity.provider,
-                "issuer": identity.issuer,
-                "tenant_id": identity.tenant_id,
-                "client_id": identity.client_id,
-            }
+            "create": tuple(
+                IdentityHistoryEntry(
+                    provider=identity.provider, issuer=identity.issuer, tenant_id=tenant, client_id=client
+                )
+                for client in client_ids
+            )
         },
         "identity_managed": True,
         "identity": {"upsert": {"create": binding, "update": binding}} if existing else {"create": binding},

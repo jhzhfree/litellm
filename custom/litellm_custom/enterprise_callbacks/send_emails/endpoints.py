@@ -56,6 +56,10 @@ async def _get_email_settings(prisma_client) -> dict[str, bool]:  # mutable-ok: 
         return DefaultEmailSettings.get_defaults()
 
 
+async def get_email_settings(prisma_client) -> dict[str, bool]:
+    return await _get_email_settings(prisma_client)
+
+
 async def _save_email_settings(prisma_client, settings: dict[str, bool]):  # mutable-ok: [LIT001] settings payload
     """Helper function to save email settings to general_settings in db"""
     from litellm.proxy.proxy_server import proxy_config

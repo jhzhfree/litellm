@@ -1,1 +1,0 @@
-../../../../docs/cookbook/cookbook__litellm_proxy_server__grafana_dashboard__dashboard_genai_otel__readme.md

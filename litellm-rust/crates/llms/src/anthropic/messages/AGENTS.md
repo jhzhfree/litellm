@@ -1,1 +1,0 @@
-../../../../../../docs/tooling/litellm-rust__crates__llms__src__anthropic__messages__AGENTS.md

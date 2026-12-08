@@ -1,1 +1,0 @@
-../../docs/deployment/docker__build_from_pip__Readme.md

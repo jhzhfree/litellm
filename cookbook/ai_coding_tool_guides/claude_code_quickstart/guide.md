@@ -1,1 +1,0 @@
-../../../docs/cookbook/cookbook__ai_coding_tool_guides__claude_code_quickstart__guide.md

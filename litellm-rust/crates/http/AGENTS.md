@@ -1,1 +1,0 @@
-../../../docs/tooling/litellm-rust__crates__http__AGENTS.md

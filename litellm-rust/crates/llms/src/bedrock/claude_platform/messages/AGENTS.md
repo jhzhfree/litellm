@@ -1,1 +1,0 @@
-../../../../../../../docs/tooling/litellm-rust__crates__llms__src__bedrock__claude_platform__messages__AGENTS.md

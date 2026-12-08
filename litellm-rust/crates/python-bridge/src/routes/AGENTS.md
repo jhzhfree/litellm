@@ -1,1 +1,0 @@
-../../../../../docs/tooling/litellm-rust__crates__python-bridge__src__routes__AGENTS.md

@@ -1,1 +1,0 @@
-../../../docs/tooling/litellm-rust__crates__callbacks-legacy-python__AGENTS.md

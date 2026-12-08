@@ -1,1 +1,0 @@
-../../docs/cookbook/cookbook__skill_scanner__README.md

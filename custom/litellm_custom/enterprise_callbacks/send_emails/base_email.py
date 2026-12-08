@@ -6,6 +6,7 @@ import asyncio
 import html
 import json
 import os
+from datetime import datetime, timezone
 from typing import Final, Literal
 
 from litellm._internal_context import with_service_target
@@ -18,6 +19,7 @@ from litellm.constants import (
 from litellm.integrations.custom_logger import CustomLogger
 from litellm.integrations.email_templates.email_footer import EMAIL_FOOTER
 from litellm.integrations.email_templates.key_created_email import KEY_CREATED_EMAIL_TEMPLATE
+from litellm.integrations.email_templates.key_expiring_email import KEY_EXPIRING_EMAIL_TEMPLATE
 from litellm.integrations.email_templates.key_rotated_email import KEY_ROTATED_EMAIL_TEMPLATE
 from litellm.integrations.email_templates.templates import (
     MAX_BUDGET_ALERT_EMAIL_TEMPLATE,
@@ -148,6 +150,40 @@ class BaseEmailLogger(CustomLogger):
             to_email=[email_params.recipient_email],
             subject=email_params.subject,
             html_body=email_html_content,
+        )
+
+    async def send_key_expiring_email(
+        self,
+        *,
+        user_id: str,
+        user_email: str,
+        key_display: str,
+        expires: datetime,
+        days_remaining: int,
+    ) -> None:
+        email_params = await self._get_email_params(
+            user_id=user_id,
+            user_email=user_email,
+            email_event=EmailEvent.virtual_key_expiring,
+            event_message="Virtual Key Expiring",
+        )
+        expiry_display: Final = expires.astimezone(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
+        body: Final = KEY_EXPIRING_EMAIL_TEMPLATE.format(
+            email_logo_url=html.escape(email_params.logo_url, quote=True),
+            recipient_email=html.escape(email_params.recipient_email),
+            key_display=html.escape(key_display),
+            expiry_display=expiry_display,
+            days_remaining=days_remaining,
+            day_label="day" if days_remaining == 1 else "days",
+            base_url=html.escape(email_params.base_url, quote=True),
+            email_support_contact=html.escape(email_params.support_contact),
+            email_footer=email_params.signature,
+        )
+        await self.send_email(
+            from_email=self.DEFAULT_LITELLM_EMAIL,
+            to_email=[email_params.recipient_email],
+            subject=email_params.subject,
+            html_body=body,
         )
 
     async def send_key_rotated_email(self, send_key_rotated_email_event: SendKeyRotatedEmailEvent):

@@ -1,1 +1,0 @@
-../../docs/tooling/dot-github__prompts__issue-classifier.md

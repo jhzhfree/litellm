@@ -8,7 +8,7 @@ import re
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import replace as dataclasses_replace
 from datetime import datetime, timedelta
-from typing import TYPE_CHECKING, Final, List, Literal, Optional, Protocol, Tuple, cast
+from typing import TYPE_CHECKING, Final, Literal, Optional, Protocol, cast
 
 from pydantic import TypeAdapter, ValidationError
 
@@ -63,6 +63,13 @@ PROVIDER_TERMINAL_BATCH_STATUSES: Final[tuple[str, ...]] = (
 
 TERMINAL_MANAGED_OBJECT_STATUSES: Final[tuple[str, ...]] = (
     *PROVIDER_TERMINAL_BATCH_STATUSES,
+    "stale_expired",
+)
+
+UNPOLLED_BATCH_STATUSES: Final[tuple[str, ...]] = (
+    "failed",
+    "expired",
+    "cancelled",
     "stale_expired",
 )
 
@@ -251,6 +258,37 @@ class CheckBatchCost:
     def _is_past_give_up_age(self, job: ManagedObjectRow) -> bool:
         return job.created_at < self._clock() - GIVE_UP_POLLING_AFTER
 
+    @property
+    def tracks_unmanaged_batch_cost(self) -> bool:
+        return self._track_unmanaged_batch_cost
+
+    def owns_unmanaged_batch_cost(self, job: ManagedObjectRow, /) -> bool:
+        if not self._track_unmanaged_batch_cost or job.batch_processed or job.status in UNPOLLED_BATCH_STATUSES:
+            return False
+        unmanaged_model = self._unmanaged_batch_model(job)
+        if unmanaged_model is None or (
+            job.status not in TERMINAL_MANAGED_OBJECT_STATUSES and self._is_past_give_up_age(job)
+        ):
+            return False
+        stored_model_id: Final = self._get_stored_model_id(job)
+        if stored_model_id is not None:
+            return self._batch_deployment_exists(stored_model_id)
+        return self._get_deployment_id_for_bare_model(*unmanaged_model) is not None
+
+    @classmethod
+    def _unmanaged_batch_model(cls, job: ManagedObjectRow) -> tuple[str, str] | None:
+        from litellm.llms.bedrock.batches.transformation import BedrockBatchesConfig
+        from litellm.llms.vertex_ai.batches.transformation import VertexAIBatchTransformation
+
+        input_file_id: Final = cls._get_input_file_id(job)
+        if input_file_id is None:
+            return None
+        if VertexAIBatchTransformation.is_unmanaged_gcs_batch_input_file_id(input_file_id):
+            return VertexAIBatchTransformation.get_bare_model_name_from_gcs_file(input_file_id), "vertex_ai"
+        if BedrockBatchesConfig.is_unmanaged_s3_batch_input_file_id(input_file_id):
+            return BedrockBatchesConfig.get_bare_model_name_from_s3_file(input_file_id), "bedrock"
+        return None
+
     async def _expire_if_old_and_unfinished(self, job: ManagedObjectRow) -> None:
         if job.status in TERMINAL_MANAGED_OBJECT_STATUSES or not self._is_past_give_up_age(job):
             return
@@ -402,7 +440,7 @@ class CheckBatchCost:
         return self.llm_router.registry().deployment(model_id) is not None
 
     @staticmethod
-    def _is_output_file_gone_at_provider(error: Exception, output_file_id: Optional[str]) -> bool:
+    def _is_output_file_gone_at_provider(error: Exception, output_file_id: str | None) -> bool:
         """A 404 naming the output file means there is nothing to fetch on this or any
         later poll: providers like Vertex AI advertise an output path for every batch,
         including terminal ones that never wrote it. GCS names a gs:// object without its scheme,
@@ -471,7 +509,7 @@ class CheckBatchCost:
         self,
         job: "ManagedObjectRow",
         prom_logger: Optional["PrometheusLogger"],
-    ) -> Optional[Tuple[str, str]]:
+    ) -> tuple[str, str] | None:
         """
         Resolve (model_id, batch_id) for a managed-object row, where model_id is a router
         deployment id and batch_id is the raw provider batch id.
@@ -550,7 +588,7 @@ class CheckBatchCost:
         prom_logger: Optional["PrometheusLogger"],
         llm_provider: str,
         bare_model_name: str,
-    ) -> Optional[Tuple[str, str]]:
+    ) -> tuple[str, str] | None:
         stored_model_id: Final = self._get_stored_model_id(job)
         if stored_model_id is not None and self._batch_deployment_exists(stored_model_id):
             return stored_model_id, job.unified_object_id
@@ -568,7 +606,7 @@ class CheckBatchCost:
 
     def _get_deployment_id_for_bare_model(
         self, bare_model_name: str, llm_provider: str
-    ) -> Optional[str]:
+    ) -> str | None:
         model_group = self.llm_router.registry().resolve(bare_model_name, kind="from_id")
         deployment_id = (
             self._get_deployment_id_for_provider(model_group, llm_provider) if model_group else None
@@ -582,7 +620,7 @@ class CheckBatchCost:
 
     def _get_deployment_id_from_matching_deployments(
         self, bare_model_name: str, llm_provider: str
-    ) -> Optional[str]:
+    ) -> str | None:
         from litellm.litellm_core_utils.get_llm_provider_logic import get_llm_provider
 
         for deployment in self.llm_router.registry().deployments() or []:
@@ -621,7 +659,7 @@ class CheckBatchCost:
 
     def _get_deployment_id_for_provider(
         self, model_group: str, llm_provider: str
-    ) -> Optional[str]:
+    ) -> str | None:
         """
         Returns the first deployment id for `model_group` whose provider is `llm_provider`,
         skipping deployments from other providers that happen to share the model group name.
@@ -649,7 +687,7 @@ class CheckBatchCost:
         cls,
         job: "ManagedObjectRow",
         deployment_info: "Deployment",
-    ) -> Optional[str]:
+    ) -> str | None:
         """
         Public model group name to encode as ``target_model_names`` on unified output file ids.
 
@@ -667,7 +705,7 @@ class CheckBatchCost:
         )
 
     @staticmethod
-    def _parse_file_object(job: "ManagedObjectRow") -> Optional[dict[str, object]]:
+    def _parse_file_object(job: "ManagedObjectRow") -> dict[str, object] | None:
         file_object: Final = job.file_object
         try:
             return _FILE_OBJECT_ADAPTER.validate_python(
@@ -677,7 +715,7 @@ class CheckBatchCost:
             return None
 
     @classmethod
-    def _get_input_file_id(cls, job: "ManagedObjectRow") -> Optional[str]:
+    def _get_input_file_id(cls, job: "ManagedObjectRow") -> str | None:
         from litellm.types.utils import LiteLLMBatch
 
         parsed_file_object: Final = cls._parse_file_object(job)
@@ -689,7 +727,7 @@ class CheckBatchCost:
             return None
 
     @classmethod
-    def _get_stored_model_id(cls, job: "ManagedObjectRow") -> Optional[str]:
+    def _get_stored_model_id(cls, job: "ManagedObjectRow") -> str | None:
         """The deployment that created the batch, written into file_object by the managed
         files hook at create time. Older rows have no such key and fall back to matching
         the bare model name against the router."""
@@ -704,7 +742,7 @@ class CheckBatchCost:
         model_id: str,
         batch_id: str,
         prom_logger: Optional["PrometheusLogger"],
-    ) -> Optional[Tuple[Optional[str], Optional[str]]]:
+    ) -> tuple[str | None, str | None] | None:
         """
         Fetch a completed batch's results, compute cost/usage, and emit the
         aretrieve_batch spend log. Returns (model_name, llm_provider) on
@@ -1157,7 +1195,7 @@ class CheckBatchCost:
             verbose_proxy_logger.error(f"CheckBatchCost: could not get Prometheus logger: {e}")
             prom_logger = None
 
-        processed_models: List[Tuple[Optional[str], Optional[str]]] = []
+        processed_models: list[tuple[str | None, str | None]] = []
 
         # Look for all batches that have not yet been processed by CheckBatchCost.
         # self._has_batch_processed_column is cached after the first probe so that

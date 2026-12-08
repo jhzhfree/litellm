@@ -1,1 +1,0 @@
-../../docs/tooling/dot-github__prompts__duplicate-issue-check.md

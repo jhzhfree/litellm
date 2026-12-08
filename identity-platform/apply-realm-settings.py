@@ -104,7 +104,7 @@ def get_admin_token(
     raise AssertionError("token retries exhausted")
 
 
-def patch_if_changed(
+def update_if_changed(
     base: str, token: str, path: str, desired: dict[str, object], label: str
 ) -> None:
     current = as_dict(request(base, path, token=token))
@@ -112,7 +112,8 @@ def patch_if_changed(
     if not changed:
         say("unchanged " + label)
         return
-    request(base, path, token=token, data=changed, method="PATCH")
+    current.update(changed)
+    request(base, path, token=token, data=current, method="PUT")
     say("updated " + label + " " + ", ".join(changed))
 
 
@@ -231,8 +232,8 @@ def main() -> int:
 
     try:
         token = get_admin_token(base, username, password, args.retries, args.retry_delay)
-        patch_if_changed(base, token, realm_path, i18n, realm_name + " realm i18n")
-        patch_if_changed(
+        update_if_changed(base, token, realm_path, i18n, realm_name + " realm i18n")
+        update_if_changed(
             base,
             token,
             "/admin/realms/master",

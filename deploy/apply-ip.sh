@@ -165,10 +165,17 @@ print(f"registry {registry_host}, image tag {image_tag}")
 PY
 
 if [[ "$restart" -eq 1 ]]; then
-  if [[ -f "$script_dir/docker-compose.prod.yml" ]]; then
-    docker compose -p ai-tokengw -f "$script_dir/docker-compose.prod.yml" up -d --force-recreate core ui
+  gateway_compose=""
+  for candidate in "$script_dir/docker-compose.yml" "$script_dir/docker-compose.prod.yml"; do
+    if [[ -f "$candidate" ]]; then
+      gateway_compose="$candidate"
+      break
+    fi
+  done
+  if [[ -n "$gateway_compose" ]]; then
+    docker compose -p ai-tokengw -f "$gateway_compose" up -d --force-recreate core ui
   else
-    echo "skip gateway restart: $script_dir/docker-compose.prod.yml not found" >&2
+    echo "skip gateway restart: no docker-compose.yml or docker-compose.prod.yml in $script_dir" >&2
   fi
   if [[ -f "$config_root/identity-platform/compose.yaml" ]]; then
     docker compose -p ai-identity-platform \

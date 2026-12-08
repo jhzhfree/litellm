@@ -85,6 +85,7 @@ from litellm.proxy.openai_files_endpoints.common_utils import (
     is_litellm_executed_batch,
     map_raw_file_ids_to_unified,
     normalize_mime_type_for_provider,
+    provider_file_id_spellings,
     resolve_managed_output_file_model_name,
     validate_file_list_limit,
     validate_file_list_purpose,
@@ -92,6 +93,7 @@ from litellm.proxy.openai_files_endpoints.common_utils import (
 from litellm.proxy.pass_through_endpoints.llm_provider_handlers.batch_attribution import (
     request_tags_from_metadata,
 )
+from litellm.repositories.chunked_in import IN_LIST_CHUNK_SIZE, find_many_in
 from litellm.repositories.managed_file_repository import ManagedFileRepository
 from litellm.responses.streaming_iterator import spawn_logging_task
 from litellm.responses.utils import ResponsesAPIRequestUtils
@@ -325,6 +327,8 @@ class _ManagedFileTableActions(Protocol):
 
     async def delete(self, where: Mapping[str, str]) -> (_ManagedFileRow) | None: ...
 
+    async def delete_many(self, where: Mapping[str, object]) -> int: ...
+
 
 class _ManagedObjectTableActions(Protocol):
     async def find_first(self, where: Mapping[str, object]) -> "(PrismaManagedObjectRow) | None": ...
@@ -534,6 +538,15 @@ class _ScopedFileRow(BaseModel):
 
 
 _SCOPED_FILE_ROWS: Final = TypeAdapter(tuple[_ScopedFileRow, ...])
+
+
+def _file_in_scope(row: _ListedFileRow, scope: FileListModelScope | None) -> bool:
+    if scope is None or scope.holds(row.model_mappings, stored=row.storage_backend is not None):
+        return True
+    if scope.routes_uploaded_model_name is None:
+        return False
+    model: Final = decode_model_from_file_id(row.unified_file_id)
+    return model is not None and scope.routes_uploaded_model_name(model)
 
 
 def _owner_condition(owner_filter: Mapping[str, object]) -> tuple[str, tuple[str, ...]]:
@@ -1007,6 +1020,28 @@ class _PROXY_LiteLLMManagedFiles(CustomLogger, BaseFileEndpoints):
         await _managed_file_table(self.prisma_client).delete(where={"unified_file_id": file_id})
         return initial_value.file_object
 
+    @with_service_target(_MANAGED_FILES_TARGET)
+    async def forget_unified_file_id(self, file_id: str, litellm_parent_otel_span: (Span) | None = None) -> None:
+        file_table: Final = _managed_file_table(self.prisma_client)
+        spellings: Final = list(provider_file_id_spellings(file_id))
+        rows: Final = await file_table.find_many(
+            where={
+                "OR": [
+                    {"unified_file_id": {"in": spellings}},  # bounded-ok: at most four spellings of one file id
+                    {"flat_model_file_ids": {"hasSome": spellings}},
+                ]
+            }
+        )
+        # A row that maps other provider copies still owns them.
+        forgotten_ids: Final = [row.unified_file_id for row in rows if len(row.flat_model_file_ids) <= 1]
+        for forgotten_id in forgotten_ids:
+            await self.internal_usage_cache.async_set_cache(
+                key=forgotten_id, value=None, litellm_parent_otel_span=litellm_parent_otel_span
+            )
+        await file_table.delete_many(
+            where={"unified_file_id": {"in": forgotten_ids}}  # bounded-ok: single-copy rows of one file id
+        )
+
     async def can_user_call_unified_file_id(self, unified_file_id: str, user_api_key_dict: UserAPIKeyAuth) -> bool:
         managed_file = await _managed_file_table(self.prisma_client).find_first(
             where={"unified_file_id": unified_file_id}
@@ -1074,22 +1109,55 @@ class _PROXY_LiteLLMManagedFiles(CustomLogger, BaseFileEndpoints):
         batch's output/error files are first synced; ids with no row stay
         accessible so pass-through reads keep working.
         """
-        if self.prisma_client is None:
-            return
-        managed_file = await _managed_file_table(self.prisma_client).find_first(
-            where={"OR": [{"unified_file_id": file_id}, {"flat_model_file_ids": {"has": file_id}}]}
-        )
-        if managed_file is None:
-            return
-        if not can_access_resource(
-            user_api_key_dict=user_api_key_dict,
-            created_by=managed_file.created_by,
-            resource_team_id=managed_file.team_id,
-        ):
+        if await self.provider_file_ids_denied_to((file_id,), user_api_key_dict):
             raise HTTPException(
                 status_code=403,
                 detail=f"User {user_api_key_dict.user_id} does not have access to the file {file_id}",
             )
+
+    async def provider_file_ids_denied_to(
+        self, file_ids: Sequence[str], user_api_key_dict: UserAPIKeyAuth
+    ) -> Sequence[str]:
+        """The provider-format file ids, out of ``file_ids``, that another caller owns. Ids with no ownership row
+        are not denied, the same as ``enforce_provider_file_access``."""
+        if self.prisma_client is None or not file_ids:
+            return ()
+        spellings_by_id: Final = MappingProxyType(
+            {file_id: frozenset(provider_file_id_spellings(file_id)) for file_id in dict.fromkeys(file_ids)}
+        )
+        spellings: Final = sorted(frozenset(chain.from_iterable(spellings_by_id.values())))
+        table: Final = _managed_file_table(self.prisma_client)
+        managed_files: Final = (
+            *await find_many_in(table, "unified_file_id", spellings),
+            *chain.from_iterable(
+                [
+                    await table.find_many(
+                        where={"flat_model_file_ids": {"hasSome": spellings[start : start + IN_LIST_CHUNK_SIZE]}}
+                    )
+                    for start in range(0, len(spellings), IN_LIST_CHUNK_SIZE)
+                ]
+            ),
+        )
+        denied_files: Final = tuple(
+            managed_file
+            for managed_file in managed_files
+            if not can_access_resource(
+                user_api_key_dict=user_api_key_dict,
+                created_by=managed_file.created_by,
+                resource_team_id=managed_file.team_id,
+            )
+        )
+        denied_spellings: Final = frozenset(
+            chain(
+                (managed_file.unified_file_id for managed_file in denied_files),
+                chain.from_iterable(managed_file.flat_model_file_ids for managed_file in denied_files),
+            )
+        )
+        return tuple(
+            file_id
+            for file_id, own_spellings in spellings_by_id.items()
+            if not own_spellings.isdisjoint(denied_spellings)
+        )
 
     async def store_batch_output_file_ownership(
         self, response: LiteLLMBatch, litellm_parent_otel_span: (Span) | None
@@ -2505,13 +2573,10 @@ class _PROXY_LiteLLMManagedFiles(CustomLogger, BaseFileEndpoints):
         every file on the proxy still reads one bounded page at a time.
         ``after`` pages toward older files and ``before`` toward newer ones,
         each page still ordered newest first.
-        ``model_scope`` is applied in the query, so only rows whose
-        ``model_mappings`` name one of its deployment ids or model names, and
-        storage-backed rows, leave the database; a storage-backed row then
-        stays only when its model name is one the router sends to the listed
-        provider. ``purpose`` is applied after parsing, because the managed
-        file table keeps it inside the ``file_object`` blob instead of a
-        column. Rows
+        Exact model keys are filtered in the query. A provider with a wildcard
+        deployment can also match concrete model names saved at upload, so its
+        listing resolves those names while paging through the caller's rows.
+        Expiry and purpose are checked against the stored file object. Rows
         whose blob will not parse drop out there too, so a chunk of rows can
         yield fewer matches than the page holds. Successive chunks are read
         until the page is full or the caller's rows run out, which keeps
@@ -2557,6 +2622,7 @@ class _PROXY_LiteLLMManagedFiles(CustomLogger, BaseFileEndpoints):
         if model_scope is not None and not model_scope.model_mapping_keys:
             return FileListPage.model_validate(build_list_page([]))
 
+        now: Final = self._clock().timestamp()
         page_size: Final = min(limit or MAX_FILE_LIST_LIMIT, MAX_FILE_LIST_LIMIT)
         matches: Final[list[OpenAIFileObject]] = []
         cursor_id = cursor
@@ -2569,7 +2635,7 @@ class _PROXY_LiteLLMManagedFiles(CustomLogger, BaseFileEndpoints):
                 await _scoped_file_rows(
                     database, owner_filter, model_scope.model_mapping_keys, cursor_id, direction, chunk_size
                 )
-                if model_scope is not None
+                if model_scope is not None and model_scope.routes_uploaded_model_name is None
                 else await database.litellm_managedfiletable.find_many(
                     where=owner_filter,
                     take=chunk_size,
@@ -2580,10 +2646,14 @@ class _PROXY_LiteLLMManagedFiles(CustomLogger, BaseFileEndpoints):
             matches.extend(
                 _public_file_object(parsed_file_object, row.unified_file_id)
                 for row in chunk
-                if (
-                    model_scope is None or model_scope.holds(row.model_mappings, stored=row.storage_backend is not None)
-                )
+                if _file_in_scope(row, model_scope)
                 and (parsed_file_object := _parse_managed_file_object(row.file_object, row.unified_file_id)) is not None
+                # A row with several copies stores only the first copy's expiry.
+                and (
+                    len(row.model_mappings) > 1
+                    or parsed_file_object.expires_at is None
+                    or parsed_file_object.expires_at > now
+                )
                 and (purpose is None or parsed_file_object.purpose == purpose)
             )
             if len(chunk) < chunk_size:

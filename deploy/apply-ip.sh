@@ -72,7 +72,7 @@ def write_env(path, values, order):
 
 
 identity_dir = config_root / "identity-platform"
-ui_dir = config_root / "ui/litellm-dashboard"
+ui_dir = config_root / "litellm/ui/litellm-dashboard"
 
 deploy_env = deploy_dir / ".env"
 values = read_env(deploy_env)

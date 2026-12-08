@@ -22,7 +22,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-UI_DIR="$ROOT/ui/litellm-dashboard"
+UI_DIR="$ROOT/litellm/ui/litellm-dashboard"
 OUT_SNAPSHOT="$ROOT/litellm/proxy/_experimental/out/index.html"
 BACKEND_PORT=4001
 FRONTEND_PORT=3000

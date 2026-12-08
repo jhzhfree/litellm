@@ -3,6 +3,7 @@ import argparse
 import json
 import os
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -66,6 +67,41 @@ def request(
     with opener.open(api_request, timeout=15) as response:
         raw = response.read()
         return json.loads(raw) if raw else None
+
+
+def get_admin_token(
+    base: str,
+    username: str,
+    password: str,
+    retries: int,
+    retry_delay: float,
+) -> str:
+    payload = {
+        "grant_type": "password",
+        "client_id": "admin-cli",
+        "username": username,
+        "password": password,
+    }
+    for attempt in range(retries + 1):
+        try:
+            response = request(
+                base,
+                "/realms/master/protocol/openid-connect/token",
+                data=payload,
+                form=True,
+            )
+            token = as_dict(response).get("access_token")
+            assert isinstance(token, str)
+            return token
+        except urllib.error.HTTPError as exc:
+            if exc.code not in (502, 503, 504) or attempt == retries:
+                raise
+            time.sleep(retry_delay)
+        except (urllib.error.URLError, OSError):
+            if attempt == retries:
+                raise
+            time.sleep(retry_delay)
+    raise AssertionError("token retries exhausted")
 
 
 def patch_if_changed(
@@ -152,6 +188,8 @@ def main() -> int:
     parser.add_argument("--base-url", default=os.environ.get("IDENTITY_ADMIN_BASE_URL", DEFAULT_BASE_URL))
     parser.add_argument("--env-file", type=Path, default=Path(__file__).with_name(".env"))
     parser.add_argument("--realm-file", type=Path)
+    parser.add_argument("--retries", type=int, default=12)
+    parser.add_argument("--retry-delay", type=float, default=5.0)
     parser.add_argument("--strict", action="store_true")
     args = parser.parse_args()
 
@@ -192,19 +230,7 @@ def main() -> int:
     realm_path = "/admin/realms/" + urllib.parse.quote(realm_name, safe="")
 
     try:
-        token_response = request(
-            base,
-            "/realms/master/protocol/openid-connect/token",
-            data={
-                "grant_type": "password",
-                "client_id": "admin-cli",
-                "username": username,
-                "password": password,
-            },
-            form=True,
-        )
-        token = as_dict(token_response).get("access_token")
-        assert isinstance(token, str)
+        token = get_admin_token(base, username, password, args.retries, args.retry_delay)
         patch_if_changed(base, token, realm_path, i18n, realm_name + " realm i18n")
         patch_if_changed(
             base,
@@ -222,7 +248,7 @@ def main() -> int:
             raise
         say("skip realm settings: admin API returned HTTP " + str(exc.code))
         return 0
-    except urllib.error.URLError:
+    except (urllib.error.URLError, OSError):
         if args.strict:
             raise
         say("skip realm settings: identity not reachable at " + base)

@@ -93,10 +93,10 @@ docker compose ps
 - 管理台：`http://127.0.0.1:18080/admin/`（管理员为 `IDENTITY_ADMIN_USER`，默认 `admin`）
 - OIDC discovery：`http://127.0.0.1:18080/realms/company/.well-known/openid-configuration`
 - 就绪判断：`curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:18080/realms/company`（200 即就绪）；`start-dev` 模式下 `/health/ready`、`/health/live` 返回 404，不要用它判断存活。
-- **中英文切换**：`company` realm 的 `realm.json` 已启用 `internationalizationEnabled` + `supportedLocales: ["en","zh-CN"]`（默认 `en`，`loginTheme: keycloak.v2`）；登录页右上角下拉框即时切换并记住选择。管理台登录页同样可切换；进入管理台后用户菜单 → Manage account → Personal info → Select a locale 选中文并保存（语言存入 admin 用户 profile）。`master` realm 的国际化通过管理 API 开启，配置存于身份数据库卷；若重建卷需重新设置。
+- **中英文切换**：`company` realm 的 `realm.json` 已启用 `internationalizationEnabled` 与 `supportedLocales: ["en","zh-CN"]`，默认 `zh-CN`，`loginTheme: aoidc`。登录页右上角下拉框即时切换并记住选择。管理台语言由 admin 用户 profile 的 locale 决定，`identity-platform/apply-realm-settings.py` 会同步 `master` realm i18n 和管理员 locale。
 - 只绑定回环、`start-dev` + `--import-realm`，**不可作为生产部署模板**；没有预置用户密码或客户端密钥，需在管理台设置/轮换 `gateway-console` 密钥后经环境配置交给网关。
 - 关闭保留数据用 `docker compose down`；**禁止 `down -v`**（会删身份数据库卷 `identity-db`）。
-- realm 只在首次启动导入；后续改 `realm.json` 不会覆盖，需走管理 API 受控更新。
+- realm 只在首次启动导入；后续改 `realm.json` 不会覆盖。`deploy/apply-ip.sh` 会调用 `identity-platform/apply-realm-settings.py` 通过 Admin API 幂等更新 i18n、管理员 locale 与客户端回调地址。
 
 ### 3.2 集成验证（真实网络调用）
 
@@ -116,7 +116,7 @@ PYTHONPATH=. .venv/bin/python identity-platform/smoke.py --gateway-jwt
 - i18n：文案必须同步 `src/i18n/locales/en.json` 与 `zh.json`（key 路径一致）；品牌名集中在 `src/i18n/untranslated/productNames.ts`（当前 `AI-GovernanceGw`）。
 - 前端测试：`npm run test:unit`（含 i18n 对齐）；类型检查 `npm run typecheck`。
 - 后端测试：`pytest tests/unit/...`。
-- 身份平台：改 `realm.json` 仅首次导入生效，后续用管理 API。
+- 身份平台：改 `realm.json` 仅首次导入生效，已有实例运行 `python identity-platform/apply-realm-settings.py --strict` 通过 Admin API 同步。
 
 ## 5. 镜像构建与推送（22.6）
 
@@ -169,7 +169,7 @@ curl -X POST http://localhost:4000/reload/model_cost_map -H "Authorization: Bear
 
 ### 5.2 身份平台镜像
 
-Keycloak 与它的 PostgreSQL 已本地化到 22.6，compose 在 `identity-platform/compose.yaml`。**AOIDC 主题（含简体中文消息包）与 realm.json 已烤入 `identity:1` 镜像**（`/opt/keycloak/themes` 与 `/opt/keycloak/data/import/company-realm.json`），compose 不再挂载宿主机文件，避免版本漂移。
+Keycloak 与它的 PostgreSQL 已本地化到 22.6，compose 在 `identity-platform/compose.yaml`。AOIDC 主题（含简体中文消息包）与 realm.json 已烤入 `identity:1` 镜像（`/opt/keycloak/themes` 与 `/opt/keycloak/data/import/company-realm.json`）。当前 compose 仍挂载宿主机 `realm.generated.json` 覆盖镜像内同名文件，该文件由 `deploy/apply-ip.sh` 按部署 IP 生成。
 
 ```bash
 # 构建 + 推送（构建上下文是 identity-platform/，Dockerfile 在 keycloak-wecom/）
@@ -185,7 +185,7 @@ docker compose -f identity-platform/compose.yaml pull && docker compose -f ident
 
 - **Maven 依赖下载必须走 settings.xml 代理**（`keycloak-wecom/maven-settings.xml`，已 COPY 进构建层）：JVM 不读 HTTP_PROXY 环境变量，`-Dhttps.proxyHost` JVM 属性对 Maven resolver 也不生效（实测直连报 Network is unreachable），只有 `~/.m2/settings.xml` 的 `<proxies>` 有效。
 - **BuildKit 元数据解析不走 dockerd 代理**：`maven:3.9.9-eclipse-temurin-21`（digest `3a4ab327...`）需先 `docker pull` 预拉取再重跑构建。
-- **realm.json 只在首次导入**：Keycloak `--import-realm` 对已存在的 realm 跳过（IGNORE_EXISTING）。更新语言配置等 realm 设置时，要么 Admin Console 手动改，要么删除 realm 重新导入（会删该 realm 全部用户，谨慎）。
+- **realm.json 只在首次导入**：Keycloak `--import-realm` 对已存在的 realm 跳过（IGNORE_EXISTING）。更新语言配置、管理员 locale 或客户端回调地址时运行 `python identity-platform/apply-realm-settings.py --strict`，脚本通过 Admin API 幂等同步。删除 realm 重新导入会删该 realm 全部用户，不要作为常规升级手段。
 
 ### 5.3 前置检查与排障
 

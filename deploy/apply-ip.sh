@@ -3,7 +3,11 @@ set -euo pipefail
 
 script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 repo_root="$(cd "$script_dir/.." && pwd)"
-if [[ -f "$repo_root/identity-platform/compose.yaml" || -f "$repo_root/identity-platform/realm.json" ]]; then
+# 优先识别打包部署结构 /opt/deploy/identity-platform（本次改名后的标准路径）；
+# 其次兼容源码仓库中脚本位于 <repo>/deploy、身份配置在 <repo>/identity-platform 的情况。
+if [[ -f "$script_dir/identity-platform/compose.yaml" || -f "$script_dir/identity-platform/realm.json" ]]; then
+  config_root="$script_dir"
+elif [[ -f "$repo_root/identity-platform/compose.yaml" || -f "$repo_root/identity-platform/realm.json" ]]; then
   config_root="$repo_root"
 else
   config_root="$script_dir"
@@ -169,8 +173,17 @@ if [[ "$restart" -eq 1 ]]; then
     echo "skip gateway restart: $script_dir/docker-compose.prod.yml not found" >&2
   fi
   if [[ -f "$config_root/identity-platform/compose.yaml" ]]; then
-    docker compose -p ai-identity-platform -f "$config_root/identity-platform/compose.yaml" up -d --force-recreate identity
+    docker compose -p ai-identity-platform \
+      -f "$config_root/identity-platform/compose.yaml" \
+      up -d --force-recreate identity
   else
     echo "skip identity restart: $config_root/identity-platform/compose.yaml not found" >&2
   fi
+fi
+
+migration="$config_root/identity-platform/apply-realm-settings.py"
+if [[ -f "$migration" ]]; then
+  python3 "$migration" --env-file "$config_root/identity-platform/.env" || true
+else
+  echo "skip realm settings: $migration not found" >&2
 fi

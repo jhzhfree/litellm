@@ -15,7 +15,7 @@ docker compose up -d
 管理入口为 `http://127.0.0.1:18080/admin/`，业务 realm 为 `company`。
 OIDC discovery 为 `http://127.0.0.1:18080/realms/company/.well-known/openid-configuration`。
 
-中英文切换：`company` realm 已在 `realm.json` 启用国际化（`en` / `zh-CN`，默认英文），登录页右上角下拉框可即时切换并记住选择（Keycloak locale cookie）。管理控制台登录页同样可切换；进入管理台后在用户菜单 → Manage account → Personal info → Select a locale 选择中文并保存。`master` realm 的国际化已通过管理 API 开启（配置存在身份数据库卷中）；若重建身份数据库卷，需重新对 `master` realm 设置 `internationalizationEnabled=true`、`supportedLocales=["en","zh-CN"]`。
+中英文切换，`company` realm 在 `realm.json` 启用 `internationalizationEnabled` 与 `supportedLocales=["en","zh-CN"]`，默认 `zh-CN`，登录主题为 `aoidc`。登录页右上角下拉框可即时切换并记住选择。管理台语言由 admin 用户 profile 的 locale 决定，`identity-platform/apply-realm-settings.py` 会把 realm 的 i18n 设置、管理员 locale 和客户端回调地址同步到已运行的实例。`master` realm 的 i18n 也由该脚本幂等设置，状态存在身份数据库卷中。重建卷或在已有实例上启用中文后，运行 `python identity-platform/apply-realm-settings.py --strict` 即可。
 
 Keycloak 原生管理 API 使用 `/admin/realms/company/users` 和 `/admin/realms/company/clients` 管理用户与应用。调用需要具备相应 realm 管理权限的访问令牌。不要将引导管理员凭据用于产品集成。
 

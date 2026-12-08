@@ -165,7 +165,7 @@ docker compose up -d
 - 就绪判断：`curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:18080/realms/company`（200 即就绪；`start-dev` 下 `/health/ready` 返回 404）
 - 停止用 `docker compose down`，**禁止 `down -v`**（删除身份数据库卷）
 
-### 3.2 realm 与客户端（`realm.json`，首次导入生效）
+### 3.2 realm 与客户端（`realm.json`，首次导入与迁移脚本更新）
 
 ```json
 {
@@ -173,15 +173,19 @@ docker compose up -d
   "accessTokenLifespan": 300,
   "internationalizationEnabled": true,
   "supportedLocales": ["en", "zh-CN"],
-  "defaultLocale": "en",
+  "defaultLocale": "zh-CN",
+  "loginTheme": "aoidc",
+  "adminTheme": "aoidc",
   "clients": [
     {"clientId": "gateway-console", "standardFlowEnabled": true,
      "attributes": {"pkce.code.challenge.method": "S256"},
-     "redirectUris": ["http://127.0.0.1:4001/sso/callback"]},
+     "redirectUris": ["<gateway-public-url>/sso/callback"]},
     {"clientId": "ai-governance-gateway", "bearerOnly": true}
   ]
 }
 ```
+
+Keycloak 的 `--import-realm` 只导入还不存在的 realm。`apply-ip.sh` 会调用 `identity-platform/apply-realm-settings.py`，通过 Admin API 把 i18n 字段、管理员 locale 和客户端回调地址幂等应用到已有实例。
 
 浏览器 SSO 与 API audience 的分工：`gateway-console` 是用户登录客户端，`ai-governance-gateway` 是资源客户端（不参与登录，只作为 `aud`）。
 

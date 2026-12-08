@@ -63,6 +63,7 @@ const userEditShape = (t: TFunction) => ({
   user_email: z.string().nullish(),
   user_alias: z.string().nullish(),
   user_role: z.string().nullish(),
+  password: z.string().optional(),
   models: z.array(z.string()),
   budget_duration: z.string().nullish(),
   metadata: z.string().nullish(),
@@ -166,6 +167,7 @@ export function UserEditView({
 }: UserEditViewProps) {
   const { t } = useTranslation();
   const canEditMcpPermissions = !isBulkEdit && all_admin_roles.includes(userRole || "");
+  const canSetPassword = !isBulkEdit && userRole === "proxy_admin";
   const [unlimitedBudget, setUnlimitedBudget] = useState(false);
   const [modelMaxBudget, setModelMaxBudget] = useSeededState<ModelMaxBudget>(
     userData.user_id,
@@ -195,7 +197,7 @@ export function UserEditView({
       return;
     }
 
-    const { tpm_limit: tpmLimitInput, rpm_limit: rpmLimitInput, ...formValues } = values;
+    const { password, tpm_limit: tpmLimitInput, rpm_limit: rpmLimitInput, ...formValues } = values;
     const modelBudgets = modelMaxBudgetUpdate(modelMaxBudget, userData.user_info?.model_max_budget);
     const tpmLimit = changedLimit(tpmLimitInput, userData.user_info?.tpm_limit);
     const rpmLimit = changedLimit(rpmLimitInput, userData.user_info?.rpm_limit);
@@ -205,6 +207,7 @@ export function UserEditView({
       ...(modelBudgets !== undefined && { model_max_budget: modelBudgets }),
       ...(tpmLimit !== undefined && { tpm_limit: tpmLimit }),
       ...(rpmLimit !== undefined && { rpm_limit: rpmLimit }),
+      ...(canSetPassword && password ? { password } : {}),
       max_budget:
         unlimitedBudget || values.max_budget === "" || values.max_budget === undefined ? null : values.max_budget,
     };
@@ -242,6 +245,21 @@ export function UserEditView({
           <FormField control={form.control} name="user_alias" label={t("users.editView.fields.userAlias")}>
             {({ ref, value, ...control }) => <Input {...control} ref={ref} value={value ?? ""} />}
           </FormField>
+
+          {canSetPassword && (
+            <FormField control={form.control} name="password" label={t("users.editView.fields.password")}>
+              {({ ref, value, ...control }) => (
+                <Input
+                  {...control}
+                  ref={ref}
+                  type="password"
+                  autoComplete="new-password"
+                  value={value ?? ""}
+                  placeholder={t("users.editView.fields.passwordPlaceholder")}
+                />
+              )}
+            </FormField>
+          )}
 
           <FormField
             control={form.control}

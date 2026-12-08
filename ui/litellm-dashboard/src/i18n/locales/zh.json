@@ -20606,6 +20606,8 @@
         "userId": "用户 ID",
         "email": "邮箱",
         "userAlias": "用户别名",
+        "password": "设置口令",
+        "passwordPlaceholder": "留空表示保持当前口令",
         "globalProxyRole": "全局代理角色",
         "globalProxyRoleHint": "这是用户在代理上的全局角色。此角色独立于任何团队/组织特定角色。",
         "personalModels": "个人模型",

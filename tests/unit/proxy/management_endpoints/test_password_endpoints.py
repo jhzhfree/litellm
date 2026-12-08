@@ -107,6 +107,71 @@ async def test_change_password_success_writes_new_scrypt_hash():
 
 
 @pytest.mark.asyncio
+async def test_change_password_bootstraps_default_admin_from_env_password(monkeypatch: pytest.MonkeyPatch):
+    from litellm.constants import LITELLM_PROXY_ADMIN_NAME
+    from litellm.proxy._types import ChangePasswordRequest
+
+    monkeypatch.setenv("UI_USERNAME", "admin")
+    monkeypatch.setenv("UI_PASSWORD", CURRENT_PASSWORD)
+    prisma = _make_prisma(_make_user_row(None))
+
+    with (
+        patch(  # test-quality-ok: change_password reads proxy_server module globals; no injection seam
+            "litellm.proxy.proxy_server.prisma_client", prisma
+        ),
+        patch(  # test-quality-ok: change_password reads proxy_server module globals; no injection seam
+            "litellm.proxy.proxy_server.general_settings", _POLICY_NO_BREACH_CHECK
+        ),
+        patch(  # test-quality-ok: change_password reads proxy_server module globals; no injection seam
+            "litellm.proxy.proxy_server.master_key", "sk-master"
+        ),
+    ):
+        response = await change_password(
+            data=ChangePasswordRequest(current_password=CURRENT_PASSWORD, new_password=NEW_PASSWORD),
+            user_api_key_dict=_caller(user_id=LITELLM_PROXY_ADMIN_NAME),
+            hibp_client=_hibp_client_never_called(),
+        )
+
+    assert response.user_id == LITELLM_PROXY_ADMIN_NAME
+    update_kwargs = prisma.db.litellm_usertable.update.call_args.kwargs  # pyright: ignore[reportAny]  # mocked DB
+    assert update_kwargs["where"] == {"user_id": LITELLM_PROXY_ADMIN_NAME}
+    assert verify_password(NEW_PASSWORD, update_kwargs["data"]["password"])  # pyright: ignore[reportAny]  # mocked DB
+
+
+@pytest.mark.asyncio
+async def test_change_password_rejects_wrong_bootstrap_admin_password(monkeypatch: pytest.MonkeyPatch):
+    from litellm.constants import LITELLM_PROXY_ADMIN_NAME
+    from litellm.proxy._types import ChangePasswordRequest
+
+    monkeypatch.setenv("UI_USERNAME", "admin")
+    monkeypatch.setenv("UI_PASSWORD", CURRENT_PASSWORD)
+    prisma = _make_prisma(_make_user_row(None))
+
+    with (
+        patch(  # test-quality-ok: change_password reads proxy_server module globals; no injection seam
+            "litellm.proxy.proxy_server.prisma_client", prisma
+        ),
+        patch(  # test-quality-ok: change_password reads proxy_server module globals; no injection seam
+            "litellm.proxy.proxy_server.general_settings", _POLICY_NO_BREACH_CHECK
+        ),
+        patch(  # test-quality-ok: change_password reads proxy_server module globals; no injection seam
+            "litellm.proxy.proxy_server.master_key", "sk-master"
+        ),
+        pytest.raises(HTTPException) as exc_info,
+    ):
+        await change_password(
+            data=ChangePasswordRequest(current_password="not-the-password", new_password=NEW_PASSWORD),
+            user_api_key_dict=_caller(user_id=LITELLM_PROXY_ADMIN_NAME),
+            hibp_client=_hibp_client_never_called(),
+        )
+
+    assert exc_info.value.status_code == 400
+    detail = exc_info.value.detail  # pyright: ignore[reportAny]  # HTTPException detail
+    assert "Current password is incorrect" in detail["error"]  # pyright: ignore[reportArgumentType]  # dict detail
+    prisma.db.litellm_usertable.update.assert_not_called()  # pyright: ignore[reportAny]  # mocked DB
+
+
+@pytest.mark.asyncio
 async def test_change_password_rejects_wrong_current_password():
     from litellm.proxy._types import ChangePasswordRequest
 
@@ -223,7 +288,7 @@ async def test_change_password_rejects_session_without_user():
 
 @pytest.mark.asyncio
 async def test_change_password_rejects_account_without_password():
-    """SSO users and the env-credential admin have no DB password row to change."""
+    """SSO users and ordinary accounts without a password have nothing to change."""
     from litellm.proxy._types import ChangePasswordRequest
 
     prisma = _make_prisma(_make_user_row(password=None))

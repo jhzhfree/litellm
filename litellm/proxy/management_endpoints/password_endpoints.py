@@ -8,6 +8,7 @@ request kwargs to OTEL spans, which would log plaintext passwords. The audit
 signal is emitted by hand below, with field names only, never values.
 """
 
+import secrets
 from typing import TYPE_CHECKING, Annotated, Final
 
 from fastapi import APIRouter, Depends, HTTPException
@@ -22,9 +23,14 @@ from litellm.proxy._types import (
     CommonProxyErrors,
     HTTPExceptionErrorDetail,
     LitellmTableNames,
+    ProxyException,
     UserAPIKeyAuth,
 )
-from litellm.proxy.auth.login_utils import PASSWORD_SESSION_METADATA
+from litellm.proxy.auth.login_utils import (
+    PASSWORD_SESSION_METADATA,
+    get_default_admin_user_id,
+    get_ui_credentials,
+)
 from litellm.proxy.auth.password_policy import (
     get_hibp_client,
     validate_password_not_breached,
@@ -52,6 +58,24 @@ _KEY_METADATA: Final = TypeAdapter(dict[str, object])
 def _error_detail(message: str) -> HTTPExceptionErrorDetail:
     detail: Final[HTTPExceptionErrorDetail] = {"error": message}
     return detail
+
+
+def _is_default_admin(user_id: str) -> bool:
+    return secrets.compare_digest(user_id.encode("utf-8"), get_default_admin_user_id().encode("utf-8"))
+
+
+async def _current_password_matches(
+    current_password: str, stored_password: str | None, user_id: str, master_key: str | None
+) -> bool:
+    if stored_password is not None:
+        return await run_off_loop_if_fips(verify_password, current_password, stored_password)
+    if not _is_default_admin(user_id) or master_key is None:
+        return False
+    try:
+        _, bootstrap_password = get_ui_credentials(master_key)
+    except ProxyException:
+        return False
+    return secrets.compare_digest(current_password.encode("utf-8"), bootstrap_password.encode("utf-8"))
 
 
 def _is_password_login_session(user_api_key_dict: UserAPIKeyAuth) -> bool:
@@ -94,7 +118,7 @@ async def change_password(
     - current_password: str - The user's current password.
     - new_password: str - The password to change to.
     """
-    from litellm.proxy.proxy_server import general_settings, litellm_proxy_admin_name, prisma_client
+    from litellm.proxy.proxy_server import general_settings, litellm_proxy_admin_name, master_key, prisma_client
 
     if prisma_client is None:
         raise HTTPException(
@@ -120,7 +144,7 @@ async def change_password(
     find_user: Final[prisma_types.LiteLLM_UserTableWhereInput] = {"user_id": user_id}
     user_row: Final = await _user_table(prisma_client).find_first(where=find_user)
     stored_password: Final = user_row.password if user_row is not None else None
-    if stored_password is None:
+    if user_row is None or (stored_password is None and not _is_default_admin(user_id)):
         raise HTTPException(
             status_code=400,
             detail=_error_detail(
@@ -129,7 +153,7 @@ async def change_password(
             ),
         )
 
-    if not await run_off_loop_if_fips(verify_password, data.current_password, stored_password):
+    if not await _current_password_matches(data.current_password, stored_password, user_id, master_key):
         raise HTTPException(status_code=400, detail=_error_detail("Current password is incorrect."))
 
     if data.new_password == data.current_password:

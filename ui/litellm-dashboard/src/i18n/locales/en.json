@@ -20606,6 +20606,8 @@
         "userId": "User ID",
         "email": "Email",
         "userAlias": "User Alias",
+        "password": "Set Password",
+        "passwordPlaceholder": "Leave blank to keep the current password",
         "globalProxyRole": "Global Proxy Role",
         "globalProxyRoleHint": "This is the role that the user will globally on the proxy. This role is independent of any team/org specific roles.",
         "personalModels": "Personal Models",

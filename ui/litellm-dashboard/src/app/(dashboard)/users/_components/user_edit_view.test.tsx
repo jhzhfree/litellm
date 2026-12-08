@@ -134,6 +134,27 @@ describe("UserEditView", () => {
     expect(aliasInput).toHaveValue("Test User");
   });
 
+  it("should show the password field only for proxy admins", async () => {
+    const { rerender } = renderWithProviders(<UserEditView {...defaultProps} userRole="proxy_admin" />);
+    expect(await screen.findByLabelText("Set Password")).toBeInTheDocument();
+
+    rerender(<UserEditView {...defaultProps} userRole="proxy_admin_viewer" />);
+    expect(screen.queryByLabelText("Set Password")).not.toBeInTheDocument();
+  });
+
+  it("should submit the new password entered by a proxy admin", async () => {
+    const onSubmit = vi.fn();
+    renderWithProviders(<UserEditView {...defaultProps} userRole="proxy_admin" onSubmit={onSubmit} />);
+
+    await userEvent.type(await screen.findByLabelText("Set Password"), "NewP@ssw0rd123");
+    await userEvent.click(screen.getByRole("button", { name: /save changes/i }));
+
+    await waitFor(() => {
+      expect(onSubmit).toHaveBeenCalled();
+    });
+    expect(onSubmit.mock.calls[0][0].password).toBe("NewP@ssw0rd123");
+  });
+
   it("should display personal models select with available models", async () => {
     renderWithProviders(<UserEditView {...defaultProps} />);
 

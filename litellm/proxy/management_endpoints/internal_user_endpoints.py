@@ -193,6 +193,19 @@ def _organization_table(
     return organization_table
 
 
+def _require_proxy_admin_for_password(
+    user_request: UpdateUserRequest,
+    user_api_key_dict: UserAPIKeyAuth,
+) -> None:
+    if "password" not in user_request.fields_set():
+        return
+    if user_api_key_dict.user_role != LitellmUserRoles.PROXY_ADMIN.value:
+        raise HTTPException(
+            status_code=403,
+            detail={"error": "Only proxy admins can set user passwords."},
+        )
+
+
 async def _hash_password_in_dict(
     data: dict,
     general_settings: Mapping[str, object],
@@ -1540,6 +1553,8 @@ async def _update_single_user_helper(
     if prisma_client is None:
         raise Exception("Not connected to DB!")
 
+    _require_proxy_admin_for_password(user_request, user_api_key_dict)
+
     if not user_request.user_id and not user_request.user_email:
         raise ValueError("Either user_id or user_email must be provided")
 
@@ -1955,6 +1970,14 @@ async def bulk_user_update(
         raise HTTPException(
             status_code=500,
             detail={"error": "Database not connected"},
+        )
+
+    if user_api_key_dict.user_role != LitellmUserRoles.PROXY_ADMIN.value and any(
+        "password" in user.fields_set() for user in data.users or ()
+    ):
+        raise HTTPException(
+            status_code=403,
+            detail={"error": "Only proxy admins can set user passwords."},
         )
 
     # Only proxy admins can modify user_role in bulk updates

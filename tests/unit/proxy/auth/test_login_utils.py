@@ -145,6 +145,68 @@ async def test_authenticate_user_admin_login_with_ui_credentials():
                     assert result.user_role == LitellmUserRoles.PROXY_ADMIN
                     assert result.login_method == "username_password"
 
+                    session_kwargs = mock_generate_key.call_args.kwargs
+                    assert session_kwargs["user_id"] == LITELLM_PROXY_ADMIN_NAME
+                    assert session_kwargs["metadata"] == {"login_method": "username_password"}
+
+
+@pytest.mark.asyncio
+async def test_admin_db_password_replaces_env_password_for_login():
+    """Once the default admin has a database password, the environment password is no longer a login path."""
+    from litellm.proxy.utils import hash_password
+
+    db_password = "DbP@ssw0rd-2026"
+    env_password = "EnvP@ssw0rd-2026"
+    admin_row = MagicMock()
+    admin_row.user_id = LITELLM_PROXY_ADMIN_NAME
+    admin_row.password = hash_password(db_password)
+    admin_row.user_role = LitellmUserRoles.PROXY_ADMIN
+
+    mock_prisma_client = MagicMock()
+    find_first = AsyncMock(return_value=admin_row)
+    mock_prisma_client.db.litellm_usertable.find_first = find_first  # pyright: ignore[reportAny]  # mocked DB table
+
+    with (
+        patch.dict(
+            os.environ,
+            {
+                "UI_USERNAME": "admin",
+                "UI_PASSWORD": env_password,
+                "DATABASE_URL": "postgresql://test:test@localhost/test",
+            },
+        ),
+        patch(
+            "litellm.proxy.auth.login_utils.generate_key_helper_fn",
+            new_callable=AsyncMock,
+            return_value={"token": "test-token-123"},
+        ) as mock_generate_key,
+        patch("litellm.proxy.auth.login_utils.user_update", new_callable=AsyncMock, return_value=None),
+        patch("litellm.proxy.auth.login_utils.get_secret_bool", return_value=False),
+    ):
+        with pytest.raises(ProxyException) as exc_info:
+            await authenticate_user(
+                username="admin",
+                password=env_password,
+                master_key=MASTER_KEY,
+                prisma_client=mock_prisma_client,
+                throttle=_unlimited_throttle(),
+                general_settings=_POLICY_NO_BREACH_CHECK,
+            )
+        assert exc_info.value.code == "401"
+
+        result = await authenticate_user(
+            username="admin",
+            password=db_password,
+            master_key=MASTER_KEY,
+            prisma_client=mock_prisma_client,
+            throttle=_unlimited_throttle(),
+            general_settings=_POLICY_NO_BREACH_CHECK,
+        )
+
+    assert result.user_id == LITELLM_PROXY_ADMIN_NAME
+    assert result.user_role == LitellmUserRoles.PROXY_ADMIN
+    assert mock_generate_key.call_args.kwargs["metadata"] == {"login_method": "username_password"}
+
 
 @pytest.mark.asyncio
 async def test_authenticate_user_admin_login_with_master_key_as_password(monkeypatch):
@@ -354,8 +416,9 @@ async def test_authenticate_user_email_case_insensitive_login():
     assert result_mixed.user_email == result_lower.user_email == stored_email
 
     calls = mock_prisma_client.db.litellm_usertable.find_first.await_args_list
-    assert len(calls) == 2
-    for call, expected_username in zip(calls, [login_email_mixed_case, stored_email]):
+    email_calls = [call for call in calls if "user_email" in call.kwargs["where"]]
+    assert len(email_calls) == 2
+    for call, expected_username in zip(email_calls, [login_email_mixed_case, stored_email]):
         where = call.kwargs["where"]
         assert where["user_email"]["equals"] == expected_username
         assert where["user_email"]["mode"] == "insensitive"

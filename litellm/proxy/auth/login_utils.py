@@ -15,6 +15,7 @@ from typing import TYPE_CHECKING, Final, Literal, cast
 
 import jwt
 from fastapi import HTTPException
+from pydantic import TypeAdapter
 
 import litellm
 from litellm._logging import verbose_proxy_logger
@@ -62,6 +63,7 @@ if TYPE_CHECKING:
 BREACH_RECHECK_INTERVAL: Final = timedelta(hours=24)
 PASSWORD_RESET_ALLOWED_ROUTES: Final = ("/user/password/change", "/session/logout", "/management/v1/users/me")
 PASSWORD_SESSION_METADATA: Final = MappingProxyType({"login_method": "username_password"})
+_STORED_PASSWORD_ADAPTER: Final[TypeAdapter[str | None]] = TypeAdapter(str | None)
 
 
 def _breach_recheck_due(last_breach_check_at: datetime | None) -> bool:
@@ -160,6 +162,11 @@ def get_ui_credentials(master_key: str | None) -> tuple[str, str]:
     return ui_username, ui_password
 
 
+def _matches_env_username(username: str, master_key: str | None) -> bool:
+    ui_username, _ = get_ui_credentials(master_key)
+    return secrets.compare_digest(username.encode("utf-8"), ui_username.encode("utf-8"))
+
+
 def _matches_env_credentials(username: str, password: str, master_key: str | None) -> bool:
     ui_username, ui_password = get_ui_credentials(master_key)
     return secrets.compare_digest(username.encode("utf-8"), ui_username.encode("utf-8")) and secrets.compare_digest(
@@ -173,6 +180,10 @@ def _admin_credentials_match(
     return general_settings.get("disable_env_credential_login") is not True and _matches_env_credentials(
         username, password, master_key
     )
+
+
+def get_default_admin_user_id() -> str:
+    return os.getenv("PROXY_ADMIN_ID", LITELLM_PROXY_ADMIN_NAME)
 
 
 def _invalid_credentials_message(general_settings: Mapping[str, object]) -> str:
@@ -303,7 +314,7 @@ async def _sign_in(
     attempt: LoginAttempt,
     general_settings: Mapping[str, object],
 ) -> LoginResult:
-    admin_credentials_match: Final = _admin_credentials_match(username, password, master_key, general_settings)
+    env_admin_credentials_match: Final = _admin_credentials_match(username, password, master_key, general_settings)
     # Check if we can find the `username` in the db. On the UI, users can enter username=their email
     _user_row: LiteLLM_UserTable | None = None
     user_role: (
@@ -324,18 +335,38 @@ async def _sign_in(
             ),
         )
 
+    stored_admin_password: Final[str | None] = _STORED_PASSWORD_ADAPTER.validate_python(
+        getattr(
+            await UserRepository(prisma_client).table.find_first(where={"user_id": get_default_admin_user_id()}),
+            "password",
+            None,
+        )
+        if prisma_client is not None
+        else None
+    )
+    admin_db_credentials_match: Final = (
+        _matches_env_username(username, master_key)
+        and stored_admin_password is not None
+        and await _password_matches(password, stored_admin_password, attempt)
+    )
+    admin_login: Final = admin_db_credentials_match or (env_admin_credentials_match and stored_admin_password is None)
+
     """
     To login to Admin UI, we support the following
-    - Login with UI_USERNAME and UI_PASSWORD
+    - Login with UI_USERNAME and UI_PASSWORD while the admin has no DB password
+    - Login with the DB password once the default admin has changed it
     - Login with Invite Link `user_email` and `password` combination
     """
-    if admin_credentials_match:
-        # Non SSO -> If user is using UI_USERNAME and UI_PASSWORD they are Proxy admin
+    if admin_login:
+        # Non SSO -> The default admin is a Proxy admin regardless of which password matched
         user_role = LitellmUserRoles.PROXY_ADMIN
-        user_id = LITELLM_PROXY_ADMIN_NAME
 
         # we want the key created to have PROXY_ADMIN_PERMISSIONS
-        key_user_id: Final = os.getenv("PROXY_ADMIN_ID", LITELLM_PROXY_ADMIN_NAME)
+        key_user_id: Final = get_default_admin_user_id()
+        user_id: Final = key_user_id
+
+        if admin_db_credentials_match and stored_admin_password is not None:
+            await _rehash_password_if_needed(key_user_id, password, stored_admin_password)
 
         # Admin is Authe'd in - generate key for the UI to access Proxy
 
@@ -364,6 +395,7 @@ async def _sign_in(
                     "spend": 0,
                     "user_id": key_user_id,
                     "team_id": "litellm-dashboard",
+                    "metadata": dict(PASSWORD_SESSION_METADATA),
                 },
             )
         else:
@@ -382,7 +414,7 @@ async def _sign_in(
             user_info: LiteLLM_UserTable | None = None
             if _user_row is not None:
                 user_info = _user_row
-            elif user_id is not None:  # if user_id is not None, we are using the UI_USERNAME and UI_PASSWORD
+            else:
                 user_info = LiteLLM_UserTable(
                     user_id=user_id,
                     user_role=user_role,

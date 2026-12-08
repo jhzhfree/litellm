@@ -145,9 +145,7 @@ def find_template(name):
 def update_rendered_file(template_path, output_path):
     if template_path is None:
         return
-    if not output_path.is_file():
-        print(f"skip missing {output_path}", file=sys.stderr)
-        return
+    output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(string.Template(template_path.read_text()).safe_substitute(substitution))
 
 

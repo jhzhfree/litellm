@@ -217,7 +217,17 @@ def main() -> int:
         if isinstance(default_locale, str):
             apply_user_locale(base, token, username, default_locale)
         apply_clients(base, token, realm_name, config)
-    except (urllib.error.URLError, urllib.error.HTTPError, AssertionError, KeyError) as exc:
+    except urllib.error.HTTPError as exc:
+        if args.strict:
+            raise
+        say("skip realm settings: admin API returned HTTP " + str(exc.code))
+        return 0
+    except urllib.error.URLError:
+        if args.strict:
+            raise
+        say("skip realm settings: identity not reachable at " + base)
+        return 0
+    except (AssertionError, KeyError) as exc:
         if args.strict:
             raise
         say("skip realm settings: " + type(exc).__name__)

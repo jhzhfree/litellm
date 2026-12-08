@@ -19,7 +19,7 @@
       "standardFlowEnabled": true,
       "directAccessGrantsEnabled": false,
       "redirectUris": [
-        "http://127.0.0.1:4001/sso/callback"
+        "${GATEWAY_PUBLIC_URL}/sso/callback"
       ],
       "attributes": {
         "pkce.code.challenge.method": "S256"

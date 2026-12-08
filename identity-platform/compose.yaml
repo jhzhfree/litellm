@@ -1,7 +1,7 @@
 name: ai-identity-platform
 services:
   database:
-    image: 192.168.22.6:5000/ai-gw/identity-db:16
+    image: ${REGISTRY_HOST:?Set REGISTRY_HOST}/ai-gw/identity-db:16
     environment:
       POSTGRES_DB: identity
       POSTGRES_USER: identity
@@ -14,7 +14,7 @@ services:
       timeout: 3s
       retries: 30
   identity:
-    image: 192.168.22.6:5000/ai-gw/identity:1
+    image: ${REGISTRY_HOST:?Set REGISTRY_HOST}/ai-gw/identity:1
     command: [start-dev, --import-realm]
     environment:
       KC_DB: postgres
@@ -23,11 +23,12 @@ services:
       KC_DB_PASSWORD: ${IDENTITY_DB_PASSWORD:?Set IDENTITY_DB_PASSWORD}
       KC_BOOTSTRAP_ADMIN_USERNAME: ${IDENTITY_ADMIN_USER:-admin}
       KC_BOOTSTRAP_ADMIN_PASSWORD: ${IDENTITY_ADMIN_PASSWORD:?Set IDENTITY_ADMIN_PASSWORD}
-      KC_HOSTNAME: ${IDENTITY_PUBLIC_URL:-http://127.0.0.1:18080}
+      KC_HOSTNAME: ${IDENTITY_PUBLIC_URL:?Set IDENTITY_PUBLIC_URL}
       KC_HEALTH_ENABLED: 'true'
     ports:
       - '127.0.0.1:18080:8080'
-    # 主题与 realm 配置已烤入镜像（identity:1），不再挂载宿主机文件，避免版本漂移
+    volumes:
+      - ./realm.generated.json:/opt/keycloak/data/import/company-realm.json:ro
     depends_on:
       database:
         condition: service_healthy

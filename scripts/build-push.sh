@@ -24,11 +24,17 @@ REPO_DIR="${GATEWAY_REPO_DIR:-/opt/dev/litellm}"
 [[ -f "$REPO_DIR/pyproject.toml" ]] || REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$REPO_DIR"
 
-REGISTRY="192.168.22.6:5000"
+if [[ -f "$REPO_DIR/deploy/build.env" ]]; then
+  set -a
+  . "$REPO_DIR/deploy/build.env"
+  set +a
+fi
+
+REGISTRY="${REGISTRY_HOST:-192.168.22.6:5000}"
 IMAGE="ai-gw/gateway"
 STAMP="$(date +%Y%m%d-%H%M)"
 DOCKERFILE="${DOCKERFILE:-/root/Dockerfile.build}"
-PROXY="${HTTP_PROXY:-http://192.168.24.200:7890}"
+PROXY="${BUILD_PROXY:-http://192.168.24.200:7890}"
 # 国内镜像源直连(pypi tuna/npmmirror/crates.io), 不走代理 —— 代理出口对
     # TLS 长连接不稳, 直连镜像更可靠
     NO_PROXY_VAL="localhost,127.0.0.1,db,.svc,.local,.tsinghua.edu.cn,.npmmirror.com,crates.io,index.crates.io,static.crates.io,.crates.io"

@@ -3,7 +3,7 @@ name: ai-tokengw
 # db/monitor 两个镜像保持不变。rust 镜像为构建期 wheel 产物，不参与运行时编排。
 services:
   core:
-    image: ${PYTHON_IMAGE:-192.168.22.6:5000/ai-gw/python:1}
+    image: ${REGISTRY_HOST:?Set REGISTRY_HOST}/ai-gw/python:${IMAGE_TAG:-1}
     container_name: ai-tokengw-core
     environment:
       DATABASE_URL: postgresql://llmproxy:${DB_PASSWORD:-dbpassword9090}@db:5432/litellm
@@ -45,7 +45,7 @@ services:
     expose:
     - '4000'
   db:
-    image: 192.168.22.6:5000/ai-gw/postgres:16
+    image: ${REGISTRY_HOST:?Set REGISTRY_HOST}/ai-gw/postgres:16
     container_name: ai-tokengw-db
     restart: always
     environment:
@@ -62,7 +62,7 @@ services:
       timeout: 5s
       retries: 10
   monitor:
-    image: 192.168.22.6:5000/ai-gw/prometheus:1
+    image: ${REGISTRY_HOST:?Set REGISTRY_HOST}/ai-gw/prometheus:1
     container_name: ai-tokengw-monitor
     ports:
     - ${MONITOR_PORT:-9190}:9090
@@ -76,7 +76,7 @@ services:
     - --storage.tsdb.retention.time=15d
     restart: always
   ui:
-    image: ${UI_IMAGE:-192.168.22.6:5000/ai-gw/ui:1}
+    image: ${REGISTRY_HOST:?Set REGISTRY_HOST}/ai-gw/ui:${IMAGE_TAG:-1}
     ports:
     - ${CORE_PORT:-4000}:3000
     volumes:

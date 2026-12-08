@@ -6,10 +6,14 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const devProxyUrl = process.env.LENS_DEV_PROXY_URL;
+const allowedDevOrigins = (process.env.ALLOWED_DEV_ORIGINS ?? "localhost,127.0.0.1")
+  .split(",")
+  .map((origin) => origin.trim())
+  .filter(Boolean);
 
 const nextConfig = {
   transpilePackages: ["@litellm/lens-ui"],
-  allowedDevOrigins: ["192.168.24.202", "localhost", "127.0.0.1", "192.168.24.*"],
+  allowedDevOrigins,
   ...(devProxyUrl
     ? {
         async rewrites() {

@@ -98,5 +98,6 @@ echo "    登录页品牌标记: AI-GovernanceGw ×${login_brand}（预期 ≥1�
 
 echo ""
 echo "全部完成。访问入口:"
-echo "  开发:      http://192.168.24.202:3000  (连 $PORT 后端，源码实时生效)"
-echo "  后端托管:  http://192.168.24.202:$PORT/ui  (静态快照，浏览器请硬刷新)"
+host_ip="${DEPLOY_HOST_IP:-$(hostname -I | awk '{print $1}')}"
+echo "  开发:      http://$host_ip:3000  (连 $PORT 后端，源码实时生效)"
+echo "  后端托管:  http://$host_ip:$PORT/ui  (静态快照，浏览器请硬刷新)"

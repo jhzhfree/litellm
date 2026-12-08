@@ -6,6 +6,10 @@ tests/e2e/.fixtures/
 .venv-mutmut
 mutants/
 .env
+deploy/build.env
+identity-platform/gateway-sso.env
+identity-platform/realm.generated.json
+ui/litellm-dashboard/.env.development.local
 .claude
 CLAUDE.local.md
 .newenv

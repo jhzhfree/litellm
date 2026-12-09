@@ -193,6 +193,10 @@ jobs:
               tests/unit/enterprise/proxy/test_file_deletion_blocking.py
               tests/unit/enterprise/proxy/test_managed_files_access_check.py
               tests/unit/enterprise/proxy/test_managed_files_hook.py
+              tests/unit/enterprise/test_external_access_guardrail.py
+              tests/unit/enterprise/test_file_upload_guardrail.py
+              tests/unit/enterprise/test_financial_guardrail.py
+              tests/unit/enterprise/test_sensitive_topic_guardrail.py
             python-version: "3.12"
             workers: 4
             reruns: 2

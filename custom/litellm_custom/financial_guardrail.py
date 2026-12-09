@@ -48,6 +48,7 @@ class _CustomGuardrailOptions(TypedDict, total=False, extra_items=object):
 #    注意：不能用 \b 词边界——Python 的 \w 包含中文，"卡号4111...查余额" 中
 #    数字与汉字相邻处没有词边界会导致漏检；改用数字环视（前后不能还是数字）。
 _BANK_CARD_RE: Final[re.Pattern[str]] = re.compile(r"(?<![0-9])(?:\d[ -]?){13,19}\d(?![0-9])")
+_BANK_CARD_CONTEXT_RE: Final[re.Pattern[str]] = re.compile(r"银行卡(?:号)?|信用卡号|借记卡号|储蓄卡号")
 
 # 2. 金额模式：货币符号/单位 + 数字，或 数字 + 货币单位。
 #    覆盖：¥1,234.56 / ￥12,345 / $1,000 / 5000 元 / 3.2 万元 / RMB 800 / 1.2 亿
@@ -169,8 +170,9 @@ class FinancialDataGuardrail(CustomGuardrail):
     def _scan_text(self, text: str) -> list[FinancialDetection]:
         detections: list[FinancialDetection] = []
         if self.detect_bank_cards:
+            explicit_card_context = _BANK_CARD_CONTEXT_RE.search(text) is not None
             for m in _BANK_CARD_RE.finditer(text):
-                if _luhn_ok(m.group(0)):
+                if _luhn_ok(m.group(0)) or explicit_card_context:
                     detections.append({"rule": "bank_card", "matched": m.group(0)})
                     break
         if self.detect_financial_amounts:

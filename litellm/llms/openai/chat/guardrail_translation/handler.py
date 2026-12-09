@@ -129,7 +129,9 @@ def _request_contains_media_part(
             continue
         for part in _OBJECT_LIST_ADAPTER.validate_python(content):
             mapped_part = as_str_mapping(part)
-            if mapped_part is not None and gemini_media_source(mapped_part) is not None:
+            if mapped_part is None:
+                continue
+            if mapped_part.get("type") in ("file", "input_file") or gemini_media_source(mapped_part) is not None:
                 return True
     return False
 

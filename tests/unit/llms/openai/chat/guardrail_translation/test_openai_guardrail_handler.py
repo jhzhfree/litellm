@@ -207,6 +207,7 @@ class QueryRedactingGuardrail(CustomGuardrail):
     "content",
     [
         [{"type": "file", "file": {"file_id": "file-123"}}],
+        [{"type": "file", "file": {"filename": "a.pdf"}}],
         [{"type": "image_url", "image_url": {"url": "data:image/png;base64,iVBOR"}}],
     ],
 )

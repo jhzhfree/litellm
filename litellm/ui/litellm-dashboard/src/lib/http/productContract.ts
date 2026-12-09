@@ -114,6 +114,16 @@ export function productUrl(url: string): string {
   return /^https?:\/\//.test(url) ? parsed.toString() : `${parsed.pathname}${parsed.search}${parsed.hash}`;
 }
 
+let installedFetch: typeof fetch | null = null;
+
+export function installProductFetch(): void {
+  if (installedFetch !== null || typeof window === "undefined") return;
+  installedFetch = globalThis.fetch.bind(globalThis);
+  globalThis.fetch = productFetch;
+}
+
+const transportFetch = (): typeof fetch => installedFetch ?? globalThis.fetch;
+
 export const productFetch: typeof fetch = async (input, init) => {
   const request = new Request(
     input instanceof Request ? input : new URL(String(input), globalThis.location?.origin ?? "http://localhost"),
@@ -127,7 +137,7 @@ export const productFetch: typeof fetch = async (input, init) => {
     body?.byteLength && headers.get("content-type")?.includes("application/json")
       ? JSON.stringify(translateProductFields(JSON.parse(new TextDecoder().decode(body))))
       : body;
-  const response = await globalThis.fetch(productUrl(request.url), {
+  const response = await transportFetch()(productUrl(request.url), {
     method: request.method,
     headers,
     body: outbound,

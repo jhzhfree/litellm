@@ -11,7 +11,7 @@ import userEvent from "@testing-library/user-event";
 import { Fragment, useEffect, type ComponentType } from "react";
 import SidebarAccountMenu from "@/components/SidebarAccountMenu/SidebarAccountMenu";
 import UserDropdown from "@/components/Navbar/UserDropdown/UserDropdown";
-import { SidebarProvider } from "@/components/ui/sidebar";
+import { Sidebar } from "@/components/shared/Sidebar";
 import { AriaUsageTrigger, LiteAdminFrame, LiteAdminPage, AriaSidebarLink } from "./LiteAdmin";
 import { MAX_INPUT_LENGTH } from "./agent";
 import type { ModelGroup } from "@/components/llm_calls/fetch_models";
@@ -123,9 +123,9 @@ function renderWidget(
           {Menu && <Menu onLogout={() => undefined} />}
           <LiteAdminFrame>
             <Page />
-            <SidebarProvider>
+            <Sidebar>
               <AriaSidebarLink active={page} />
-            </SidebarProvider>
+            </Sidebar>
             {page && <LiteAdminPage />}
             {usage && (
               <>
@@ -273,6 +273,13 @@ describe("Aria Agent in the gateway", () => {
     expect(await screen.findByText("Your gateway is ready.")).toBeInTheDocument();
     const completion = requests.find((request) => request.url.endsWith("/chat/completions"));
     expect(completion?.body.messages).toContainEqual({ role: "user", content: "Is my gateway ready?" });
+  });
+
+  it("renders the Aria link inside the shared sidebar the app shell provides", async () => {
+    session("proxy_admin", "first-admin", { premium_user: true });
+    gateway([], { uiSettings: async () => json({ values: {} }) });
+    renderWidget(undefined, false, false, { showPage: false });
+    expect(await screen.findByRole("link", { name: "小恒" })).toHaveAttribute("href", "/ui/aria");
   });
 
   it.each(["internal_user", "internal_user_viewer"])("hides Aria for %s with no internal access", async (role) => {

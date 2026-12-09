@@ -17,7 +17,7 @@ import { useTranslation } from "react-i18next";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { uiHref } from "@/utils/uiHref";
-import { SidebarMenu, SidebarMenuButton, SidebarMenuItem } from "@/components/ui/sidebar";
+import { SidebarMenu, SidebarMenuButton, SidebarMenuItem } from "@/components/shared/Sidebar";
 import { navMenuButtonClassName } from "@/components/shared/sidebarStyles";
 import { RotateCcw } from "lucide-react";
 import { z } from "zod";
@@ -163,8 +163,8 @@ export function AriaSidebarLink({ active }: { active: boolean }) {
           }
         >
           <AriaAvatar size={18} />
-          <span className="flex-1 group-data-[collapsible=icon]:hidden">{ARIA_AGENT_LABEL}</span>
-          <Kbd className="bg-transparent text-[10px] group-data-[collapsible=icon]:hidden">⌘J</Kbd>
+          <span className="flex-1 group-data-[collapsed=true]/sidebar:hidden">{ARIA_AGENT_LABEL}</span>
+          <Kbd className="bg-transparent text-[10px] group-data-[collapsed=true]/sidebar:hidden">⌘J</Kbd>
         </SidebarMenuButton>
       </SidebarMenuItem>
     </SidebarMenu>

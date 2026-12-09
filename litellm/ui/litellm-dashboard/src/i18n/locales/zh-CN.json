@@ -11657,6 +11657,56 @@
     "placeholder": "选择或创建标签"
   },
   "guardrails": {
+    "localTemplates": {
+      "title": "从模板创建护栏",
+      "description": "加载预设后，可编辑名称和参数，再保存到网关数据库。",
+      "fields": {
+        "template": "模板",
+        "guardrailName": "护栏名称",
+        "guardrailClass": "护栏类",
+        "mode": "模式",
+        "defaultOn": "默认启用"
+      },
+      "buttons": {
+        "cancel": "取消",
+        "save": "保存护栏"
+      },
+      "params": {
+        "action": "动作",
+        "detectBankCards": "检测银行卡号",
+        "detectFinancialAmounts": "检测金额",
+        "detectFinancialKeywords": "检测财务关键词与数字组合",
+        "onSensitiveData": "敏感数据动作",
+        "routeModel": "路由到模型",
+        "stickySessionRouting": "会话粘滞路由",
+        "blockSalaryQuestions": "阻断薪资问题",
+        "blockMessage": "拦截提示语"
+      },
+      "templates": {
+        "financial": {
+          "name": "财务数据护栏",
+          "description": "在请求发往外部模型前拦截包含财务数据的内容。"
+        },
+        "sensitive": {
+          "name": "敏感话题护栏",
+          "description": "将财务和人事话题路由到指定模型，并阻断薪资问题。"
+        },
+        "external": {
+          "name": "外网访问护栏",
+          "description": "拦截联网工具调用，例如网页搜索和网页抓取。"
+        },
+        "file": {
+          "name": "文件上传护栏",
+          "description": "拦截文件内容、文件引用、图片内容和文件端点。"
+        }
+      },
+      "toast": {
+        "noAccessToken": "当前没有可用的访问令牌。",
+        "nameRequired": "请填写护栏名称。",
+        "created": "已从模板创建护栏。",
+        "createFailed": "创建护栏失败：{{error}}"
+      }
+    },
     "garden": {
       "searchPlaceholder": "搜索护栏",
       "litellmHeading": "LiteLLM 内容过滤器",
@@ -11992,7 +12042,8 @@
       "addMenu": {
         "trigger": "添加护栏",
         "provider": "添加提供商护栏",
-        "customCode": "创建自定义代码护栏"
+        "customCode": "创建自定义代码护栏",
+        "localTemplate": "从模板创建护栏"
       }
     },
     "table": {

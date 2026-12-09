@@ -12003,6 +12003,56 @@
     "placeholder": "Select or create tags"
   },
   "guardrails": {
+    "localTemplates": {
+      "title": "Create Guardrail from Template",
+      "description": "Load a preset, edit its name and parameters, then save it to the gateway database.",
+      "fields": {
+        "template": "Template",
+        "guardrailName": "Guardrail Name",
+        "guardrailClass": "Guardrail Class",
+        "mode": "Mode",
+        "defaultOn": "Enable by default"
+      },
+      "buttons": {
+        "cancel": "Cancel",
+        "save": "Save Guardrail"
+      },
+      "params": {
+        "action": "Action",
+        "detectBankCards": "Detect bank cards",
+        "detectFinancialAmounts": "Detect financial amounts",
+        "detectFinancialKeywords": "Detect financial keyword and number combinations",
+        "onSensitiveData": "Sensitive data action",
+        "routeModel": "Route to model",
+        "stickySessionRouting": "Sticky session routing",
+        "blockSalaryQuestions": "Block salary questions",
+        "blockMessage": "Block message"
+      },
+      "templates": {
+        "financial": {
+          "name": "Financial Data Guard",
+          "description": "Blocks requests containing financial data before they reach an external model."
+        },
+        "sensitive": {
+          "name": "Sensitive Topic Guard",
+          "description": "Routes finance and HR topics to a designated model and blocks salary questions."
+        },
+        "external": {
+          "name": "External Access Guard",
+          "description": "Blocks network tool calls such as web search and web fetch."
+        },
+        "file": {
+          "name": "File Upload Guard",
+          "description": "Blocks file content, file references, image content, and file endpoints."
+        }
+      },
+      "toast": {
+        "noAccessToken": "No access token is available.",
+        "nameRequired": "Guardrail name is required.",
+        "created": "Guardrail created from template.",
+        "createFailed": "Failed to create guardrail: {{error}}"
+      }
+    },
     "garden": {
       "searchPlaceholder": "Search guardrails",
       "litellmHeading": "AI Security Gateway Content Filter",
@@ -12342,7 +12392,8 @@
       "addMenu": {
         "trigger": "Add New Guardrail",
         "provider": "Add Provider Guardrail",
-        "customCode": "Create Custom Code Guardrail"
+        "customCode": "Create Custom Code Guardrail",
+        "localTemplate": "Create Guardrail from Template"
       }
     },
     "table": {

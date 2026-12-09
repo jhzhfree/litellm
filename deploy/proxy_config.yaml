@@ -8,40 +8,10 @@
 # ─────────────────────────────────────────────────────────
 
 custom_guardrail_classes:
+  - custom.litellm_custom.financial_guardrail.FinancialDataGuardrail
   - custom.litellm_custom.sensitive_topic_guardrail.SensitiveTopicGuardrail
   - custom.litellm_custom.external_access_guardrail.ExternalAccessGuardrail
   - custom.litellm_custom.file_upload_guardrail.FileUploadGuardrail
-
-guardrails:
-  - guardrail_name: "financial-data-guard"
-    litellm_params:
-      # 自定义护栏：拦截含财务数据的请求，保证财务数据不发送给外部模型
-      guardrail: litellm_custom.financial_guardrail.FinancialDataGuardrail
-      mode: "pre_call"          # 请求发往外部模型前拦截
-      default_on: true          # 默认对所有模型请求生效
-      action: block             # block=拦截(400) / monitor=仅记录放行
-      detect_bank_cards: true                 # 银行卡号（Luhn 校验）
-      detect_financial_amounts: true          # 金额模式（¥/$/元/万元/亿）
-      detect_financial_keywords_with_numbers: true  # 财务关键词+数字组合
-  - guardrail_name: "sensitive-topic-guard"
-    litellm_params:
-      guardrail: litellm_custom.sensitive_topic_guardrail.SensitiveTopicGuardrail
-      mode: "pre_call"
-      default_on: true
-      on_sensitive_data: "route"
-      sensitive_data_route_to_model: "deepseek/deepseek-v4-pro"
-      sticky_session_routing: true
-      block_salary_questions: true
-  - guardrail_name: "external-access-guard"
-    litellm_params:
-      guardrail: litellm_custom.external_access_guardrail.ExternalAccessGuardrail
-      mode: "pre_call"
-      default_on: true
-  - guardrail_name: "file-upload-guard"
-    litellm_params:
-      guardrail: litellm_custom.file_upload_guardrail.FileUploadGuardrail
-      mode: "pre_call"
-      default_on: true
 
 general_settings:
   enterprise_features_enabled: false # 企业版功能总开关：true 显示组织/模型排行榜/Lens/Projects/遥测/社区与文档链接/Beta 标识等

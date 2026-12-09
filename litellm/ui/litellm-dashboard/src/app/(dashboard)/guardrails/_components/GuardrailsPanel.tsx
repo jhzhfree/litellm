@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { TabsContent } from "@/components/ui/tabs";
 import { PageContent, PageTabs, PageTabsBar, PageTabsTrigger } from "@/components/shared/Page";
 import { PageHeader, PageHeaderControls, PageHeaderDescription, PageHeaderTitle } from "@/components/shared/PageHeader";
-import { ChevronDown, Code, Plus, Shield } from "lucide-react";
+import { ChevronDown, Code, LayoutTemplate, Plus, Shield } from "lucide-react";
 import { getGuardrailsList } from "@/components/networking";
 import { buttonVariants } from "@/components/ui/button";
 import {
@@ -22,6 +22,7 @@ import GuardrailTestPlayground from "./GuardrailTestPlayground";
 import { Guardrail } from "@/components/guardrails/types";
 import { GuardrailDeleteModal } from "./GuardrailDeleteModal";
 import { CustomCodeModal } from "./custom_code";
+import LocalTemplateModal from "./local_templates/LocalTemplateModal";
 import GuardrailGarden from "./guardrail_garden";
 import { TeamGuardrailsTab } from "./TeamGuardrailsTab";
 
@@ -40,6 +41,7 @@ const GuardrailsPanel: React.FC<GuardrailsPanelProps> = ({ accessToken, userRole
   const [guardrailsList, setGuardrailsList] = useState<Guardrail[]>([]);
   const [isAddModalVisible, setIsAddModalVisible] = useState(false);
   const [isCustomCodeModalVisible, setIsCustomCodeModalVisible] = useState(false);
+  const [isLocalTemplateModalVisible, setIsLocalTemplateModalVisible] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [guardrailToDelete, setGuardrailToDelete] = useState<Guardrail | null>(null);
   const [selectedGuardrailId, setSelectedGuardrailId] = useQueryState(
@@ -86,12 +88,23 @@ const GuardrailsPanel: React.FC<GuardrailsPanelProps> = ({ accessToken, userRole
     setIsCustomCodeModalVisible(true);
   };
 
+  const handleAddLocalTemplateGuardrail = () => {
+    if (selectedGuardrailId) {
+      closeGuardrailDetail();
+    }
+    setIsLocalTemplateModalVisible(true);
+  };
+
   const handleCloseModal = () => {
     setIsAddModalVisible(false);
   };
 
   const handleCloseCustomCodeModal = () => {
     setIsCustomCodeModalVisible(false);
+  };
+
+  const handleCloseLocalTemplateModal = () => {
+    setIsLocalTemplateModalVisible(false);
   };
 
   const handleSuccess = () => {
@@ -130,6 +143,10 @@ const GuardrailsPanel: React.FC<GuardrailsPanelProps> = ({ accessToken, userRole
                       <DropdownMenuItem onClick={handleAddCustomCodeGuardrail}>
                         <Code />
                         {t("guardrails.panel.addMenu.customCode")}
+                      </DropdownMenuItem>
+                      <DropdownMenuItem onClick={handleAddLocalTemplateGuardrail}>
+                        <LayoutTemplate />
+                        {t("guardrails.panel.addMenu.localTemplate")}
                       </DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>
@@ -190,6 +207,15 @@ const GuardrailsPanel: React.FC<GuardrailsPanelProps> = ({ accessToken, userRole
                 accessToken={accessToken}
                 onSuccess={handleSuccess}
               />
+
+              {isLocalTemplateModalVisible && (
+                <LocalTemplateModal
+                  visible
+                  onClose={handleCloseLocalTemplateModal}
+                  accessToken={accessToken}
+                  onSuccess={handleSuccess}
+                />
+              )}
 
               <GuardrailDeleteModal
                 guardrail={guardrailToDelete}

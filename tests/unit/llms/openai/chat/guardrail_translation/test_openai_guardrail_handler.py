@@ -202,6 +202,24 @@ class QueryRedactingGuardrail(CustomGuardrail):
         )
 
 
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "content",
+    [
+        [{"type": "file", "file": {"file_id": "file-123"}}],
+        [{"type": "image_url", "image_url": {"url": "data:image/png;base64,iVBOR"}}],
+    ],
+)
+async def test_media_only_request_is_scanned_by_guardrail(content: list[object]) -> None:
+    handler = OpenAIChatCompletionsHandler()
+    guardrail = MockGuardrail()
+    data: dict[str, object] = {"messages": [{"role": "user", "content": content}]}
+
+    await handler.process_input_messages(data, guardrail)
+
+    assert guardrail.last_inputs is not None
+
+
 class TestOpenAIChatCompletionsHandlerToolsInput:
     """Test input processing with tools (function definitions)"""
 
@@ -2441,9 +2459,8 @@ class TestNoScannableContentRecordsNotRun:
         assert all(e.get("guardrail_status") != "not_run" for e in self._recorded_entries(data))
 
     @pytest.mark.asyncio
-    async def test_image_only_content_is_not_reported_as_not_run(self):
-        """Images are only scanned alongside text, so an image-only request is a
-        pre-existing scan gap, not a message-scoping skip, and must not be labelled one"""
+    async def test_image_only_content_is_scanned(self):
+        """Image-only user content is scanned and not labelled as a scoping skip."""
         handler = OpenAIChatCompletionsHandler()
         guardrail = MockGuardrail(guardrail_name="image-guardrail")
         guardrail.skip_system_message_in_guardrail = True
@@ -2459,7 +2476,8 @@ class TestNoScannableContentRecordsNotRun:
 
         await handler.process_input_messages(data=data, guardrail_to_apply=guardrail)
 
-        assert self._recorded_entries(data) == []
+        assert guardrail.last_inputs is not None
+        assert all(entry.get("guardrail_status") != "not_run" for entry in self._recorded_entries(data))
 
     @pytest.mark.asyncio
     async def test_scoped_out_image_only_message_is_not_reported_as_not_run(self):

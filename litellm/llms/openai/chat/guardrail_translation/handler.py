@@ -30,6 +30,8 @@ from litellm._logging import verbose_proxy_logger
 from litellm.completion_extras.litellm_responses_transformation.transformation import (
     replayed_tool_search_tool_names,
 )
+from litellm.litellm_core_utils.core_helpers import as_str_mapping
+from litellm.litellm_core_utils.prompt_templates.factory import gemini_media_source
 from litellm.litellm_core_utils.streaming_chunk_builder_utils import stream_chunk_builder
 from litellm.llms.anthropic.common_utils import (
     anthropic_server_tool_call_params,
@@ -98,6 +100,38 @@ if TYPE_CHECKING:
 
 _REFUSAL_CONTENT_POSITION: Final = -1
 _REFUSAL_FIELD: Final = "refusal"
+_OBJECT_LIST_ADAPTER: Final = TypeAdapter(list[object])
+
+
+def _request_contains_media_part(
+    messages: object,
+    *,
+    skip_system_message: bool,
+    skip_tool_message: bool,
+    scan_only_tool_results: bool,
+) -> bool:
+    if not isinstance(messages, list):
+        return False
+    for message in _OBJECT_LIST_ADAPTER.validate_python(messages):
+        mapped_message = as_str_mapping(message)
+        if mapped_message is None:
+            continue
+        role = str(mapped_message.get("role") or "")
+        if role_out_of_guardrail_scope(
+            role,
+            skip_system_message=skip_system_message,
+            skip_tool_message=skip_tool_message,
+            scan_only_tool_results=scan_only_tool_results,
+        ):
+            continue
+        content = mapped_message.get("content")
+        if not isinstance(content, list):
+            continue
+        for part in _OBJECT_LIST_ADAPTER.validate_python(content):
+            mapped_part = as_str_mapping(part)
+            if mapped_part is not None and gemini_media_source(mapped_part) is not None:
+                return True
+    return False
 
 
 class OpenAIChatCompletionsHandler(BaseTranslation):
@@ -168,6 +202,12 @@ class OpenAIChatCompletionsHandler(BaseTranslation):
             )
 
         structured_messages: Final = self.get_structured_messages(data)
+        media_parts_present: Final = _request_contains_media_part(
+            messages,  # pyright: ignore[reportUnknownArgumentType]  # request payloads are untyped
+            skip_system_message=skip_system,
+            skip_tool_message=skip_tool,
+            scan_only_tool_results=scan_only_tool_results,
+        )
         server_tool_call_tasks: Final = tuple(
             _input_server_tool_call_tasks(
                 structured_messages or [],
@@ -188,7 +228,7 @@ class OpenAIChatCompletionsHandler(BaseTranslation):
         ]
 
         # Step 2: Apply guardrail to all texts and tool calls in batch
-        if texts_to_check or tool_calls_with_server_calls:
+        if texts_to_check or media_parts_present or tool_calls_with_server_calls:
             inputs: Final = GenericGuardrailAPIInputs(texts=texts_to_check)
             if images_to_check:
                 inputs["images"] = images_to_check

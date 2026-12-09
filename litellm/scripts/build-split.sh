@@ -58,18 +58,18 @@ build_component() {
 for component in "${COMPONENTS[@]}"; do
   case "$component" in
     rust)
-      build_component artifact docker/split/Dockerfile.rust \
+      build_component artifact litellm/deploy/docker/split/Dockerfile.rust \
         "$REGISTRY/$PREFIX/rust:$TAG" --build-arg "LITELLM_BUILD_IMAGE=$BUILD_IMAGE"
       ;;
     python)
-      build_component runtime docker/split/Dockerfile.python \
+      build_component runtime litellm/deploy/docker/split/Dockerfile.python \
         "$REGISTRY/$PREFIX/python:$TAG" \
         --build-arg "LITELLM_BUILD_IMAGE=$BUILD_IMAGE" \
         --build-arg "LITELLM_RUNTIME_IMAGE=$BUILD_IMAGE" \
         --build-arg "NATIVE_IMAGE=$REGISTRY/$PREFIX/rust:$TAG"
       ;;
     ui)
-      build_component runtime docker/split/Dockerfile.ui \
+      build_component runtime litellm/deploy/docker/split/Dockerfile.ui \
         "$REGISTRY/$PREFIX/ui:$TAG"
       ;;
     *) echo "未知组件: $component" >&2; exit 1 ;;

@@ -38,7 +38,6 @@ RUN apk add --no-cache \
     gcc \
     python-3.13 \
     python-3.13-dev \
-    rust \
     openssl \
     libssl3 \
     openssl-dev \
@@ -55,8 +54,8 @@ ENV UV_PROJECT_ENVIRONMENT=/app/.venv \
     PATH="/app/.venv/bin:${PATH}"
 
 COPY pyproject.toml uv.lock ./
-COPY litellm-proxy-extras/pyproject.toml litellm-proxy-extras/
-COPY packaging/litellm-proxy/pyproject.toml packaging/litellm-proxy/
+COPY litellm/proxy-extras/pyproject.toml litellm/proxy-extras/
+COPY litellm/packaging/litellm-proxy/pyproject.toml litellm/packaging/litellm-proxy/
 COPY custom/pyproject.toml custom/
 
 RUN --mount=type=cache,target=/root/.cache/uv \
@@ -69,13 +68,11 @@ RUN --mount=type=cache,target=/root/.cache/uv \
     --extra bedrock-realtime \
     --python python3.13
 
+COPY .github/packaging/ .github/packaging/
 COPY litellm/ litellm/
-COPY litellm_cli/ litellm_cli/
-COPY litellm-proxy-extras/ litellm-proxy-extras/
-COPY packaging/litellm-proxy/ packaging/litellm-proxy/
+# rust 镜像的 wheel 早于 litellm/cli 迁移，缺 litellm_cli 入口包，按打包后端的方式补一份。
+RUN cp -a litellm/cli litellm_cli
 COPY custom/ custom/
-COPY docker/ docker/
-COPY schema.prisma ./
 COPY README.md LICENSE ./
 COPY model_prices_and_context_window.json ./
 # litellm-proxy-extras 与 custom 包内的 README 是指向 docs/modules 的软链，
@@ -103,10 +100,9 @@ RUN HOME=/opt/prisma XDG_CACHE_HOME=/opt/prisma/.cache PRISMA_BINARY_CACHE_DIR=/
     npm_config_cache=/root/.npm \
     npm_config_registry=https://registry.npmmirror.com \
     PRISMA_ENGINES_MIRROR=https://registry.npmmirror.com/-/binary/prisma \
-    prisma generate --schema=./schema.prisma
+    prisma generate --schema=./litellm/schema.prisma
 
-RUN sed -i 's/\r$//' docker/entrypoint.sh && chmod +x docker/entrypoint.sh && \
-    sed -i 's/\r$//' docker/prod_entrypoint.sh && chmod +x docker/prod_entrypoint.sh
+RUN sed -i 's/\r$//' litellm/deploy/docker/docker-entrypoint.sh && chmod +x litellm/deploy/docker/docker-entrypoint.sh
 
 FROM $LITELLM_RUNTIME_IMAGE AS runtime
 ARG LITELLM_RELEASE_TAG=""
@@ -126,16 +122,17 @@ ENV PATH="/app/.venv/bin:${PATH}" \
     PRISMA_OFFLINE_MODE=true
 
 COPY --from=builder /app/.venv /app/.venv
-COPY --from=builder /app/docker /app/docker
-COPY --from=builder /app/schema.prisma /app/schema.prisma
 COPY --from=builder /app/litellm /app/litellm
 COPY --from=builder /app/litellm_cli /app/litellm_cli
-COPY --from=builder /app/litellm-proxy-extras /app/litellm-proxy-extras
+COPY --from=builder /app/custom /app/custom
+COPY --from=builder /app/litellm/schema.prisma /app/schema.prisma
+COPY --from=builder /app/litellm/deploy/docker/docker-entrypoint.sh /app/docker-entrypoint.sh
 COPY --from=pgbouncer-builder /usr/local/bin/pgbouncer /usr/local/bin/pgbouncer
 COPY deploy/proxy_config.yaml /app/proxy_config.yaml
 COPY --from=builder /opt/prisma /opt/prisma
 
-RUN find /app/.venv -type f -path "*/tornado/test/*" -delete && \
+RUN chmod +x /app/docker-entrypoint.sh && \
+    find /app/.venv -type f -path "*/tornado/test/*" -delete && \
     find /app/.venv -type d -path "*/tornado/test" -delete && \
     chmod -R a+rX /opt/prisma && \
     test -x /opt/prisma/binaries/node_modules/.bin/prisma && \
@@ -144,5 +141,5 @@ RUN find /app/.venv -type f -path "*/tornado/test/*" -delete && \
 
 EXPOSE 4000/tcp
 
-ENTRYPOINT ["docker/prod_entrypoint.sh"]
+ENTRYPOINT ["/app/docker-entrypoint.sh"]
 CMD ["--config", "/app/proxy_config.yaml", "--port", "4000"]

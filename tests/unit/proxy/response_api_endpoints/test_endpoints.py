@@ -7277,11 +7277,11 @@ class TestResponsesInputTokens:
             path=path,
             counter=AsyncMock(side_effect=count_request_tokens),
             llm_router=router,
-            headers={"x-litellm-call-id": "count-log-responses"},
+            headers={"x-ai-gateway-call-id": "count-log-responses"},
         )
 
         assert (response.status_code, response.json().get("input_tokens")) == (200, 7), response.text
-        assert response.headers.get("x-litellm-call-id") == "count-log-responses"
+        assert response.headers.get("x-ai-gateway-call-id") == "count-log-responses"
         assert token_count_log_lines() == (
             {
                 "litellm_call_id": "count-log-responses",
@@ -7298,7 +7298,7 @@ class TestResponsesInputTokens:
         self, token_count_log_lines: Callable[[], tuple[dict[str, object], ...]]
     ) -> None:
         response, counter = self._post_input_tokens(
-            {"model": "count-log-gpt"}, headers={"x-litellm-call-id": "count-log-no-input"}
+            {"model": "count-log-gpt"}, headers={"x-ai-gateway-call-id": "count-log-no-input"}
         )
 
         assert response.status_code == 400, response.text
@@ -7321,7 +7321,7 @@ class TestResponsesInputTokens:
         response, _ = self._post_input_tokens({"model": "count-log-gpt"})
 
         (line,) = token_count_log_lines()
-        assert (response.status_code, response.headers.get("x-litellm-call-id")) == (400, line["litellm_call_id"])
+        assert (response.status_code, response.headers.get("x-ai-gateway-call-id")) == (400, line["litellm_call_id"])
 
     @pytest.mark.parametrize(
         ("raised", "status_code"),
@@ -7348,10 +7348,10 @@ class TestResponsesInputTokens:
         response, _ = self._post_input_tokens(
             {"model": "gpt-4o", "input": "hi"},
             counter=AsyncMock(side_effect=raised),
-            headers={"x-litellm-call-id": "count-echo-failed"},
+            headers={"x-ai-gateway-call-id": "count-echo-failed"},
         )
 
-        assert (response.status_code, response.headers.get("x-litellm-call-id")) == (
+        assert (response.status_code, response.headers.get("x-ai-gateway-call-id")) == (
             status_code,
             "count-echo-failed",
         ), response.text
@@ -7360,10 +7360,10 @@ class TestResponsesInputTokens:
         response, _ = self._post_input_tokens(
             {"model": "gpt-4o", "input": "hi"},
             counter=AsyncMock(side_effect=RuntimeError("tokenizer crashed reading /etc/litellm/config.yaml")),
-            headers={"x-litellm-call-id": "count-echo-crashed"},
+            headers={"x-ai-gateway-call-id": "count-echo-crashed"},
         )
 
-        assert (response.status_code, response.headers.get("x-litellm-call-id")) == (500, "count-echo-crashed")
+        assert (response.status_code, response.headers.get("x-ai-gateway-call-id")) == (500, "count-echo-crashed")
         assert response.json() == {"error": {"message": "Internal server error", "type": "internal_server_error"}}
 
     def test_a_crashed_count_reaches_error_tracking_as_the_error_it_raised(self) -> None:
@@ -7384,10 +7384,10 @@ class TestResponsesInputTokens:
         response, _ = self._post_input_tokens(
             {"model": "gpt-4o", "input": "hi"},
             counter=AsyncMock(side_effect=ClientNotConnectedError()),
-            headers={"x-litellm-call-id": "count-echo-db-down"},
+            headers={"x-ai-gateway-call-id": "count-echo-db-down"},
         )
 
-        assert (response.status_code, response.headers.get("x-litellm-call-id")) == (503, "count-echo-db-down")
+        assert (response.status_code, response.headers.get("x-ai-gateway-call-id")) == (503, "count-echo-db-down")
         assert response.json()["error"]["type"] == "no_db_connection"
 
     def test_a_managed_file_the_key_cannot_read_answers_403_without_a_count(self) -> None:
@@ -7429,7 +7429,7 @@ class TestResponsesInputTokens:
         )
 
         (line,) = token_count_log_lines()
-        assert (response.status_code, response.headers.get("x-litellm-call-id")) == (500, line["litellm_call_id"])
+        assert (response.status_code, response.headers.get("x-ai-gateway-call-id")) == (500, line["litellm_call_id"])
         assert line["status_code"] == 500
         counter.assert_not_awaited()
 
@@ -7709,7 +7709,7 @@ class TestResponsesInputTokens:
         with patch("litellm.proxy.proxy_server.general_settings", {"include_call_id_in_error_body": True}):
             response, _ = self._post_input_tokens({"model": "gpt-4o", "input": "hi"}, counter=failing_counter)
 
-        assert response.json()["error"]["litellm_call_id"] == response.headers.get("x-litellm-call-id")
+        assert response.json()["error"]["gateway_call_id"] == response.headers.get("x-ai-gateway-call-id")
 
     @pytest.mark.parametrize(
         "body",
@@ -7724,7 +7724,7 @@ class TestResponsesInputTokens:
 
         counter.assert_not_awaited()
         assert response.status_code == 400, response.text
-        assert response.json()["error"]["litellm_call_id"] == response.headers.get("x-litellm-call-id")
+        assert response.json()["error"]["gateway_call_id"] == response.headers.get("x-ai-gateway-call-id")
 
 
 class TestGuardrailBlockedResponsesShape:

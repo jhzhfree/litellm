@@ -2855,10 +2855,11 @@ async def otel_unhandled_exception_handler(request: Request, exc: Exception):
     litellm_call_id: Final = attribute_of(request.state, "litellm_call_id")
     if isinstance(litellm_call_id, str):
         response.headers.setdefault(LITELLM_CALL_ID_HEADER, litellm_call_id)
-    if not _include_litellm_headers():
-        response.raw_headers[:] = [
-            (name, value) for name, value in response.raw_headers if not name.lower().startswith(b"x-litellm-")
-        ]
+    response.raw_headers[:] = [
+        (public_header(name.decode("latin-1")).encode("latin-1"), value)
+        for name, value in response.raw_headers
+        if _include_litellm_headers() or not name.lower().startswith((b"x-litellm-", b"x-ai-gateway-"))
+    ]
     return response
 
 

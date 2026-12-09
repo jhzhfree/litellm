@@ -732,7 +732,7 @@ async def test_otel_unhandled_exception_handler_honors_the_litellm_header_opt_ou
 
     assert response.status_code == 500
     assert response.headers["content-type"] == "application/json"
-    assert Headers(raw=response.raw_headers).get("x-litellm-call-id") == ("call-123" if include else None)
+    assert Headers(raw=response.raw_headers).get("x-ai-gateway-call-id") == ("call-123" if include else None)
 
 
 _DB_OUTAGE_503_BODY: Final = {

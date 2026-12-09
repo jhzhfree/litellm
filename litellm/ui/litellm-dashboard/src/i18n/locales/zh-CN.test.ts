@@ -5,6 +5,7 @@ import { registerFormats } from "../formats";
 import { LOCALES, resolveLanguage, supportedLanguages, type Messages } from "../languages";
 import en from "./en.json";
 import zh from "./zh-CN.json";
+import activeZh from "./zh.json";
 
 function entries(messages: Messages, prefix = ""): readonly (readonly [string, string])[] {
   return Object.entries(messages).flatMap(([key, value]) => {
@@ -35,22 +36,30 @@ describe("zh-CN locale", () => {
     expect(incompatible).toEqual([]);
   });
 
+  it("keeps both Chinese bundles aligned with every English key", () => {
+    const englishKeys = new Set(entries(en).map(([key]) => key));
+    const zhKeys = new Set(entries(activeZh).map(([key]) => key));
+    const zhCNKeys = new Set(entries(zh).map(([key]) => key));
+    expect([...englishKeys].filter((key) => !zhKeys.has(key))).toEqual([]);
+    expect([...englishKeys].filter((key) => !zhCNKeys.has(key))).toEqual([]);
+  });
+
   it("localizes the metadata export warning without losing the redaction caveat", () => {
     expect(zh.usage.export.modal.includeMetadata).toBe("包含密钥和用户元数据");
     expect(zh.usage.export.modal.includeMetadataNote).toContain("无法保证识别所有机密信息");
   });
 
   it("loads through the language registry, keeps dynamic values and falls back to English for missing keys", async () => {
-    expect(supportedLanguages(LOCALES)).toContain("zh-CN");
-    expect(resolveLanguage("zh-CN", LOCALES)).toBe("zh-CN");
-    const load = LOCALES.get("zh-CN");
-    if (!load) throw new Error("zh-CN is not registered in LOCALES");
+    expect(supportedLanguages(LOCALES)).toContain("zh");
+    expect(resolveLanguage("zh-CN", LOCALES)).toBe("zh");
+    const load = LOCALES.get("zh");
+    if (!load) throw new Error("zh is not registered in LOCALES");
     const messages = await load();
     const instance = i18next.createInstance();
     const options = {
-      lng: "zh-CN",
+      lng: "zh",
       fallbackLng: "en",
-      resources: { en: { translation: en }, "zh-CN": { translation: messages } },
+      resources: { en: { translation: en }, zh: { translation: messages } },
       interpolation: { escapeValue: false },
     };
     await instance.init(options);
@@ -72,7 +81,7 @@ describe("zh-CN locale", () => {
       instance.t("shell.sidebarAccountMenu.triggerLabel", { role: "proxy_admin", identity: "unchanged-model-123" }),
     ).toContain("unchanged-model-123");
     expect(instance.t("vectorStores.table.files.count", { count: 2 })).toBe("2 个文件");
-    instance.removeResourceBundle("zh-CN", "translation");
+    instance.removeResourceBundle("zh", "translation");
     expect(instance.t("shell.sidebarAccountMenu.logout")).toBe(en.shell.sidebarAccountMenu.logout);
   });
 

@@ -1391,9 +1391,9 @@ ui_message += "\n\n💸 [```LiteLLM Model Cost Map```](https://models.litellm.ai
 ui_message += f"\n\n🔎 [```LiteLLM Model Hub```]({model_hub_link}). See available models on the proxy. [**Docs**](https://docs.litellm.ai/docs/proxy/ai_hub)"
 
 ### CUSTOM BRANDING [ENTERPRISE FEATURE] ###
-title: Final = os.getenv("DOCS_TITLE", "AI-GovernanceGw API")
+title: Final = os.getenv("DOCS_TITLE", "AI Security Gateway API")
 _title: Final = title
-_description: Final = os.getenv("DOCS_DESCRIPTION", "AI治理网关，提供模型接入、路由、密钥与用量管理接口。")
+_description: Final = os.getenv("DOCS_DESCRIPTION", "AI安全网关，提供模型接入、路由、密钥与用量管理接口。")
 
 
 def cleanup_router_config_variables():

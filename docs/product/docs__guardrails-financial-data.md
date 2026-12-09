@@ -1,8 +1,8 @@
 # 财务数据防外泄护栏配置说明
 
-> 产品：AI治理网关（AI-GovernanceGw）
+> 产品：AI安全网关（AI Security Gateway）
 > 功能：用户使用大模型时，禁止将财务数据发送给外部模型。
-> 实现方式：AI治理网关 自定义护栏（Custom Guardrail），`pre_call` 阶段拦截。
+> 实现方式：AI安全网关 自定义护栏（Custom Guardrail），`pre_call` 阶段拦截。
 
 ---
 
@@ -15,7 +15,7 @@
     |
     v
 +-------------------------------------------------------------+
-|  AI治理网关（litellm proxy）                                 |
+|  AI安全网关（litellm proxy）                                 |
 |                                                             |
 |  (1) 鉴权（API Key / 会话）                                  |
 |  (2) pre_call 护栏钩子  <-- 财务数据检测在这里执行            |
@@ -62,7 +62,7 @@
 文件：`custom/litellm_custom/financial_guardrail.py`（随镜像分发，容器内路径
 `/app/custom/litellm_custom/financial_guardrail.py`）。
 
-类：`FinancialDataGuardrail`，基于 AI治理网关 `CustomGuardrail` 基类的统一
+类：`FinancialDataGuardrail`，基于 AI安全网关 `CustomGuardrail` 基类的统一
 `apply_guardrail` 接口。
 
 ### 2.2 配置文件写法（proxy_config.yaml）

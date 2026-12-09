@@ -1,10 +1,10 @@
 """
-Modern Email Templates for AI-GovernanceGw Email Service with professional styling
+Modern Email Templates for AI Security Gateway Email Service with professional styling
 """
 
 from typing import Final
 
-KEY_CREATED_MESSAGE: Final = """                <p>Great news! Your AI-GovernanceGw API key is ready to use.</p>"""
+KEY_CREATED_MESSAGE: Final = """                <p>Great news! Your AI Security Gateway API key is ready to use.</p>"""
 
 KEY_CREATED_INSTRUCTIONS: Final = """            <p>Here's how to use your key with the OpenAI SDK:</p>
             
@@ -183,7 +183,7 @@ KEY_CREATED_EMAIL_TEMPLATE: Final = """
 <body>
     <div class="container">
         <div class="header">
-            <img src="{email_logo_url}" alt="AI-GovernanceGw Logo" style="height: 32px; width: auto;">
+            <img src="{email_logo_url}" alt="AI Security Gateway Logo" style="height: 32px; width: auto;">
         </div>
         <div class="content">
             <div class="greeting">

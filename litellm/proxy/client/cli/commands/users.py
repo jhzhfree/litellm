@@ -12,7 +12,7 @@ from .auth import joined_names
 
 @click.group()
 def users():
-    """Manage users on your AI-GovernanceGw proxy server"""
+    """Manage users on your AI Security Gateway proxy server"""
 
 
 @users.command("list")

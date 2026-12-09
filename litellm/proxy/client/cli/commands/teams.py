@@ -1,4 +1,4 @@
-"""Team management commands for AI-GovernanceGw CLI."""
+"""Team management commands for AI Security Gateway CLI."""
 
 from collections.abc import Mapping, Sequence
 from typing import Final

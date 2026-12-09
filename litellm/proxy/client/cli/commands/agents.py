@@ -70,7 +70,7 @@ OPENAI_BASE_URL_ENV: Final = "OPENAI_BASE_URL"
 OPENAI_API_KEY_ENV: Final = "OPENAI_API_KEY"
 OPENCODE_CONFIG_CONTENT_ENV: Final = "OPENCODE_CONFIG_CONTENT"
 OPENCODE_PROVIDER_ID: Final = "litellm"
-OPENCODE_PROVIDER_NAME: Final = "AI-GovernanceGw"
+OPENCODE_PROVIDER_NAME: Final = "AI Security Gateway"
 OPENCODE_PROVIDER_NPM: Final = "@ai-sdk/openai-compatible"
 
 _SKIP_VERIFY_FLAG: Final = "--skip-verify"
@@ -196,7 +196,7 @@ def build_agent_env(
 def codex_proxy_provider(base_url: str, *, subscription: bool = False) -> Mapping[str, str | bool]:
     return MappingProxyType(
         {
-            "name": "AI-GovernanceGw proxy",
+            "name": "AI Security Gateway proxy",
             "base_url": base_url.rstrip("/") + "/v1",
             "wire_api": "responses",
             "supports_websockets": False,
@@ -357,7 +357,7 @@ def _readable_settings_files(
 def write_settings_overlay(name: str, text: str, environ: Mapping[str, str]) -> Path:
     """Write the overlay next to Claude Code's own settings.json (so under CLAUDE_CONFIG_DIR when set) and return
     its path. The file is replaced in one step with mode 0600, so a Claude Code starting at the same time never
-    reads half of it. It carries the AI-GovernanceGw key, which is why it is a private file and not an inline `--settings`
+    reads half of it. It carries the AI Security Gateway key, which is why it is a private file and not an inline `--settings`
     argument that every local user could read from the process list, and why it does not pile up in the temp dir."""
     path: Final = claude_settings_path(environ).parent / name
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -378,7 +378,7 @@ def subscription_launch_args(
     `lite configure claude` left in ANTHROPIC_AUTH_TOKEN would land back in `Authorization`, and an
     ANTHROPIC_CUSTOM_HEADERS there would drop the x-litellm-api-key header, and an apiKeyHelper outranks the
     claude.ai login. The overlay blanks both credential keys and the helper (read as unset for this session only)
-    and carries the custom headers with the AI-GovernanceGw key appended, taking the headers from the user's
+    and carries the custom headers with the AI Security Gateway key appended, taking the headers from the user's
     `--settings`, else the settings files in Claude Code's precedence order, else the process environment. Any
     `--settings` the user passed is stripped and the last one (inline JSON or a file, the one Claude Code would
     keep) is merged in, since Claude Code keeps only the last `--settings`.
@@ -1152,12 +1152,12 @@ def verify_proxy_key(
         resp: Final = get(url, headers={key_header: f"Bearer {api_key}"}, timeout=10)
     except requests.RequestException as e:
         raise AgentRunError(
-            f"Could not reach the AI-GovernanceGw proxy at {base_url.rstrip('/')}: {e}. "
+            f"Could not reach the AI Security Gateway proxy at {base_url.rstrip('/')}: {e}. "
             "Is it running, and is --base-url (or LITELLM_PROXY_URL) correct?"
         )
     if resp.status_code in (401, 403):
         raise AgentRunError(
-            f"AI-GovernanceGw rejected your key (HTTP {resp.status_code}). "
+            f"AI Security Gateway rejected your key (HTTP {resp.status_code}). "
             "Run `lite login` to refresh it, or pass a valid --api-key."
         )
 
@@ -1380,7 +1380,7 @@ def resolve_api_key(ctx: click.Context) -> str:
     pkce: Final = is_pkce_login(load_token(vault=vault), base_url) or pkce_default()
     if not _is_interactive():
         raise click.ClickException(
-            "No AI-GovernanceGw key found. Set LITELLM_PROXY_API_KEY (or pass --api-key) for "
+            "No AI Security Gateway key found. Set LITELLM_PROXY_API_KEY (or pass --api-key) for "
             f"non-interactive use, or run `{'lite login --pkce' if pkce else 'lite login'}` from a terminal."
         )
 
@@ -1396,12 +1396,12 @@ _SKIP_VERIFY_HELP: Final = "Skip the pre-launch key check against the proxy."
 _SUBSCRIPTION_HELP: Final = MappingProxyType(
     {
         "claude": (
-            "Keep using your claude.ai login (and its connectors). The AI-GovernanceGw key is sent in the "
+            "Keep using your claude.ai login (and its connectors). The AI Security Gateway key is sent in the "
             "x-litellm-api-key header instead of replacing Claude Code's own credential. "
             "Make it the default with `lite config set claude_subscription true`."
         ),
         "codex": (
-            "Keep using your ChatGPT login. The AI-GovernanceGw key is sent in the "
+            "Keep using your ChatGPT login. The AI Security Gateway key is sent in the "
             "x-litellm-api-key header instead of replacing Codex's own credential. "
             "Make it the default with `lite config set codex_subscription true`."
         ),
@@ -1450,7 +1450,7 @@ def _make_agent_command(binary: str, display_name: str) -> click.Command:
     @click.command(
         name=binary,
         context_settings={"ignore_unknown_options": True},
-        short_help=f"Run {display_name} through your AI-GovernanceGw proxy",
+        short_help=f"Run {display_name} through your AI Security Gateway proxy",
         hidden=binary in _HIDDEN_AGENTS,
     )
     @click.option("--skip-verify", is_flag=True, default=False, help=_SKIP_VERIFY_HELP)
@@ -1461,8 +1461,8 @@ def _make_agent_command(binary: str, display_name: str) -> click.Command:
         _launch(ctx, binary, list(args), skip_verify=skip_verify, subscription=subscription)
 
     _command.help = (
-        f"Run {display_name} routed through your AI-GovernanceGw proxy.\n\n"
-        f"Logs in with AI-GovernanceGw if needed, verifies your key against the proxy, "
+        f"Run {display_name} routed through your AI Security Gateway proxy.\n\n"
+        f"Logs in with AI Security Gateway if needed, verifies your key against the proxy, "
         f"exports the env vars {binary} reads, then hands off. Any arguments are "
         f"forwarded to `{binary}`."
     )

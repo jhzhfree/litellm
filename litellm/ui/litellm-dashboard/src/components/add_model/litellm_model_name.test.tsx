@@ -15,7 +15,7 @@ describe("LitellmModelNameField", () => {
         />
       </MountedFormHost>,
     );
-    expect(screen.getByText("AI-GovernanceGw Model Name(s)")).toBeInTheDocument();
+    expect(screen.getByText("AI Security Gateway Model Name(s)")).toBeInTheDocument();
   });
 
   it("should show Azure placeholder as 'my-deployment'", () => {

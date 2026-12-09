@@ -14,8 +14,8 @@ import { ProductContractBoundary } from "@/lib/http/ProductContractBoundary";
 import aiGwMonogram from "../../public/assets/logos/ai_gw_monogram.svg";
 
 export const metadata: Metadata = {
-  title: "AI-GovernanceGw Dashboard",
-  description: "AI-GovernanceGw AI Gateway Admin UI",
+  title: "AI Security Gateway Dashboard",
+  description: "AI Security Gateway Admin UI",
   icons: { icon: aiGwMonogram.src },
 };
 

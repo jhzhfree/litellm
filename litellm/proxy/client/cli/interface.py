@@ -26,7 +26,7 @@ def show_commands():
     from .commands.config import hidden_command_names
 
     commands = [
-        ("login", "Authenticate with the AI-GovernanceGw proxy server"),
+        ("login", "Authenticate with the AI Security Gateway proxy server"),
         ("logout", "Clear stored authentication"),
         ("whoami", "Show current authentication status"),
         ("models", "Manage and view model configurations"),
@@ -56,7 +56,7 @@ def show_commands():
 
 def setup_shell(ctx: click.Context) -> None:
     show_banner("Gateway console")
-    click.echo(f"Connected to AI-GovernanceGw server: {cli_context_obj(ctx).get('base_url')}")
+    click.echo(f"Connected to AI Security Gateway server: {cli_context_obj(ctx).get('base_url')}")
     click.echo(f"  {click.style('Start', dim=True)}    login   |   models list   |   configure   |   help")
     click.echo()
 

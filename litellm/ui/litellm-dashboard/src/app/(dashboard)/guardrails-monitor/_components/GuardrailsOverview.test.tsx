@@ -24,7 +24,7 @@ const baseRow: GuardrailUsageOverviewRow = {
   id: "guardrail",
   name: "Guardrail",
   type: "content_filter",
-  provider: "AI-GovernanceGw",
+  provider: "AI Security Gateway",
   requestsEvaluated: 0,
   failRate: 0,
   avgScore: null,

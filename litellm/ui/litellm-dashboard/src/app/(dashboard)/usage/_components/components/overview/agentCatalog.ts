@@ -161,7 +161,7 @@ const FAMILIES: readonly AgentFamily[] = [
   },
   {
     id: "litellm",
-    label: "AI-GovernanceGw SDK",
+    label: "AI Security Gateway SDK",
     description: "usage.agentCatalog.descriptions.litellmSdk",
     kind: "sdk",
     logo: litellmLogo.src,

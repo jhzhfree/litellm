@@ -1,6 +1,6 @@
-# AI-GovernanceGw Proxy Client
+# AI Security Gateway Proxy Client
 
-一个用于与 AI-GovernanceGw 代理服务器交互的 Python 客户端库。该客户端为管理模型、密钥、凭据以及发起聊天补全提供了简洁的、类型化的接口。
+一个用于与 AI Security Gateway 代理服务器交互的 Python 客户端库。该客户端为管理模型、密钥、凭据以及发起聊天补全提供了简洁的、类型化的接口。
 
 ## 安装
 
@@ -15,7 +15,7 @@ from litellm.proxy.client import Client
 
 # Initialize the client
 client = Client(
-    base_url="http://localhost:4000",  # Your AI-GovernanceGw proxy server URL
+    base_url="http://localhost:4000",  # Your AI Security Gateway proxy server URL
     api_key="sk-api-key"               # Optional: API key for authentication
 )
 
@@ -42,7 +42,7 @@ print(response.choices[0].message.content)
 
 ## 聊天补全
 
-向你的 AI-GovernanceGw 代理发起聊天补全请求：
+向你的 AI Security Gateway 代理发起聊天补全请求：
 
 ```python
 # Basic chat completion
@@ -188,7 +188,7 @@ users.delete_user(["u1", "u2"])
 
 ## 底层 HTTP 客户端
 
-该客户端提供对底层 HTTP 客户端的访问，用于直接向 AI-GovernanceGw 代理服务器发起请求。当你需要更多控制，或正在使用尚无高级接口的端点时，这很有用。
+该客户端提供对底层 HTTP 客户端的访问，用于直接向 AI Security Gateway 代理服务器发起请求。当你需要更多控制，或正在使用尚无高级接口的端点时，这很有用。
 
 ```python
 # Access the HTTP client
@@ -300,7 +300,7 @@ keys = client.keys.list(
 
 ## CLI 认证流程
 
-AI-GovernanceGw CLI 支持通过基于轮询的方式进行 SSO 认证，该方式适用于任何兼容 OAuth 的 SSO 提供商。
+AI Security Gateway CLI 支持通过基于轮询的方式进行 SSO 认证，该方式适用于任何兼容 OAuth 的 SSO 提供商。
 
 ### CLI 认证是如何工作的
 
@@ -308,7 +308,7 @@ AI-GovernanceGw CLI 支持通过基于轮询的方式进行 SSO 认证，该方�
 sequenceDiagram
     participant CLI as CLI
     participant Browser as Browser
-    participant Proxy as AI-GovernanceGw Proxy
+    participant Proxy as AI Security Gateway Proxy
     participant SSO as SSO Provider
 
     CLI->>Proxy: POST /sso/cli/start

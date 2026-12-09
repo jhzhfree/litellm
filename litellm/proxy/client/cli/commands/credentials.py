@@ -51,7 +51,7 @@ def _print_json(data: object) -> None:
 
 @click.group()
 def credentials():
-    """Manage credentials for the AI-GovernanceGw proxy server"""
+    """Manage credentials for the AI Security Gateway proxy server"""
 
 
 @credentials.command()

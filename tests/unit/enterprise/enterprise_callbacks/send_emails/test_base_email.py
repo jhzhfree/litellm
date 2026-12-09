@@ -1746,9 +1746,9 @@ async def test_event_email_copy(
             SendKeyRotatedEmailEvent(**common, event="key_rotated", virtual_key="private-key", max_budget=10)
         )
     default_intro: Final = {
-        "INVITATION": "AI-GovernanceGw allows you",
+        "INVITATION": "AI Security Gateway allows you",
         "KEY_CREATED": "Great news!",
-        "KEY_ROTATED": "Your AI-GovernanceGw API key has been rotated",
+        "KEY_ROTATED": "Your AI Security Gateway API key has been rotated",
     }[suffix]
     body: Final = logger.deliveries[0][2]
     custom_message: Final = premium and bool(message and message.strip())

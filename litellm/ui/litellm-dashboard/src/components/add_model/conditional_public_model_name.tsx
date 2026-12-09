@@ -51,7 +51,7 @@ const publicNameTooltipContent = (
         components={{
           strong: <strong />,
           publicName: <code className={tooltipCodeClassName}>example-name</code>,
-          litellmModel: <code className={tooltipCodeClassName}>openai/qwen-plus-latest</code>,
+          gatewayModel: <code className={tooltipCodeClassName}>openai/qwen-plus-latest</code>,
         }}
       />
     </div>

@@ -1,9 +1,9 @@
 export const productNames = {
   okta: "Okta",
-  liteLLM: "AI-GovernanceGw",
-  liteLLMWithLogo: "AI-GovernanceGw",
-  liteLLMProxy: "AI-GovernanceGw Proxy",
-  liteLLMMcpOAuth: "AI-GovernanceGw MCP OAuth",
+  liteLLM: "AI Security Gateway",
+  liteLLMWithLogo: "AI Security Gateway",
+  liteLLMProxy: "AI Security Gateway Proxy",
+  liteLLMMcpOAuth: "AI Security Gateway MCP OAuth",
   moyai: "Moyai",
   lens: "Lens",
   playground: "Playground",

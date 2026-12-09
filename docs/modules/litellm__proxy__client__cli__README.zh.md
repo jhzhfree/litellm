@@ -1,6 +1,6 @@
-# AI-GovernanceGw 代理 CLI
+# AI Security Gateway 代理 CLI
 
-AI-GovernanceGw 代理 CLI 是一个用于管理 AI-GovernanceGw 代理服务器的命令行工具。它提供管理模型、查看服务器状态以及与代理服务器交互的命令。
+AI Security Gateway 代理 CLI 是一个用于管理 AI Security Gateway 代理服务器的命令行工具。它提供管理模型、查看服务器状态以及与代理服务器交互的命令。
 
 ## 安装
 
@@ -12,7 +12,7 @@ uv tool install 'litellm[proxy]'
 
 CLI 可以通过环境变量、命令行选项或持久化配置文件进行配置：
 
-- `LITELLM_PROXY_URL`：AI-GovernanceGw 代理服务器的基础 URL（默认：http://localhost:4000）
+- `LITELLM_PROXY_URL`：AI Security Gateway 代理服务器的基础 URL（默认：http://localhost:4000）
 - `LITELLM_PROXY_API_KEY`：用于认证的 API 密钥
 
 要避免在每个 shell 会话中都导出 `LITELLM_PROXY_URL`，可将代理 URL 一次性存入 `~/.litellm/config.json`：
@@ -51,7 +51,7 @@ lite config unset hidden_commands   # list everything again
 
 ## 全局选项
 
-- `--version`, `-v`：打印 AI-GovernanceGw 代理客户端和服务器的版本并退出。
+- `--version`, `-v`：打印 AI Security Gateway 代理客户端和服务器的版本并退出。
 
 示例：
 
@@ -67,7 +67,7 @@ lite -v
 
 ### 模型管理
 
-CLI 提供多个命令来管理 AI-GovernanceGw 代理服务器上的模型：
+CLI 提供多个命令来管理 AI Security Gateway 代理服务器上的模型：
 
 #### 列出模型
 
@@ -205,7 +205,7 @@ lite models import models.yaml --only-models-matching-regex gpt --only-access-gr
 
 ### 凭据管理
 
-CLI 提供管理 AI-GovernanceGw 代理服务器上凭据的命令：
+CLI 提供管理 AI Security Gateway 代理服务器上凭据的命令：
 
 #### 列出凭据
 
@@ -262,7 +262,7 @@ lite credentials delete <credential-name>
 
 ### 密钥管理
 
-CLI 提供管理 AI-GovernanceGw 代理服务器上 API 密钥的命令：
+CLI 提供管理 AI Security Gateway 代理服务器上 API 密钥的命令：
 
 #### 列出密钥
 
@@ -350,7 +350,7 @@ lite keys info --key sk-key1
 
 ### 用户管理
 
-CLI 提供管理 AI-GovernanceGw 代理服务器上的用户的命令：
+CLI 提供管理 AI Security Gateway 代理服务器上的用户的命令：
 
 #### 列出用户
 
@@ -386,7 +386,7 @@ lite users delete <user-id-1> <user-id-2>
 
 ### 聊天命令
 
-CLI 提供通过 AI-GovernanceGw 代理服务器与聊天模型交互的命令：
+CLI 提供通过 AI Security Gateway 代理服务器与聊天模型交互的命令：
 
 #### 聊天补全
 
@@ -436,7 +436,7 @@ lite chat completions gpt-4 \
 
 ### HTTP 命令
 
-CLI 提供向 AI-GovernanceGw 代理服务器直接发起 HTTP 请求的命令：
+CLI 提供向 AI Security Gateway 代理服务器直接发起 HTTP 请求的命令：
 
 #### 发起 HTTP 请求
 
@@ -474,7 +474,7 @@ lite http request GET /health/test_connection -H "X-Custom-Header:value"
 
 ### 运行编码智能体
 
-启动一个编码智能体，其所有 LLM 流量都通过你的 AI-GovernanceGw 代理路由。每个受支持的智能体都有自己的命令，因此除了智能体名称之外无需记住其他内容：
+启动一个编码智能体，其所有 LLM 流量都通过你的 AI Security Gateway 代理路由。每个受支持的智能体都有自己的命令，因此除了智能体名称之外无需记住其他内容：
 
 ```bash
 lite claude
@@ -490,7 +490,7 @@ lite claude --resume
 lite codex exec "summarize the repo"
 ```
 
-每个命令都会解析你的 AI-GovernanceGw 密钥（当未存储密钥且你在终端时通过 SSO 登录；否则需要 `LITELLM_PROXY_API_KEY` 或 `--api-key`），针对代理校验该密钥以便错误凭据立即失败而不是在智能体深处才失败，导出智能体读取的环境变量，然后用智能体进程替换自身。
+每个命令都会解析你的 AI Security Gateway 密钥（当未存储密钥且你在终端时通过 SSO 登录；否则需要 `LITELLM_PROXY_API_KEY` 或 `--api-key`），针对代理校验该密钥以便错误凭据立即失败而不是在智能体深处才失败，导出智能体读取的环境变量，然后用智能体进程替换自身。
 
 为每个智能体选择对应的变量。Claude Code 获得 `ANTHROPIC_BASE_URL`（代理根路径，因此它会追加 `/v1/messages`）和 `ANTHROPIC_AUTH_TOKEN`，并清除任何游离的 `ANTHROPIC_API_KEY`，使代理令牌优先；还获得 `ENABLE_TOOL_SEARCH=true`（除非你已设置），这样即使基础 URL 是代理而非第一方 Anthropic 主机，Claude Code 也会保持工具搜索开启。它还获得 `CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY=1`（同样除非你已设置），使 Claude Code v2.1.129+ 从代理的 `/v1/models` 填充其 `/model` 选择器；Claude Code 只列出 id 包含 `claude` 或 `anthropic` 的条目，因此代理将其他每个组以 `claude-router-<UTF-8 hex of the group name>` 的形式列出给 Claude Code，并将输入窗口达到 1M 的组标记为 `[1m]`，对该 id 的请求由该组服务。较旧的 Claude Code 版本会忽略该变量。将其导出为 `0` 可关闭发现。Codex 和 OpenCode 获得 `OPENAI_BASE_URL`（代理加 `/v1`）和 `OPENAI_API_KEY`。Codex 忽略 `OPENAI_BASE_URL`，因此还通过作为 `-c` 配置覆盖传入的自定义提供商将其指向代理（HTTP/SSE Responses 传输，因为代理不支持 Responses WebSocket 协议）。OpenCode 还获得 `OPENCODE_CONFIG_CONTENT`，其中包含一个生成的 `litellm` 提供商（`@ai-sdk/openai-compatible`、代理 `/v1` URL、`{env:OPENAI_API_KEY}`），并为你的密钥在 `/v1/models` 上可见的每个聊天模型提供一个模型条目，因此其模型选择器无需手工维护 `opencode.json` 即可镜像代理；OpenCode 会将其合并到你自己的配置文件之上，如果你已经导出 `OPENCODE_CONFIG_CONTENT`，则保留你的设置。当无法获取列表时，`lite opencode` 会在 stderr 说明并在仍然启动。Codex 获得相同的列表作为目录文件 `$CODEX_HOME/litellm-models.json`（默认 `~/.codex/`），以 `-c model_catalog_json=<path>` 传入，使 `/model` 恰好列出代理的聊天模型；若某个代理模型已为所安装的 Codex 所知（例如 `gpt-5.5`），则保留该 Codex 自身的条目及其推理级别和提示词，只有它在选择器中的位置来自代理；而 Codex 未知的模型则获得 Codex 用于未知 `-m` slug 的普通条目，并附带其模型组在 `/model_group/info` 上列出且所安装 Codex 能解析的推理级别。启动前，`lite codex` 向安装的 Codex 请求其自身列表，然后让它读回写入的文件（两者都通过 `codex debug models`），当获取、其中任何一步或写入失败时（低于 0.130 的 Codex 版本没有该命令），它会在 stderr 说明并使用 Codex 内置目录启动，同时留下一个被拒绝的文件
 
@@ -510,7 +510,7 @@ pi 完全忽略基础 URL 环境变量，因此 `lite pi` 目前虽不在 `lite 
 
 ### 让每个 Claude Code 会话都通过代理
 
-`lite claude` 只包装单次调用，而 `lite up` 更进一步：它修改 `~/.claude/settings.json`（Claude Code 自身的配置文件），使之后启动的每个 Claude Code 会话——从任何终端、直接用 `claude` 正常启动、无需包装器——都通过你的 AI-GovernanceGw 代理路由。它在这些键缺失时将 `env.ANTHROPIC_BASE_URL` 设为代理 URL、`env.ENABLE_TOOL_SEARCH` 设为 `true`、`env.CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY` 设为 `1`，将它解析出的密钥（你新执行的 `lite login` 或显式的 `--api-key`）作为静态令牌写入 `env.ANTHROPIC_AUTH_TOKEN`，清除任何游离的 `ANTHROPIC_API_KEY` 或 `apiKeyHelper`，使没有任何东西与该令牌冲突，并保持文件中其他所有设置不变。它会在修改前备份原文件。这里不会写入 `apiKeyHelper`：否则 Claude Code 会在每次凭据刷新时派生 `lite`（及其 keychain 检查），因此改为复制密钥，且 `lite up` 停止时会恢复文件
+`lite claude` 只包装单次调用，而 `lite up` 更进一步：它修改 `~/.claude/settings.json`（Claude Code 自身的配置文件），使之后启动的每个 Claude Code 会话——从任何终端、直接用 `claude` 正常启动、无需包装器——都通过你的 AI Security Gateway 代理路由。它在这些键缺失时将 `env.ANTHROPIC_BASE_URL` 设为代理 URL、`env.ENABLE_TOOL_SEARCH` 设为 `true`、`env.CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY` 设为 `1`，将它解析出的密钥（你新执行的 `lite login` 或显式的 `--api-key`）作为静态令牌写入 `env.ANTHROPIC_AUTH_TOKEN`，清除任何游离的 `ANTHROPIC_API_KEY` 或 `apiKeyHelper`，使没有任何东西与该令牌冲突，并保持文件中其他所有设置不变。它会在修改前备份原文件。这里不会写入 `apiKeyHelper`：否则 Claude Code 会在每次凭据刷新时派生 `lite`（及其 keychain 检查），因此改为复制密钥，且 `lite up` 停止时会恢复文件
 
 有两件事必须已经成立：你已运行 `lite login`（或传入了密钥），且代理已经可访问，因为 `lite up` 不会为你启动代理
 
@@ -557,7 +557,7 @@ lite configure
 
 `lite configure` 会为当前智能体目录复用所有已保存的设置。指定智能体名称可只重新连接该智能体，例如 `lite configure claude` 或 `lite configure codex`。当密钥和模型仍然有效时，已保存的设置无需终端即可工作
 
-运行 `lite reconfigure` 可用预填的已保存值编辑你的选择，或运行 `lite reconfigure codex` 编辑单个智能体。智能体选择器决定编辑哪些设置；未选中的智能体保留其设置。对于 Claude Code，在向导中选择其自身默认值，或使用 `lite configure claude --default-model` 移除 AI-GovernanceGw 的模型固定。省略 `--model` 会保留你已保存的选择
+运行 `lite reconfigure` 可用预填的已保存值编辑你的选择，或运行 `lite reconfigure codex` 编辑单个智能体。智能体选择器决定编辑哪些设置；未选中的智能体保留其设置。对于 Claude Code，在向导中选择其自身默认值，或使用 `lite configure claude --default-model` 移除 AI Security Gateway 的模型固定。省略 `--model` 会保留你已保存的选择
 
 `lite unconfigure --forget` 撤销它仍拥有的设置并删除已保存的设置，包括其中保存的密钥。`lite unconfigure claude --forget` 只忘记 Claude Code。两者在之前断开连接后仍可用。已保存的设置文件具有仅所有者权限，并遵循与撤销记录相同的已解析配置文件范围，包括 `CLAUDE_CONFIG_DIR` 和 `CODEX_HOME`。如果原始凭据无法安全恢复，则待处理的撤销记录仍然可用。如果撤销记录缺失，智能体设置保持不变，命令会要求你手动移除任何剩余的网关连接和密钥；忘记已保存的 profile 不会清除不属于它的智能体设置
 
@@ -572,7 +572,7 @@ lite unconfigure codex
 
 Codex 设置需要已安装的稳定版 Codex [0.129.0 或更高版本](https://github.com/openai/codex/releases/tag/rust-v0.129.0)，这可防止仓库设置重定向携带你已保存密钥的请求。设置在获取模型或更改任一选中智能体的设置之前会检查 `codex --version`。即使未安装 Codex，撤销仍然可用
 
-Codex 设置会用所选模型和 AI-GovernanceGw Responses 提供商更新 `~/.codex/config.toml`（或 `$CODEX_HOME/config.toml`）。网关密钥位于该提供商的静态 Authorization 头中，文件以仅所有者权限原子写入。其他提供商、hooks、MCP 服务器和注释都会被保留。默认 profile 选择会被移除，使其无法覆盖网关设置；其内容被保留，撤销会恢复该选择。显式的 Codex 标志和受支持的项目设置仍遵循 Codex 的正常优先级
+Codex 设置会用所选模型和 AI Security Gateway Responses 提供商更新 `~/.codex/config.toml`（或 `$CODEX_HOME/config.toml`）。网关密钥位于该提供商的静态 Authorization 头中，文件以仅所有者权限原子写入。其他提供商、hooks、MCP 服务器和注释都会被保留。默认 profile 选择会被移除，使其无法覆盖网关设置；其内容被保留，撤销会恢复该选择。显式的 Codex 标志和受支持的项目设置仍遵循 Codex 的正常优先级
 
 Codex 撤销回执保存在已解析配置文件旁边的私有 `.litellm` 目录中。`lite unconfigure codex` 只恢复那些仍保持 configure 所写值的项，保留之后的编辑。提供商 URL 和凭据一起恢复。会跟随符号链接并将其目标设为仅所有者；请将这些含凭据的文件排除在版本控制之外
 
@@ -608,7 +608,7 @@ Claude Opus 5 ██████████████████████
 
 ### 针对你的真实代理进行基于复杂度的自动路由 QA
 
-`lite autoroute` 让你可以针对自己的真实运行代理上密钥已可访问的模型，试用 AI-GovernanceGw 基于复杂度的自动路由——根据提示词看起来的复杂度选择更便宜或更昂贵的模型——而无需编辑该代理的 `config.yaml`，也无需让任何真实请求绕过它。它会在本地构建第二个一次性代理，将每个请求转发回你的真实代理，并在会话期间将 Claude Code 指向该本地代理
+`lite autoroute` 让你可以针对自己的真实运行代理上密钥已可访问的模型，试用 AI Security Gateway 基于复杂度的自动路由——根据提示词看起来的复杂度选择更便宜或更昂贵的模型——而无需编辑该代理的 `config.yaml`，也无需让任何真实请求绕过它。它会在本地构建第二个一次性代理，将每个请求转发回你的真实代理，并在会话期间将 Claude Code 指向该本地代理
 
 #### 安装 CLI
 

@@ -120,7 +120,7 @@ class LicenseCheck:
     def is_premium(self) -> bool:
         """私有化部署策略：无条件启用企业能力。
 
-        本产品（AI治理网关）为内网私有化分发，企业能力已随镜像内置，
+        本产品（AI安全网关）为内网私有化分发，企业能力已随镜像内置，
         不再依赖 LITELLM_LICENSE 校验。原 license 校验逻辑保留在
         `_is_premium_by_license()` 中，如需恢复按 license 门控，
         将本方法改回调用该方法即可。

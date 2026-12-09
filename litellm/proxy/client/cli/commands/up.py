@@ -138,9 +138,9 @@ def ensure_fresh_login(ctx: click.Context) -> None:
     pkce: Final = is_pkce_login(load_token(vault=vault), base_url) or pkce_default()
     login_command: Final = "lite login --pkce" if pkce else "lite login"
     if not sys.stdin.isatty():
-        raise UpError(f"No fresh AI-GovernanceGw login found for this proxy. Run `{login_command}` first.")
+        raise UpError(f"No fresh AI Security Gateway login found for this proxy. Run `{login_command}` first.")
 
-    click.echo("No fresh AI-GovernanceGw login found for this proxy; starting login...")
+    click.echo("No fresh AI Security Gateway login found for this proxy; starting login...")
     ctx.invoke(login, config_claude=False, pkce=pkce)
     if not _usable_login(get_stored_api_key(expected_base_url=base_url, vault=vault), vault):
         raise UpError("Login did not produce a usable token.")
@@ -160,7 +160,7 @@ def _restore_and_report() -> None:
 @click.command(name="up")
 @click.pass_context
 def up(ctx: click.Context) -> None:
-    """Route every Claude Code session through your AI-GovernanceGw proxy until stopped.
+    """Route every Claude Code session through your AI Security Gateway proxy until stopped.
 
     Patches ~/.claude/settings.json so Claude Code picks up the proxy on its own
     next startup, from any terminal -- no need to launch it through `lite`. The

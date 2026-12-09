@@ -7,7 +7,7 @@ from custom.litellm_custom.sensitive_topic_guardrail import SensitiveTopicGuardr
 from litellm.exceptions import GuardrailRaisedException, SensitiveDataRouteException
 from litellm.types.utils import GenericGuardrailAPIInputs
 
-ROUTE_MODEL = "qwen3.8-27b9"
+ROUTE_MODEL = "deepseek/deepseek-v4-pro"
 
 
 def _guardrail() -> SensitiveTopicGuardrail:

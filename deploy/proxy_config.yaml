@@ -29,7 +29,7 @@ guardrails:
       mode: "pre_call"
       default_on: true
       on_sensitive_data: "route"
-      sensitive_data_route_to_model: "qwen3.8-27b9"
+      sensitive_data_route_to_model: "deepseek/deepseek-v4-pro"
       sticky_session_routing: true
       block_salary_questions: true
   - guardrail_name: "external-access-guard"

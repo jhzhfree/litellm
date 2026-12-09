@@ -1,4 +1,6 @@
-"""Detects Pulumi API tokens."""
+"""
+This plugin searches for Pulumi API Tokens.
+"""
 
 import re
 
@@ -6,7 +8,7 @@ from detect_secrets.plugins.base import RegexBasedDetector
 
 
 class PulumiApiTokenDetector(RegexBasedDetector):
-    """Scans for Pulumi access tokens."""
+    """Scans for Pulumi API Tokens."""
 
     @property
     def secret_type(self) -> str:
@@ -14,4 +16,4 @@ class PulumiApiTokenDetector(RegexBasedDetector):
 
     @property
     def denylist(self) -> list[re.Pattern[str]]:
-        return [re.compile(r"\bpul-[a-f0-9]{40}\b")]
+        return [re.compile(r"""(?i)\b(pul-[a-f0-9]{40})(?:['|\"|\n|\r|\s|\x60|;]|$)""")]

@@ -1,4 +1,6 @@
-"""Detects MapBox API tokens."""
+"""
+This plugin searches for MapBox API tokens.
+"""
 
 import re
 
@@ -6,7 +8,7 @@ from detect_secrets.plugins.base import RegexBasedDetector
 
 
 class MapBoxApiTokenDetector(RegexBasedDetector):
-    """Scans for MapBox secret and public tokens."""
+    """Scans for MapBox API tokens."""
 
     @property
     def secret_type(self) -> str:
@@ -15,6 +17,8 @@ class MapBoxApiTokenDetector(RegexBasedDetector):
     @property
     def denylist(self) -> list[re.Pattern[str]]:
         return [
-            re.compile(r"\bsk\.[a-zA-Z0-9]{31}\.[a-zA-Z0-9]{44}\b"),
-            re.compile(r"\bpk\.eyJ[a-zA-Z0-9]+\.[a-zA-Z0-9]+\.[a-zA-Z0-9_-]+\b"),
+            # MapBox API Token
+            re.compile(
+                r"""(?i)(?:mapbox)(?:[0-9a-z\-_\t .]{0,20})(?:[\s|']|[\s|"]){0,3}(?:=|>|:{1,3}=|\|\|:|<=|=>|:|\?=)(?:'|\"|\s|=|\x60){0,5}(pk\.[a-z0-9]{60}\.[a-z0-9]{22})(?:['|\"|\n|\r|\s|\x60|;]|$)"""
+            ),
         ]

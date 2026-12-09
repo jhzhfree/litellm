@@ -1,7 +1,6 @@
 """Detects database connection strings carrying credentials."""
 
 import re
-
 from typing import Final
 
 from detect_secrets.plugins.base import RegexBasedDetector

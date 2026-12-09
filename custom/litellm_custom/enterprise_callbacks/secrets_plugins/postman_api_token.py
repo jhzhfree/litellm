@@ -1,4 +1,6 @@
-"""Detects Postman API tokens."""
+"""
+This plugin searches for Postman API Tokens.
+"""
 
 import re
 
@@ -6,7 +8,7 @@ from detect_secrets.plugins.base import RegexBasedDetector
 
 
 class PostmanApiTokenDetector(RegexBasedDetector):
-    """Scans for Postman API tokens."""
+    """Scans for Postman API Tokens."""
 
     @property
     def secret_type(self) -> str:
@@ -14,4 +16,8 @@ class PostmanApiTokenDetector(RegexBasedDetector):
 
     @property
     def denylist(self) -> list[re.Pattern[str]]:
-        return [re.compile(r"\bPMA?[Tt][a-zA-Z0-9]{21,40}\b")]
+        return [
+            re.compile(
+                r"""(?i)\b(PMAK-[a-f0-9]{24}-[a-f0-9]{34})(?:['|\"|\n|\r|\s|\x60|;]|$)"""
+            )
+        ]

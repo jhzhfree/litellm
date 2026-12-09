@@ -1,12 +1,14 @@
-"""Detects PlanetScale tokens."""
+"""
+This plugin searches for PlanetScale API tokens.
+"""
 
 import re
 
 from detect_secrets.plugins.base import RegexBasedDetector
 
 
-class PlanetScaleTokenDetector(RegexBasedDetector):
-    """Scans for PlanetScale service, OAuth and database password tokens."""
+class PlanetScaleDetector(RegexBasedDetector):
+    """Scans for PlanetScale API Tokens."""
 
     @property
     def secret_type(self) -> str:
@@ -15,7 +17,16 @@ class PlanetScaleTokenDetector(RegexBasedDetector):
     @property
     def denylist(self) -> list[re.Pattern[str]]:
         return [
-            re.compile(r"\bpscale_tkn_[a-zA-Z0-9_\.\-]{43}\b"),
-            re.compile(r"\bpscale_oauth_[a-zA-Z0-9_\.\-]{32}\b"),
-            re.compile(r"\bpscale_pw_[a-zA-Z0-9_\.\-]{32}\b"),
+            # the PlanetScale API token
+            re.compile(
+                r"""(?i)\b(pscale_tkn_[a-z0-9=\-_\.]{32,64})(?:['|\"|\n|\r|\s|\x60|;]|$)"""
+            ),
+            # the PlanetScale OAuth token
+            re.compile(
+                r"""(?i)\b(pscale_oauth_[a-z0-9=\-_\.]{32,64})(?:['|\"|\n|\r|\s|\x60|;]|$)"""
+            ),
+            # the PlanetScale password
+            re.compile(
+                r"""(?i)\b(pscale_pw_[a-z0-9=\-_\.]{32,64})(?:['|\"|\n|\r|\s|\x60|;]|$)"""
+            ),
         ]

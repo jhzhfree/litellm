@@ -3,6 +3,7 @@ import litellm
 from litellm._logging import verbose_logger
 from litellm.constants import X_LITELLM_DISABLE_CALLBACKS
 from litellm.integrations.custom_logger import CustomLogger
+from litellm.integrations.custom_logger_v2.logger import CustomLoggerV2
 from litellm.litellm_core_utils.llm_request_utils import get_proxy_server_request_headers
 from litellm.types.utils import StandardCallbackDynamicParams
 
@@ -33,7 +34,7 @@ class EnterpriseCallbackControls:
                     if callback.lower() in disabled_callbacks:
                         verbose_logger.debug(f"Not logging to {callback} because it is disabled via {X_LITELLM_DISABLE_CALLBACKS}")
                         return True
-                elif isinstance(callback, CustomLogger):
+                elif isinstance(callback, CustomLogger | CustomLoggerV2):
                     callback_str = CustomLoggerRegistry.get_callback_str_from_class_type(callback.__class__)
                     if callback_str is not None and callback_str.lower() in disabled_callbacks:
                         verbose_logger.debug(f"Not logging to {callback_str} because it is disabled via {X_LITELLM_DISABLE_CALLBACKS}")

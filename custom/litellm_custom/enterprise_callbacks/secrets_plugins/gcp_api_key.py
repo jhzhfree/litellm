@@ -1,4 +1,6 @@
-"""Detects Google Cloud Platform API keys."""
+"""
+This plugin searches for GCP API keys.
+"""
 
 import re
 
@@ -6,7 +8,7 @@ from detect_secrets.plugins.base import RegexBasedDetector
 
 
 class GCPApiKeyDetector(RegexBasedDetector):
-    """Scans for GCP API keys (AIza...)."""
+    """Scans for GCP API keys."""
 
     @property
     def secret_type(self) -> str:
@@ -14,4 +16,9 @@ class GCPApiKeyDetector(RegexBasedDetector):
 
     @property
     def denylist(self) -> list[re.Pattern[str]]:
-        return [re.compile(r"\bAIza[0-9A-Za-z_-]{35}\b")]
+        return [
+            # GCP API Key
+            re.compile(
+                r"""(?i)\b(AIza[0-9A-Za-z\\-_]{35})(?:['|\"|\n|\r|\s|\x60|;]|$)"""
+            ),
+        ]

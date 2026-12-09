@@ -1,56 +1,65 @@
-"""Secret detection guardrail ("hide_secrets").
+# +-------------------------------------------------------------+
+#
+#           Use SecretDetection /moderations for your LLM calls
+#
+# +-------------------------------------------------------------+
+#  Thank you users! We ❤️ you! - Krrish & Ishaan
 
-Scans request text for API keys, tokens and credential assignments and replaces
-every hit with ``[REDACTED]`` before the request reaches the provider. Detection
-is delegated to detect-secrets with a curated plugin set; the small custom
-plugins live in ``secrets_plugins`` and are loaded by file path.
-"""
+import os
+import sys
 
+sys.path.insert(
+    0, os.path.abspath("../..")
+)  # Adds the parent directory to the system path
 import configparser
 import contextlib
 import hashlib
 import itertools
 import json
-import os
 import re
 import tempfile
 from collections import OrderedDict
-from collections.abc import Generator, Iterator, Sequence
+from collections.abc import Generator, Iterator, Mapping, Sequence
 from contextvars import ContextVar
 from functools import partial
-from typing import TYPE_CHECKING, ClassVar, Final, Literal
+from typing import TYPE_CHECKING, ClassVar, Final, Literal, Optional
 
 from pydantic import JsonValue, TypeAdapter
 
 from litellm._logging import verbose_proxy_logger
 from litellm.caching.caching import DualCache
-from litellm.integrations.custom_guardrail import CustomGuardrail, log_guardrail_information
+from litellm.integrations.custom_guardrail import (
+    CustomGuardrail,
+    log_guardrail_information,
+)
 from litellm.llms.base_llm.guardrail_translation.utils import effective_skip_tool_message_for_guardrail
 from litellm.proxy._types import UserAPIKeyAuth
-from litellm.proxy.guardrails._content_utils import iter_tool_json_fields, map_tool_json_text, walk_user_text
+from litellm.proxy.guardrails._content_utils import (
+    iter_json_keys,
+    iter_tool_json_fields,
+    map_tool_json_text,
+    walk_user_text,
+)
 from litellm.types.guardrails import GuardrailEventHooks
 from litellm.types.utils import GenericGuardrailAPIInputs
 
 if TYPE_CHECKING:
     from litellm.litellm_core_utils.litellm_logging import Logging as LiteLLMLoggingObj
 
-GUARDRAIL_NAME: Final = "hide_secrets"
-GUARDRAIL_PROVIDER: Final = "hide-secrets"
+GUARDRAIL_NAME = "hide_secrets"
 
-# Per-invocation tally of redacted secrets by detect-secrets plugin type. None
+GUARDRAIL_PROVIDER = "hide-secrets"
+
+# Per-invocation tally of redacted secrets by detect-secrets plugin type; None
 # means the guardrail did not run, so _process_response records nothing.
 _masked_entity_count: ContextVar[dict[str, int] | None] = ContextVar(
     "hide_secrets_masked_entity_count", default=None
 )
 
-_custom_plugins_path: Final = "file://" + os.path.join(
+_custom_plugins_path = "file://" + os.path.join(
     os.path.dirname(os.path.abspath(__file__)), "secrets_plugins"
 )
-
-def _plugin(filename: str) -> dict[str, str]:
-    return {"path": _custom_plugins_path + "/" + filename}
-
-_default_detect_secrets_config: Final = {
+_default_detect_secrets_config = {
     "plugins_used": [
         {"name": "SoftlayerDetector"},
         {"name": "StripeDetector"},
@@ -68,41 +77,392 @@ _default_detect_secrets_config: Final = {
         {"name": "SquareOAuthDetector"},
         {"name": "PrivateKeyDetector"},
         {"name": "TwilioKeyDetector"},
-        {**_plugin("anthropic_api_key.py"), "name": "AnthropicApiKeyDetector"},
-        {**_plugin("openai_api_key.py"), "name": "OpenAIApiKeyDetector"},
-        {**_plugin("github_token.py"), "name": "GitHubTokenCustomDetector"},
-        {**_plugin("gitlab.py"), "name": "GitLabDetector"},
-        {**_plugin("gcp_api_key.py"), "name": "GCPApiKeyDetector"},
-        {**_plugin("jwt.py"), "name": "JWTBase64Detector"},
-        {**_plugin("slack.py"), "name": "SlackTokenDetector"},
-        {**_plugin("sendgrid_api_token.py"), "name": "SendGridApiTokenDetector"},
-        {**_plugin("twilio_api_key.py"), "name": "TwilioApiKeyDetector"},
-        {**_plugin("mailgun.py"), "name": "MailgunDetector"},
-        {**_plugin("new_relic.py"), "name": "NewRelicDetector"},
-        {**_plugin("discord.py"), "name": "DiscordWebhookDetector"},
-        {**_plugin("telegram_bot_api_token.py"), "name": "TelegramBotApiTokenDetector"},
-        {**_plugin("shopify.py"), "name": "ShopifyDetector"},
-        {**_plugin("database_url.py"), "name": "DatabaseConnectionStringDetector"},
-        {**_plugin("digitalocean.py"), "name": "DigitalOceanTokenDetector"},
-        {**_plugin("doppler_api_token.py"), "name": "DopplerApiTokenDetector"},
-        {**_plugin("dropbox.py"), "name": "DropboxTokenDetector"},
-        {**_plugin("hubspot_api_key.py"), "name": "HubSpotApiTokenDetector"},
-        {**_plugin("launchdarkly_access_token.py"), "name": "LaunchdarklyAccessTokenDetector"},
-        {**_plugin("linear.py"), "name": "LinearApiKeyDetector"},
-        {**_plugin("mapbox_api_token.py"), "name": "MapBoxApiTokenDetector"},
-        {**_plugin("netlify_access_token.py"), "name": "NetlifyAccessTokenDetector"},
-        {**_plugin("planetscale.py"), "name": "PlanetScaleTokenDetector"},
-        {**_plugin("postman_api_token.py"), "name": "PostmanApiTokenDetector"},
-        {**_plugin("pulumi_api_token.py"), "name": "PulumiApiTokenDetector"},
-        {**_plugin("sentry_access_token.py"), "name": "SentryAccessTokenDetector"},
-        {**_plugin("credential_keyword.py"), "name": "CredentialKeywordDetector"},
+        {
+            "name": "AdafruitKeyDetector",
+            "path": _custom_plugins_path + "/adafruit.py",
+        },
+        {
+            "name": "AdobeSecretDetector",
+            "path": _custom_plugins_path + "/adobe.py",
+        },
+        {
+            "name": "AgeSecretKeyDetector",
+            "path": _custom_plugins_path + "/age_secret_key.py",
+        },
+        {
+            "name": "AirtableApiKeyDetector",
+            "path": _custom_plugins_path + "/airtable_api_key.py",
+        },
+        {
+            "name": "AlgoliaApiKeyDetector",
+            "path": _custom_plugins_path + "/algolia_api_key.py",
+        },
+        {
+            "name": "AlibabaSecretDetector",
+            "path": _custom_plugins_path + "/alibaba.py",
+        },
+        {
+            "name": "AsanaSecretDetector",
+            "path": _custom_plugins_path + "/asana.py",
+        },
+        {
+            "name": "AtlassianApiTokenDetector",
+            "path": _custom_plugins_path + "/atlassian_api_token.py",
+        },
+        {
+            "name": "AuthressAccessKeyDetector",
+            "path": _custom_plugins_path + "/authress_access_key.py",
+        },
+        {
+            "name": "BittrexDetector",
+            "path": _custom_plugins_path + "/beamer_api_token.py",
+        },
+        {
+            "name": "BitbucketDetector",
+            "path": _custom_plugins_path + "/bitbucket.py",
+        },
+        {
+            "name": "BeamerApiTokenDetector",
+            "path": _custom_plugins_path + "/bittrex.py",
+        },
+        {
+            "name": "ClojarsApiTokenDetector",
+            "path": _custom_plugins_path + "/clojars_api_token.py",
+        },
+        {
+            "name": "CodecovAccessTokenDetector",
+            "path": _custom_plugins_path + "/codecov_access_token.py",
+        },
+        {
+            "name": "CoinbaseAccessTokenDetector",
+            "path": _custom_plugins_path + "/coinbase_access_token.py",
+        },
+        {
+            "name": "ConfluentDetector",
+            "path": _custom_plugins_path + "/confluent.py",
+        },
+        {
+            "name": "ContentfulApiTokenDetector",
+            "path": _custom_plugins_path + "/contentful_api_token.py",
+        },
+        {
+            "name": "DatabricksApiTokenDetector",
+            "path": _custom_plugins_path + "/databricks_api_token.py",
+        },
+        {
+            "name": "DatadogAccessTokenDetector",
+            "path": _custom_plugins_path + "/datadog_access_token.py",
+        },
+        {
+            "name": "DefinedNetworkingApiTokenDetector",
+            "path": _custom_plugins_path + "/defined_networking_api_token.py",
+        },
+        {
+            "name": "DigitaloceanDetector",
+            "path": _custom_plugins_path + "/digitalocean.py",
+        },
+        {
+            "name": "DopplerApiTokenDetector",
+            "path": _custom_plugins_path + "/doppler_api_token.py",
+        },
+        {
+            "name": "DroneciAccessTokenDetector",
+            "path": _custom_plugins_path + "/droneci_access_token.py",
+        },
+        {
+            "name": "DuffelApiTokenDetector",
+            "path": _custom_plugins_path + "/duffel_api_token.py",
+        },
+        {
+            "name": "DynatraceApiTokenDetector",
+            "path": _custom_plugins_path + "/dynatrace_api_token.py",
+        },
+        {
+            "name": "DiscordDetector",
+            "path": _custom_plugins_path + "/discord.py",
+        },
+        {
+            "name": "DropboxDetector",
+            "path": _custom_plugins_path + "/dropbox.py",
+        },
+        {
+            "name": "EasyPostDetector",
+            "path": _custom_plugins_path + "/easypost.py",
+        },
+        {
+            "name": "EtsyAccessTokenDetector",
+            "path": _custom_plugins_path + "/etsy_access_token.py",
+        },
+        {
+            "name": "FacebookAccessTokenDetector",
+            "path": _custom_plugins_path + "/facebook_access_token.py",
+        },
+        {
+            "name": "FastlyApiKeyDetector",
+            "path": _custom_plugins_path + "/fastly_api_token.py",
+        },
+        {
+            "name": "FinicityDetector",
+            "path": _custom_plugins_path + "/finicity.py",
+        },
+        {
+            "name": "FinnhubAccessTokenDetector",
+            "path": _custom_plugins_path + "/finnhub_access_token.py",
+        },
+        {
+            "name": "FlickrAccessTokenDetector",
+            "path": _custom_plugins_path + "/flickr_access_token.py",
+        },
+        {
+            "name": "FlutterwaveDetector",
+            "path": _custom_plugins_path + "/flutterwave.py",
+        },
+        {
+            "name": "FrameIoApiTokenDetector",
+            "path": _custom_plugins_path + "/frameio_api_token.py",
+        },
+        {
+            "name": "FreshbooksAccessTokenDetector",
+            "path": _custom_plugins_path + "/freshbooks_access_token.py",
+        },
+        {
+            "name": "GCPApiKeyDetector",
+            "path": _custom_plugins_path + "/gcp_api_key.py",
+        },
+        {
+            "name": "GitHubTokenCustomDetector",
+            "path": _custom_plugins_path + "/github_token.py",
+        },
+        {
+            "name": "GitLabDetector",
+            "path": _custom_plugins_path + "/gitlab.py",
+        },
+        {
+            "name": "GitterAccessTokenDetector",
+            "path": _custom_plugins_path + "/gitter_access_token.py",
+        },
+        {
+            "name": "GoCardlessApiTokenDetector",
+            "path": _custom_plugins_path + "/gocardless_api_token.py",
+        },
+        {
+            "name": "GrafanaDetector",
+            "path": _custom_plugins_path + "/grafana.py",
+        },
+        {
+            "name": "HashiCorpTFApiTokenDetector",
+            "path": _custom_plugins_path + "/hashicorp_tf_api_token.py",
+        },
+        {
+            "name": "HerokuApiKeyDetector",
+            "path": _custom_plugins_path + "/heroku_api_key.py",
+        },
+        {
+            "name": "HubSpotApiTokenDetector",
+            "path": _custom_plugins_path + "/hubspot_api_key.py",
+        },
+        {
+            "name": "HuggingFaceDetector",
+            "path": _custom_plugins_path + "/huggingface.py",
+        },
+        {
+            "name": "IntercomApiTokenDetector",
+            "path": _custom_plugins_path + "/intercom_api_key.py",
+        },
+        {
+            "name": "JFrogDetector",
+            "path": _custom_plugins_path + "/jfrog.py",
+        },
+        {
+            "name": "JWTBase64Detector",
+            "path": _custom_plugins_path + "/jwt.py",
+        },
+        {
+            "name": "KrakenAccessTokenDetector",
+            "path": _custom_plugins_path + "/kraken_access_token.py",
+        },
+        {
+            "name": "KucoinDetector",
+            "path": _custom_plugins_path + "/kucoin.py",
+        },
+        {
+            "name": "LaunchdarklyAccessTokenDetector",
+            "path": _custom_plugins_path + "/launchdarkly_access_token.py",
+        },
+        {
+            "name": "LinearDetector",
+            "path": _custom_plugins_path + "/linear.py",
+        },
+        {
+            "name": "LinkedInDetector",
+            "path": _custom_plugins_path + "/linkedin.py",
+        },
+        {
+            "name": "LobDetector",
+            "path": _custom_plugins_path + "/lob.py",
+        },
+        {
+            "name": "MailgunDetector",
+            "path": _custom_plugins_path + "/mailgun.py",
+        },
+        {
+            "name": "MapBoxApiTokenDetector",
+            "path": _custom_plugins_path + "/mapbox_api_token.py",
+        },
+        {
+            "name": "MattermostAccessTokenDetector",
+            "path": _custom_plugins_path + "/mattermost_access_token.py",
+        },
+        {
+            "name": "MessageBirdDetector",
+            "path": _custom_plugins_path + "/messagebird.py",
+        },
+        {
+            "name": "MicrosoftTeamsWebhookDetector",
+            "path": _custom_plugins_path + "/microsoft_teams_webhook.py",
+        },
+        {
+            "name": "NetlifyAccessTokenDetector",
+            "path": _custom_plugins_path + "/netlify_access_token.py",
+        },
+        {
+            "name": "NewRelicDetector",
+            "path": _custom_plugins_path + "/new_relic.py",
+        },
+        {
+            "name": "NYTimesAccessTokenDetector",
+            "path": _custom_plugins_path + "/nytimes_access_token.py",
+        },
+        {
+            "name": "OktaAccessTokenDetector",
+            "path": _custom_plugins_path + "/okta_access_token.py",
+        },
+        {
+            "name": "OpenAIApiKeyDetector",
+            "path": _custom_plugins_path + "/openai_api_key.py",
+        },
+        {
+            "name": "PlanetScaleDetector",
+            "path": _custom_plugins_path + "/planetscale.py",
+        },
+        {
+            "name": "PostmanApiTokenDetector",
+            "path": _custom_plugins_path + "/postman_api_token.py",
+        },
+        {
+            "name": "PrefectApiTokenDetector",
+            "path": _custom_plugins_path + "/prefect_api_token.py",
+        },
+        {
+            "name": "PulumiApiTokenDetector",
+            "path": _custom_plugins_path + "/pulumi_api_token.py",
+        },
+        {
+            "name": "PyPiUploadTokenDetector",
+            "path": _custom_plugins_path + "/pypi_upload_token.py",
+        },
+        {
+            "name": "RapidApiAccessTokenDetector",
+            "path": _custom_plugins_path + "/rapidapi_access_token.py",
+        },
+        {
+            "name": "ReadmeApiTokenDetector",
+            "path": _custom_plugins_path + "/readme_api_token.py",
+        },
+        {
+            "name": "RubygemsApiTokenDetector",
+            "path": _custom_plugins_path + "/rubygems_api_token.py",
+        },
+        {
+            "name": "ScalingoApiTokenDetector",
+            "path": _custom_plugins_path + "/scalingo_api_token.py",
+        },
+        {
+            "name": "SendbirdDetector",
+            "path": _custom_plugins_path + "/sendbird.py",
+        },
+        {
+            "name": "SendGridApiTokenDetector",
+            "path": _custom_plugins_path + "/sendgrid_api_token.py",
+        },
+        {
+            "name": "SendinBlueApiTokenDetector",
+            "path": _custom_plugins_path + "/sendinblue_api_token.py",
+        },
+        {
+            "name": "SentryAccessTokenDetector",
+            "path": _custom_plugins_path + "/sentry_access_token.py",
+        },
+        {
+            "name": "ShippoApiTokenDetector",
+            "path": _custom_plugins_path + "/shippo_api_token.py",
+        },
+        {
+            "name": "ShopifyDetector",
+            "path": _custom_plugins_path + "/shopify.py",
+        },
+        {
+            "name": "SlackDetector",
+            "path": _custom_plugins_path + "/slack.py",
+        },
+        {
+            "name": "SnykApiTokenDetector",
+            "path": _custom_plugins_path + "/snyk_api_token.py",
+        },
+        {
+            "name": "SquarespaceAccessTokenDetector",
+            "path": _custom_plugins_path + "/squarespace_access_token.py",
+        },
+        {
+            "name": "SumoLogicDetector",
+            "path": _custom_plugins_path + "/sumologic.py",
+        },
+        {
+            "name": "TelegramBotApiTokenDetector",
+            "path": _custom_plugins_path + "/telegram_bot_api_token.py",
+        },
+        {
+            "name": "TravisCiAccessTokenDetector",
+            "path": _custom_plugins_path + "/travisci_access_token.py",
+        },
+        {
+            "name": "TwitchApiTokenDetector",
+            "path": _custom_plugins_path + "/twitch_api_token.py",
+        },
+        {
+            "name": "TwitterDetector",
+            "path": _custom_plugins_path + "/twitter.py",
+        },
+        {
+            "name": "TypeformApiTokenDetector",
+            "path": _custom_plugins_path + "/typeform_api_token.py",
+        },
+        {
+            "name": "VaultDetector",
+            "path": _custom_plugins_path + "/vault.py",
+        },
+        {
+            "name": "YandexDetector",
+            "path": _custom_plugins_path + "/yandex.py",
+        },
+        {
+            "name": "ZendeskSecretKeyDetector",
+            "path": _custom_plugins_path + "/zendesk_secret_key.py",
+        },
+        {
+            "name": "CredentialKeywordDetector",
+            "path": _custom_plugins_path + "/credential_keyword.py",
+        },
         {"name": "Base64HighEntropyString", "limit": 4.5},
         {"name": "HexHighEntropyString", "limit": 3.0},
     ],
 }
 
+
 _CONFIG_SECTION: Final = "litellm-prompt"
+
 _JSON_STRING: Final = TypeAdapter(str)
+
 _KEY_CONTEXT: Final = 64
 
 # Longest JSON line scanned for a multi-line tool string. Escaping puts the whole string on one line, and
@@ -124,8 +484,8 @@ _SHELL_TRAILER: Final = re.compile(r"\\|#.*|-*\w[\w.-]*=\S*")
 
 _SCAN_SUFFIX: Final = ".py"
 
-# Digests of scan inputs that held no secret, so the history an agent resends every turn is scanned once.
-# 65536 digests take about 10 MB and hold a few hundred interleaved agent sessions per worker.
+# Digests of scan inputs that held no secret, so the history an agent resends every turn is scanned once. 65536
+# digests take about 10 MB and hold a few hundred interleaved agent sessions per worker.
 _CLEAN_SCAN_CACHE_SIZE: Final = 65536
 
 
@@ -257,10 +617,10 @@ class _ENTERPRISE_SecretDetection(CustomGuardrail):
     # path skips should_run_check and never sees data["prompt"]).
     use_native_lifecycle_hooks: ClassVar[bool] = True
 
-    def __init__(self, detect_secrets_config: dict | None = None, **kwargs: object) -> None:
+    def __init__(self, detect_secrets_config: Mapping[str, object] | None = None, **kwargs):
         self.user_defined_detect_secrets_config = detect_secrets_config
         self._clean_scans: OrderedDict[bytes, None] = OrderedDict()
-        super().__init__(**kwargs)  # pyright: ignore[reportArgumentType]  # CustomGuardrail accepts arbitrary config kwargs
+        super().__init__(**kwargs)
 
     def scan_message_for_secrets(self, message_content: str) -> list[dict[str, str]]:
         from detect_secrets.settings import transient_settings
@@ -269,7 +629,9 @@ class _ENTERPRISE_SecretDetection(CustomGuardrail):
         if digest in self._clean_scans:
             self._clean_scans.move_to_end(digest)
             return []
-        detect_secrets_config = self.user_defined_detect_secrets_config or _default_detect_secrets_config
+        detect_secrets_config = (
+            self.user_defined_detect_secrets_config or _default_detect_secrets_config
+        )
         with transient_settings(detect_secrets_config):
             found: Final = _scan_lines(
                 (*message_content.splitlines(), *_quoted_assignments(message_content))
@@ -281,7 +643,9 @@ class _ENTERPRISE_SecretDetection(CustomGuardrail):
                 self._clean_scans.popitem(last=False)
         return [
             {"type": secret_type, "value": value}
-            for value, secret_type in sorted(found, key=lambda pair: (-len(pair[0]), pair[1], pair[0]))
+            for value, secret_type in sorted(
+                found, key=lambda pair: (-len(pair[0]), pair[1], pair[0])
+            )
         ]
 
     def redact_text(self, text: str, source: str = "message") -> str:
@@ -294,15 +658,28 @@ class _ENTERPRISE_SecretDetection(CustomGuardrail):
         if counts is not None:
             for secret in detected_secrets:
                 counts[secret["type"]] = counts.get(secret["type"], 0) + 1
-        secret_types: Final = sorted(dict.fromkeys(secret["type"] for secret in detected_secrets))
-        verbose_proxy_logger.warning("Detected and redacted secrets in %s: %s", source, secret_types)
-        pattern: Final = re.compile("|".join(re.escape(secret["value"]) for secret in detected_secrets))
+        secret_types: Final = sorted(
+            dict.fromkeys(secret["type"] for secret in detected_secrets)
+        )
+        verbose_proxy_logger.warning(
+            "Detected and redacted secrets in %s: %s", source, secret_types
+        )
+        pattern: Final = re.compile(
+            "|".join(re.escape(secret["value"]) for secret in detected_secrets)
+        )
         return pattern.sub("[REDACTED]", text)
 
     def redact_tool_payload(self, payload: JsonValue) -> JsonValue:
         """Redact secrets in a tool payload's string values, scanning each value alone and as its JSON lines."""
+        return self._redact_json(payload, rewrite_keys=False)
+
+    def redact_json_input(self, payload: JsonValue) -> JsonValue:
+        return self._redact_json(payload, rewrite_keys=True)
+
+    def _redact_json(self, payload: JsonValue, *, rewrite_keys: bool) -> JsonValue:
         fields: Final = tuple(iter_tool_json_fields(payload))
-        texts: Final = tuple(text for _, text in fields)
+        keys: Final = tuple(iter_json_keys(payload)) if rewrite_keys else ()
+        texts: Final = (*(text for _, text in fields), *keys)
         contexts: Final = {key: _key_context(key) for key in {key for key, _ in fields if key is not None}}
         keyed: Final = tuple(
             itertools.chain.from_iterable(
@@ -321,27 +698,29 @@ class _ENTERPRISE_SecretDetection(CustomGuardrail):
             for secret in detected:
                 counts[secret["type"]] = counts.get(secret["type"], 0) + 1
         verbose_proxy_logger.warning(
-            "Detected and redacted secrets in tool payload: %s",
+            "Detected and redacted secrets in %s: %s",
+            "JSON input" if rewrite_keys else "tool payload",
             sorted(dict.fromkeys(secret["type"] for secret in detected)),
         )
         values: Final = sorted({secret["value"] for secret in detected}, key=len, reverse=True)
         pattern: Final = re.compile("|".join(re.escape(value) for value in values))
-        return map_tool_json_text(payload, lambda text: pattern.sub("[REDACTED]", text))
+        return map_tool_json_text(payload, lambda text: pattern.sub("[REDACTED]", text), rewrite_keys=rewrite_keys)
 
     async def should_run_check(self, user_api_key_dict: UserAPIKeyAuth) -> bool:
         if user_api_key_dict.permissions is not None:
             if GUARDRAIL_NAME in user_api_key_dict.permissions:
                 if user_api_key_dict.permissions[GUARDRAIL_NAME] is False:
                     return False
+
         return True
 
     @log_guardrail_information
     async def apply_guardrail(
         self,
         inputs: GenericGuardrailAPIInputs,
-        request_data: dict,
+        request_data: Mapping[str, object],
         input_type: Literal["request", "response"],
-        logging_obj: "LiteLLMLoggingObj | None" = None,
+        logging_obj: Optional["LiteLLMLoggingObj"] = None,
     ) -> GenericGuardrailAPIInputs:
         """Unified-interface entrypoint, used by /guardrails/apply_guardrail
         (the UI test playground). Proxied traffic keeps using
@@ -352,7 +731,7 @@ class _ENTERPRISE_SecretDetection(CustomGuardrail):
         _masked_entity_count.set({})
         return {**inputs, "texts": [self.redact_text(text) for text in texts]}
 
-    def _redact_prompt(self, data: dict) -> int:
+    def _redact_prompt(self, data: dict[str, object]) -> int:
         """Redact ``data["prompt"]`` (the text-completion shape, which
         ``walk_user_text`` does not cover) and return how many non-empty
         strings were inspected."""
@@ -364,19 +743,22 @@ class _ENTERPRISE_SecretDetection(CustomGuardrail):
             return 1
         if isinstance(prompt, list):
             data["prompt"] = [
-                self.redact_text(item, source="prompt") if isinstance(item, str) and item else item
+                self.redact_text(item, source="prompt")
+                if isinstance(item, str) and item
+                else item
                 for item in prompt
             ]
             return sum(1 for item in prompt if isinstance(item, str) and item)
         return 0
 
+    #### CALL HOOKS - proxy only ####
     @log_guardrail_information
     async def async_pre_call_hook(
         self,
         user_api_key_dict: UserAPIKeyAuth,
         cache: DualCache,
         data: dict,
-        call_type: str,
+        call_type: str,  # "completion", "embeddings", "image_generation", "moderation"
     ):
         _masked_entity_count.set(None)
         if await self.should_run_check(user_api_key_dict) is False:
@@ -390,6 +772,7 @@ class _ENTERPRISE_SecretDetection(CustomGuardrail):
             self.redact_text,
             self.redact_tool_payload,
             skip_tool_message=effective_skip_tool_message_for_guardrail(self),
+            visit_json=self.redact_json_input,
         ) + self._redact_prompt(data)
 
         if inspected == 0:
@@ -397,6 +780,7 @@ class _ENTERPRISE_SecretDetection(CustomGuardrail):
             # nothing, so recording "allow" would count a run that never
             # looked at any content.
             _masked_entity_count.set(None)
+
         return
 
     def _process_response(
@@ -407,7 +791,7 @@ class _ENTERPRISE_SecretDetection(CustomGuardrail):
         end_time: float | None = None,
         duration: float | None = None,
         event_type: GuardrailEventHooks | None = None,
-        original_inputs: dict | None = None,
+        original_inputs: Mapping[str, object] | None = None,
     ):
         """Record allow/mask plus the masked-entity tally for a completed run.
 
@@ -452,7 +836,9 @@ class _ENTERPRISE_SecretDetection(CustomGuardrail):
             guardrail_json_response=e,
             request_data=request_data,
             guardrail_status=(
-                "guardrail_intervened" if self._is_guardrail_intervention(e) else "guardrail_failed_to_respond"
+                "guardrail_intervened"
+                if self._is_guardrail_intervention(e)
+                else "guardrail_failed_to_respond"
             ),
             duration=duration,
             start_time=start_time,

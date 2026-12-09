@@ -1,4 +1,6 @@
-"""Detects GitHub tokens."""
+"""
+This plugin searches for GitHub tokens
+"""
 
 import re
 
@@ -6,7 +8,7 @@ from detect_secrets.plugins.base import RegexBasedDetector
 
 
 class GitHubTokenCustomDetector(RegexBasedDetector):
-    """Scans for GitHub App, personal access, OAuth, refresh and fine-grained tokens."""
+    """Scans for GitHub tokens."""
 
     @property
     def secret_type(self) -> str:
@@ -15,6 +17,10 @@ class GitHubTokenCustomDetector(RegexBasedDetector):
     @property
     def denylist(self) -> list[re.Pattern[str]]:
         return [
-            re.compile(r"\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{36}\b"),
-            re.compile(r"\bgithub_pat_[0-9a-zA-Z_]{82}\b"),
+            # GitHub App/Personal Access/OAuth Access/Refresh Token
+            # ref. https://github.blog/2021-04-05-behind-githubs-new-authentication-token-formats/
+            re.compile(r"(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9_]{36}"),
+            # GitHub Fine-Grained Personal Access Token
+            re.compile(r"github_pat_[0-9a-zA-Z_]{82}"),
+            re.compile(r"gho_[0-9a-zA-Z]{36}"),
         ]

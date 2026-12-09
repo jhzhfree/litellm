@@ -1,4 +1,6 @@
-"""Detects Doppler API tokens."""
+"""
+This plugin searches for Doppler API tokens.
+"""
 
 import re
 
@@ -6,7 +8,7 @@ from detect_secrets.plugins.base import RegexBasedDetector
 
 
 class DopplerApiTokenDetector(RegexBasedDetector):
-    """Scans for Doppler service tokens."""
+    """Scans for Doppler API Tokens."""
 
     @property
     def secret_type(self) -> str:
@@ -14,4 +16,7 @@ class DopplerApiTokenDetector(RegexBasedDetector):
 
     @property
     def denylist(self) -> list[re.Pattern[str]]:
-        return [re.compile(r"\bdp\.pt\.[a-zA-Z0-9]{43}\b")]
+        return [
+            # Doppler API token
+            re.compile(r"""(?i)dp\.pt\.[a-z0-9]{43}"""),
+        ]

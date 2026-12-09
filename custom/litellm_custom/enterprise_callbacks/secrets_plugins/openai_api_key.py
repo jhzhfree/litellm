@@ -1,4 +1,6 @@
-"""Detects OpenAI API keys."""
+"""
+This plugin searches for OpenAI API Keys.
+"""
 
 import re
 from collections.abc import Generator
@@ -7,7 +9,7 @@ from detect_secrets.plugins.base import RegexBasedDetector
 
 
 class OpenAIApiKeyDetector(RegexBasedDetector):
-    """Scans for OpenAI API keys, tolerating URL-encoded separators and sk-proj- prefixes."""
+    """Scans for OpenAI API Keys."""
 
     @property
     def secret_type(self) -> str:

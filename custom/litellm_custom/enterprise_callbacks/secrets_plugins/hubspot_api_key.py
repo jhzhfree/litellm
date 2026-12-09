@@ -1,4 +1,6 @@
-"""Detects HubSpot API tokens."""
+"""
+This plugin searches for HubSpot API Tokens.
+"""
 
 import re
 
@@ -6,7 +8,7 @@ from detect_secrets.plugins.base import RegexBasedDetector
 
 
 class HubSpotApiTokenDetector(RegexBasedDetector):
-    """Scans for HubSpot private app tokens."""
+    """Scans for HubSpot API Tokens."""
 
     @property
     def secret_type(self) -> str:
@@ -14,4 +16,9 @@ class HubSpotApiTokenDetector(RegexBasedDetector):
 
     @property
     def denylist(self) -> list[re.Pattern[str]]:
-        return [re.compile(r"\bpat-(?:na1|eu1)-[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\b")]
+        return [
+            # HubSpot API Token
+            re.compile(
+                r"""(?i)(?:hubspot)(?:[0-9a-z\-_\t .]{0,20})(?:[\s|']|[\s|"]){0,3}(?:=|>|:{1,3}=|\|\|:|<=|=>|:|\?=)(?:'|\"|\s|=|\x60){0,5}([0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12})(?:['|\"|\n|\r|\s|\x60|;]|$)"""
+            ),
+        ]

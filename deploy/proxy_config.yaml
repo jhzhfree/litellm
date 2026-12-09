@@ -3,20 +3,9 @@
 # 该文件同时烤入镜像作为默认配置（/app/proxy_config.yaml），外置挂载优先于镜像内置版本。
 #
 # ── 添加模型 ─────────────────────────────────────────────
-# 默认已配置 deepseek-chat，密钥来自 deploy/.env 的 DEEPSEEK_API_KEY。
-# 追加更多模型可继续在 model_list 中补充：
-#   - model_name: gpt-4o-mini
-#     litellm_params:
-#       model: openai/gpt-4o-mini
-#       api_key: os.environ/OPENAI_API_KEY
-# 也可不改本文件，直接在 UI「模型与端点」页添加（store_model_in_db: true）。
+# 镜像与默认配置均不内置任何模型。部署后请在 UI「模型与端点」页添加
+# （store_model_in_db: true），或在此处补充 model_list 后重启 core。
 # ─────────────────────────────────────────────────────────
-
-# model_list:
-#   - model_name: deepseek-chat # 调用时使用的模型名
-#     litellm_params:
-#       model: deepseek/deepseek-chat
-#       api_key: os.environ/DEEPSEEK_API_KEY # 从环境变量读取（deploy/.env）
 
 guardrails:
   - guardrail_name: "financial-data-guard"

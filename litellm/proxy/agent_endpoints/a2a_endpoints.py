@@ -1013,6 +1013,7 @@ async def invoke_agent_a2a(
             proxy_config=proxy_config,
             route_type="asend_message",
             version=version,
+            logging_auth=user_api_key_dict,
         )
         request_data = data
 

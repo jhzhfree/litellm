@@ -124,7 +124,8 @@ def _assert_a2a_calls_are_billed(
             assert read_rows('SELECT agent_id FROM "LiteLLM_AgentsTable" WHERE agent_id=%s', (agent,)) == []
 
         scenario.cleanups.callback(cleanup)
-        key: Final = scenario.key()
+        caller: Final = scenario.user()
+        key: Final = scenario.key(user_id=caller)
         digest: Final = sha256(key.encode()).hexdigest()
         message: Final = (
             {"kind": "message", "role": "user", "messageId": marker + "-in", "parts": [{"kind": "text", "text": "ping"}]}
@@ -182,7 +183,7 @@ def _assert_a2a_calls_are_billed(
 
         logs: Final = eventually(
             lambda: read_rows(
-                "SELECT request_id, agent_id, spend, api_key, call_type, "
+                'SELECT request_id, agent_id, spend, api_key, call_type, "user", '
                 """to_char("startTime", 'YYYY-MM-DD') AS day FROM "LiteLLM_SpendLogs" """
                 "WHERE api_key=%s ORDER BY request_id",
                 (digest,),
@@ -197,6 +198,7 @@ def _assert_a2a_calls_are_billed(
                 "spend": cost,
                 "api_key": digest,
                 "call_type": _CALL_TYPES[method],
+                "user": caller,
             }
             for method in sorted(methods)
         ], logs

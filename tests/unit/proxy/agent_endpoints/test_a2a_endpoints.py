@@ -524,13 +524,15 @@ async def test_invoke_agent_a2a_passes_billed_auth_to_common_processing(
     processed_request_data: Final[dict[str, object]] = {"metadata": processed_metadata}
 
     async def _common_processing(
-        *, user_api_key_dict: UserAPIKeyAuth, **_: object
+        *, user_api_key_dict: UserAPIKeyAuth, logging_auth: UserAPIKeyAuth | None = None, **_: object
     ) -> tuple[dict[str, object], MagicMock]:
         add_guardrails_from_auth_metadata(
             user_api_key_dict=user_api_key_dict,
             data=processed_request_data,
             metadata_variable_name="metadata",
         )
+        if logging_auth is not None:
+            processed_metadata["user_api_key_user_id"] = logging_auth.user_id
         return {}, MagicMock()
 
     common_processing: Final = AsyncMock(side_effect=_common_processing)
@@ -596,6 +598,7 @@ async def test_invoke_agent_a2a_passes_billed_auth_to_common_processing(
     assert (billed_auth.team_id, billed_auth.org_id) == ("team-b", "org-team-b")
     assert billed_auth.team_metadata == {"guardrails": ["team-guardrail"]}
     assert processed_metadata["guardrails"] == ["team-guardrail"]
+    assert processed_metadata["user_api_key_user_id"] == "alice"
     assert (auth.team_id, auth.org_id) == (None, None)
     assert auth.team_metadata is None
     assert len(team_loader.await_args_list) == 2

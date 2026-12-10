@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { useWatch } from "react-hook-form";
+import { useFormContext, useWatch } from "react-hook-form";
 import type { ParseKeys } from "i18next";
 import { Trans, useTranslation } from "react-i18next";
 import { productNames } from "@/i18n/untranslated/productNames";
@@ -34,9 +34,12 @@ export const AgentIdentityFields = ({ accessToken }: { accessToken: string | nul
     { value: "none", label: t("agents.identityFields.providers.none") },
     { value: "microsoft_entra", label: "Microsoft Entra ID" },
     { value: "okta", label: productNames.okta },
+    { value: "external_oidc", label: t("agents.identityFields.providers.externalOidc") },
   ];
   const provider = useWatch<AgentFormValues>({ name: "identity_provider" });
   const mode = useWatch<AgentFormValues>({ name: "execution_mode" });
+  const external = provider === "external_oidc";
+  const { setValue } = useFormContext<AgentFormValues>();
   const showScopes = mode !== "autonomous" && mode !== undefined;
   const [byProvider, setByProvider] = useState<Partial<Record<string, IssuerList>>>({});
   const current = typeof provider === "string" ? byProvider[provider] : undefined;
@@ -44,13 +47,17 @@ export const AgentIdentityFields = ({ accessToken }: { accessToken: string | nul
   const error = current?.error ?? null;
   const tenants = issuers.flatMap((issuer) => {
     const tenant = entraTenantFromIssuer(issuer);
+    if (external) return tenant ? [] : [issuer];
     return tenant ? [tenant] : [];
   });
 
   useEffect(() => {
     if (!accessToken || typeof provider !== "string" || !isBoundIdentityProvider(provider)) return;
     let active = true;
-    const path = provider === "okta" ? "/v1/agents/identity/providers/okta" : "/v1/agents/identity/providers";
+    const path =
+      provider === "okta"
+        ? "/v1/agents/identity/providers/okta"
+        : "/v1/agents/identity/providers";
     apiClient
       .get<string[]>(path, { accessToken })
       .then((issuers) => {
@@ -65,6 +72,19 @@ export const AgentIdentityFields = ({ accessToken }: { accessToken: string | nul
     };
   }, [accessToken, provider]);
 
+  const changeProvider = (next: string | null, onChange: (value: unknown) => void) => {
+    onChange(next);
+    setValue("identity_tenant_id", "");
+    setValue("identity_client_id", "");
+    setValue("identity_service_principal_id", "");
+    setValue("identity_required_roles", "");
+    setValue("identity_required_scopes", next === "external_oidc" ? "gateway.invoke" : "user_impersonation");
+    setValue("execution_mode", "autonomous");
+  };
+
+  const identityText = (entraKey: ParseKeys, externalKey: ParseKeys): string =>
+    t(external ? externalKey : entraKey);
+
   return (
     <>
       <section
@@ -77,7 +97,11 @@ export const AgentIdentityFields = ({ accessToken }: { accessToken: string | nul
         </div>
         <AgentFormField name="identity_provider" label={t("agents.identityFields.provider")} defaultValue="none">
           {({ value, onChange, id }) => (
-            <Select items={providerOptions} value={typeof value === "string" ? value : "none"} onValueChange={onChange}>
+            <Select
+              items={providerOptions}
+              value={typeof value === "string" ? value : "none"}
+              onValueChange={(next) => changeProvider(next, onChange)}
+            >
               <SelectTrigger id={id}>
                 <SelectValue />
               </SelectTrigger>
@@ -91,17 +115,30 @@ export const AgentIdentityFields = ({ accessToken }: { accessToken: string | nul
             </Select>
           )}
         </AgentFormField>
-        {provider === "microsoft_entra" && (
+        {(provider === "microsoft_entra" || external) && (
           <>
             <AgentFormField
               name="identity_tenant_id"
-              label={t("agents.identityFields.tenant.label")}
-              rules={{ required: t("agents.identityFields.tenant.required") }}
+              label={identityText(
+                "agents.identityFields.tenant.label",
+                "agents.identityFields.external.issuer",
+              )}
+              rules={{
+                required: identityText(
+                  "agents.identityFields.tenant.required",
+                  "agents.identityFields.external.issuerRequired",
+                ),
+              }}
             >
               {({ value, onChange, id }) => (
                 <Select value={typeof value === "string" ? value : ""} onValueChange={onChange}>
                   <SelectTrigger id={id}>
-                    <SelectValue placeholder={t("agents.identityFields.tenant.placeholder")} />
+                    <SelectValue
+                      placeholder={identityText(
+                        "agents.identityFields.tenant.placeholder",
+                        "agents.identityFields.external.issuerRequired",
+                      )}
+                    />
                   </SelectTrigger>
                   <SelectContent>
                     {tenants.map((tenant) => (
@@ -119,24 +156,43 @@ export const AgentIdentityFields = ({ accessToken }: { accessToken: string | nul
               </p>
             )}
             {!error && tenants.length === 0 && (
-              <p className="text-sm text-muted-foreground">{t("agents.identityFields.tenant.noneAvailable")}</p>
+              <p className="text-sm text-muted-foreground">
+                {identityText(
+                  "agents.identityFields.tenant.noneAvailable",
+                  "agents.identityFields.external.noIssuers",
+                )}
+              </p>
             )}
             <AgentFormField
               name="identity_client_id"
               label={t("agents.identityFields.clientId.label")}
               rules={{
-                required: t("agents.identityFields.clientId.required"),
-                pattern: { value: IDENTITY_UUID_PATTERN, message: t("agents.identityFields.clientId.invalid") },
+                required: identityText(
+                  "agents.identityFields.clientId.required",
+                  "agents.identityFields.external.clientRequired",
+                ),
+                ...(external
+                  ? {}
+                  : {
+                      pattern: {
+                        value: IDENTITY_UUID_PATTERN,
+                        message: t("agents.identityFields.clientId.invalid"),
+                      },
+                    }),
               }}
               description={
-                <Trans
-                  i18nKey="agents.identityFields.clientId.description"
-                  components={{
-                    registrations: (
-                      <a className="underline" href="https://entra.microsoft.com/" target="_blank" rel="noreferrer" />
-                    ),
-                  }}
-                />
+                external ? (
+                  t("agents.identityFields.external.claimNote")
+                ) : (
+                  <Trans
+                    i18nKey="agents.identityFields.clientId.description"
+                    components={{
+                      registrations: (
+                        <a className="underline" href="https://entra.microsoft.com/" target="_blank" rel="noreferrer" />
+                      ),
+                    }}
+                  />
+                )
               }
             >
               {({ value, onChange, ref, ...control }) => (
@@ -145,32 +201,52 @@ export const AgentIdentityFields = ({ accessToken }: { accessToken: string | nul
                   ref={ref}
                   value={typeof value === "string" ? value : ""}
                   onChange={onChange}
-                  placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+                  placeholder={external ? "" : "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"}
                 />
               )}
             </AgentFormField>
-            <ExecutionModeField />
+            <ExecutionModeField autonomousOnly={external} />
             <AgentFormField
               name="identity_service_principal_id"
-              label={t("agents.identityFields.servicePrincipal.label")}
+              label={identityText(
+                "agents.identityFields.servicePrincipal.label",
+                "agents.identityFields.external.subject",
+              )}
               rules={{
-                required: mode !== "delegated" ? t("agents.identityFields.servicePrincipal.required") : false,
-                pattern: { value: IDENTITY_UUID_PATTERN, message: t("agents.identityFields.servicePrincipal.invalid") },
+                required:
+                  external || mode !== "delegated"
+                    ? identityText(
+                        "agents.identityFields.servicePrincipal.required",
+                        "agents.identityFields.external.subjectRequired",
+                      )
+                    : false,
+                ...(external
+                  ? {}
+                  : {
+                      pattern: {
+                        value: IDENTITY_UUID_PATTERN,
+                        message: t("agents.identityFields.servicePrincipal.invalid"),
+                      },
+                    }),
               }}
               description={
-                <Trans
-                  i18nKey="agents.identityFields.servicePrincipal.description"
-                  components={{
-                    enterprise: (
-                      <a
-                        className="underline"
-                        href="https://entra.microsoft.com/#view/Microsoft_AAD_IAM/StartboardApplicationsMenuBlade/~/AppAppsPreview"
-                        target="_blank"
-                        rel="noreferrer"
-                      />
-                    ),
-                  }}
-                />
+                external ? (
+                  t("agents.identityFields.external.claimNote")
+                ) : (
+                  <Trans
+                    i18nKey="agents.identityFields.servicePrincipal.description"
+                    components={{
+                      enterprise: (
+                        <a
+                          className="underline"
+                          href="https://entra.microsoft.com/#view/Microsoft_AAD_IAM/StartboardApplicationsMenuBlade/~/AppAppsPreview"
+                          target="_blank"
+                          rel="noreferrer"
+                        />
+                      ),
+                    }}
+                  />
+                )
               }
             >
               {({ value, onChange, ref, ...control }) => (
@@ -178,35 +254,43 @@ export const AgentIdentityFields = ({ accessToken }: { accessToken: string | nul
               )}
             </AgentFormField>
 
-            <AgentFormField
-              name="identity_required_roles"
-              label={t("agents.identityFields.requiredRoles.label")}
-              description={t("agents.identityFields.requiredRoles.description")}
-            >
-              {({ value, onChange, ref, ...control }) => (
-                <Input
-                  {...control}
-                  ref={ref}
-                  value={typeof value === "string" ? value : ""}
-                  onChange={onChange}
-                  placeholder={codeSamples.agents.identityScope}
-                />
-              )}
-            </AgentFormField>
+            {!external && (
+              <AgentFormField
+                name="identity_required_roles"
+                label={t("agents.identityFields.requiredRoles.label")}
+                description={t("agents.identityFields.requiredRoles.description")}
+              >
+                {({ value, onChange, ref, ...control }) => (
+                  <Input
+                    {...control}
+                    ref={ref}
+                    value={typeof value === "string" ? value : ""}
+                    onChange={onChange}
+                    placeholder={codeSamples.agents.identityScope}
+                  />
+                )}
+              </AgentFormField>
+            )}
 
-            {showScopes && (
+            {(external || showScopes) && (
               <>
                 <AgentFormField
                   name="identity_required_scopes"
                   label={t("agents.identityFields.requiredScopes.label")}
-                  defaultValue="user_impersonation"
+                  defaultValue={external ? "gateway.invoke" : "user_impersonation"}
                   rules={{ required: t("agents.identityFields.requiredScopes.required") }}
                 >
                   {({ value, onChange, ref, ...control }) => (
                     <Input
                       {...control}
                       ref={ref}
-                      value={typeof value === "string" ? value : "user_impersonation"}
+                      value={
+                        typeof value === "string"
+                          ? value
+                          : external
+                            ? "gateway.invoke"
+                            : "user_impersonation"
+                      }
                       onChange={onChange}
                     />
                   )}
@@ -230,13 +314,14 @@ export const AgentIdentityFields = ({ accessToken }: { accessToken: string | nul
   );
 };
 
-const ExecutionModeField = () => {
+const ExecutionModeField = ({ autonomousOnly = false }: { autonomousOnly?: boolean }) => {
   const { t } = useTranslation();
+  const options = autonomousOnly ? EXECUTION_MODE_OPTIONS.slice(0, 1) : EXECUTION_MODE_OPTIONS;
   return (
     <AgentFormField name="execution_mode" label={t("agents.identityFields.executionMode")} defaultValue="autonomous">
       {({ value, onChange, id }) => (
         <Select
-          items={EXECUTION_MODE_OPTIONS.map((option) => ({ value: option.value, label: t(option.labelKey) }))}
+          items={options.map((option) => ({ value: option.value, label: t(option.labelKey) }))}
           value={typeof value === "string" ? value : "autonomous"}
           onValueChange={onChange}
         >
@@ -244,7 +329,7 @@ const ExecutionModeField = () => {
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
-            {EXECUTION_MODE_OPTIONS.map((option) => (
+            {options.map((option) => (
               <SelectItem key={option.value} value={option.value}>
                 {t(option.labelKey)}
               </SelectItem>

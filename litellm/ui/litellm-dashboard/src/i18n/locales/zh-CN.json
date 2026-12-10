@@ -369,7 +369,9 @@
       },
       "errors": {
         "providersLoadFailed": "无法加载网关信任的身份提供商",
-        "invalidOktaBinding": "请选择受信任的 Okta 授权服务器并输入应用客户端 ID"
+        "invalidOktaBinding": "请选择受信任的 Okta 授权服务器并输入应用客户端 ID",
+        "invalidExternalBinding": "请选择受信任的签发者，并输入应用客户端 ID 和工作负载主体",
+        "externalAutonomousOnly": "外部 OIDC 智能体仅支持自主执行模式"
       },
       "regionLabel": "智能体身份",
       "title": "智能体身份",

@@ -175,4 +175,77 @@ describe("agent identity configuration", () => {
       });
     });
   });
+
+  describe("external OIDC", () => {
+    const external = {
+      provider: "external_oidc",
+      tenant_id: "https://identity.example/realms/Company",
+      client_id: "AgentClient",
+      service_principal_id: "SubjectABC",
+      required_roles: [],
+      required_scopes: ["gateway.invoke"],
+    } satisfies import("./agent_identity").ExternalOIDCAgentIdentity;
+    const stored = {
+      ...external,
+      agent_id: "stable",
+      active: true,
+      revision: "rev",
+      issuer: external.tenant_id,
+    };
+
+    it("round trips an existing external binding without altering its case-sensitive values", () => {
+      const values = parseIdentityForForm({ identity: stored });
+      expect(buildIdentityParams(values)).toEqual({ identity: external });
+    });
+    it("builds a binding from the form fields and default scope", () => {
+      const values = {
+        identity_provider: "external_oidc",
+        identity_tenant_id: external.tenant_id,
+        identity_client_id: external.client_id,
+        identity_service_principal_id: external.service_principal_id,
+        identity_required_scopes: "gateway.invoke",
+      };
+      expect(buildIdentityParams(values)).toEqual({ identity: external });
+    });
+    it("carries enabled and autonomous execution mode through the payload", () => {
+      const values = {
+        ...parseIdentityForForm({ identity: stored }),
+        enabled: false,
+      };
+      const payload = withAgentIdentity({}, values);
+      expect(payload).toMatchObject({ identity: external, enabled: false, execution_mode: "autonomous" });
+    });
+    it.each(["delegated", "both"])("rejects execution mode %s", (mode) => {
+      expect(
+        buildIdentityParams({
+          identity_provider: "external_oidc",
+          identity_tenant_id: external.tenant_id,
+          identity_client_id: external.client_id,
+          identity_service_principal_id: external.service_principal_id,
+          execution_mode: mode,
+        }),
+      ).toBe("agents.identityFields.errors.externalAutonomousOnly");
+    });
+    it("rejects a non-URL issuer or empty workload subject with a binding error code", () => {
+      expect(
+        buildIdentityParams({
+          identity_provider: "external_oidc",
+          identity_tenant_id: "not-a-url",
+          identity_client_id: external.client_id,
+          identity_service_principal_id: external.service_principal_id,
+        }),
+      ).toBe("agents.identityFields.errors.invalidExternalBinding");
+      expect(
+        buildIdentityParams({
+          identity_provider: "external_oidc",
+          identity_tenant_id: external.tenant_id,
+          identity_client_id: external.client_id,
+          identity_service_principal_id: "",
+        }),
+      ).toBe("agents.identityFields.errors.invalidExternalBinding");
+    });
+    it("clears an external binding when the admin picks no provider", () => {
+      expect(buildIdentityParams({ identity_provider: "none" }, stored)).toEqual({ identity: null });
+    });
+  });
 });

@@ -6,7 +6,15 @@ export type EntraAgentIdentity = components["schemas"]["EntraIdentityConfig"];
 export type OktaAgentIdentity = components["schemas"]["OktaIdentityConfig"] & {
   workload_principal_id?: string | null;
 };
-export type AgentIdentity = EntraAgentIdentity | OktaAgentIdentity;
+export type ExternalOIDCAgentIdentity = {
+  provider: "external_oidc";
+  tenant_id: string;
+  client_id: string;
+  service_principal_id: string;
+  required_roles: string[];
+  required_scopes: string[];
+};
+export type AgentIdentity = EntraAgentIdentity | OktaAgentIdentity | ExternalOIDCAgentIdentity;
 type AgentIdentityState = Pick<
   components["schemas"]["AgentResponse"],
   "identity" | "enabled" | "execution_mode" | "agent_card_params"
@@ -14,7 +22,7 @@ type AgentIdentityState = Pick<
 
 export const IDENTITY_UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 export const isBoundIdentityProvider = (provider: unknown): boolean =>
-  provider === "microsoft_entra" || provider === "okta";
+  provider === "microsoft_entra" || provider === "okta" || provider === "external_oidc";
 export const OKTA_ISSUER_PATTERN = /^https:\/\/[^\s/?#]+(\/oauth2\/[^\s/?#]+)?$/;
 
 const stringGrants = (fallback: string[]) =>
@@ -40,7 +48,19 @@ const oktaShape = {
   workload_principal_id: z.string().min(1).nullable().optional(),
   required_scopes: stringGrants([]),
 };
-const identitySchema = z.discriminatedUnion("provider", [z.object(identityShape), z.object(oktaShape)]);
+const externalShape = {
+  provider: z.literal("external_oidc"),
+  tenant_id: z.string().url(),
+  client_id: z.string().min(1),
+  service_principal_id: z.string().min(1),
+  required_roles: z.array(z.string()).max(0),
+  required_scopes: stringGrants(["gateway.invoke"]),
+};
+const identitySchema = z.discriminatedUnion("provider", [
+  z.object(identityShape),
+  z.object(oktaShape),
+  z.object(externalShape),
+]);
 
 export const readAgentIdentity = (value: unknown): AgentIdentity | null => {
   const parsed = identitySchema.safeParse(value);
@@ -64,8 +84,20 @@ const entraFormFields = (identity: EntraAgentIdentity | null): AgentFormValues =
   identity_required_scopes: identity?.required_scopes?.join(", ") ?? "user_impersonation",
 });
 
-const identityFormFields = (identity: AgentIdentity | null): AgentFormValues =>
-  identity?.provider === "okta" ? oktaFormFields(identity) : entraFormFields(identity);
+const externalFormFields = (identity: ExternalOIDCAgentIdentity): AgentFormValues => ({
+  identity_provider: "external_oidc",
+  identity_tenant_id: identity.tenant_id,
+  identity_client_id: identity.client_id,
+  identity_service_principal_id: identity.service_principal_id,
+  identity_required_roles: "",
+  identity_required_scopes: identity.required_scopes?.join(" ") ?? "gateway.invoke",
+});
+
+const identityFormFields = (identity: AgentIdentity | null): AgentFormValues => {
+  if (identity?.provider === "okta") return oktaFormFields(identity);
+  if (identity?.provider === "external_oidc") return externalFormFields(identity);
+  return entraFormFields(identity);
+};
 
 export const parseIdentityForForm = (agent?: Partial<AgentIdentityState> | null): AgentFormValues => {
   const identity = agent?.identity?.active === false ? null : readAgentIdentity(agent?.identity);
@@ -106,16 +138,33 @@ const buildOktaIdentity = (values: AgentFormValues, existingIdentity?: unknown):
   return identity?.provider === "okta" ? identity : null;
 };
 
-type OktaBindingError = "agents.identityFields.errors.invalidOktaBinding";
+type IdentityBindingError =
+  | "agents.identityFields.errors.invalidOktaBinding"
+  | "agents.identityFields.errors.invalidExternalBinding";
 
 export const buildIdentityParams = (
   values: AgentFormValues,
   existingIdentity?: unknown,
-): { identity?: AgentIdentity | null } | OktaBindingError => {
+): { identity?: AgentIdentity | null } | IdentityBindingError => {
   if (values.identity_provider === undefined) return {};
   if (values.identity_provider === "okta") {
     const identity = buildOktaIdentity(values, existingIdentity);
     if (!identity) return "agents.identityFields.errors.invalidOktaBinding";
+    return { identity };
+  }
+  if (values.identity_provider === "external_oidc") {
+    if (values.execution_mode && values.execution_mode !== "autonomous")
+      return "agents.identityFields.errors.externalAutonomousOnly";
+    const identity = readAgentIdentity({
+      provider: "external_oidc",
+      tenant_id: trimmed(values.identity_tenant_id),
+      client_id: trimmed(values.identity_client_id),
+      service_principal_id: trimmed(values.identity_service_principal_id),
+      required_roles: [],
+      required_scopes: splitScopes(values.identity_required_scopes),
+    });
+    if (identity?.provider !== "external_oidc")
+      return "agents.identityFields.errors.invalidExternalBinding";
     return { identity };
   }
   if (values.identity_provider !== "microsoft_entra")
@@ -149,7 +198,7 @@ export const withAgentIdentity = (
   values: AgentFormValues,
   existing?: Partial<AgentIdentityState>,
   cardEdited = false,
-): AgentRequestPayload | OktaBindingError => {
+): AgentRequestPayload | IdentityBindingError => {
   const { agent_card_params, ...settings } = payload;
   const hasCard = !existing || cardEdited || Object.keys(existing.agent_card_params ?? {}).length > 0;
   const identityFields = buildIdentityParams(values, existing?.identity);

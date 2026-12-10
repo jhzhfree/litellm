@@ -140,7 +140,8 @@ const buildOktaIdentity = (values: AgentFormValues, existingIdentity?: unknown):
 
 type IdentityBindingError =
   | "agents.identityFields.errors.invalidOktaBinding"
-  | "agents.identityFields.errors.invalidExternalBinding";
+  | "agents.identityFields.errors.invalidExternalBinding"
+  | "agents.identityFields.errors.externalAutonomousOnly";
 
 export const buildIdentityParams = (
   values: AgentFormValues,

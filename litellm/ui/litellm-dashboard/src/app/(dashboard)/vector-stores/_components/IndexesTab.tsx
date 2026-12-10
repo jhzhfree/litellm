@@ -72,22 +72,8 @@ const IndexesTab: React.FC<IndexesTabProps> = ({ accessToken, vectorStores, onVi
           i18nKey="vectorStores.indexes.intro"
           components={{
             endpoint: <code>/v1/indexes</code>,
-            docs: (
-              <a
-                href="/docs"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-info hover:underline"
-              />
-            ),
-            issues: (
-              <a
-                href="/docs"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-info hover:underline"
-              />
-            ),
+            docs: <span />,
+            issues: <span />,
           }}
         />
       </p>

@@ -744,14 +744,7 @@ function DetailPanel({
               <Trans
                 i18nKey="guardrails.teamTab.detail.separateInstanceNote"
                 components={{
-                  docs: (
-                    <a
-                      href="/docs"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-info hover:underline"
-                    />
-                  ),
+                  docs: <span />,
                 }}
               />
             </p>

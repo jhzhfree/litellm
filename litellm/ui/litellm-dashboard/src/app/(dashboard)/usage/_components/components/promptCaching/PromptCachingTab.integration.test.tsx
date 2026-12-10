@@ -157,7 +157,7 @@ describe("PromptCachingTab", () => {
       "href",
       "/ui/cost-optimization?tab=caching",
     );
-    expect(screen.getByRole("link", { name: docsLabel })).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: docsLabel })).not.toBeInTheDocument();
     const state = flag ? "dialogClaudeAutoInjectionOn" : "dialogClaudeAutoInjectionOff";
     expect(await screen.findByText(`usage.pageView.promptCaching.${state}`)).toBeInTheDocument();
   });
@@ -186,10 +186,10 @@ describe("PromptCachingTab", () => {
     expect(apiClient.get).not.toHaveBeenCalled();
   });
 
-  it("keeps only docs for viewers who cannot review proxy-wide settings", () => {
+  it("offers no Claude settings for viewers who cannot review proxy-wide settings", () => {
     inspectClaude(null);
 
-    expect(screen.getByRole("link", { name: docsLabel })).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: docsLabel })).not.toBeInTheDocument();
     expect(screen.queryByRole("link", { name: settingsLabel })).not.toBeInTheDocument();
     expect(apiClient.get).not.toHaveBeenCalled();
   });
@@ -209,7 +209,7 @@ describe("PromptCachingTab", () => {
       await get.mock.results[0].value;
     });
 
-    expect(screen.getByRole("link", { name: docsLabel })).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: docsLabel })).not.toBeInTheDocument();
     expect(screen.queryByRole("link", { name: settingsLabel })).not.toBeInTheDocument();
     expect(getGeneralSettingsCall).not.toHaveBeenCalled();
   });
@@ -254,14 +254,14 @@ describe("PromptCachingTab", () => {
         claudeDeployment("openrouter/anthropic/claude-sonnet-5-5", "openrouter"),
       ],
     ],
-  ])("keeps docs only for %s", async (_case, deployments) => {
+  ])("offers no Claude settings for %s", async (_case, deployments) => {
     const get = vi.mocked(apiClient.get).mockResolvedValue({ data: deployments, total_count: deployments.length });
     inspectClaude();
     await act(async () => {
       await get.mock.results[0].value;
     });
 
-    expect(screen.getByRole("link", { name: docsLabel })).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: docsLabel })).not.toBeInTheDocument();
     expect(screen.queryByRole("link", { name: settingsLabel })).not.toBeInTheDocument();
     expect(getGeneralSettingsCall).not.toHaveBeenCalled();
   });
@@ -295,10 +295,6 @@ describe("PromptCachingTab", () => {
 
     expect(screen.getByRole("dialog")).toBeInTheDocument();
     expect(screen.getByText("prod-search-agent")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "usage.pageView.promptCaching.dialogSetupLink" })).toHaveAttribute(
-      "href",
-      "https://docs.litellm.ai/docs/completion/prompt_caching",
-    );
   });
 
   it("should adjust the alert threshold with the chart's keyboard controls", () => {

@@ -1,10 +1,9 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
 import i18n from "@/i18n/i18n";
-import { AlertTriangle, CircleCheck, Copy, ExternalLink, Info, LoaderCircle } from "lucide-react";
+import { AlertTriangle, CircleCheck, Copy, LoaderCircle } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { Separator } from "@/components/ui/separator";
 
 import { toast } from "@/lib/toast";
 import { testConnectionRequest } from "../networking";
@@ -211,17 +210,6 @@ ${formattedBody}
         </div>
       )}
 
-      <Separator className="my-6" />
-      <Button
-        variant="link"
-        className="px-0"
-        nativeButton={false}
-        render={<a href="/docs" target="_blank" rel="noopener noreferrer" />}
-      >
-        <Info data-icon="inline-start" />
-        {t("addModel.modelConnectionTest.viewDocumentation")}
-        <ExternalLink data-icon="inline-end" />
-      </Button>
     </div>
   );
 };

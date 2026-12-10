@@ -252,7 +252,6 @@ it("renders the connected frame's Lens navigation in the gateway sidebar and kee
       expect.objectContaining({ command: { type: "tab", value: "alerts" } }),
       window.location.origin,
     );
-    expect(sidebar.getByRole("link", { name: "Lens documentation" })).toBeVisible();
     await user.click(sidebar.getByRole("button", { name: "Findings" }));
     expect(postMessage).toHaveBeenLastCalledWith(
       { channel: "litellm-lens:v1", command: { type: "tab", value: "findings" } },
@@ -298,10 +297,6 @@ it("shows the original introduction and linked sample evidence when Lens is not 
   network.mockResolvedValueOnce(new Response(null, { status: 404 })).mockResolvedValueOnce(connection(false, false));
   render();
   expect(await screen.findByRole("heading", { name: "The gateway that helps your agents improve" })).toBeVisible();
-  expect(screen.getByRole("link", { name: "Set up Lens" })).toHaveAttribute(
-    "href",
-    "https://docs.litellm.ai/docs/proxy/lens",
-  );
   expect(screen.getByRole("list", { name: "Sample trace timeline" })).toBeVisible();
   const finding = screen.getByRole("button", { name: "Claims numbers it never measured" });
   fireEvent.click(finding);

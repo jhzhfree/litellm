@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { ArrowRight, Sparkles, X } from "lucide-react";
 
-import { DECISIONS_DOCS_URL, DECISIONS_PROVIDERS_DOCS_URL, SYSTEM_ONE_PLAYGROUND_ROUTE } from "@/lib/decisionModels";
+import { SYSTEM_ONE_PLAYGROUND_ROUTE } from "@/lib/decisionModels";
 import { uiHref } from "@/utils/uiHref";
 
 import { Button } from "@/components/ui/button";
@@ -33,21 +33,9 @@ const DecisionModelsBanner: React.FC = () => {
           <Trans
             i18nKey="decisionModelsBanner.callInstructions"
             components={{ decisions: <code />, systemOne: <code /> }}
-          />{" "}
-          <a href={DECISIONS_DOCS_URL} target="_blank" rel="noopener noreferrer" className="underline">
-            {t("decisionModelsBanner.howToCall")}
-          </a>
+          />
         </p>
       </div>
-      <Button
-        variant="outline"
-        className="shrink-0"
-        nativeButton={false}
-        role="link"
-        render={<a href={DECISIONS_PROVIDERS_DOCS_URL} target="_blank" rel="noopener noreferrer" />}
-      >
-        {t("decisionModelsBanner.supportedProviders")}
-      </Button>
       <Button
         className="shrink-0"
         nativeButton={false}

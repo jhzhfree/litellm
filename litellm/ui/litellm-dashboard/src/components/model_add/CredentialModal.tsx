@@ -1,7 +1,6 @@
 import type { ParseKeys } from "i18next";
 import { Input } from "@/components/ui/input";
 import { SearchSelect, type SearchSelectOption } from "@/components/shared/SearchSelect";
-import { SimpleTooltip } from "@/components/ui/tooltip";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import { FormProvider, useForm, type UseFormReturn } from "react-hook-form";
@@ -313,12 +312,6 @@ function CredentialModalForm({
               <InternalIssuerJwks panel={jwksPanelFor(existingCredential, selection)} />
 
               <div className="flex justify-between items-center">
-                <SimpleTooltip content={t("modelAdd.credentialModal.helpTooltip")}>
-                  <a href="/docs" className="text-sm text-primary hover:underline">
-                    {t("modelAdd.credentialModal.needHelp")}
-                  </a>
-                </SimpleTooltip>
-
                 <div>
                   <Button variant="outline" className="mr-2.5" onClick={closeAndReset}>
                     {t("modelAdd.credentialModal.cancel")}

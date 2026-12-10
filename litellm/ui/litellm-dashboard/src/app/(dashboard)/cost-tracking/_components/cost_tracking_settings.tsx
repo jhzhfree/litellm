@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from "react";
-import type { ParseKeys } from "i18next";
 import { useTranslation } from "react-i18next";
 import { ChevronDown } from "lucide-react";
 import {
@@ -21,7 +20,6 @@ import AddProviderForm from "./add_provider_form";
 import ProviderMarginTable from "./provider_margin_table";
 import AddMarginForm from "./add_margin_form";
 import PricingCalculator from "./pricing_calculator/index";
-import { DocsMenu } from "@/components/DocsMenu";
 import { Page } from "@/components/shared/Page";
 import { PageHeader, PageHeaderDescription, PageHeaderTitle } from "@/components/shared/PageHeader";
 import HowItWorks from "./how_it_works";
@@ -30,17 +28,6 @@ import { useMarginConfig } from "./use_margin_config";
 import { useBlockUnpricedConfig } from "./use_block_unpriced_config";
 import { fetchAvailableModels, ModelGroup } from "@/components/llm_calls/fetch_models";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-
-const DOCS_LINKS: readonly { labelKey: ParseKeys; href: string }[] = [
-  {
-    labelKey: "costTracking.settings.docsLinks.customPricing",
-    href: "/docs",
-  },
-  {
-    labelKey: "costTracking.settings.docsLinks.spendTracking",
-    href: "/docs",
-  },
-];
 
 const REMOVAL_COPY = {
   discount: {
@@ -202,7 +189,6 @@ const CostTrackingSettings: React.FC<CostTrackingSettingsProps> = ({ userID, use
       <PageHeader>
         <PageHeaderTitle>
           {t("costTracking.settings.title")}
-          <DocsMenu items={DOCS_LINKS.map(({ labelKey, href }) => ({ label: t(labelKey), href }))} />
         </PageHeaderTitle>
         <PageHeaderDescription>{t("costTracking.settings.description")}</PageHeaderDescription>
       </PageHeader>

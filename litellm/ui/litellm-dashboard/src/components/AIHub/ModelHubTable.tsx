@@ -53,7 +53,6 @@ import { getCookie } from "@/utils/cookieUtils";
 import { getLoginUrl } from "@/utils/returnUrlUtils";
 import { uiHref } from "@/utils/uiHref";
 import {
-  DECISIONS_DOCS_URL,
   DECISIONS_MODE,
   SYSTEM_ONE_PLAYGROUND_ROUTE,
   displayMode,
@@ -896,10 +895,7 @@ const ModelHubTable: React.FC<ModelHubTableProps> = ({
                 <p className="text-lg font-semibold mb-4">{t("aiHub.modelHubTable.modelDialog.usageExample")}</p>
                 {isDecisionMode(selectedModel.mode) && (
                   <p className="mb-2 text-sm text-muted-foreground">
-                    <Trans i18nKey="aiHub.modelHubTable.modelDialog.decisionNote" components={{ code: <code /> }} />{" "}
-                    <a href={DECISIONS_DOCS_URL} target="_blank" rel="noopener noreferrer" className="underline">
-                      {t("aiHub.modelHubTable.modelDialog.howToCall")}
-                    </a>
+                    <Trans i18nKey="aiHub.modelHubTable.modelDialog.decisionNote" components={{ code: <code /> }} />
                     {canOpenPlayground && (
                       <>
                         {" · "}

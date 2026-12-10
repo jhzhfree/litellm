@@ -17,7 +17,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import AutoRouterPresetSelect, { type PresetAvailability } from "./AutoRouterPresetSelect";
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import { TooltipProvider } from "@/components/ui/tooltip";
 import { UiLoadingSpinner } from "@/components/ui/ui-loading-spinner";
 import { useZodForm } from "@/lib/forms/useZodForm";
 import AccessGroupTagsCombobox from "./AccessGroupTagsCombobox";
@@ -768,19 +768,6 @@ const AddAutoRouterTab: React.FC<AddAutoRouterTabProps> = ({
                 )}
               </AutoRouterClassifierTabs>
               <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
-                <Tooltip>
-                  <TooltipTrigger
-                    render={
-                      <a
-                        href="/docs"
-                        className="text-sm text-primary underline-offset-4 hover:underline"
-                      >
-                        {t("addModel.addAutoRouterTab.needHelp")}
-                      </a>
-                    }
-                  />
-                  <TooltipContent>{t("addModel.addAutoRouterTab.helpTooltip")}</TooltipContent>
-                </Tooltip>
                 <div className="flex flex-wrap gap-2">
                   <BlockedReasonTooltip reason={submitBlockedReason}>
                     <Button

@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { ArrowUpRight, ChevronDown, ChevronRight } from "lucide-react";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { ChevronDown, ChevronRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { useTranslation } from "react-i18next";
 import { cn } from "@/lib/cva.config";
 import styles from "./LensIntroduction.module.css";
@@ -176,9 +176,6 @@ export function LensIntroduction({ onRetry }: { onRetry: () => void }) {
         {t("lensWorkspace.introduction.description")}
       </p>
       <div className="mt-5 flex flex-wrap items-center gap-3">
-        <a className={buttonVariants()} href="https://docs.litellm.ai/docs/proxy/lens" target="_blank" rel="noreferrer">
-          {t("lensWorkspace.introduction.setup")} <ArrowUpRight aria-hidden="true" className="size-4" />
-        </a>
         <Button variant="outline" onClick={onRetry}>
           {t("lensWorkspace.retry")}
         </Button>

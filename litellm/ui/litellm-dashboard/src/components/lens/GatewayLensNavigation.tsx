@@ -5,7 +5,6 @@ import { useTranslation } from "react-i18next";
 import {
   Activity,
   Bell,
-  BookOpen,
   Bot,
   CalendarDays,
   ChartNoAxesColumn,
@@ -198,16 +197,6 @@ export function GatewayLensNavigation({ collapsed }: { collapsed: boolean }) {
         })}
       </SidebarMenu>
       <SidebarMenu className={menuClassName}>
-        <SidebarMenuItem>
-          <SidebarMenuButton
-            tooltip={t("lensWorkspace.docs")}
-            className={buttonClassName}
-            render={<a href="https://docs.litellm.ai/docs/proxy/lens" target="_blank" rel="noreferrer" />}
-          >
-            <BookOpen aria-hidden />
-            <span className={collapsed ? "sr-only" : undefined}>{t("lensWorkspace.docs")}</span>
-          </SidebarMenuButton>
-        </SidebarMenuItem>
         <SidebarMenuItem>
           <SidebarMenuButton
             tooltip={bookCallLabel}

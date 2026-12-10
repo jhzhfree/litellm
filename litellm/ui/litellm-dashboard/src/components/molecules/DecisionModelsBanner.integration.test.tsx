@@ -16,20 +16,9 @@ describe("DecisionModelsBanner", () => {
     expect(link).toHaveAttribute("href", "/ui/playground?tab=system-one");
   });
 
-  it("links to the docs on how to call decision models", () => {
+  it("describes the decision endpoints without a provider docs link", () => {
     render(<DecisionModelsBanner />);
-    expect(screen.getByRole("link", { name: "How to call them" })).toHaveAttribute(
-      "href",
-      "/docs",
-    );
-  });
-
-  it("links Supported providers to the provider table in the docs", () => {
-    render(<DecisionModelsBanner />);
-    expect(screen.getByRole("link", { name: "Supported providers" })).toHaveAttribute(
-      "href",
-      "/docs",
-    );
+    expect(screen.queryByRole("link", { name: "Supported providers" })).not.toBeInTheDocument();
     expect(screen.getByRole("paragraph")).not.toHaveTextContent("Add Model");
     expect(screen.getByRole("paragraph")).toHaveTextContent("Call them at /v1/decisions or /v1/systemone");
   });

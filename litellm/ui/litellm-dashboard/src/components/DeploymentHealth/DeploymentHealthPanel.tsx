@@ -6,7 +6,6 @@ import {
   ChevronRight,
   CircleAlert,
   Clock,
-  ExternalLink,
   ShieldCheck,
   TriangleAlert,
 } from "lucide-react";
@@ -19,7 +18,7 @@ import {
 } from "@/app/(dashboard)/hooks/deploymentWarnings/useDeploymentWarnings";
 import { Alert, AlertDescription, AlertTitle } from "@/components/shared/Alert";
 import { Badge } from "@/components/ui/badge";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import {
   DropdownMenu,
@@ -29,7 +28,6 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty";
-import { cn } from "@/lib/cva.config";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { SimpleTooltip } from "@/components/ui/tooltip";
@@ -183,7 +181,6 @@ const IgnoreStatus = ({ ignore }: { ignore: IgnoreState }) => {
 };
 
 const WarningItem = ({ warning, ...permissions }: ItemPermissions & { warning: DeploymentWarning }) => {
-  const { t } = useTranslation();
   const content = deploymentWarningContent(warning.id);
   const critical = warning.severity === "critical";
   const SeverityIcon = critical ? CircleAlert : TriangleAlert;
@@ -201,20 +198,6 @@ const WarningItem = ({ warning, ...permissions }: ItemPermissions & { warning: D
         {content.fix ? <p className="mt-0.5">{content.fix}</p> : null}
         {warning.ignore ? <IgnoreStatus ignore={warning.ignore} /> : null}
         <div className="mt-2 flex items-center gap-2">
-          {content.docsUrl ? (
-            <a
-              href={content.docsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={cn(
-                buttonVariants({ variant: "link" }),
-                "h-auto gap-1 p-0 text-[13px] leading-5 font-medium text-foreground no-underline hover:underline",
-              )}
-            >
-              {t("shell.deploymentHealthPanel.item.docs")}
-              <ExternalLink className="size-3.5 text-muted-foreground" aria-hidden />
-            </a>
-          ) : null}
           <span className="flex-1" />
           <ItemAction warning={warning} title={content.title} {...permissions} />
         </div>

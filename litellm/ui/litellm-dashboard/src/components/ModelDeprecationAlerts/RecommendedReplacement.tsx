@@ -35,18 +35,7 @@ export default function RecommendedReplacement({ recommendation }: { recommendat
         <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
           <span>
             {t("alerts.recommendation.source")}{" "}
-            {source === "model_cost_map" ? (
-              <a
-                href="/docs"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline underline-offset-2"
-              >
-                {sourceLabel}
-              </a>
-            ) : (
-              sourceLabel
-            )}
+            {sourceLabel}
           </span>
           {noticeUrl && (
             <a href={noticeUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">

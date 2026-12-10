@@ -174,9 +174,7 @@ const TagManagement: React.FC<TagProps> = ({ accessToken, userID, userRole }) =>
           <Trans
             i18nKey="tagManagement.page.routingHelp"
             components={{
-              docs: (
-                <a href="https://docs.litellm.ai/docs/proxy/tag_routing" target="_blank" rel="noopener noreferrer" />
-              ),
+              docs: <span />,
             }}
           />
         </PageHeaderDescription>

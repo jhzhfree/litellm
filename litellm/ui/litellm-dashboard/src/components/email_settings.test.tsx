@@ -40,14 +40,11 @@ describe("EmailSettings", () => {
     serviceHealthCheck.mockResolvedValue({});
   });
 
-  it("renders the heading and the docs link", () => {
+  it("renders the heading without a docs link", () => {
     renderWithProviders(<EmailSettings accessToken="sk-test" premiumUser alerts={alerts} />);
 
     expect(screen.getByText("Email Server Settings")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /Security Gateway Docs: email alerts/ })).toHaveAttribute(
-      "href",
-      "/docs",
-    );
+    expect(screen.queryByRole("link", { name: /Security Gateway Docs: email alerts/ })).not.toBeInTheDocument();
   });
 
   it("renders one named input per email variable and none for other alert types", () => {

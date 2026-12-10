@@ -1,6 +1,6 @@
 "use client";
 
-import { Edit, ExternalLink, Info, KeyRound, PlugZap, Trash2 } from "lucide-react";
+import { Edit, Info, KeyRound, PlugZap, Trash2 } from "lucide-react";
 import type { TFunction } from "i18next";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -174,15 +174,6 @@ export default function HashicorpVault() {
                 <AlertTitle>{t("adminPanel.hashicorpVault.secretsInfo.title")}</AlertTitle>
                 <AlertDescription>
                   <code className="block font-mono">vault kv put secret/SECRET_NAME key=secret_value</code>
-                  <a
-                    href="/docs"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1"
-                  >
-                    {t("adminPanel.hashicorpVault.secretsInfo.docsLink")}
-                    <ExternalLink className="size-3" />
-                  </a>
                 </AlertDescription>
               </Alert>
             )}

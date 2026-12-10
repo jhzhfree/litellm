@@ -12,10 +12,8 @@ describe("recommended replacement", () => {
   it("should render the model with its cost-map source and provider notice", () => {
     render(<RecommendedReplacement recommendation={recommendation} />);
     expect(screen.getByText("new-model")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Security Gateway model cost map" })).toHaveAttribute(
-      "href",
-      "/docs",
-    );
+    expect(screen.getByText(/Security Gateway model cost map/)).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Security Gateway model cost map" })).not.toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Provider deprecation notice/ })).toHaveAttribute(
       "href",
       recommendation.deprecation_source,

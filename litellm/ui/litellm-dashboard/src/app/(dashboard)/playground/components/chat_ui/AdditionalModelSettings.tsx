@@ -164,14 +164,7 @@ const AdditionalModelSettings: React.FC<AdditionalModelSettingsProps> = ({
                 <Trans
                   i18nKey="playground.chatUi.additionalModelSettings.behaviorDiffers"
                   components={{
-                    docs: (
-                      <a
-                        href="/docs"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-info hover:text-info/80"
-                      />
-                    ),
+                    docs: <span />,
                   }}
                 />
               </p>

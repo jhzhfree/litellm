@@ -14,7 +14,7 @@ import { MoneyCell } from "@/components/shared/table_cells";
 import { hasCapability, type Capability } from "@/utils/capabilities";
 import { hasProxyWideSpendView } from "@/utils/roles";
 import type { DateRangePickerValue } from "@/components/shared/date_picker_types";
-import { Bot, Boxes, ChevronDown, ChevronRight, ExternalLink, Info, KeyRound, Layers, Server } from "lucide-react";
+import { Bot, Boxes, ChevronDown, ChevronRight, Info, KeyRound, Layers, Server } from "lucide-react";
 import type { ColumnDef } from "@tanstack/react-table";
 import { ErrorState } from "@/components/shared/ErrorState";
 import { ChartLoader } from "@/components/shared/chart_loader";
@@ -576,15 +576,6 @@ const EntityUsage: React.FC<EntityUsageProps> = ({
       <Panel
         icon={Layers}
         title={t("usage.entityUsage.spendPerEntity", { entity: entityTitle })}
-        action={
-          <a
-            href="/docs"
-            className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground"
-          >
-            {t("usage.entityUsage.trackCostPer", { entity: entityLabel })}
-            <ExternalLink aria-hidden="true" className="size-3" />
-          </a>
-        }
       >
         <DataTable
           columns={entityBreakdownColumns}

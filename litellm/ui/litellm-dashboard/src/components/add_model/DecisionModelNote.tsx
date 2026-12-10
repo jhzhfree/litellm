@@ -3,7 +3,6 @@ import { useFormContext, useWatch } from "react-hook-form";
 import { Trans, useTranslation } from "react-i18next";
 import { Alert, AlertDescription, AlertTitle } from "@/components/shared/Alert";
 import {
-  DECISIONS_DOCS_URL,
   SYSTEM_ONE_PLAYGROUND_ROUTE,
   isDecisionSelection,
   type DecisionCatalog,
@@ -41,10 +40,7 @@ export default function DecisionModelNote({ catalog, litellmProvider }: Decision
           <Trans
             i18nKey="addModel.decisionModelNote.callInstructions"
             components={{ decisions: <code />, systemOne: <code /> }}
-          />{" "}
-          <a href={DECISIONS_DOCS_URL} target="_blank" rel="noopener noreferrer" className="underline">
-            {t("addModel.decisionModelNote.howToCall")}
-          </a>
+          />
         </p>
         <p>
           {t("addModel.decisionModelNote.afterYouAddIt")}{" "}

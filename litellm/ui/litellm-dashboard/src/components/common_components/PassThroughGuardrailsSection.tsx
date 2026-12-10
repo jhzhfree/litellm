@@ -73,17 +73,7 @@ const PassThroughGuardrailsSection: React.FC<PassThroughGuardrailsSectionProps> 
 
         <Alert variant="info" className="mb-4">
           <Info />
-          <AlertTitle>
-            {t("passThroughGuardrailsSection.fieldTargeting.title")}{" "}
-            <a
-              href="/docs"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-info underline hover:text-info/80"
-            >
-              {t("passThroughGuardrailsSection.fieldTargeting.learnMore")}
-            </a>
-          </AlertTitle>
+          <AlertTitle>{t("passThroughGuardrailsSection.fieldTargeting.title")}</AlertTitle>
           <AlertDescription>
             <div className="space-y-2">
               <div>{t("passThroughGuardrailsSection.fieldTargeting.description")}</div>

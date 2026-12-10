@@ -1,5 +1,5 @@
 import { renderWithProviders, screen, within } from "../../../../tests/test-utils";
-import { AUTO_ROUTER_DOCS_URL, NotificationsBell, NotificationsBellView } from "./NotificationsBell";
+import { NotificationsBell, NotificationsBellView } from "./NotificationsBell";
 import type { LatestReleaseInfo } from "@/app/(dashboard)/hooks/latestRelease/useLatestReleaseInfo";
 import React from "react";
 import type { SavedAlert } from "@/components/Alerts/alertPresentation";
@@ -66,9 +66,6 @@ describe("NotificationsBellView", () => {
     const notes = screen.getByRole("link", { name: /^view release notes$/i });
     expect(notes).toHaveAttribute("href", RELEASE.release_url);
     expect(notes).toHaveAttribute("rel", "noopener noreferrer");
-    const docs = screen.getByRole("link", { name: /^read the docs$/i });
-    expect(docs).toHaveAttribute("href", AUTO_ROUTER_DOCS_URL);
-    expect(docs).toHaveAttribute("target", "_blank");
   });
 
   it("uses singular wording for counts of one", async () => {

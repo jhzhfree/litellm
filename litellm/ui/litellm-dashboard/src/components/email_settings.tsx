@@ -113,16 +113,6 @@ const EmailSettings: React.FC<EmailSettingsProps> = ({ accessToken, premiumUser,
       <Card>
         <CardHeader>
           <CardTitle className="text-base">{t("loggingAndAlerts.emailSettings.title")}</CardTitle>
-          <p className="text-sm">
-            <a
-              href="/docs"
-              target="_blank"
-              rel="noreferrer"
-              className="text-primary underline underline-offset-4"
-            >
-              {t("loggingAndAlerts.emailSettings.docsLink")}
-            </a>
-          </p>
         </CardHeader>
 
         <CardContent>

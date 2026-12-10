@@ -1493,14 +1493,7 @@ const CreateKey: React.FC<CreateKeyProps> = ({ team, teams, data, addKey, autoOp
                           <span>
                             {t("createKey.guardrails.label")}{" "}
                             <SimpleTooltip content={t("createKey.guardrails.tooltip")}>
-                              <a
-                                href="/docs"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                onClick={(e) => e.stopPropagation()} // Prevent accordion from collapsing when clicking link
-                              >
-                                <Info className="ml-1 inline size-3.5 align-text-bottom" />
-                              </a>
+                              <Info className="ml-1 inline size-3.5 align-text-bottom" />
                             </SimpleTooltip>
                           </span>
                         }
@@ -1529,14 +1522,7 @@ const CreateKey: React.FC<CreateKeyProps> = ({ team, teams, data, addKey, autoOp
                             <span>
                               {t("createKey.disableGlobalGuardrails.label")}{" "}
                               <SimpleTooltip content={t("createKey.disableGlobalGuardrails.tooltip")}>
-                                <a
-                                  href="/docs"
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  onClick={(e) => e.stopPropagation()} // Prevent accordion from collapsing when clicking link
-                                >
-                                  <Info className="ml-1 inline size-3.5 align-text-bottom" />
-                                </a>
+                                <Info className="ml-1 inline size-3.5 align-text-bottom" />
                               </SimpleTooltip>
                             </span>
                           }
@@ -1565,14 +1551,7 @@ const CreateKey: React.FC<CreateKeyProps> = ({ team, teams, data, addKey, autoOp
                             <span>
                               {t("createKey.policies.label")}{" "}
                               <SimpleTooltip content={t("createKey.policies.tooltip")}>
-                                <a
-                                  href="/docs"
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  onClick={(e) => e.stopPropagation()} // Prevent accordion from collapsing when clicking link
-                                >
-                                  <Info className="ml-1 inline size-3.5 align-text-bottom" />
-                                </a>
+                                <Info className="ml-1 inline size-3.5 align-text-bottom" />
                               </SimpleTooltip>
                             </span>
                           }
@@ -1600,14 +1579,7 @@ const CreateKey: React.FC<CreateKeyProps> = ({ team, teams, data, addKey, autoOp
                             <span>
                               {t("createKey.prompts.label")}{" "}
                               <SimpleTooltip content={t("createKey.prompts.tooltip")}>
-                                <a
-                                  href="/docs"
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  onClick={(e) => e.stopPropagation()} // Prevent accordion from collapsing when clicking link
-                                >
-                                  <Info className="ml-1 inline size-3.5 align-text-bottom" />
-                                </a>
+                                <Info className="ml-1 inline size-3.5 align-text-bottom" />
                               </SimpleTooltip>
                             </span>
                           }
@@ -1655,14 +1627,7 @@ const CreateKey: React.FC<CreateKeyProps> = ({ team, teams, data, addKey, autoOp
                           <span>
                             {t("createKey.passThroughRoutes.label")}{" "}
                             <SimpleTooltip content={t("createKey.passThroughRoutes.tooltip")}>
-                              <a
-                                href="/docs"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                onClick={(e) => e.stopPropagation()} // Prevent accordion from collapsing when clicking link
-                              >
-                                <Info className="ml-1 inline size-3.5 align-text-bottom" />
-                              </a>
+                              <Info className="ml-1 inline size-3.5 align-text-bottom" />
                             </SimpleTooltip>
                           </span>
                         }
@@ -1900,9 +1865,6 @@ const CreateKey: React.FC<CreateKeyProps> = ({ team, teams, data, addKey, autoOp
                           content={
                             <span>
                               {t("createKey.logging.enterpriseTooltip")}
-                              <a href="/docs" target="_blank">
-                                /docs
-                              </a>
                             </span>
                           }
                           side="top"

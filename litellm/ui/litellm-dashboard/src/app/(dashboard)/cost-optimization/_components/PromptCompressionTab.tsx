@@ -112,14 +112,7 @@ const PromptCompressionTab: React.FC<PromptCompressionTabProps> = ({ accessToken
             <Trans
               i18nKey="costOptimization.promptCompression.overview.description"
               components={{
-                docs: (
-                  <a
-                    href="/docs"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-info underline"
-                  />
-                ),
+                docs: <span />,
               }}
             />
           </p>
@@ -198,14 +191,7 @@ const PromptCompressionTab: React.FC<PromptCompressionTabProps> = ({ accessToken
                   <Trans
                     i18nKey="costOptimization.promptCompression.form.enterpriseNotice"
                     components={{
-                      pricing: (
-                        <a
-                          href="/docs"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="underline"
-                        />
-                      ),
+                      pricing: <span />,
                     }}
                   />
                 </p>

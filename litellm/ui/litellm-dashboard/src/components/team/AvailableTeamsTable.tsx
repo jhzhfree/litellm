@@ -3,7 +3,7 @@
 import { SortingState } from "@tanstack/react-table";
 import { Users } from "lucide-react";
 import React, { useMemo, useState } from "react";
-import { Trans, useTranslation } from "react-i18next";
+import { useTranslation } from "react-i18next";
 
 import { DataTable } from "@/components/shared/DataTable";
 
@@ -25,21 +25,6 @@ function EmptyState() {
         <Users className="size-5 text-muted-foreground" />
       </div>
       <div className="text-sm font-medium text-foreground">{t("teams.availableTeams.table.emptyTitle")}</div>
-      <div className="text-sm text-muted-foreground">
-        <Trans
-          i18nKey="teams.availableTeams.table.emptyDocs"
-          components={{
-            docs: (
-              <a
-                href="/docs"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-primary underline-offset-4 hover:underline"
-              />
-            ),
-          }}
-        />
-      </div>
     </div>
   );
 }

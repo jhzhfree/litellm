@@ -574,7 +574,7 @@ describe("LogDetailContent", () => {
     expect(screen.getByText("83")).toBeInTheDocument();
   });
 
-  it("should link the Response Cache tooltip to the response caching docs", async () => {
+  it("should show the Response Cache tooltip without a docs link", async () => {
     const user = userEvent.setup();
     render(<LogDetailContent logEntry={createLogEntry({ cache_hit: "True" })} />);
 
@@ -583,13 +583,11 @@ describe("LogDetailContent", () => {
     expect(infoIcons).toHaveLength(1);
     await user.hover(infoIcons[0]);
 
-    expect(await screen.findByRole("link", { name: "Docs" })).toHaveAttribute(
-      "href",
-      "/docs",
-    );
+    expect(await screen.findByText(/served from Security Gateway's response cache/)).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Docs" })).not.toBeInTheDocument();
   });
 
-  it("should link the prompt cache tooltips to the prompt caching docs", async () => {
+  it("should show the prompt cache tooltip without a docs link", async () => {
     const user = userEvent.setup();
     render(
       <LogDetailContent
@@ -608,10 +606,8 @@ describe("LogDetailContent", () => {
     expect(infoIcons).toHaveLength(1);
     await user.hover(infoIcons[0]);
 
-    expect(await screen.findByRole("link", { name: "Docs" })).toHaveAttribute(
-      "href",
-      "/docs",
-    );
+    expect(await screen.findByText(/Input tokens read from the LLM provider's prompt cache/)).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Docs" })).not.toBeInTheDocument();
   });
 
   it("should hide the Response Cache row when cache_hit is not a true/false value", () => {

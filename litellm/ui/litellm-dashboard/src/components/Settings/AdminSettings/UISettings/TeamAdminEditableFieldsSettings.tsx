@@ -38,8 +38,6 @@ const RAISE_MAX_BUDGET_HELP_LABEL: ParseKeys = "adminPanel.teamAdminEditableFiel
 const RAISE_MAX_BUDGET_TOOLTIP: ParseKeys = "adminPanel.teamAdminEditableFields.raiseMaxBudgetHelp.tooltip";
 const METADATA_HELP_LABEL: ParseKeys = "adminPanel.teamAdminEditableFields.metadataHelp.ariaLabel";
 const METADATA_TOOLTIP: ParseKeys = "adminPanel.teamAdminEditableFields.metadataHelp.tooltip";
-const TEAM_ADMIN_FIELDS_DOCS_URL =
-  "/docs";
 
 const toggleEditableField = (
   supportedFields: readonly string[],
@@ -228,12 +226,7 @@ function FieldHelp({ label, text }: FieldHelpProps) {
           <CircleHelp className="size-3.5" />
         </TooltipTrigger>
         <TooltipContent>
-          <span>
-            {text}{" "}
-            <a href={TEAM_ADMIN_FIELDS_DOCS_URL} target="_blank" rel="noopener noreferrer" className="underline">
-              {t("adminPanel.teamAdminEditableFields.learnMore")}
-            </a>
-          </span>
+          <span>{text}</span>
         </TooltipContent>
       </Tooltip>
     </TooltipProvider>

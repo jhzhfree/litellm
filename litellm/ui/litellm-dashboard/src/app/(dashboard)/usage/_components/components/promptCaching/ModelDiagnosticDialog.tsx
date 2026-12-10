@@ -328,14 +328,6 @@ export function ModelDiagnosticDialog({
                     model={model.model}
                   />
                 )}
-                <a
-                  href="https://docs.litellm.ai/docs/completion/prompt_caching"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-xs font-medium text-primary underline underline-offset-4"
-                >
-                  {t("usage.pageView.promptCaching.dialogSetupLink")}
-                </a>
               </div>
             </div>
           </>

@@ -339,14 +339,7 @@ const AddModelForm: React.FC<AddModelFormProps> = ({
                               i18nKey="addModel.addModelForm.healthCheckModeHint"
                               components={{
                                 strong: <strong />,
-                                docs: (
-                                  <a
-                                    href="/docs"
-                                    target="_blank"
-                                    rel="noreferrer"
-                                    className="text-primary hover:underline"
-                                  />
-                                ),
+                                docs: <span />,
                               }}
                             />
                           </p>
@@ -503,14 +496,6 @@ const AddModelForm: React.FC<AddModelFormProps> = ({
                     </>
                   )}
                   <div className="flex justify-between items-center mb-4">
-                    <SimpleTooltip content={t("addModel.addModelForm.helpTooltip")}>
-                      <a
-                        href="/docs"
-                        className="text-sm text-primary hover:underline"
-                      >
-                        {t("addModel.addModelForm.needHelp")}
-                      </a>
-                    </SimpleTooltip>
                     <div className="space-x-2">
                       <Button
                         variant="outline"

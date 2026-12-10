@@ -117,13 +117,7 @@ async function testFallbackModelResponse(selectedModel: string, accessToken: str
           components={{
             model: <strong>{selectedModel}</strong>,
             received: <strong>{response.model}</strong>,
-            docs: (
-              <a
-                href="#"
-                onClick={() => window.open("/docs", "_blank")}
-                className="text-primary underline"
-              />
-            ),
+            docs: <span />,
           }}
         />
       </span>,

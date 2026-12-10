@@ -27,17 +27,7 @@ const AwsSigV4Fields: React.FC = () => {
   const { t } = useTranslation();
   return (
     <>
-      <p className="text-sm text-muted-foreground mb-2">
-        {t("mcpServers.awsSigV4Fields.intro")}{" "}
-        <a
-          href="/docs"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-info hover:text-info/80"
-        >
-          {t("mcpServers.awsSigV4Fields.viewDocs")}
-        </a>
-      </p>
+      <p className="text-sm text-muted-foreground mb-2">{t("mcpServers.awsSigV4Fields.intro")}</p>
       <MountedFormField
         label={
           <FieldLabel

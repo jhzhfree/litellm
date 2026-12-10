@@ -130,12 +130,6 @@ const Hint: React.FC<{ text: string }> = ({ text }) => (
   </Tooltip>
 );
 
-const DocsHint: React.FC<{ text: string; href: string }> = ({ text, href }) => (
-  <a href={href} target="_blank" rel="noopener noreferrer" onClick={(event) => event.stopPropagation()}>
-    <Hint text={text} />
-  </a>
-);
-
 const ChipList: React.FC<{ values: unknown; emptyLabel: string }> = ({ values, emptyLabel }) => {
   const { t } = useTranslation();
   if (!values) {
@@ -439,10 +433,7 @@ const ModelInfoEditForm: React.FC<ModelInfoEditFormProps> = ({
             <div>
               <FieldLabel>
                 {t("modelInfoEditForm.fields.guardrails.label")}
-                <DocsHint
-                  text={t("modelInfoEditForm.fields.guardrails.hint")}
-                  href="https://docs.litellm.ai/docs/proxy/guardrails/quick_start"
-                />
+                <Hint text={t("modelInfoEditForm.fields.guardrails.hint")} />
               </FieldLabel>
               {isEditing ? (
                 tagsField(
@@ -463,10 +454,7 @@ const ModelInfoEditForm: React.FC<ModelInfoEditFormProps> = ({
             <div>
               <FieldLabel>
                 {t("modelInfoEditForm.fields.knowledgeBases.label")}
-                <DocsHint
-                  text={t("modelInfoEditForm.fields.knowledgeBases.hint")}
-                  href="https://docs.litellm.ai/docs/completion/knowledgebase"
-                />
+                <Hint text={t("modelInfoEditForm.fields.knowledgeBases.hint")} />
               </FieldLabel>
               {isEditing ? (
                 <FormField control={form.control} name="vector_store_ids">
@@ -660,10 +648,7 @@ const ModelInfoEditForm: React.FC<ModelInfoEditFormProps> = ({
             <div>
               <FieldLabel>
                 {t("modelInfoEditForm.fields.litellmParams.label")}
-                <DocsHint
-                  text={t("modelInfoEditForm.fields.litellmParams.hint")}
-                  href="https://docs.litellm.ai/docs/completion/input"
-                />
+                <Hint text={t("modelInfoEditForm.fields.litellmParams.hint")} />
               </FieldLabel>
               {isEditing ? (
                 <FormField control={form.control} name="litellm_extra_params">

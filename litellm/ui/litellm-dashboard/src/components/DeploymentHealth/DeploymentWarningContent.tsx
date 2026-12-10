@@ -10,7 +10,6 @@ const SALES_EMAIL = "sales@berri.ai";
 export interface DeploymentWarningContent {
   title: string;
   fix?: ReactNode;
-  docsUrl?: string;
 }
 
 const STATIC_CONTENT: Readonly<Record<string, DeploymentWarningContent & { title: ParseKeys }>> = {
@@ -26,13 +25,10 @@ const STATIC_CONTENT: Readonly<Record<string, DeploymentWarningContent & { title
         }}
       />
     ),
-    docsUrl:
-      "https://docs.litellm.ai/docs/proxy/ui#5-create-your-own-admin-account-and-disable-environment-credential-login",
   },
   no_redis: {
     title: "shell.deploymentWarnings.noRedis.title",
     fix: <Trans i18nKey="shell.deploymentWarnings.noRedis.fix" />,
-    docsUrl: "https://docs.litellm.ai/docs/proxy/redis_requirements",
   },
   detailed_debug: {
     title: "shell.deploymentWarnings.detailedDebug.title",
@@ -42,7 +38,6 @@ const STATIC_CONTENT: Readonly<Record<string, DeploymentWarningContent & { title
         components={{ loglevel: <code>LITELLM_LOG=DEBUG</code> }}
       />
     ),
-    docsUrl: "https://docs.litellm.ai/docs/proxy/prod",
   },
 };
 
@@ -60,7 +55,6 @@ const licenseExpiryContent = (expirationDate: string, now: Date): DeploymentWarn
     ? {
         title: i18n.t("shell.deploymentWarnings.license.expiredTitle", { date: formattedDate }),
         fix: <Trans i18nKey="shell.deploymentWarnings.license.expiredFix" components={{ sales: salesLink }} />,
-        docsUrl: "https://docs.litellm.ai/docs/enterprise",
       }
     : {
         title: i18n.t("shell.deploymentWarnings.license.expiringTitle", {
@@ -68,7 +62,6 @@ const licenseExpiryContent = (expirationDate: string, now: Date): DeploymentWarn
           date: formattedDate,
         }),
         fix: <Trans i18nKey="shell.deploymentWarnings.license.expiringFix" components={{ sales: salesLink }} />,
-        docsUrl: "https://docs.litellm.ai/docs/enterprise",
       };
 };
 

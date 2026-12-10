@@ -148,14 +148,9 @@ const AdvancedSettings: React.FC<AdvancedSettingsProps> = ({
                 <span>
                   {t("addModel.advancedSettings.knowledgeBases")}{" "}
                   <SimpleTooltip content={t("addModel.advancedSettings.knowledgeBasesTooltip")}>
-                    <a
-                      href="https://docs.litellm.ai/docs/completion/knowledgebase"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={(e) => e.stopPropagation()}
-                    >
+                    <span>
                       <Info className="ml-1 inline size-3.5 align-text-bottom" />
-                    </a>
+                    </span>
                   </SimpleTooltip>
                 </span>
               }
@@ -178,14 +173,9 @@ const AdvancedSettings: React.FC<AdvancedSettingsProps> = ({
                 <span>
                   {t("addModel.advancedSettings.guardrails")}{" "}
                   <SimpleTooltip content={t("addModel.advancedSettings.guardrailsTooltip")}>
-                    <a
-                      href="https://docs.litellm.ai/docs/proxy/guardrails/quick_start"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={(e) => e.stopPropagation()} // Prevent accordion from collapsing when clicking link
-                    >
+                    <span>
                       <Info className="ml-1 inline size-3.5 align-text-bottom" />
-                    </a>
+                    </span>
                   </SimpleTooltip>
                 </span>
               }
@@ -473,14 +463,7 @@ const AdvancedSettings: React.FC<AdvancedSettingsProps> = ({
                   <Trans
                     i18nKey="addModel.advancedSettings.useInPassThroughHint"
                     components={{
-                      docs: (
-                        <a
-                          href="https://docs.litellm.ai/docs/pass_through/vertex_ai"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-primary underline-offset-4 hover:underline"
-                        />
-                      ),
+                      docs: <span />,
                     }}
                   />
                 </span>,
@@ -557,14 +540,7 @@ const AdvancedSettings: React.FC<AdvancedSettingsProps> = ({
                 <Trans
                   i18nKey="addModel.advancedSettings.litellmParamsDocs"
                   components={{
-                    docs: (
-                      <a
-                        href="https://docs.litellm.ai/docs/completion/input"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-primary underline-offset-4 hover:underline"
-                      />
-                    ),
+                    docs: <span />,
                   }}
                 />
               </p>

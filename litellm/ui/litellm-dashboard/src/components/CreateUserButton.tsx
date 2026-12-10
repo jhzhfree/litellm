@@ -116,12 +116,7 @@ const EmailInvitationsNotice: React.FC = () => {
     <Alert variant="info" className="mb-4">
       <Info />
       <AlertTitle>{t("users.createUser.emailNotice.title")}</AlertTitle>
-      <AlertDescription>
-        {t("users.createUser.emailNotice.body")}{" "}
-        <a href="https://docs.litellm.ai/docs/proxy/email" target="_blank" rel="noreferrer">
-          {t("users.createUser.emailNotice.docsLink")}
-        </a>
-      </AlertDescription>
+      <AlertDescription>{t("users.createUser.emailNotice.body")}</AlertDescription>
     </Alert>
   );
 };

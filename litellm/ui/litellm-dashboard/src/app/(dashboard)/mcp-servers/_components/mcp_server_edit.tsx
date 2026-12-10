@@ -1114,15 +1114,7 @@ const MCPServerEdit: React.FC<MCPServerEditProps> = ({
                 {!isStdioTransport && isAwsSigV4AuthType && (
                   <>
                     <p className="text-sm text-muted-foreground mb-2">
-                      {t("mcpServers.serverEdit.aws.intro")}{" "}
-                      <a
-                        href="/docs"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-info hover:text-info/80"
-                      >
-                        {t("mcpServers.serverEdit.aws.viewDocs")}
-                      </a>
+                      {t("mcpServers.serverEdit.aws.intro")}
                     </p>
                     <MountedFormField
                       label={

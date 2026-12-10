@@ -33,14 +33,12 @@ import React, { Fragment } from "react";
 import { useTranslation } from "react-i18next";
 import i18n from "@/i18n/i18n";
 
-export const AUTO_ROUTER_DOCS_URL = "https://docs.litellm.ai/docs/proxy/auto_routing";
-
 interface Announcement {
   readKey: string;
   title: string;
   description: string;
   linkLabel: string;
-  href: string;
+  href?: string;
 }
 
 const autoRouterAnnouncement = (): Announcement => ({
@@ -48,7 +46,6 @@ const autoRouterAnnouncement = (): Announcement => ({
   title: i18n.t("shell.notifications.autoRouter.title"),
   description: i18n.t("shell.notifications.autoRouter.description"),
   linkLabel: i18n.t("shell.notifications.autoRouter.link"),
-  href: AUTO_ROUTER_DOCS_URL,
 });
 
 const describeUpgrade = (
@@ -92,18 +89,20 @@ const AnnouncementItem: React.FC<{ announcement: Announcement }> = ({ announceme
       <p className="text-sm font-medium">{announcement.title}</p>
       <p className="text-xs leading-relaxed text-muted-foreground">{announcement.description}</p>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <a
-          className={cn(
-            buttonVariants({ variant: "link", size: "sm" }),
-            "h-auto gap-1 p-0 text-xs font-normal text-muted-foreground hover:text-foreground",
-          )}
-          href={announcement.href}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          {announcement.linkLabel}
-          <ArrowUpRight className="size-3" aria-hidden />
-        </a>
+        {announcement.href ? (
+          <a
+            className={cn(
+              buttonVariants({ variant: "link", size: "sm" }),
+              "h-auto gap-1 p-0 text-xs font-normal text-muted-foreground hover:text-foreground",
+            )}
+            href={announcement.href}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {announcement.linkLabel}
+            <ArrowUpRight className="size-3" aria-hidden />
+          </a>
+        ) : null}
         {read ? null : (
           <Button
             variant="link"

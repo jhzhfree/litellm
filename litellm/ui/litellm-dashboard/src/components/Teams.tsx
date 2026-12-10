@@ -16,7 +16,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { Field, FieldDescription, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { FormField } from "@/components/shared/form/FormField";
 import { SearchSelect } from "@/components/shared/SearchSelect";
-import { labelWithDocsHint, labelWithHint } from "@/components/shared/form/LabelWithHint";
+import { labelWithHint } from "@/components/shared/form/LabelWithHint";
 import { useZodForm } from "@/lib/forms/useZodForm";
 import { TagsInput } from "@/app/(dashboard)/guardrails/_components/content_filter/TagsInput";
 import { TabsContent } from "@/components/ui/tabs";
@@ -778,10 +778,9 @@ const Teams: React.FC<TeamProps> = ({ accessToken, userID, userRole, isViewOnly 
                           control={form.control}
                           name="organization_id"
                           className="mt-8"
-                          label={labelWithDocsHint(
+                          label={labelWithHint(
                             t("teams.page.create.fields.organization.label"),
                             t("teams.page.create.fields.organization.hint"),
-                            "/docs",
                           )}
                           description={
                             !enterpriseEnabled
@@ -1048,10 +1047,9 @@ const Teams: React.FC<TeamProps> = ({ accessToken, userID, userRole, isViewOnly 
                           control={form.control}
                           name="guardrails"
                           className="mt-8"
-                          label={labelWithDocsHint(
+                          label={labelWithHint(
                             t("teams.page.create.fields.guardrails.label"),
                             t("teams.page.create.fields.guardrails.hint"),
-                            "/docs",
                           )}
                           description={t("teams.page.create.fields.guardrails.description")}
                         >
@@ -1110,10 +1108,9 @@ const Teams: React.FC<TeamProps> = ({ accessToken, userID, userRole, isViewOnly 
                             control={form.control}
                             name="policies"
                             className="mt-8"
-                            label={labelWithDocsHint(
+                            label={labelWithHint(
                               t("teams.page.create.fields.policies.label"),
                               t("teams.page.create.fields.policies.hint"),
-                              "/docs",
                             )}
                             description={t("teams.page.create.fields.policies.description")}
                           >

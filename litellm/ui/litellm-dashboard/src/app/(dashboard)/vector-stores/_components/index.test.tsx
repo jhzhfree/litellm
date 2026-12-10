@@ -170,20 +170,14 @@ describe("VectorStoreManagement Indexes tab", () => {
     expect(screen.queryByRole("heading", { level: 1, name: "Vector Stores" })).not.toBeInTheDocument();
   });
 
-  it("should link to the feature docs and a GitHub issue for unsupported providers on the Indexes tab", async () => {
+  it("should show the supported-provider note without docs links on the Indexes tab", async () => {
     const user = userEvent.setup();
     mockIndexesListCall.mockResolvedValue({ object: "list", data: [] });
     render(<VectorStoreManagement accessToken="sk-test" userID="user-1" userRole="Admin" isViewOnly={false} />);
     await user.click(screen.getByRole("tab", { name: "Indexes" }));
-    expect(screen.getByRole("link", { name: "vector store index docs" })).toHaveAttribute(
-      "href",
-      "/docs",
-    );
-    expect(screen.getByRole("link", { name: "file a GitHub issue" })).toHaveAttribute(
-      "href",
-      "/docs",
-    );
     expect(screen.getByText(/supported for Azure AI Search and Milvus today/)).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "vector store index docs" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "file a GitHub issue" })).not.toBeInTheDocument();
   });
 
   it("should not call indexesListCall until the Indexes tab is clicked", async () => {

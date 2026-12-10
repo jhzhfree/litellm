@@ -243,15 +243,6 @@ describe("deployment health panel", () => {
         .getAllByRole("article")
         .map((item) => item.getAttribute("aria-label")),
     ).toEqual(["No Redis configured"]);
-    expect(within(warnings).getByRole("link", { name: "Read the docs" })).toHaveAttribute(
-      "href",
-      "/docs",
-    );
-    expect(within(warnings).getByRole("link", { name: "Read the docs" })).toHaveAttribute("target", "_blank");
-    expect(within(warnings).getByRole("link", { name: "Read the docs" })).toHaveAttribute(
-      "rel",
-      expect.stringContaining("noopener"),
-    );
     expect(within(panel).queryByRole("article", { name: "Detailed debug logging is on" })).not.toBeInTheDocument();
 
     await user.click(within(panel).getByRole("button", { name: "Ignored and snoozed 2" }));
@@ -328,7 +319,7 @@ describe("deployment health panel", () => {
     expect(within(item).queryByRole("button")).not.toBeInTheDocument();
   });
 
-  it("should leave only the docs link when no database is connected", async () => {
+  it("should leave no actions when no database is connected", async () => {
     const user = userEvent.setup();
     proxy.warnings = [NO_REDIS];
     proxy.ignoreAvailable = false;
@@ -336,7 +327,7 @@ describe("deployment health panel", () => {
     const panel = await openPanel(user);
 
     const item = within(panel).getByRole("article", { name: "No Redis configured" });
-    expect(within(item).getByRole("link", { name: "Read the docs" })).toBeVisible();
+    expect(within(item).queryByRole("link")).not.toBeInTheDocument();
     expect(within(item).queryByRole("button")).not.toBeInTheDocument();
   });
 

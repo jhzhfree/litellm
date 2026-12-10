@@ -774,14 +774,6 @@ const Settings: React.FC<SettingsPageProps> = ({ accessToken, userRole, userID, 
           <DialogHeader>
             <DialogTitle>{t("loggingAndAlerts.loggingCallbacks.addDialog.title")}</DialogTitle>
           </DialogHeader>
-          <a
-            href="/docs"
-            className="text-primary underline mb-8 mt-4"
-            target="_blank"
-          >
-            {" "}
-            {t("loggingAndAlerts.loggingCallbacks.addDialog.docsLink")}
-          </a>
 
           <FormProvider {...addForm}>
             <form onSubmit={addForm.handleSubmit(addNewCallbackCall)}>

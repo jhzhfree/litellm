@@ -1,6 +1,6 @@
 "use client";
 
-import { Edit, ExternalLink, Info, KeyRound, PlugZap, Trash2 } from "lucide-react";
+import { Edit, Info, KeyRound, PlugZap, Trash2 } from "lucide-react";
 import type { TFunction } from "i18next";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -173,17 +173,6 @@ export default function CyberArk() {
             <Alert variant="info">
               <Info />
               <AlertTitle>{t("adminPanel.cyberArk.hotReloadInfo.title")}</AlertTitle>
-              <AlertDescription>
-                <a
-                  href="/docs"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1"
-                >
-                  {t("adminPanel.cyberArk.hotReloadInfo.docsLink")}
-                  <ExternalLink className="size-3" />
-                </a>
-              </AlertDescription>
             </Alert>
           )}
 

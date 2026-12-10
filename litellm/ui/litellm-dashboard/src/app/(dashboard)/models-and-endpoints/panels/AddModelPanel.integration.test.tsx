@@ -612,17 +612,13 @@ describe("AddModelPanel decision models", () => {
 
   const decisionNotice = () => screen.queryByRole("note", { name: "Decision model notice" });
 
-  it("points a decision-only provider at the decision routes, the docs, and the playground", async () => {
+  it("points a decision-only provider at the decision routes and the playground", async () => {
     const { user } = await setup();
     await user.type(screen.getByRole("combobox", { name: /provider/i }), "TypeSafe");
     await user.click(await screen.findByRole("option", { name: /TypeSafe/ }));
 
     const note = await screen.findByRole("note", { name: "Decision model notice" });
     expect(note).toHaveTextContent("/v1/decisions");
-    expect(within(note).getByRole("link", { name: "How to call decision models" })).toHaveAttribute(
-      "href",
-      "https://docs.litellm.ai/docs/decisions",
-    );
     expect(within(note).getByRole("link", { name: "test it in the Decisions playground" })).toHaveAttribute(
       "href",
       "/ui/playground?tab=system-one",

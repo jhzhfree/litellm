@@ -399,16 +399,12 @@ describe("ModelHubTable", () => {
       return screen.findByRole("dialog");
     };
 
-    it("shows a decision model how to call it on /v1/systemone, with the docs and the playground", async () => {
+    it("shows a decision model how to call it on /v1/systemone, with the playground", async () => {
       const dialog = await openDetails({ model_group: "jev-latest", providers: ["typesafe"], mode: "evaluation" });
 
       expect(dialog).toHaveTextContent('"http://gateway.local:5000/v1/systemone"');
       expect(dialog).toHaveTextContent('headers={"X-Litellm-Key": "Bearer your_api_key"}');
       expect(dialog).not.toHaveTextContent("chat.completions");
-      expect(screen.getByRole("link", { name: "How to call decision models" })).toHaveAttribute(
-        "href",
-        "/docs",
-      );
       expect(screen.getByRole("link", { name: "Try it in the Playground" })).toHaveAttribute(
         "href",
         "/ui/playground?tab=system-one",
@@ -422,7 +418,6 @@ describe("ModelHubTable", () => {
       );
 
       expect(dialog).toHaveTextContent('"http://gateway.local:5000/v1/systemone"');
-      expect(screen.getByRole("link", { name: "How to call decision models" })).toBeInTheDocument();
       expect(screen.queryByRole("link", { name: "Try it in the Playground" })).not.toBeInTheDocument();
     });
 

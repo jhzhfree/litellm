@@ -458,14 +458,7 @@ const ProviderSpecificFieldsContent: React.FC<ProviderSpecificFieldsProps> = ({
                 <Trans
                   i18nKey="addModel.providerSpecificFields.baseModelHelp"
                   components={{
-                    docs: (
-                      <a
-                        href="/docs"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-primary underline-offset-4 hover:underline"
-                      />
-                    ),
+                    docs: <span />,
                   }}
                 />
               </p>

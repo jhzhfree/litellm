@@ -315,21 +315,6 @@ const CreateSearchTool: React.FC<CreateSearchToolProps> = ({
               </FieldGroup>
 
               <div className="flex justify-between items-center pt-6 border-t border-border">
-                <Tooltip>
-                  <TooltipTrigger
-                    render={
-                      <a
-                        className="text-sm text-info hover:underline"
-                        href="/docs"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        {t("searchTools.createForm.help")}
-                      </a>
-                    }
-                  />
-                  <TooltipContent>{t("searchTools.createForm.helpTooltip")}</TooltipContent>
-                </Tooltip>
                 <div className="flex gap-2">
                   <Button type="submit" variant="outline" onClick={handleTestConnection} disabled={isTestingConnection}>
                     {isTestingConnection && <UiLoadingSpinner className="size-4" />}

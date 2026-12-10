@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect, useMemo } from "react";
 import { Controller, useWatch } from "react-hook-form";
 import { Trans, useTranslation } from "react-i18next";
-import { CheckCircle2, ChevronRight, Code, ExternalLink, PlayCircle, Save, Users, XCircle } from "lucide-react";
+import { CheckCircle2, ChevronRight, Code, PlayCircle, Save, Users, XCircle } from "lucide-react";
 import { createGuardrailCall, updateGuardrailCall, testCustomCodeGuardrail } from "@/components/networking";
 import { useZodForm } from "@/lib/forms/useZodForm";
 import { toast } from "@/lib/toast";
@@ -27,7 +27,6 @@ import {
   SelectGroup,
   SelectItem,
   SelectLabel,
-  SelectSeparator,
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
@@ -463,16 +462,6 @@ const CustomCodeModal: React.FC<CustomCodeModalProps> = ({ visible, onClose, onS
                     </SelectItem>
                   ))}
                 </SelectGroup>
-                <SelectSeparator />
-                <button
-                  type="button"
-                  onClick={() => window.open("/docs", "_blank")}
-                  className="flex w-full items-center gap-1 rounded-sm px-2 py-1.5 text-xs text-primary hover:bg-accent"
-                >
-                  <Users className="size-3.5" />
-                  <span>{t("guardrails.customCode.browseCommunity")}</span>
-                  <ExternalLink className="size-2.5" />
-                </button>
               </SelectContent>
             </Select>
           </div>
@@ -726,10 +715,6 @@ const CustomCodeModal: React.FC<CustomCodeModalProps> = ({ visible, onClose, onS
                   </div>
                 </div>
               </div>
-              <Button size="sm" onClick={() => window.open("/docs", "_blank")}>
-                <ExternalLink />
-                {t("guardrails.customCode.contribute.button")}
-              </Button>
             </div>
           </div>
 

@@ -26,13 +26,6 @@ describe("deploymentWarningContent", () => {
     expect(screen.getByText("general_settings.disable_env_credential_login: true")).toBeInTheDocument();
   });
 
-  it.each(["env_credential_login", "no_redis", "detailed_debug", "license_expiry:2026-10-20"])(
-    "should link %s to the Security Gateway docs",
-    (warningId) => {
-      expect(deploymentWarningContent(warningId, NOW).docsUrl).toMatch(/^https:\/\/docs\.litellm\.ai\/docs\//);
-    },
-  );
-
   it("should fall back to the raw id for a warning the dashboard does not know yet", () => {
     expect(deploymentWarningContent("future_warning", NOW)).toEqual({ title: "future_warning" });
   });

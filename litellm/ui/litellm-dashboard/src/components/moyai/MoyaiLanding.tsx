@@ -25,7 +25,6 @@ import { productNames } from "@/i18n/untranslated/productNames";
 
 export const MOYAI_GITHUB_URL = "https://github.com/BerriAI/moyai";
 export const MOYAI_WALKTHROUGH_URL = `${MOYAI_GITHUB_URL}#see-it-in-action`;
-export const MOYAI_LAUNCH_POST_URL = "/docs";
 const MOYAI_DEMO_GIF_URL = "https://github.com/user-attachments/assets/2de74e6a-c37c-48d6-8a99-de2166c88626";
 
 interface LogoItem {
@@ -455,9 +454,6 @@ export default function MoyaiLanding({
           </code>
           <div className="relative z-raised flex flex-wrap items-center justify-center gap-3">
             <GithubCta label={t("moyai.landing.getOnGithub")} />
-            <SecondaryCta href={MOYAI_LAUNCH_POST_URL} icon={<ArrowUpRight className="size-4" />}>
-              {t("moyai.landing.readLaunchPost")}
-            </SecondaryCta>
           </div>
         </div>
       </div>

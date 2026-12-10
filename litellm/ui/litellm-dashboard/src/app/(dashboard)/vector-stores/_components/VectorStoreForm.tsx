@@ -373,12 +373,7 @@ const VectorStoreForm: React.FC<VectorStoreFormProps> = ({
                   <AlertDescription>
                     <p>{t("vectorStores.form.pgVector.intro")}</p>
                     <ol style={{ marginLeft: "16px", marginTop: "8px", listStyleType: "decimal" }}>
-                      <li>
-                        {t("vectorStores.form.pgVector.steps.deploy")}{" "}
-                        <a href="/docs" target="_blank" rel="noopener noreferrer">
-                          /docs
-                        </a>
-                      </li>
+                      <li>{t("vectorStores.form.pgVector.steps.deploy")}</li>
                       <li>{t("vectorStores.form.pgVector.steps.configure")}</li>
                       <li>{t("vectorStores.form.pgVector.steps.start")}</li>
                       <li>{t("vectorStores.form.pgVector.steps.enter")}</li>

@@ -13,11 +13,10 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { SimpleTooltip } from "@/components/ui/tooltip";
 import { SearchSelect } from "@/components/shared/SearchSelect";
 import { cn } from "@/lib/cva.config";
-import { DECISIONS_DOCS_URL } from "@/lib/decisionModels";
 import { getGatewayBaseUrl, getGlobalLitellmHeaderName } from "@/components/networking";
 import { uiHref } from "@/utils/uiHref";
 import { useMutation } from "@tanstack/react-query";
-import { BookOpen, ChevronDown, Eraser, FileText, LoaderCircle, Send } from "lucide-react";
+import { ChevronDown, Eraser, FileText, LoaderCircle, Send } from "lucide-react";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { makePlaygroundDecisionRequest, type PlaygroundDecisionRequest } from "../../llm_calls/system_one";
@@ -288,17 +287,6 @@ export default function SystemOneUI({ accessToken, disabledPersonalKeyCreation =
                   >
                     <Eraser />
                   </Button>
-                </SimpleTooltip>
-                <SimpleTooltip content={t("playground.systemOne.systemOneUi.docs")}>
-                  <a
-                    href={DECISIONS_DOCS_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={t("playground.systemOne.systemOneUi.docs")}
-                    className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "shrink-0")}
-                  >
-                    <BookOpen />
-                  </a>
                 </SimpleTooltip>
               </div>
             </div>

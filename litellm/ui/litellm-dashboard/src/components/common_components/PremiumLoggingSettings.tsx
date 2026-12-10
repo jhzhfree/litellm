@@ -35,14 +35,7 @@ export function PremiumLoggingSettings({
             <Trans
               i18nKey="premiumLoggingSettings.enterpriseNotice"
               components={{
-                docs: (
-                  <a
-                    href="/docs"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="underline"
-                  />
-                ),
+                docs: <span />,
               }}
             />
           </p>

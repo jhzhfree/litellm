@@ -200,14 +200,6 @@ function LensConnection({ accessToken, headerName }: LensCredentials) {
           <Button variant="outline" onClick={retry}>
             {t("lensWorkspace.retry")}
           </Button>
-          <a
-            className={buttonVariants({ variant: "link" })}
-            href="https://docs.litellm.ai/docs/proxy/lens"
-            target="_blank"
-            rel="noreferrer"
-          >
-            {t("lensWorkspace.docs")}
-          </a>
         </div>
       </section>
     </div>

@@ -402,11 +402,9 @@ function getUncachedInputTextTokens(metadata: Record<string, any>): number | und
 }
 
 const RESPONSE_CACHE_TOOLTIP: ParseKeys = "logs.detail.metrics.responseCacheTooltip";
-const RESPONSE_CACHE_DOCS_URL = "https://docs.litellm.ai/docs/proxy/caching";
 const CACHE_KEY_TOOLTIP: ParseKeys = "logs.detail.metrics.cacheKeyTooltip";
-const PROMPT_CACHE_DOCS_URL = "https://docs.litellm.ai/docs/completion/prompt_caching";
 
-function MetricLabel({ label, tooltip, docsUrl }: { label: string; tooltip: string; docsUrl: string }) {
+function MetricLabel({ label, tooltip }: { label: string; tooltip: string }) {
   const { t } = useTranslation();
   return (
     <span className="inline-flex items-center gap-1">
@@ -424,12 +422,7 @@ function MetricLabel({ label, tooltip, docsUrl }: { label: string; tooltip: stri
           >
             <Info className="size-3.5" />
           </TooltipTrigger>
-          <TooltipContent>
-            {tooltip}{" "}
-            <a href={docsUrl} target="_blank" rel="noreferrer" className="underline">
-              {t("logs.detail.metrics.docs")}
-            </a>
-          </TooltipContent>
+          <TooltipContent>{tooltip}</TooltipContent>
         </Tooltip>
       </TooltipProvider>
     </span>
@@ -559,7 +552,6 @@ function MetricsSection({ logEntry, metadata }: { logEntry: LogEntry; metadata: 
                   <MetricLabel
                     label={t("logs.detail.metrics.responseCache")}
                     tooltip={t(RESPONSE_CACHE_TOOLTIP)}
-                    docsUrl={RESPONSE_CACHE_DOCS_URL}
                   />
                 }
               >
@@ -574,7 +566,6 @@ function MetricsSection({ logEntry, metadata }: { logEntry: LogEntry; metadata: 
                   <MetricLabel
                     label={t("logs.detail.metrics.cacheKey")}
                     tooltip={t(CACHE_KEY_TOOLTIP)}
-                    docsUrl={RESPONSE_CACHE_DOCS_URL}
                   />
                 }
               >
@@ -587,7 +578,6 @@ function MetricsSection({ logEntry, metadata }: { logEntry: LogEntry; metadata: 
                   <MetricLabel
                     label={t("logs.detail.metrics.promptCacheReadTokens")}
                     tooltip={t(PROMPT_CACHE_READ_TOOLTIP)}
-                    docsUrl={PROMPT_CACHE_DOCS_URL}
                   />
                 }
               >
@@ -600,7 +590,6 @@ function MetricsSection({ logEntry, metadata }: { logEntry: LogEntry; metadata: 
                   <MetricLabel
                     label={t("logs.detail.metrics.promptCacheCreationTokens")}
                     tooltip={t(PROMPT_CACHE_CREATION_TOOLTIP)}
-                    docsUrl={PROMPT_CACHE_DOCS_URL}
                   />
                 }
               >

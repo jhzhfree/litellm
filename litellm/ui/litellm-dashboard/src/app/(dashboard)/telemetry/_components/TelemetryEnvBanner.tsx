@@ -21,9 +21,10 @@ export function TelemetryEnvNotice({ settings }: { settings: TelemetrySettings }
   );
 }
 
-export default function TelemetryEnvBanner() {
+export default function TelemetryEnvBanner({ embedded = false }: { embedded?: boolean }) {
   const { data } = useTelemetrySettings();
   if (data === undefined) return null;
+  if (embedded) return <TelemetryEnvNotice settings={data} />;
   return (
     <div className="px-4 pt-4 empty:hidden">
       <TelemetryEnvNotice settings={data} />

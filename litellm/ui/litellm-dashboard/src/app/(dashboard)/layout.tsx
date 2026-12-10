@@ -122,7 +122,6 @@ export function AgentControlPlaneView() {
   );
 }
 
-const FULL_BLEED_SEGMENTS = new Set(["logs"]);
 const CUSTOMER_PORTAL_SEGMENTS = new Set(["customers", "apps", "app-groups"]);
 
 function DashboardShell({ children }: { children: React.ReactNode }) {
@@ -149,10 +148,9 @@ function DashboardShell({ children }: { children: React.ReactNode }) {
     setMobileNavigationKey(null);
   }
   const mobileNavigationOpen = !isDesktop && mobileNavigationKey === navigationKey;
-  const isFullBleed = FULL_BLEED_SEGMENTS.has(routeSegment);
-  // A manual toggle holds only for the route it was made on; full-bleed routes default to collapsed.
+  // A manual toggle holds only for the route it was made on.
   const [sidebarOverride, setSidebarOverride] = useState<{ segment: string; collapsed: boolean } | null>(null);
-  const sidebarCollapsed = sidebarOverride?.segment === routeSegment ? sidebarOverride.collapsed : isFullBleed;
+  const sidebarCollapsed = sidebarOverride?.segment === routeSegment ? sidebarOverride.collapsed : false;
   const toggleSidebar = () => setSidebarOverride({ segment: routeSegment, collapsed: !sidebarCollapsed });
 
   const isGateway = mode === "ai-gateway" || mode === "customer-portal";
@@ -250,8 +248,17 @@ function DashboardShell({ children }: { children: React.ReactNode }) {
                     : "min-h-0 min-w-0 flex-1 overflow-y-auto"
                 }
               >
-                <TelemetryEnvBanner />
-                {children}
+                {routeSegment === "aria" ? (
+                  <>
+                    <TelemetryEnvBanner />
+                    {children}
+                  </>
+                ) : (
+                  <div className="flex min-h-full flex-col gap-6 p-4 sm:p-6">
+                    <TelemetryEnvBanner embedded />
+                    {children}
+                  </div>
+                )}
               </main>
               <BottomToolbar />
             </div>

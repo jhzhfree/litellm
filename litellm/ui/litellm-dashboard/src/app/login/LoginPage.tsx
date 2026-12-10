@@ -31,9 +31,7 @@ import { Trans, useTranslation } from "react-i18next";
 import { z } from "zod";
 import { useWorker } from "@/hooks/useWorker";
 import i18n from "@/i18n/i18n";
-import { productNames } from "@/i18n/untranslated/productNames";
-import aiGwLogo from "../../../public/assets/logos/ai_gw_logo.svg";
-import aiGwLogoDark from "../../../public/assets/logos/ai_gw_logo_dark.svg";
+import aiGwMonogram from "../../../public/assets/logos/ai_gw_monogram.svg";
 
 const loginSchema = z.object({
   username: z.string().min(1, { error: () => i18n.t("login.schema.usernameRequired") }),
@@ -213,8 +211,9 @@ function LoginPageContent() {
         <Card className="w-full max-w-lg shadow-md">
           <CardContent>
             <div className="flex w-full flex-col gap-4">
-              <div className="flex justify-center">
-                <img src={aiGwLogo.src} alt={productNames.liteLLM} className="h-8 w-auto" />
+              <div className="flex items-center justify-center gap-2">
+                <img src={aiGwMonogram.src} alt="" className="size-8" />
+                <span className="text-lg font-semibold tracking-tight">{t("shell.brand.name")}</span>
               </div>
 
               <Alert variant="warning">
@@ -247,8 +246,9 @@ function LoginPageContent() {
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_15%_10%,rgba(59,130,246,0.35),transparent_55%),radial-gradient(ellipse_at_85%_90%,rgba(124,58,237,0.28),transparent_50%)]" />
           <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.04)_1px,transparent_1px)] bg-[size:48px_48px]" />
         </div>
-        <div className="relative">
-          <img src={aiGwLogoDark.src} alt={productNames.liteLLM} className="h-8 w-auto" />
+        <div className="relative flex items-center gap-3">
+          <img src={aiGwMonogram.src} alt="" className="size-9" />
+          <span className="text-xl font-semibold tracking-tight">{t("shell.brand.name")}</span>
         </div>
         <div className="relative max-w-md">
           <h1 className="text-3xl font-semibold leading-snug">{t("login.hero.title")}</h1>
@@ -263,7 +263,7 @@ function LoginPageContent() {
           </ul>
         </div>
         <p className="relative text-xs text-white/50">
-          {t("shell.footer.copyright", { brand: productNames.liteLLM, year: new Date().getFullYear() })}
+          {t("shell.footer.copyright", { brand: t("shell.brand.name"), year: new Date().getFullYear() })}
         </p>
       </aside>
 
@@ -272,11 +272,10 @@ function LoginPageContent() {
           <CardContent className="p-8">
             <TooltipProvider>
               <div className="flex w-full flex-col gap-5">
-                <img
-                  src={aiGwLogo.src}
-                  alt={productNames.liteLLM}
-                  className="h-8 w-auto self-start lg:hidden"
-                />
+                <div className="flex items-center gap-2 self-start lg:hidden">
+                  <img src={aiGwMonogram.src} alt="" className="size-8" />
+                  <span className="text-lg font-semibold tracking-tight">{t("shell.brand.name")}</span>
+                </div>
 
                 <div>
                   <h3 className="text-2xl font-semibold text-foreground">{t("login.form.title")}</h3>

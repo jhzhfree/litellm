@@ -650,7 +650,7 @@ describe("LogDetailContent", () => {
     expect(screen.queryByText("Cache Key")).not.toBeInTheDocument();
   });
 
-  it("should display AI Security Gateway Overhead when litellm_overhead_time_ms is in metadata", () => {
+  it("should display Security Gateway Overhead when litellm_overhead_time_ms is in metadata", () => {
     render(
       <LogDetailContent
         logEntry={createLogEntry({
@@ -662,14 +662,14 @@ describe("LogDetailContent", () => {
       />,
     );
 
-    expect(screen.getByText("AI Security Gateway Overhead")).toBeInTheDocument();
+    expect(screen.getByText("Security Gateway Overhead")).toBeInTheDocument();
     expect(screen.getByText("42.50 ms")).toBeInTheDocument();
   });
 
-  it("should not display AI Security Gateway Overhead when litellm_overhead_time_ms is absent from metadata", () => {
+  it("should not display Security Gateway Overhead when litellm_overhead_time_ms is absent from metadata", () => {
     render(<LogDetailContent logEntry={createLogEntry({ metadata: { status: "success" } })} />);
 
-    expect(screen.queryByText("AI Security Gateway Overhead")).not.toBeInTheDocument();
+    expect(screen.queryByText("Security Gateway Overhead")).not.toBeInTheDocument();
   });
 
   const retriesItem = () => screen.getByText("Retries").parentElement as HTMLElement;

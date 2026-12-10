@@ -339,7 +339,7 @@ URL 不允许包含用户名、密码、query 和 fragment，未配置时对应�
 | 语言资源 | `vitest run --project unit src/i18n/locales.test.ts` | 4 通过 |
 | 管理控制台外链入口 | `vitest run --project component src/components/leftnav.test.tsx -t "management consoles"` | 2 通过 |
 
-侧边栏组件测试全量运行有 17 项失败，均为既有分支定制文案与上游测试期望不一致，例如测试查找 `/litellm home/i` 而实际渲染为 `AI Security Gateway`。本次提交新增的两项控制台入口测试均通过，这些失败与身份平台改动无关。
+侧边栏组件测试全量运行有 17 项失败，均为既有分支定制文案与上游测试期望不一致，例如测试查找 `/litellm home/i` 而实际渲染为 `Security Gateway`。本次提交新增的两项控制台入口测试均通过，这些失败与身份平台改动无关。
 
 `identity-platform/VALIDATION.md` 记录了更早的组件级和隔离环境验证。需要在预发布环境补做的事项包括：生成 Prisma 客户端后重跑 4 项被阻挡的 SSO 测试，使用真实网关数据库验证 SSO 会话和员工绑定，使用测试邮箱验证访客激活，运行 `smoke_agentctl.py` 验证真实网关绑定和停用，验证 systemd 单元启动，以及确认原有认证方式仍可登录。
 

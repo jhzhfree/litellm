@@ -1,6 +1,6 @@
 # 财务数据防外泄护栏配置说明
 
-> 产品：AI安全网关（AI Security Gateway）
+> 产品：AI安全网关（Security Gateway）
 > 功能：用户使用大模型时，禁止将财务数据发送给外部模型。
 > 实现方式：AI安全网关 自定义护栏（Custom Guardrail），`pre_call` 阶段拦截。
 

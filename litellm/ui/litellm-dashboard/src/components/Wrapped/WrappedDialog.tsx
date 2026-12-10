@@ -11,8 +11,8 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { productNames } from "@/i18n/untranslated/productNames";
 import { cn } from "@/lib/cva.config";
 import type { components } from "@/lib/http/schema";
-import wordmark from "../../../public/assets/logos/litellm_logo_dark.png";
-import monogram from "../../../public/assets/logos/litellm_monogram_dark.svg";
+import wordmark from "../../../public/assets/logos/ai_gw_logo_dark.svg";
+import monogram from "../../../public/assets/logos/ai_gw_monogram.svg";
 import { WrappedInsights } from "./WrappedInsights";
 
 export type WrappedSummary = components["schemas"]["WrappedSummary"];

@@ -7689,7 +7689,7 @@ class TestResponsesInputTokens:
         assert response.status_code == 400, response.text
         assert response.json() == {
             "error": {
-                "message": "AI Security Gateway does not support counting tokens for Vertex AI model zai-org/glm-5.2-maas.",
+                "message": "Security Gateway does not support counting tokens for Vertex AI model zai-org/glm-5.2-maas.",
                 "type": "invalid_request_error",
                 "param": None,
                 "code": None,

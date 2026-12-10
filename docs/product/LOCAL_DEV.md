@@ -1,4 +1,4 @@
-# 本地开发环境指南（AI安全网关 / AI Security Gateway）
+# 本地开发环境指南（AI安全网关 / Security Gateway）
 
 > 适用机器：`192.168.24.202`（宿主机），仓库 `/opt/dev/litellm`，当前分支 `litellm_identity_platform_integration`。
 > 机器配置：31GB 内存 / 8 核。最后更新：2026-11-18。
@@ -6,7 +6,7 @@
 > 当前架构（2026-11-18 起）：
 > - **前后端镜像拆分**：Python 核心与静态 UI 分别构建、独立升级（见 `deploy/SPLIT_IMAGES.md`）。
 > - **独立身份认证平台**：Keycloak + 独立 PostgreSQL，位于 `identity-platform/`，与网关数据库隔离。
-> - **品牌**：界面文案 `AI安全网关` / `AI Security Gateway`；部署标识 `ai-tokengw-*` 容器名与 `ai-gw/*` 镜像名保持不变。
+> - **品牌**：界面文案 `AI安全网关` / `Security Gateway`；部署标识 `ai-tokengw-*` 容器名与 `ai-gw/*` 镜像名保持不变。
 > - 身份平台与网关 JWT 的集成验证见 `identity-platform/VALIDATION.md`；**尚未固化到 `deploy/proxy_config.yaml`**，不能当成生产 SSO 方案。
 
 ## 1. 端口与环境总览
@@ -73,7 +73,7 @@ scripts/sync-ui.sh --no-build      # out/ 已是最新时
 scripts/sync-ui.sh --no-restart    # 只构建替换，不动后端
 ```
 
-验证：`curl -s http://localhost:4001/ui/login/ | grep -c AI Security Gateway`（应为 ≥1）。
+验证：`curl -s http://localhost:4001/ui/login/ | grep -c Security Gateway`（应为 ≥1）。
 
 ## 3. 身份认证平台（Keycloak）
 
@@ -113,7 +113,7 @@ PYTHONPATH=. .venv/bin/python identity-platform/smoke.py --gateway-jwt
 
 - 后端：改 `litellm/proxy/**` → uvicorn 自动重启。
 - 前端：改 `ui/litellm-dashboard/src/**` → 浏览器热更新。
-- i18n：文案必须同步 `src/i18n/locales/en.json` 与 `zh.json`（key 路径一致）；品牌名集中在 `src/i18n/untranslated/productNames.ts`（当前 `AI Security Gateway`）。
+- i18n：文案必须同步 `src/i18n/locales/en.json` 与 `zh.json`（key 路径一致）；品牌名集中在 `src/i18n/untranslated/productNames.ts`（当前 `Security Gateway`）。
 - 前端测试：`npm run test:unit`（含 i18n 对齐）；类型检查 `npm run typecheck`。
 - 后端测试：`pytest tests/unit/...`。
 - 身份平台：改 `realm.json` 仅首次导入生效，已有实例运行 `python identity-platform/apply-realm-settings.py --strict` 通过 Admin API 同步。

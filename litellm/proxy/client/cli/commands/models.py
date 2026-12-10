@@ -129,7 +129,7 @@ def create_client(ctx: click.Context) -> Client:
 
 @click.group()
 def models() -> None:
-    """Manage models on your AI Security Gateway proxy server"""
+    """Manage models on your Security Gateway proxy server"""
 
 
 @models.command("list")

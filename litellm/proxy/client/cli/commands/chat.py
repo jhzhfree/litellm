@@ -184,7 +184,7 @@ def chat(
     # Display welcome message
     console.print(
         Panel.fit(
-            f"[bold blue]AI Security Gateway Interactive Chat[/bold blue]\n"
+            f"[bold blue]Security Gateway Interactive Chat[/bold blue]\n"
             f"Model: [green]{model}[/green]\n"
             f"Temperature: [yellow]{temperature}[/yellow]\n"
             f"Max Tokens: [yellow]{max_tokens or 'unlimited'}[/yellow]\n\n"

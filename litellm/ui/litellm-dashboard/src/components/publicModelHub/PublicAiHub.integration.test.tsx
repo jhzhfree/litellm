@@ -394,7 +394,7 @@ describe("PublicAiHub", () => {
       "href",
       "https://docs.example.com",
     );
-    expect(screen.getByText("AI Security Gateway v1.90.0")).toBeInTheDocument();
+    expect(screen.getByText("Security Gateway v1.90.0")).toBeInTheDocument();
   });
 
   it("keeps skills reachable when only the models call fails", async () => {

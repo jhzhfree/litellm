@@ -207,7 +207,7 @@ describe("MCPToolsViewer auth gate routing", () => {
     expect(screen.getByRole("button", { name: "Authorize" })).toBeInTheDocument();
   });
 
-  it("does not gate an M2M server; lists with the AI Security Gateway key", async () => {
+  it("does not gate an M2M server; lists with the Security Gateway key", async () => {
     renderViewer({ oauth2_flow: "client_credentials", delegate_auth_to_upstream: false });
 
     await waitFor(() => expect(vi.mocked(listMCPTools)).toHaveBeenCalledWith("litellm-key", "srv-1", undefined));

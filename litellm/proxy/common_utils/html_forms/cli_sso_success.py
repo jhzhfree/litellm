@@ -16,7 +16,7 @@ def render_cli_sso_success_page() -> str:
     <html lang="en">
     <head>
         <meta charset="UTF-8">
-        <title>CLI Authentication Successful - AI Security Gateway</title>
+        <title>CLI Authentication Successful - Security Gateway</title>
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <style>
             body {{
@@ -169,7 +169,7 @@ def render_cli_sso_success_page() -> str:
                     </svg>
                     CLI Authentication Complete
                 </div>
-                <p>Your AI Security Gateway CLI has been successfully authenticated and is ready to use.</p>
+                <p>Your Security Gateway CLI has been successfully authenticated and is ready to use.</p>
             </div>
             
             <div class="instructions">
@@ -182,7 +182,7 @@ def render_cli_sso_success_page() -> str:
                     Next Steps
                 </div>
                 <p>Return to your terminal - the CLI will automatically detect the successful authentication.</p>
-                <p>You can now use AI Security Gateway CLI commands with your authenticated session.</p>
+                <p>You can now use Security Gateway CLI commands with your authenticated session.</p>
             </div>
             
             <div class="status">You can now close this window and return to your terminal.</div>

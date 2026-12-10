@@ -15,7 +15,7 @@ import { Card } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { backgroundFetchClient } from "@/lib/http/api";
 import type { components } from "@/lib/http/schema";
-import monogram from "../../../public/assets/logos/litellm_monogram.svg";
+import monogram from "../../../public/assets/logos/ai_gw_monogram.svg";
 import { WrappedDialog, type WrappedSummary } from "./WrappedDialog";
 
 export type WrappedAnnouncement = { year: number; readKey: string; open: () => void };

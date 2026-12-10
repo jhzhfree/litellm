@@ -115,10 +115,10 @@ class BaseEmailLogger(CustomLogger):
     DEFAULT_LITELLM_EMAIL = "notifications@alerts.litellm.ai"
     DEFAULT_SUPPORT_EMAIL = "support@berri.ai"
     DEFAULT_SUBJECT_TEMPLATES = {
-        EmailEvent.new_user_invitation: "LiteLLM: {event_message}",
-        EmailEvent.virtual_key_created: "LiteLLM: {event_message}",
-        EmailEvent.virtual_key_rotated: "LiteLLM: {event_message}",
-        EmailEvent.virtual_key_expiring: "LiteLLM: Virtual Key Expiring",
+        EmailEvent.new_user_invitation: "Security Gateway: {event_message}",
+        EmailEvent.virtual_key_created: "Security Gateway: {event_message}",
+        EmailEvent.virtual_key_rotated: "Security Gateway: {event_message}",
+        EmailEvent.virtual_key_expiring: "Security Gateway: Virtual Key Expiring",
     }
 
     def __init__(
@@ -867,12 +867,12 @@ class BaseEmailLogger(CustomLogger):
                 "key rotated subject template",
             )
         else:
-            subject_template = self.DEFAULT_SUBJECT_TEMPLATES.get(email_event, "LiteLLM: {event_message}")
+            subject_template = self.DEFAULT_SUBJECT_TEMPLATES.get(email_event, "Security Gateway: {event_message}")
 
         subject = (
             subject_template.format(event_message=event_message)
             if event_message
-            else "LiteLLM Notification"
+            else "Security Gateway Notification"
         )
 
         recipient_email: str | None = (

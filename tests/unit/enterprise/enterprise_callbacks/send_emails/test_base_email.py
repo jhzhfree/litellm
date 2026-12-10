@@ -100,7 +100,7 @@ async def test_send_key_created_email(
         call_args = mock_send_email.call_args[1]
         assert call_args["from_email"] == BaseEmailLogger.DEFAULT_LITELLM_EMAIL
         assert call_args["to_email"] == ["test@example.com"]
-        assert call_args["subject"] == "LiteLLM: Test Key Created"
+        assert call_args["subject"] == "Security Gateway: Test Key Created"
         assert "test_key" in call_args["html_body"]
         assert "$100.0" in call_args["html_body"]
 
@@ -136,7 +136,7 @@ async def test_send_user_invitation_email(
         call_args = mock_send_email.call_args[1]
         assert call_args["from_email"] == BaseEmailLogger.DEFAULT_LITELLM_EMAIL
         assert call_args["to_email"] == ["invited@example.com"]
-        assert call_args["subject"] == "LiteLLM: User Invitation"
+        assert call_args["subject"] == "Security Gateway: User Invitation"
         assert "invited@example.com" in call_args["html_body"]
 
 
@@ -174,7 +174,7 @@ async def test_send_user_invitation_email_from_db(
         call_args = mock_send_email.call_args[1]
         assert call_args["from_email"] == BaseEmailLogger.DEFAULT_LITELLM_EMAIL
         assert call_args["to_email"] == ["db_user@example.com"]
-        assert call_args["subject"] == "LiteLLM: User Invitation"
+        assert call_args["subject"] == "Security Gateway: User Invitation"
         assert "db_user@example.com" in call_args["html_body"]
 
 
@@ -256,7 +256,7 @@ async def test_send_key_rotated_email(
         call_args = mock_send_email.call_args[1]
         assert call_args["from_email"] == BaseEmailLogger.DEFAULT_LITELLM_EMAIL
         assert call_args["to_email"] == ["test@example.com"]
-        assert call_args["subject"] == "LiteLLM: API Key Rotated"
+        assert call_args["subject"] == "Security Gateway: API Key Rotated"
         assert "sk-rotated-key-123" in call_args["html_body"]
         assert "$200.0" in call_args["html_body"]
         assert "rotated" in call_args["html_body"].lower()
@@ -603,7 +603,7 @@ async def test_get_email_params_non_premium_user(mock_env_vars):
         )
 
         # Should use default values even though custom values are set in env
-        assert email_params.subject == "LiteLLM: New User Invitation"
+        assert email_params.subject == "Security Gateway: New User Invitation"
         assert email_params.signature == EMAIL_FOOTER
         assert (
             email_params.logo_url
@@ -618,7 +618,7 @@ async def test_get_email_params_non_premium_user(mock_env_vars):
             event_message="API Key Created",
         )
 
-        assert key_params.subject == "LiteLLM: API Key Created"
+        assert key_params.subject == "Security Gateway: API Key Created"
         assert key_params.signature == EMAIL_FOOTER
 
 
@@ -641,7 +641,7 @@ async def test_get_email_params_default_templates(monkeypatch):
             event_message="New User Invitation",
         )
 
-        assert invitation_params.subject == "LiteLLM: New User Invitation"
+        assert invitation_params.subject == "Security Gateway: New User Invitation"
         assert invitation_params.signature == EMAIL_FOOTER
 
         # Test key created email params with default template
@@ -651,7 +651,7 @@ async def test_get_email_params_default_templates(monkeypatch):
             event_message="API Key Created",
         )
 
-        assert key_params.subject == "LiteLLM: API Key Created"
+        assert key_params.subject == "Security Gateway: API Key Created"
         assert key_params.signature == EMAIL_FOOTER
 
 
@@ -687,7 +687,7 @@ async def test_send_soft_budget_alert_email(
         assert call_args["to_email"] == ["test@example.com"]
         assert (
             call_args["subject"]
-            == "LiteLLM: Soft Budget Crossed - Total Soft Budget: $100.0"
+            == "Security Gateway: Soft Budget Crossed - Total Soft Budget: $100.0"
         )
         assert "$100.0" in call_args["html_body"]  # soft_budget
         assert "$105.0" in call_args["html_body"]  # spend
@@ -917,7 +917,7 @@ async def test_get_email_params_soft_budget_crossed(
 
         # Should use default subject template for soft_budget_crossed
         assert (
-            result.subject == "LiteLLM: Soft Budget Crossed - Total Soft Budget: $100.0"
+            result.subject == "Security Gateway: Soft Budget Crossed - Total Soft Budget: $100.0"
         )
         assert result.recipient_email == "test@example.com"
         assert result.base_url == "http://test.com"
@@ -1169,7 +1169,7 @@ async def test_multi_threshold_team_member_alert_renders_member_template_per_tea
     hundred = next(
         c.kwargs for c in mock_send_email.call_args_list if "100%" in c.kwargs["subject"]
     )
-    assert hundred["subject"] == "LiteLLM: Team Member Budget Alert - 100% of Team Member Budget Reached"
+    assert hundred["subject"] == "Security Gateway: Team Member Budget Alert - 100% of Team Member Budget Reached"
     assert sorted(hundred["to_email"]) == ["finance@co.com", "member@co.com"]
     assert "member@co.com" in hundred["html_body"] and "Platform" in hundred["html_body"]
     assert "team member budget" in hundred["html_body"] and "$0.1" in hundred["html_body"]
@@ -1200,7 +1200,7 @@ async def test_team_budget_alert_names_the_team_and_goes_only_to_the_configured_
 
     assert mock_send_email.call_count == 2
     ninety: Final = next(c.kwargs for c in mock_send_email.call_args_list if "90%" in c.kwargs["subject"])
-    assert ninety["subject"] == "LiteLLM: Team Budget Alert - 90% of Team Budget Reached"
+    assert ninety["subject"] == "Security Gateway: Team Budget Alert - 90% of Team Budget Reached"
     assert sorted(ninety["to_email"]) == ["finance@co.com", "lead@co.com"]
     assert "Platform" in ninety["html_body"] and "team budget" in ninety["html_body"]
     assert "sk-rotating-1" not in ninety["html_body"]
@@ -1655,12 +1655,12 @@ async def test_expiry_email_contains_alias_utc_expiry_and_dashboard_link_without
     assert len(logger.deliveries) == 1
     recipients, subject, body = logger.deliveries[0]
     assert recipients == ("owner@example.com",)
-    assert subject == "LiteLLM: Virtual Key Expiring"
+    assert subject == "Security Gateway: Virtual Key Expiring"
     assert "build &lt;key&gt;" in body
     assert "2026-01-08 12:00:00 UTC" in body
     assert remaining_text in body
     assert "1 days remaining" not in body
-    assert 'alt="LiteLLM Logo"' in body
+    assert 'alt="Security Gateway Logo"' in body
     assert "Hi owner@example.com," in body
     assert "If you need assistance, please contact us at" in body
     assert EMAIL_FOOTER in body
@@ -1691,8 +1691,8 @@ async def test_team_percentage_emails_survive_mixed_webhook_routing_at_hard_limi
     delivered: Final = [call.kwargs for call in mock_send_email.call_args_list]
     assert len(delivered) == 2
     assert {call["subject"] for call in delivered} == {
-        "LiteLLM: Team Budget Alert - 50% of Team Budget Reached",
-        "LiteLLM: Team Budget Alert - 90% of Team Budget Reached",
+        "Security Gateway: Team Budget Alert - 50% of Team Budget Reached",
+        "Security Gateway: Team Budget Alert - 90% of Team Budget Reached",
     }
     assert sorted(delivered[0]["to_email"]) == ["finance@co.com"]
 
@@ -1746,9 +1746,9 @@ async def test_event_email_copy(
             SendKeyRotatedEmailEvent(**common, event="key_rotated", virtual_key="private-key", max_budget=10)
         )
     default_intro: Final = {
-        "INVITATION": "AI Security Gateway allows you",
+        "INVITATION": "Security Gateway allows you",
         "KEY_CREATED": "Great news!",
-        "KEY_ROTATED": "Your AI Security Gateway API key has been rotated",
+        "KEY_ROTATED": "Your Security Gateway API key has been rotated",
     }[suffix]
     body: Final = logger.deliveries[0][2]
     custom_message: Final = premium and bool(message and message.strip())

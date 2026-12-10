@@ -1,10 +1,10 @@
 """
-Modern Email Templates for AI Security Gateway Email Service with professional styling
+Modern Email Templates for Security Gateway Email Service with professional styling
 """
 
 from typing import Final
 
-USER_INVITATION_MESSAGE: Final = """                <p>AI Security Gateway allows you to call 100+ LLM providers in the OpenAI API format. Get started by accepting your invitation.</p>"""
+USER_INVITATION_MESSAGE: Final = """                <p>Security Gateway allows you to call 100+ LLM providers in the OpenAI API format. Get started by accepting your invitation.</p>"""
 
 USER_INVITATION_INSTRUCTIONS: Final = """            <div class="quickstart">
                 <p>Here's a quickstart guide to get you started:</p>
@@ -26,7 +26,7 @@ USER_INVITATION_INSTRUCTIONS: Final = """            <div class="quickstart">
                 <span class="arrow"></span>
             </a>
             
-            <p>View all supported LLM endpoints on AI Security Gateway (/chat/completions, /embeddings, /responses etc.)</p>
+            <p>View all supported LLM endpoints on Security Gateway (/chat/completions, /embeddings, /responses etc.)</p>
             
             <div class="divider"></div>
             
@@ -43,7 +43,7 @@ USER_INVITATION_EMAIL_TEMPLATE: Final = """
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Welcome to AI Security Gateway</title>
+    <title>Welcome to Security Gateway</title>
     <style>
         body, html {{
             margin: 0;
@@ -150,10 +150,10 @@ USER_INVITATION_EMAIL_TEMPLATE: Final = """
 <body>
     <div class="container">
         <div class="logo">
-            <img src="{email_logo_url}" alt="AI Security Gateway Logo" style="height: 32px; width: auto;">
+            <img src="{email_logo_url}" alt="Security Gateway Logo" style="height: 32px; width: auto;">
         </div>
         <div class="content">
-            <h1>Welcome to AI Security Gateway</h1>
+            <h1>Welcome to Security Gateway</h1>
 
             <div class="greeting">
                 <p>Hi {recipient_email},</p>

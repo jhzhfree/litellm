@@ -63,11 +63,11 @@ KEY_EXPIRING_EMAIL_TEMPLATE: Final = """
 <body>
     <div class="container">
         <div class="header">
-            <img src="{email_logo_url}" alt="LiteLLM Logo" style="height: 32px; width: auto;">
+            <img src="{email_logo_url}" alt="Security Gateway Logo" style="height: 32px; width: auto;">
         </div>
         <div class="content">
             <div class="greeting"><p>Hi {recipient_email},</p></div>
-            <div class="message"><p><strong>Your LiteLLM API key is expiring.</strong></p></div>
+            <div class="message"><p><strong>Your Security Gateway API key is expiring.</strong></p></div>
             <div class="key">{key_display}</div>
             <p>Expires at {expiry_display} ({days_remaining} {day_label} remaining).</p>
             <p>Regenerate your key before it expires and update your applications to avoid interruptions.</p>

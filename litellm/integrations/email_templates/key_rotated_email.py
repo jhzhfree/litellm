@@ -1,10 +1,10 @@
 """
-Modern Email Templates for AI Security Gateway Email Service with professional styling
+Modern Email Templates for Security Gateway Email Service with professional styling
 """
 
 from typing import Final
 
-KEY_ROTATED_MESSAGE: Final = """                <p><strong>Your AI Security Gateway API key has been rotated</strong> as part of our ongoing commitment to security best practices.</p>"""
+KEY_ROTATED_MESSAGE: Final = """                <p><strong>Your Security Gateway API key has been rotated</strong> as part of our ongoing commitment to security best practices.</p>"""
 
 KEY_ROTATED_INSTRUCTIONS: Final = """            <p>Update your applications and systems with the new API key. Here's an example:</p>
             
@@ -194,7 +194,7 @@ KEY_ROTATED_EMAIL_TEMPLATE: Final = """
 <body>
     <div class="container">
         <div class="header">
-            <img src="{email_logo_url}" alt="AI Security Gateway Logo" style="height: 32px; width: auto;">
+            <img src="{email_logo_url}" alt="Security Gateway Logo" style="height: 32px; width: auto;">
         </div>
         <div class="content">
             <div class="greeting">

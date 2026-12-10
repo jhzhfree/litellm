@@ -36,10 +36,10 @@ describe("GuardrailGarden", () => {
   it("should render both sections with their descriptions and hide the partner section", () => {
     renderGarden();
 
-    expect(screen.getByText("AI Security Gateway Content Filter")).toBeInTheDocument();
+    expect(screen.getByText("Security Gateway Content Filter")).toBeInTheDocument();
     expect(
       screen.getByText(
-        "Built-in guardrails powered by AI Security Gateway. Zero latency, no external dependencies, no additional cost.",
+        "Built-in guardrails powered by Security Gateway. Zero latency, no external dependencies, no additional cost.",
       ),
     ).toBeInTheDocument();
     expect(screen.queryByText("Partner Guardrails")).not.toBeInTheDocument();

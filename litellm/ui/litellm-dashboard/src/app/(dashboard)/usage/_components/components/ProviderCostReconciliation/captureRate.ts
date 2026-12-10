@@ -73,7 +73,7 @@ export interface ProviderOutcome {
 export interface ReconciledTotals {
   tracked: number;
   billed: number;
-  /** Billed minus tracked: positive when the provider billed more than LiteLLM tracked. */
+  /** Billed minus tracked: positive when the provider billed more than Security Gateway tracked. */
   difference: number;
   rate: number | null;
 }

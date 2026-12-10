@@ -52,7 +52,7 @@ const APIReferenceView: React.FC<ApiRefProps> = ({ proxySettings }) => {
               code={`import openai
 client = openai.OpenAI(
     api_key="your_api_key",
-    base_url="${base_url}" # AI Security Gateway is OpenAI compatible, Read More: /docs
+    base_url="${base_url}" # Security Gateway is OpenAI compatible, Read More: /docs
 )
 
 response = client.chat.completions.create(
@@ -79,10 +79,10 @@ from llama_index.embeddings import AzureOpenAIEmbedding
 from llama_index import VectorStoreIndex, SimpleDirectoryReader, ServiceContext
 
 llm = AzureOpenAI(
-    engine="azure-gpt-3.5",               # model_name on AI Security Gateway
+    engine="azure-gpt-3.5",               # model_name on Security Gateway
     temperature=0.0,
-    azure_endpoint="${base_url}", # AI Security Gateway endpoint
-    api_key="<your-virtual-key>",          # AI Security Gateway API Key
+    azure_endpoint="${base_url}", # Security Gateway endpoint
+    api_key="<your-virtual-key>",          # Security Gateway API Key
     api_version="2023-07-01-preview",
 )
 
@@ -125,7 +125,7 @@ messages = [
         content="You are a helpful assistant that im using to make a test request to."
     ),
     HumanMessage(
-        content="test from AI Security Gateway. tell me why it's amazing in 1 sentence"
+        content="test from Security Gateway. tell me why it's amazing in 1 sentence"
     ),
 ]
 response = chat(messages)

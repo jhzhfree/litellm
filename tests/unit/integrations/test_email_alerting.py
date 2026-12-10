@@ -38,5 +38,5 @@ async def test_team_member_emails_are_the_set_emails_of_the_members_with_a_user_
 def test_team_budget_emails_name_the_team_spend_and_budget_at_every_stage(event: str) -> None:
     team: Final = CallInfo(team_alias="eng", spend=0.9, max_budget=1.0, event_group=Litellm_EntityType.TEAM)
     subject, html = render_budget_email(WebhookEvent(**team.model_dump(), event=event, event_message="Team Budget"))
-    assert subject == "LiteLLM Team Budget for Team eng"
+    assert subject == "Security Gateway Team Budget for Team eng"
     assert all(detail in html for detail in ("<b> eng </b>", "budget of $1.0", "<b>$0.9</b>"))

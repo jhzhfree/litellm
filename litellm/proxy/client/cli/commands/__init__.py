@@ -1,1 +1,1 @@
-"""Command groups for the AI Security Gateway proxy CLI."""
+"""Command groups for the Security Gateway proxy CLI."""

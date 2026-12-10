@@ -1,4 +1,4 @@
-"""CLI package for AI Security Gateway Proxy Client."""
+"""CLI package for Security Gateway Proxy Client."""
 
 from .main import cli, litellm_proxy_cli
 

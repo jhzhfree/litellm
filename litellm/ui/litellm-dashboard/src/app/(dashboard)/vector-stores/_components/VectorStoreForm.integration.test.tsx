@@ -279,7 +279,7 @@ describe("VectorStoreForm submit payload", () => {
     const user = setupUser();
     renderForm();
 
-    await chooseProvider(user, "PostgreSQL pgvector (AI Security Gateway Connector)");
+    await chooseProvider(user, "PostgreSQL pgvector (Security Gateway Connector)");
     await user.type(screen.getByPlaceholderText("http://your-deployed-server:8000"), "http://pg:8000");
     await user.type(screen.getByPlaceholderText("your-deployed-api-key"), "pg-key");
     await chooseProvider(user, "Azure OpenAI");

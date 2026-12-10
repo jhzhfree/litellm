@@ -109,7 +109,7 @@ describe("Chat layout product navigation", () => {
 
       await user.click(screen.getByRole("button", { name: "Toggle Sidebar" }));
       const logo = await screen.findByRole("link", { name: "Chat home" });
-      const light = within(logo).getByAltText("LiteLLM");
+      const light = within(logo).getByAltText("Security Gateway");
       const dark = within(logo).getByAltText("");
       const source = (path: string) => (path.startsWith("/") ? `${getProxyBaseUrl()}${path}` : path);
       expect(light).toHaveAttribute("src", source(lightSource));
@@ -129,7 +129,7 @@ describe("Chat layout product navigation", () => {
 
     await user.click(screen.getByRole("button", { name: "Toggle Sidebar" }));
     expect(await screen.findByRole("dialog", { name: "Sidebar" })).toBeInTheDocument();
-    expect(screen.getByAltText("LiteLLM")).toHaveAttribute("src", `${getProxyBaseUrl()}/get_image`);
+    expect(screen.getByAltText("Security Gateway")).toHaveAttribute("src", `${getProxyBaseUrl()}/get_image`);
   });
 
   it.each([

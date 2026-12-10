@@ -90,9 +90,9 @@ def render_budget_email(webhook_event: WebhookEvent) -> tuple[str, str]:
     if webhook_event.event_group == Litellm_EntityType.TEAM:
         team_alias: Final = webhook_event.team_alias
         return (
-            f"AI Security Gateway {webhook_event.event_message} for Team {team_alias}",
+            f"Security Gateway {webhook_event.event_message} for Team {team_alias}",
             f"""
-    <img src="{email_logo_url}" alt="AI Security Gateway Logo" width="150" height="50" /> <br/><br/><br/>
+    <img src="{email_logo_url}" alt="Security Gateway Logo" width="150" height="50" /> <br/><br/><br/>
 
     Budget Crossed for Team <b> {team_alias} </b> <br/> <br/>
 
@@ -103,15 +103,15 @@ def render_budget_email(webhook_event: WebhookEvent) -> tuple[str, str]:
     If you have any questions, please send an email to {email_support_contact} <br /> <br />
 
     Best, <br />
-    The AI Security Gateway team <br />
+    The Security Gateway team <br />
     """,
         )
     if webhook_event.event != "budget_crossed":
-        return f"AI Security Gateway: {webhook_event.event_message}", "Alert from AI Security Gateway Server"
+        return f"Security Gateway: {webhook_event.event_message}", "Alert from Security Gateway Server"
     return (
-        f"AI Security Gateway: {webhook_event.event_message}",
+        f"Security Gateway: {webhook_event.event_message}",
         f"""
-            <img src="{email_logo_url}" alt="AI Security Gateway Logo" width="150" height="50" />
+            <img src="{email_logo_url}" alt="Security Gateway Logo" width="150" height="50" />
 
             <p> Hi {webhook_event.user_id}, <br/>
 
@@ -122,6 +122,6 @@ def render_budget_email(webhook_event: WebhookEvent) -> tuple[str, str]:
             If you have any questions, please send an email to {email_support_contact} <br /> <br />
 
             Best, <br />
-            The AI Security Gateway team <br />
+            The Security Gateway team <br />
             """,
     )

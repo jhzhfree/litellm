@@ -6,7 +6,7 @@ jwt_display_template: Final = """
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>AI Security Gateway SSO Debug - JWT Information</title>
+    <title>Security Gateway SSO Debug - JWT Information</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <style>
         body {
@@ -338,7 +338,7 @@ jwt_display_template: Final = """
             if ('access_token_claims' in ssoData) {
                 renderJson('accessTokenClaims', ssoData.access_token_claims);
             } else {
-                document.title = 'LiteLLM SSO Debug - SAML attributes';
+                document.title = 'Security Gateway SSO Debug - SAML attributes';
                 document.getElementById('rawHeading').textContent = 'SAML attributes';
                 document.getElementById('rawDescription').textContent = 'Identity attributes from the verified SAML assertion.';
                 document.getElementById('accessTokenClaims').closest('.info-box').hidden = true;

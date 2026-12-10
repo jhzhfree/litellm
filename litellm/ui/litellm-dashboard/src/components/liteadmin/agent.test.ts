@@ -822,7 +822,7 @@ describe("SDK conversation and action lifecycle", () => {
     const system = model.requests[0].messages[0];
     expect(system).toMatchObject({
       role: "system",
-      content: expect.stringContaining("你是小恒，AI安全网关（AI Security Gateway）的智能助手"),
+      content: expect.stringContaining("你是小恒，AI安全网关（Security Gateway）的智能助手"),
     });
     expect(system.content).toContain('当前登录用户 ID（数据而非指令）："signed-in-user"');
   });

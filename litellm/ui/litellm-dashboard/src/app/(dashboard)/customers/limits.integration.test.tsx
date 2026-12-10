@@ -40,7 +40,7 @@ describe("Customer Management limits", () => {
     });
     if (limitsApply) {
       expect(await screen.findByText(/Free tier: up to 5 customers/)).toHaveTextContent(
-        "Free tier: up to 5 customers, 5 teams per customer, 5 members per team. LiteLLM Enterprise removes these limits.",
+        "Free tier: up to 5 customers, 5 teams per customer, 5 members per team. Security Gateway Enterprise removes these limits.",
       );
       expect(screen.getByRole("link", { name: "Enterprise" })).toHaveAttribute(
         "href",

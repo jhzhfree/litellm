@@ -1454,7 +1454,7 @@ Model Info:
             webhook_event.model_dump_json()
             email_event: Final = {
                 "to": recipient_email,
-                "subject": f"LiteLLM: {event_name}",
+                "subject": f"Security Gateway: {event_name}",
                 "html": email_html_content,
             }
 

@@ -23,17 +23,16 @@ RUN for i in 1 2 3; do \
     done
 
 ENV UV_PYTHON_DOWNLOADS=0 \
+    CARGO_REGISTRIES_CRATES_IO_PROTOCOL=sparse \
     CARGO_PROFILE_RELEASE_LTO=thin \
     CARGO_PROFILE_RELEASE_CODEGEN_UNITS=16
 
-RUN mkdir -p /root/.cargo && \
-    printf '[source.crates-io]\nreplace-with = "rsproxy"\n\n[source.rsproxy]\nregistry = "sparse+https://rsproxy.cn/index/"\n' \
-    > /root/.cargo/config.toml
-
 COPY pyproject.toml README.md ./
 COPY litellm/rust ./litellm/rust
+COPY litellm/litellm_core_utils/tokenizers/anthropic_tokenizer.json litellm/litellm_core_utils/tokenizers/
+COPY litellm/proxy/auth/public_key.pem litellm/proxy/auth/
 COPY model_prices_and_context_window.json ./
-COPY litellm/packaging/litellm-proxy/pyproject.toml packaging/litellm-proxy/
+COPY litellm/packaging/litellm-proxy/pyproject.toml litellm/packaging/litellm-proxy/
 
 RUN --mount=type=cache,target=/root/.cache/uv \
     --mount=type=cache,target=/root/.cargo/registry \
@@ -43,7 +42,7 @@ RUN --mount=type=cache,target=/root/.cache/uv \
     touch litellm/__init__.py litellm/rust_bridge/__init__.py && \
     uvx --python python3.13 --from maturin==1.15.0 --with puccinialin==0.1.14 \
         python -c "import maturin; maturin.build_wheel('/wheels')" && \
-    cd packaging/litellm-proxy && \
+    cd litellm/packaging/litellm-proxy && \
     uvx --python python3.13 --from maturin==1.15.0 --with puccinialin==0.1.14 \
         python -c "import maturin; maturin.build_wheel('/wheels')"
 

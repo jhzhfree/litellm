@@ -92,9 +92,9 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 RUN --mount=type=bind,from=native-artifacts,source=/wheels,target=/wheels \
     uv pip install --python /app/.venv/bin/python --no-deps /wheels/litellm-*.whl /wheels/litellm_proxy-*.whl
 
-# rust 镜像产出的 litellm wheel 只带 _native 扩展，Python 源码由本镜像的完整
+# rust 镜像产出的 litellm wheel 只带 _rust 扩展，Python 源码由本镜像的完整
 # 源树提供。PYTHONPATH=/app 让源树覆盖 wheel 中的空壳包，因此扩展需放在源树旁。
-RUN cp "$(python -c 'import sysconfig; print(sysconfig.get_paths()["purelib"])')"/litellm/rust_bridge/_native*.so litellm/rust_bridge/
+RUN cp "$(python -c 'import sysconfig; print(sysconfig.get_paths()["purelib"])')"/litellm/rust_bridge/_rust*.so litellm/rust_bridge/
 
 RUN HOME=/opt/prisma XDG_CACHE_HOME=/opt/prisma/.cache PRISMA_BINARY_CACHE_DIR=/opt/prisma/binaries \
     npm_config_cache=/root/.npm \

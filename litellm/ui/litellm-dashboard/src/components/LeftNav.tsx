@@ -286,20 +286,22 @@ const Sidebar_: React.FC<SidebarProps> = ({
             onExpandRail={() => onToggleCollapsed?.()}
           />
         )}
-        <SidebarAccountMenu onLogout={logout} collapsed={collapsed} />
-        {onToggleCollapsed && !showBrand && (
-          <div className={cn("flex border-t border-border px-3 py-2", collapsed ? "justify-center px-0" : "justify-end")}>
+        <div className="flex min-w-0 items-center gap-1">
+          <div className="min-w-0 flex-1">
+            <SidebarAccountMenu onLogout={logout} collapsed={collapsed} />
+          </div>
+          {onToggleCollapsed && !showBrand && (
             <button
               type="button"
               onClick={onToggleCollapsed}
               aria-expanded={!collapsed}
               aria-label={collapsed ? t("shell.navbar.expandSidebar") : t("shell.navbar.collapseSidebar")}
-              className="flex size-8 items-center justify-center rounded-md text-muted-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
+              className="flex size-8 shrink-0 items-center justify-center rounded-md text-muted-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
             >
               {collapsed ? <PanelLeftOpen className="size-4" /> : <PanelLeftClose className="size-4" />}
             </button>
-          </div>
-        )}
+          )}
+        </div>
       </SidebarFooter>
     </Sidebar>
   );

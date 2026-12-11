@@ -331,12 +331,13 @@ describe("Sidebar (leftnav)", () => {
     expect(screen.queryByRole("link", { name: "API Reference" })).not.toBeInTheDocument();
   });
 
-  it("places the collapse control in the sidebar footer", () => {
+  it("keeps the collapse control on the account row", () => {
     const onToggleCollapsed = vi.fn();
     renderWithProviders(<Sidebar {...defaultProps} onToggleCollapsed={onToggleCollapsed} showBrand={false} />);
 
     const toggle = screen.getByRole("button", { name: "Collapse sidebar" });
-    expect(toggle.closest('[data-slot="sidebar-footer"]')).not.toBeNull();
+    const accountTrigger = screen.getByRole("button", { name: /account menu/i });
+    expect(toggle.parentElement).toContainElement(accountTrigger);
 
     fireEvent.click(toggle);
     expect(onToggleCollapsed).toHaveBeenCalledTimes(1);

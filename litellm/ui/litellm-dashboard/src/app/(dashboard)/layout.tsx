@@ -3,7 +3,7 @@
 import React, { Suspense, useState, useRef, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
-import { DashboardHeader } from "@/components/DashboardHeader";
+import { DashboardHeaderActions } from "@/components/DashboardHeader";
 import Navbar from "@/components/navbar";
 import LoadingScreen from "@/components/common_components/LoadingScreen";
 import { ThemeProvider } from "@/contexts/ThemeContext";
@@ -159,6 +159,29 @@ function DashboardShell({ children }: { children: React.ReactNode }) {
   // aria agent page keep the rail visible and render full groups instead.
   const region = regionForRoute(useVisibleMenuGroups(), routeForPathname(pathname));
 
+  const mobileNavigationTrigger = (
+    <SheetTrigger
+      handle={mobileNavigationHandle}
+      render={
+        <Button
+          variant="ghost"
+          size="icon"
+          className="size-11 md:hidden"
+          aria-label={t("shell.dashboardShell.openNavigation")}
+        />
+      }
+    >
+      <Menu />
+    </SheetTrigger>
+  );
+  const topBarActions = (
+    <DashboardHeaderActions
+      accessToken={accessToken}
+      deploymentHealth={<DeploymentHealthIcon handle={deploymentHealthHandle} />}
+      deploymentHealthLink={<DeploymentHealthLink handle={deploymentHealthHandle} />}
+    />
+  );
+
   // Non-gateway (agent control plane) mode keeps the original full-width Navbar,
   // which carries the account menu; the redesigned sidebar + header shell is
   // scoped to the ai-gateway dashboard. Chat and the public model hub are
@@ -187,8 +210,9 @@ function DashboardShell({ children }: { children: React.ReactNode }) {
   // can't be dragged past the end of the nav.
   return (
     <LiteAdminFrame hideAriaLauncher={routeSegment === "aria"}>
-      <div className="flex h-screen flex-col overflow-hidden bg-background max-md:h-dvh">
-        <TopNav className="max-md:hidden" />
+      <CommandPaletteProvider>
+        <div className="flex h-screen flex-col overflow-hidden bg-background max-md:h-dvh">
+          <TopNav navigationTrigger={mobileNavigationTrigger} actions={topBarActions} />
         <div className="flex min-h-0 min-w-0 flex-1 overflow-hidden">
           <div className="hidden h-full md:flex">
             <SidebarProvider
@@ -215,29 +239,8 @@ function DashboardShell({ children }: { children: React.ReactNode }) {
               <SidebarProvider sidebarCollapsed={false} onToggleCollapsed={() => setMobileNavigationKey(null)} />
             </SheetContent>
           </Sheet>
-          <CommandPaletteProvider>
-            <WrappedProvider accessToken={mode === "ai-gateway" ? accessToken : null}>
+          <WrappedProvider accessToken={mode === "ai-gateway" ? accessToken : null}>
             <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
-              <DashboardHeader
-                accessToken={accessToken}
-                navigationTrigger={
-                  <SheetTrigger
-                    handle={mobileNavigationHandle}
-                    render={
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        className="size-11 md:hidden"
-                        aria-label={t("shell.dashboardShell.openNavigation")}
-                      />
-                    }
-                  >
-                    <Menu />
-                  </SheetTrigger>
-                }
-                deploymentHealth={<DeploymentHealthIcon handle={deploymentHealthHandle} />}
-                deploymentHealthLink={<DeploymentHealthLink handle={deploymentHealthHandle} />}
-              />
               <DeploymentHealthBanner handle={deploymentHealthHandle} />
               <DeploymentHealthPanel handle={deploymentHealthHandle} />
               <UserBanner accessToken={accessToken} />
@@ -262,10 +265,10 @@ function DashboardShell({ children }: { children: React.ReactNode }) {
               </main>
               <BottomToolbar />
             </div>
-            </WrappedProvider>
-          </CommandPaletteProvider>
+          </WrappedProvider>
         </div>
-      </div>
+        </div>
+      </CommandPaletteProvider>
     </LiteAdminFrame>
   );
 }

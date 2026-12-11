@@ -40,4 +40,18 @@ describe("TopNav", () => {
     await userEvent.click(regionTab("observability"));
     expect(nav.push).not.toHaveBeenCalled();
   });
+
+  it("renders the mobile navigation trigger and global actions in the top bar", async () => {
+    const onNavigate = vi.fn();
+    render(
+      <TopNav
+        navigationTrigger={<button onClick={onNavigate}>Open navigation</button>}
+        actions={<button>Global actions</button>}
+      />,
+    );
+
+    await userEvent.click(screen.getByRole("button", { name: "Open navigation" }));
+    expect(onNavigate).toHaveBeenCalledTimes(1);
+    expect(screen.getByRole("button", { name: "Global actions" })).toBeInTheDocument();
+  });
 });

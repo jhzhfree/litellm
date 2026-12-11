@@ -331,6 +331,17 @@ describe("Sidebar (leftnav)", () => {
     expect(screen.queryByRole("link", { name: "API Reference" })).not.toBeInTheDocument();
   });
 
+  it("places the collapse control in the sidebar footer", () => {
+    const onToggleCollapsed = vi.fn();
+    renderWithProviders(<Sidebar {...defaultProps} onToggleCollapsed={onToggleCollapsed} showBrand={false} />);
+
+    const toggle = screen.getByRole("button", { name: "Collapse sidebar" });
+    expect(toggle.closest('[data-slot="sidebar-footer"]')).not.toBeNull();
+
+    fireEvent.click(toggle);
+    expect(onToggleCollapsed).toHaveBeenCalledTimes(1);
+  });
+
   it("expands a nested tab to reveal its children (Tools > Search Tools)", async () => {
     renderWithProviders(<Sidebar {...defaultProps} />);
 

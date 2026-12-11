@@ -10,7 +10,6 @@ import {
   SidebarFooter,
   SidebarGroup,
   SidebarGroupLabel,
-  SidebarHeader,
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
@@ -256,33 +255,15 @@ const Sidebar_: React.FC<SidebarProps> = ({
     );
   };
 
-  const collapsedToggle = onToggleCollapsed && !showBrand && (
-    <SidebarHeader className="h-14 border-b border-border">
-      <div className="flex items-center justify-end px-3">
-        <button
-          type="button"
-          onClick={onToggleCollapsed}
-          aria-expanded={!collapsed}
-          aria-label={collapsed ? t("shell.navbar.expandSidebar") : t("shell.navbar.collapseSidebar")}
-          className="flex size-8 items-center justify-center rounded-md text-muted-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
-        >
-          {collapsed ? <PanelLeftOpen className="size-4" /> : <PanelLeftClose className="size-4" />}
-        </button>
-      </div>
-    </SidebarHeader>
-  );
-
   return (
     <Sidebar collapsed={collapsed}>
-      {showBrand ? (
+      {showBrand && (
         <SidebarBrand
           accessToken={accessToken}
           homeLabel={t("shell.nav.homeLink")}
           collapsed={collapsed}
           onToggleCollapsed={onToggleCollapsed}
         />
-      ) : (
-        collapsedToggle
       )}
 
       <ScrollArea className="min-h-0 flex-1">
@@ -306,6 +287,19 @@ const Sidebar_: React.FC<SidebarProps> = ({
           />
         )}
         <SidebarAccountMenu onLogout={logout} collapsed={collapsed} />
+        {onToggleCollapsed && !showBrand && (
+          <div className={cn("flex border-t border-border px-3 py-2", collapsed ? "justify-center px-0" : "justify-end")}>
+            <button
+              type="button"
+              onClick={onToggleCollapsed}
+              aria-expanded={!collapsed}
+              aria-label={collapsed ? t("shell.navbar.expandSidebar") : t("shell.navbar.collapseSidebar")}
+              className="flex size-8 items-center justify-center rounded-md text-muted-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
+            >
+              {collapsed ? <PanelLeftOpen className="size-4" /> : <PanelLeftClose className="size-4" />}
+            </button>
+          </div>
+        )}
       </SidebarFooter>
     </Sidebar>
   );

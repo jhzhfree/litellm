@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useTranslation } from "react-i18next";
@@ -19,10 +20,15 @@ import { cn } from "@/lib/cva.config";
 
 const REGION_TABS: readonly Exclude<NavRegionKey, "home">[] = ["runtime", "observability", "governance", "admin"];
 
-// Primary bar of the enterprise shell: one tab per role-scoped region. The left
-// rail renders only the active region's groups, so a tab click both selects the
-// region and jumps to its first page.
-export function TopNav({ className }: { className?: string }) {
+export function TopNav({
+  className,
+  actions,
+  navigationTrigger,
+}: {
+  className?: string;
+  actions?: ReactNode;
+  navigationTrigger?: ReactNode;
+}) {
   const { t } = useTranslation();
   const term = useTerminology();
   const router = useRouter();
@@ -37,12 +43,16 @@ export function TopNav({ className }: { className?: string }) {
   };
 
   return (
-    <header className={cn("flex h-12 shrink-0 items-center gap-4 border-b border-border bg-sidebar px-4", className)}>
-      <Link href={uiHref("")} aria-label={t("shell.brand.name")} className="flex flex-none items-center gap-2.5">
+    <header className={cn("@container flex h-12 shrink-0 items-center gap-4 border-b border-border bg-sidebar px-4", className)}>
+      {navigationTrigger && <div className="flex shrink-0 md:hidden">{navigationTrigger}</div>}
+      <Link href={uiHref("")} aria-label={t("shell.brand.name")} className="hidden flex-none items-center gap-2.5 md:flex">
         <BrandMark />
       </Link>
-      <div aria-hidden="true" className="h-5 w-px flex-none bg-border" />
-      <nav aria-label={t("shell.dashboardShell.navigation")} className="flex min-w-0 items-center gap-1.5">
+      <div aria-hidden="true" className="hidden h-5 w-px flex-none bg-border md:block" />
+      <nav
+        aria-label={t("shell.dashboardShell.navigation")}
+        className="hidden min-w-0 items-center gap-1.5 md:flex"
+      >
         {(["home", ...REGION_TABS] as readonly NavRegionKey[]).map((region) => {
           const active = region === activeRegion;
           const label = regionText(region);
@@ -65,6 +75,7 @@ export function TopNav({ className }: { className?: string }) {
           );
         })}
       </nav>
+      <div className="ml-auto flex shrink-0 items-center justify-end gap-1">{actions}</div>
     </header>
   );
 }

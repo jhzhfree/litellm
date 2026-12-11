@@ -36,9 +36,9 @@ vi.mock("@/components/liteadmin/LiteAdmin", () => ({
   LiteAdminFrame: ({ children }: { children: React.ReactNode }) => children,
 }));
 
-vi.mock("@/components/DashboardHeader", () => ({
-  DashboardHeader: ({ navigationTrigger }: { navigationTrigger?: React.ReactNode }) => (
-    <div data-testid="dashboard-header">{navigationTrigger}</div>
+vi.mock("@/components/nav/TopNav", () => ({
+  TopNav: ({ navigationTrigger }: { navigationTrigger?: React.ReactNode }) => (
+    <div data-testid="top-nav">{navigationTrigger}</div>
   ),
 }));
 
@@ -252,12 +252,12 @@ describe("(dashboard) Layout", () => {
 
     expect(await screen.findByTestId("loading-screen")).toBeInTheDocument();
     expect(screen.queryByTestId("page-content")).not.toBeInTheDocument();
-    expect(screen.queryByTestId("dashboard-header")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("top-nav")).not.toBeInTheDocument();
 
     pendingUiConfig.resolve();
 
     expect(await screen.findByTestId("page-content")).toBeInTheDocument();
-    expect(screen.getByTestId("dashboard-header")).toBeInTheDocument();
+    expect(screen.getByTestId("top-nav")).toBeInTheDocument();
     expect(screen.queryByTestId("loading-screen")).not.toBeInTheDocument();
   });
 
@@ -278,7 +278,7 @@ describe("(dashboard) Layout", () => {
       expect(replaceMock).toHaveBeenCalledWith(expect.stringContaining("/onboarding?invitation_id=abc123")),
     );
     expect(screen.queryByTestId("page-content")).not.toBeInTheDocument();
-    expect(screen.queryByTestId("dashboard-header")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("top-nav")).not.toBeInTheDocument();
     expect(screen.queryByTestId("sidebar")).not.toBeInTheDocument();
   });
 

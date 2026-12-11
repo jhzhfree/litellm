@@ -331,17 +331,33 @@ describe("Sidebar (leftnav)", () => {
     expect(screen.queryByRole("link", { name: "API Reference" })).not.toBeInTheDocument();
   });
 
-  it("keeps the collapse control on the account row", () => {
+  it("places the collapse control at the top of the sidebar", () => {
     const onToggleCollapsed = vi.fn();
     renderWithProviders(<Sidebar {...defaultProps} onToggleCollapsed={onToggleCollapsed} showBrand={false} />);
 
     const toggle = screen.getByRole("button", { name: "Collapse sidebar" });
-    const accountTrigger = screen.getByRole("button", { name: /account menu/i });
-    expect(toggle.parentElement).toContainElement(accountTrigger);
+    const firstGroup = document.querySelector('[data-slot="sidebar-group"]');
+    expect(firstGroup).toContainElement(toggle);
 
     fireEvent.click(toggle);
     expect(onToggleCollapsed).toHaveBeenCalledTimes(1);
   });
+
+  it.each(["home", "runtime", "observability", "governance", "admin"] as const)(
+    "keeps the collapse control at the top on the %s top menu",
+    (regionKey) => {
+      const onToggleCollapsed = vi.fn();
+      renderWithProviders(
+        <Sidebar {...defaultProps} onToggleCollapsed={onToggleCollapsed} showBrand={false} regionKey={regionKey} />,
+      );
+
+      const toggle = screen.getByRole("button", { name: "Collapse sidebar" });
+      expect(document.querySelector('[data-slot="sidebar-group"]')).toContainElement(toggle);
+
+      fireEvent.click(toggle);
+      expect(onToggleCollapsed).toHaveBeenCalledTimes(1);
+    },
+  );
 
   it("expands a nested tab to reveal its children (Tools > Search Tools)", async () => {
     renderWithProviders(<Sidebar {...defaultProps} />);

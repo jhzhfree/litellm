@@ -168,6 +168,8 @@ const Sidebar_: React.FC<SidebarProps> = ({
     }));
   }, [regionGroups, groupsWithManagementLinks]);
 
+  const showTopCollapse = Boolean(onToggleCollapsed) && !showBrand;
+
   const toggleGroup = (key: string) => {
     if (collapsed) {
       onToggleCollapsed?.();
@@ -271,7 +273,26 @@ const Sidebar_: React.FC<SidebarProps> = ({
           {groupsToRender.map((group, gi) => (
             <SidebarGroup key={group.groupLabel}>
               {gi > 0 && <SidebarSeparator className="hidden group-data-[collapsed=true]/sidebar:block" />}
-              <SidebarGroupLabel>{term(groupText(group.groupLabel))}</SidebarGroupLabel>
+              <div className="relative flex min-h-7 items-center">
+                <SidebarGroupLabel className="min-w-0 flex-1 truncate pr-8">
+                  {term(groupText(group.groupLabel))}
+                </SidebarGroupLabel>
+                {gi === 0 && showTopCollapse && (
+                  <button
+                    type="button"
+                    onClick={() => onToggleCollapsed?.()}
+                    aria-expanded={!collapsed}
+                    aria-label={collapsed ? t("shell.navbar.expandSidebar") : t("shell.navbar.collapseSidebar")}
+                    className={cn(
+                      "absolute top-1/2 flex size-7 -translate-y-1/2 items-center justify-center rounded-md text-muted-foreground",
+                      "hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
+                      collapsed ? "left-1/2 -translate-x-1/2" : "right-1",
+                    )}
+                  >
+                    {collapsed ? <PanelLeftOpen className="size-4" /> : <PanelLeftClose className="size-4" />}
+                  </button>
+                )}
+              </div>
               <SidebarMenu>{group.items.map((item) => renderItem(item))}</SidebarMenu>
             </SidebarGroup>
           ))}
@@ -286,22 +307,7 @@ const Sidebar_: React.FC<SidebarProps> = ({
             onExpandRail={() => onToggleCollapsed?.()}
           />
         )}
-        <div className="flex min-w-0 items-center gap-1">
-          <div className="min-w-0 flex-1">
-            <SidebarAccountMenu onLogout={logout} collapsed={collapsed} />
-          </div>
-          {onToggleCollapsed && !showBrand && (
-            <button
-              type="button"
-              onClick={onToggleCollapsed}
-              aria-expanded={!collapsed}
-              aria-label={collapsed ? t("shell.navbar.expandSidebar") : t("shell.navbar.collapseSidebar")}
-              className="flex size-8 shrink-0 items-center justify-center rounded-md text-muted-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
-            >
-              {collapsed ? <PanelLeftOpen className="size-4" /> : <PanelLeftClose className="size-4" />}
-            </button>
-          )}
-        </div>
+        <SidebarAccountMenu onLogout={logout} collapsed={collapsed} />
       </SidebarFooter>
     </Sidebar>
   );

@@ -6402,6 +6402,11 @@
       "autoApply": "代理刷新配置后，更改将自动生效。"
     }
   },
+  "basicSettings": {
+    "page": {
+      "description": "配置此浏览器的语言与货币单位偏好。"
+    }
+  },
   "aria": {
     "page": {
       "unavailable": "Aria 在此会话中不可用。"
@@ -9015,6 +9020,7 @@
         "prompts": "提示词",
         "tagManagement": "标签管理",
         "settings": "设置",
+        "basicSettings": "基础设置",
         "routerSettings": "路由设置",
         "loggingAndAlerts": "日志与告警",
         "adminSettings": "管理设置",

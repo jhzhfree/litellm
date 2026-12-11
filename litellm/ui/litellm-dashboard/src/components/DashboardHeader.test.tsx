@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { screen } from "@testing-library/react";
+import { renderWithProviders } from "../../tests/test-utils";
 import { DashboardHeader } from "./DashboardHeader";
 import { CommandPaletteProvider } from "@/components/CommandPalette/CommandPaletteProvider";
 
@@ -32,7 +33,7 @@ vi.mock("@/components/Navbar/WorkerDropdown/WorkerDropdown", () => ({ default: (
 vi.mock("@/components/liteadmin/LiteAdmin", () => ({ default: () => <button>小恒</button> }));
 
 const renderDashboardHeader = () =>
-  render(
+  renderWithProviders(
     <CommandPaletteProvider>
       <DashboardHeader accessToken={null} />
     </CommandPaletteProvider>,
@@ -69,6 +70,11 @@ describe("DashboardHeader breadcrumb", () => {
     state.pathname = "/ui/aria";
     renderDashboardHeader();
     expect(screen.getByText("小恒")).toBeInTheDocument();
+  });
+
+  it("exposes the language selector in the header", () => {
+    renderDashboardHeader();
+    expect(screen.getByRole("combobox", { name: /Language/ })).toBeInTheDocument();
   });
 
   it("keeps the scoped key search available", () => {

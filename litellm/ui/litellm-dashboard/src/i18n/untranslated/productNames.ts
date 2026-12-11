@@ -1,6 +1,7 @@
 export const productNames = {
   okta: "Okta",
   liteLLM: "Security Gateway",
+  aiSecurityGateway: "AI安全网关",
   liteLLMWithLogo: "Security Gateway",
   liteLLMProxy: "Security Gateway Proxy",
   liteLLMMcpOAuth: "Security Gateway MCP OAuth",

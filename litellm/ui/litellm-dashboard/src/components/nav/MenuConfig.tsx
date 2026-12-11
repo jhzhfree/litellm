@@ -430,6 +430,13 @@ export const menuGroups: MenuGroup[] = [
         roles: all_admin_roles,
         children: [
           {
+            key: "basic-settings",
+            page: "basic-settings",
+            label: "shell.nav.items.basicSettings",
+            icon: <SettingsIcon {...ICON} />,
+            roles: all_admin_roles,
+          },
+          {
             key: "router-settings",
             page: "router-settings",
             label: "shell.nav.items.routerSettings",

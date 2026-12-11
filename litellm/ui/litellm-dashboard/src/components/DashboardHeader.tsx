@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 import ThemeToggle from "@/components/ThemeToggle/ThemeToggle";
+import LanguageField from "@/components/SidebarAccountMenu/LanguageField";
 import { usePathname } from "next/navigation";
 import { useTerminology } from "@/contexts/TerminologyContext";
 import { getBreadcrumb } from "@/components/LeftNav";
@@ -64,6 +65,7 @@ export function DashboardHeader({
           <DashboardCommunityLinks
             className={showWorkerSelector ? "hidden @min-[840px]:flex" : "hidden @min-[400px]:flex"}
           />
+          <LanguageField variant="compact" />
           <ThemeToggle />
           {deploymentHealth}
           <NotificationsBell accessToken={accessToken} deploymentHealthLink={deploymentHealthLink} />

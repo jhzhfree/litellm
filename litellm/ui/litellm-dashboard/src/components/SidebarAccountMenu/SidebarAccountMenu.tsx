@@ -3,12 +3,8 @@ import { useEnterpriseFeatures } from "@/app/(dashboard)/hooks/enterpriseFeature
 import { useHealthReadinessDetails } from "@/app/(dashboard)/hooks/healthReadiness/useHealthReadinessDetails";
 import { useDisableBlogPosts } from "@/app/(dashboard)/hooks/useDisableBlogPosts";
 import { useDisableBouncingIcon } from "@/app/(dashboard)/hooks/useDisableBouncingIcon";
-import { useDisableLiteAdmin } from "@/app/(dashboard)/hooks/useDisableLiteAdmin";
-import { ARIA_AGENT_LABEL } from "@/components/liteadmin/aria-brand";
 import { useDisableShowNewBadge } from "@/app/(dashboard)/hooks/useDisableShowNewBadge";
 import { useDisableShowPrompts } from "@/app/(dashboard)/hooks/useDisableShowPrompts";
-import CurrencyField from "./CurrencyField";
-import LanguageField from "./LanguageField";
 import { emitLocalStorageChange, removeLocalStorageItem, setLocalStorageItem } from "@/utils/localStorageUtils";
 import { navAccountDisplayName } from "@/components/Navbar/navDisplayName";
 import CopyButton from "@/components/shared/CopyButton";
@@ -21,11 +17,10 @@ import { Separator } from "@/components/ui/separator";
 import { Switch } from "@/components/ui/switch";
 import { cn } from "@/lib/cva.config";
 import { uiHref } from "@/utils/uiHref";
-import { isProxyAdminRole } from "@/utils/roles";
 import { ChevronsUpDown, Crown, IdCard, KeyRound, LogOut, Mail, ShieldCheck } from "lucide-react";
 import { useRouter } from "next/navigation";
 import React from "react";
-import { Trans, useTranslation } from "react-i18next";
+import { useTranslation } from "react-i18next";
 import { productNames } from "@/i18n/untranslated/productNames";
 
 // 版本徽标不再跳转文档，链接常量保留注释以便恢复
@@ -99,7 +94,6 @@ const SidebarAccountMenu: React.FC<SidebarAccountMenuProps> = ({ onLogout, colla
     userAlias,
     userRole: role,
     userRoleLabel: userRole,
-    isViewOnly,
     premiumUser,
     accessToken,
     loginMethod,
@@ -115,8 +109,6 @@ const SidebarAccountMenu: React.FC<SidebarAccountMenuProps> = ({ onLogout, colla
   const disableBlogPosts = useDisableBlogPosts();
   const disableBouncingIcon = useDisableBouncingIcon();
   const disableShowNewBadge = useDisableShowNewBadge();
-  const [disableLiteAdmin, setDisableLiteAdmin] = useDisableLiteAdmin(userId);
-  const canUseLiteAdmin = userId && !isViewOnly && isProxyAdminRole(role);
   const lensPrivacyUserId = open && accessToken ? userId : null;
 
   const setFlag = (key: string, checked: boolean) => {
@@ -210,7 +202,9 @@ const SidebarAccountMenu: React.FC<SidebarAccountMenuProps> = ({ onLogout, colla
         data-testid="sidebar-account-menu-panel"
       >
         <div className="flex items-center gap-2 border-b border-border px-3 py-3">
-          <span className="text-[15px] font-bold tracking-tight text-foreground">{productNames.liteLLM}</span>
+          <span className="text-[15px] font-bold tracking-tight text-foreground">
+            {productNames.aiSecurityGateway}
+          </span>
           {/* 跳动图标属于企业版功能：总开关开启时才显示 */}
           {enterpriseEnabled && !disableBouncingIcon && (
             <span
@@ -268,21 +262,6 @@ const SidebarAccountMenu: React.FC<SidebarAccountMenuProps> = ({ onLogout, colla
               />
             </div>
           ))}
-          {premiumUser === true && canUseLiteAdmin && (
-            <div className="flex h-[38px] items-center justify-between gap-3 px-3">
-              <span className="text-[13px] text-foreground">
-                <Trans i18nKey="shell.sidebarAccountMenu.hideAria" components={{ name: <>{ARIA_AGENT_LABEL}</> }} />
-              </span>
-              <Switch
-                size="sm"
-                checked={disableLiteAdmin}
-                onCheckedChange={setDisableLiteAdmin}
-                aria-label={t("shell.sidebarAccountMenu.toggleHideAria", { name: ARIA_AGENT_LABEL })}
-              />
-            </div>
-          )}
-          <LanguageField />
-          <CurrencyField />
         </div>
 
         <Separator />

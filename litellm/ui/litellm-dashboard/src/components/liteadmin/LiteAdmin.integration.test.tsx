@@ -9,7 +9,6 @@ import { Toaster } from "@/components/ui/sonner";
 import { toast } from "@/lib/toast";
 import userEvent from "@testing-library/user-event";
 import { Fragment, useEffect, type ComponentType } from "react";
-import SidebarAccountMenu from "@/components/SidebarAccountMenu/SidebarAccountMenu";
 import UserDropdown from "@/components/Navbar/UserDropdown/UserDropdown";
 import { AriaUsageTrigger, LiteAdminFrame, LiteAdminPage } from "./LiteAdmin";
 import { MAX_INPUT_LENGTH } from "./agent";
@@ -635,13 +634,10 @@ describe("Aria Agent in the gateway", () => {
     expect(requests.filter((request) => request.url.endsWith("/key/generate"))).toHaveLength(0);
   });
 
-  it.each([
-    ["sidebar", SidebarAccountMenu],
-    ["navbar", UserDropdown],
-  ] as const)("persists Hide Aria Agent only for enterprise users in the %s account menu", async (_name, Menu) => {
+  it("persists Hide Aria Agent only for enterprise users in the navbar account menu", async () => {
     gateway([]);
     const user = userEvent.setup();
-    const view = renderWidget(Menu, true);
+    const view = renderWidget(UserDropdown, true);
     await screen.findByRole("link", { name: "Aria Agent" });
     await user.click(screen.getByRole("button", { name: /account menu/i }));
     const toggle = await screen.findByRole("switch", { name: "Toggle hide Aria Agent" });
@@ -652,7 +648,7 @@ describe("Aria Agent in the gateway", () => {
     expect(screen.queryByRole("region", { name: "Ask Aria Agent", hidden: true })).not.toBeInTheDocument();
 
     view.unmount();
-    const restored = renderWidget(Menu, true);
+    const restored = renderWidget(UserDropdown, true);
     await screen.findByText("Session ready");
     await waitFor(() => expect(restored.client.isFetching()).toBe(0));
     expect(screen.queryByRole("link", { name: "Aria Agent" })).not.toBeInTheDocument();
@@ -701,7 +697,7 @@ describe("Aria Agent in the gateway", () => {
   it("isolates Hide Aria Agent by admin and gateway and reacts to another tab clearing it", async () => {
     gateway([]);
     const user = userEvent.setup();
-    const view = renderWidget(SidebarAccountMenu);
+    const view = renderWidget(UserDropdown);
     await screen.findByRole("link", { name: "Aria Agent" });
     await user.click(screen.getByRole("button", { name: /account menu/i }));
     await user.click(await screen.findByRole("switch", { name: "Toggle hide Aria Agent" }));
@@ -730,13 +726,10 @@ describe("Aria Agent in the gateway", () => {
     expect(screen.getByRole("switch", { name: "Toggle hide Aria Agent" })).not.toBeChecked();
   });
 
-  it.each([
-    ["sidebar", SidebarAccountMenu],
-    ["navbar", UserDropdown],
-  ] as const)("does not offer Hide Aria Agent to a view-only admin in the %s menu", async (_name, Menu) => {
+  it("does not offer Hide Aria Agent to a view-only admin in the navbar menu", async () => {
     session("proxy_admin_viewer");
     gateway([]);
-    renderWidget(Menu);
+    renderWidget(UserDropdown);
     await screen.findByText("Session ready");
     const user = userEvent.setup();
     await user.click(screen.getByRole("button", { name: /account menu/i }));

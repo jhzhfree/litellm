@@ -59,6 +59,7 @@
         "apiPlayground": "API 调试",
         "tagManagement": "标签管理",
         "settings": "设置",
+        "basicSettings": "基础设置",
         "routerSettings": "路由设置",
         "loggingAndAlerts": "日志与告警",
         "adminSettings": "管理员设置",
@@ -9808,6 +9809,11 @@
         "Topic Restriction": "话题限制",
         "UAE": "阿联酋"
       }
+    }
+  },
+  "basicSettings": {
+    "page": {
+      "description": "配置此浏览器的语言与货币单位偏好。"
     }
   },
   "aria": {

@@ -26,6 +26,20 @@ describe("LanguageField", () => {
     expect(container.querySelector('[role="combobox"]')).toBeInTheDocument();
   });
 
+  it("renders a compact trigger without the fallback note", () => {
+    render(
+      <LanguageField
+        variant="compact"
+        locales={locales}
+        store={{ read: () => null, write: vi.fn() }}
+        reload={vi.fn()}
+      />,
+    );
+
+    expect(screen.getByRole("combobox", { name: /Language/ })).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Help translate" })).not.toBeInTheDocument();
+  });
+
   it("lists each language by its own name with the English name beside it", async () => {
     renderField(locales);
     expect(screen.getByRole("combobox", { name: /Language/ })).toHaveTextContent(nativeName("zh"));

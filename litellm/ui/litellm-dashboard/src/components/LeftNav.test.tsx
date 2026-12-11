@@ -351,6 +351,10 @@ describe("Sidebar (leftnav)", () => {
     });
   });
 
+  it("keeps Basic Settings as a single Settings child", () => {
+    expect(placementsOf("basic-settings")).toEqual(["SETTINGS > settings"]);
+  });
+
   it("keeps Router Settings as a single Settings child", () => {
     // Router Settings is admin-only, so getAvailablePages() filters it out entirely and the
     // page_utils duplicate-key guard cannot see it. Walk menuGroups directly, otherwise a

@@ -6402,6 +6402,11 @@
       "autoApply": "Changes apply automatically when the proxy refreshes its configuration."
     }
   },
+  "basicSettings": {
+    "page": {
+      "description": "Language and currency preferences for this browser."
+    }
+  },
   "aria": {
     "page": {
       "unavailable": "Xiao Heng is not available for this session."
@@ -9015,6 +9020,7 @@
         "prompts": "Prompts",
         "tagManagement": "Tag Management",
         "settings": "Settings",
+        "basicSettings": "Basic Settings",
         "routerSettings": "Router Settings",
         "loggingAndAlerts": "Logging & Alerts",
         "adminSettings": "Admin Settings",

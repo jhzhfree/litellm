@@ -124,6 +124,25 @@ describe("SidebarAccountMenu", () => {
     expect(screen.getAllByText("Admin").length).toBeGreaterThan(0);
   });
 
+  it("shows the product title and no moved preferences in the menu", async () => {
+    const user = userEvent.setup();
+    mockUseAuthorizedImpl = () => ({
+      userId: "test-user-id",
+      userEmail: "test@example.com",
+      userRoleLabel: "Admin",
+      premiumUser: true,
+      accessToken: "test-token",
+    });
+    renderWithProviders(<SidebarAccountMenu onLogout={mockOnLogout} />);
+
+    await openMenu(user);
+
+    expect(screen.getByText("AI安全网关")).toBeInTheDocument();
+    expect(screen.queryByRole("combobox", { name: /Language/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole("combobox", { name: /Currency/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole("switch", { name: /hide .*小恒/i })).not.toBeInTheDocument();
+  });
+
   it("should display Standard tier for non-premium users", async () => {
     const user = userEvent.setup();
     renderWithProviders(<SidebarAccountMenu onLogout={mockOnLogout} />);

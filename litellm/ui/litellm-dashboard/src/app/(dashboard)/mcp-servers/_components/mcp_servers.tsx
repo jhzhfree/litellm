@@ -2,10 +2,9 @@ import { isAdminRole, isProxyAdminRole, isProxyAdminTierRole } from "@/utils/rol
 import { PageContent } from "@/components/shared/Page";
 import { PageHeader, PageHeaderTitle, PageHeaderDescription, PageHeaderControls } from "@/components/shared/PageHeader";
 import type { ParseKeys } from "i18next";
-import { CircleHelp, Plug, Search, Server } from "lucide-react";
-import Link from "next/link";
+import { CircleHelp, Search, Server } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -47,8 +46,6 @@ import MCPToolSearchSettings from "@/components/Settings/AdminSettings/MCPToolSe
 import MCPNetworkSettings from "./MCPNetworkSettings";
 import MCPDiscovery from "./mcp_discovery";
 import { ByokCredentialModal } from "@/components/mcp_tools/ByokCredentialModal";
-import { uiHref } from "@/utils/uiHref";
-import { cn } from "@/lib/cva.config";
 import UserEnvVarsModal from "./UserEnvVarsModal";
 import { listMCPUserEnvVarStatus } from "@/components/networking";
 import { type McpServerSortKey, useMcpServersUrlState } from "./useMcpServersUrlState";
@@ -411,10 +408,6 @@ const MCPServers: React.FC<MCPServerProps> = ({ accessToken, userRole, userID, i
           </PageHeaderTitle>
           <PageHeaderDescription>{t("mcpServers.servers.header.subtitle")}</PageHeaderDescription>
           <PageHeaderControls className="flex-wrap">
-            <Link href={uiHref("connect")} className={cn(buttonVariants({ variant: "outline" }), "shrink-0")}>
-              <Plug />
-              {t("mcpServers.servers.header.myConnections")}
-            </Link>
             {isAdmin ? (
               <>
                 <Button className="shrink-0" variant="secondary" onClick={() => setImportVisible(true)}>

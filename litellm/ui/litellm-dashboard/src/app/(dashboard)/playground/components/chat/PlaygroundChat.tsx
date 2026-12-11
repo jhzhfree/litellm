@@ -30,8 +30,7 @@ import RealtimePlayground from "../chat_ui/RealtimePlayground";
 import { Composer } from "./Composer";
 import { EndpointMenu, VoiceMenu } from "./ComposerControls";
 import { Conversation, formatCost } from "./Conversation";
-import { modelPrompts } from "@/i18n/untranslated/modelText";
-import { capabilitiesFor, SUGGESTIONS } from "./endpointCapabilities";
+import { capabilitiesFor, CODE_INTERPRETER_SUGGESTIONS, SUGGESTIONS } from "./endpointCapabilities";
 import { InspectorPanel, type CodeSdk } from "./Inspector";
 import { ByokKeyButton } from "./ByokConnect";
 import { McpDialog, serverName } from "./McpDialog";
@@ -410,7 +409,7 @@ export function PlaygroundChat({
 
   const suggestions =
     settings.endpoint === EndpointType.RESPONSES && codeInterpreter.enabled
-      ? modelPrompts.codeInterpreter
+      ? CODE_INTERPRETER_SUGGESTIONS
       : SUGGESTIONS[settings.endpoint] ?? [];
 
   const inspector = <InspectorPanel message={inspectedMessage} code={code} />;

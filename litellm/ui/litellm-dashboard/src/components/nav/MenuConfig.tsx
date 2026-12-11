@@ -13,7 +13,6 @@ import {
   BookOpen,
   Building2,
   Boxes,
-  Code2,
   Database,
   FileText,
   FlaskConical,
@@ -360,13 +359,6 @@ export const menuGroups: MenuGroup[] = [
   {
     groupLabel: "DEVELOPER TOOLS",
     items: [
-      {
-        key: "api_ref",
-        page: "api_ref",
-        route: "api-reference",
-        label: "shell.nav.items.apiReference",
-        icon: <Code2 {...ICON} />,
-      },
       {
         key: "model-hub-table",
         page: "model-hub-table",

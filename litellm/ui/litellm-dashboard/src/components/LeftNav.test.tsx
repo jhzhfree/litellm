@@ -314,7 +314,6 @@ describe("Sidebar (leftnav)", () => {
       "Organizations",
       "Access Groups",
       "Budgets",
-      "API Reference",
       "AI Hub",
       "Learning Resources",
       "Experimental",
@@ -324,6 +323,12 @@ describe("Sidebar (leftnav)", () => {
     topLevelLabels.forEach((label) => {
       expect(screen.getByText(label)).toBeInTheDocument();
     });
+  });
+
+  it("omits API Reference from developer tools", () => {
+    renderWithProviders(<Sidebar {...defaultProps} />);
+
+    expect(screen.queryByRole("link", { name: "API Reference" })).not.toBeInTheDocument();
   });
 
   it("expands a nested tab to reveal its children (Tools > Search Tools)", async () => {
@@ -736,7 +741,6 @@ describe("Sidebar (leftnav)", () => {
     expectHref("Models + Endpoints", "/ui/models-and-endpoints");
     expectHref("Usage", "/ui/usage");
     expectHref("Alerts", "/ui/alerts");
-    expectHref("API Reference", "/ui/api-reference");
   });
 
   it("never links a leaf to the legacy ?page= switch", () => {

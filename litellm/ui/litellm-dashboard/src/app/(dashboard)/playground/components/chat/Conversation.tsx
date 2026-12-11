@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import type { TFunction } from "i18next";
 import { Trans, useTranslation } from "react-i18next";
+import type { Suggestion } from "./endpointCapabilities";
 import i18n from "@/i18n/i18n";
 import { EndpointType } from "@/components/chat_ui/mode_endpoint_mapping";
 import MCPEventsDisplay from "@/components/chat_ui/MCPEventsDisplay";
@@ -337,7 +338,7 @@ function EmptyConversation({
   suggestions,
   onPick,
 }: {
-  suggestions: readonly string[];
+  suggestions: readonly Suggestion[];
   onPick: (text: string) => void;
 }) {
   const { t } = useTranslation();
@@ -353,8 +354,13 @@ function EmptyConversation({
       {suggestions.length > 0 && (
         <EmptyContent className="max-w-xl flex-row flex-wrap justify-center gap-2">
           {suggestions.map((suggestion) => (
-            <Button key={suggestion} variant="outline" size="sm" onClick={() => onPick(suggestion)}>
-              {suggestion}
+            <Button
+              key={suggestion.prompt}
+              variant="outline"
+              size="sm"
+              onClick={() => onPick(suggestion.prompt)}
+            >
+              {t(suggestion.labelKey)}
             </Button>
           ))}
         </EmptyContent>
@@ -386,7 +392,7 @@ export function Conversation({
   extras: LastReplyExtras;
   inspectedIndex: number | null;
   onInspect: (index: number) => void;
-  suggestions: readonly string[];
+  suggestions: readonly Suggestion[];
   onPickSuggestion: (text: string) => void;
 }) {
   const { t } = useTranslation();

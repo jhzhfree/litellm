@@ -220,7 +220,7 @@ describe("MCPServers", () => {
     await waitFor(() => expect(window.location.search).toBe("?other=1"));
   });
 
-  it.each(["Admin", "Internal User"])("links a %s to their MCP connections page", async (userRole) => {
+  it.each(["Admin", "Internal User"])("keeps MCP controls for a %s without a connections shortcut", async (userRole) => {
     vi.mocked(networking.fetchMCPServers).mockResolvedValue([]);
 
     render(
@@ -229,9 +229,11 @@ describe("MCPServers", () => {
       </QueryClientProvider>,
     );
 
-    const myConnections = await screen.findByRole("link", { name: "My Connections" });
-    expect(myConnections).toBeVisible();
-    expect(myConnections).toHaveAttribute("href", "/ui/connect");
+    const addButton = await screen.findByRole("button", {
+      name: userRole === "Admin" ? "+ Add New MCP Server" : "+ Submit MCP Server",
+    });
+    expect(addButton).toBeVisible();
+    expect(screen.queryByRole("link", { name: "My Connections" })).not.toBeInTheDocument();
     for (const name of ["Semantic Filter", "Tool Search", "Network Settings", "Submitted MCPs"]) {
       const tab = screen.queryByRole("tab", { name });
       if (userRole === "Admin") {
@@ -240,11 +242,6 @@ describe("MCPServers", () => {
         expect(tab).not.toBeInTheDocument();
       }
     }
-    expect(
-      screen.getByRole("button", {
-        name: userRole === "Admin" ? "+ Add New MCP Server" : "+ Submit MCP Server",
-      }),
-    ).toBeVisible();
   });
 
   it.each(["cancel", "success", "failure", "unnamed"])("preserves delete confirmation on %s", async (outcome) => {

@@ -15622,7 +15622,6 @@
       "header": {
         "title": "MCP 服务器",
         "subtitle": "配置和管理您的 MCP 服务器",
-        "myConnections": "我的连接",
         "importFromJson": "从 JSON 导入",
         "addServer": "+ 新增 MCP 服务器",
         "submitServer": "+ 提交 MCP 服务器"

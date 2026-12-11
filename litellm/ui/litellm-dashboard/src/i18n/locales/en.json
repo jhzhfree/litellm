@@ -14289,7 +14289,6 @@
       "header": {
         "title": "MCP Servers",
         "subtitle": "Configure and manage your MCP servers",
-        "myConnections": "My Connections",
         "importFromJson": "Import from JSON",
         "addServer": "+ Add New MCP Server",
         "submitServer": "+ Submit MCP Server"

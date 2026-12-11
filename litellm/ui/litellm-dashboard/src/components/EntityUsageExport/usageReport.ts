@@ -1,6 +1,7 @@
 import type { TFunction } from "i18next";
 import { z } from "zod";
 import type { DateRangePickerValue } from "@/components/shared/date_picker_types";
+import { currentCurrencySymbol, currentDisplayAmount } from "@/lib/currency";
 import { formatNumberWithCommas } from "@/utils/dataUtils";
 import type { EntityType, ExportType } from "./types";
 
@@ -53,8 +54,10 @@ const HTML_ESCAPES: Readonly<Record<string, string>> = {
 
 export const escapeHtml = (value: string): string => value.replace(/[&<>"']/g, (char) => HTML_ESCAPES[char]);
 
-const formatSpend = (value: number): string =>
-  `$${formatNumberWithCommas(value, value !== 0 && Math.abs(value) < 0.01 ? 6 : 2)}`;
+const formatSpend = (value: number): string => {
+  const display = currentDisplayAmount(value);
+  return `${currentCurrencySymbol()}${formatNumberWithCommas(display, display !== 0 && Math.abs(display) < 0.01 ? 6 : 2)}`;
+};
 
 const formatCount = (value: number): string => formatNumberWithCommas(value, 0);
 

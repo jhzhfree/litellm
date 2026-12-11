@@ -17,7 +17,7 @@ import {
   FieldSet,
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from "@/components/ui/input-group";
+import { MoneyInput } from "@/components/shared/MoneyInput";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { getBudgetDurationLabel } from "@/components/common_components/budget_duration_dropdown";
 import i18n from "@/i18n/i18n";
@@ -111,17 +111,13 @@ function SpendLimitField({ form, additional = false }: { form: BudgetForm; addit
           control={form.control}
           name={amountField}
           render={({ field, fieldState }) => (
-            <InputGroup>
-              <InputGroupAddon>
-                <InputGroupText>$</InputGroupText>
-              </InputGroupAddon>
-              <InputGroupInput
-                {...numberProps(field)}
-                id={amountId}
-                aria-invalid={fieldState.invalid || undefined}
-                step={combined ? "any" : 0.01}
-              />
-            </InputGroup>
+            <MoneyInput
+              id={amountId}
+              aria-invalid={fieldState.invalid || undefined}
+              step={combined ? "any" : 0.01}
+              value={field.value ?? null}
+              onChange={field.onChange}
+            />
           )}
         />
         <Controller
@@ -201,7 +197,16 @@ export function BudgetFormFields({ form, isEditing }: { form: BudgetForm; isEdit
           label={t("budgets.form.annualLimit")}
           description={t("budgets.form.calendarLimitsHint")}
         >
-          {(field) => <Input {...numberProps(field)} min={0} step="any" />}
+          {(field) => (
+            <MoneyInput
+              id={field.id}
+              aria-invalid={field["aria-invalid"]}
+              aria-describedby={field["aria-describedby"]}
+              value={field.value ?? null}
+              onChange={field.onChange}
+              step="any"
+            />
+          )}
         </FormField>
       )}
       {mixed && <SpendLimitField form={form} additional />}

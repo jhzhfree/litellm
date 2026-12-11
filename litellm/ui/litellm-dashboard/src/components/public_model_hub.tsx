@@ -32,6 +32,7 @@ import { usePublicModelHubList } from "./publicModelHub/usePublicModelHubList";
 import { passThroughSnippet } from "./publicModelHub/hubSnippets";
 import { DataTable } from "./shared/DataTable";
 import { toast } from "@/lib/toast";
+import { currentMoney } from "@/lib/currency";
 import Navbar from "./navbar";
 import {
   agentHubPublicModelsCall,
@@ -293,7 +294,7 @@ const PublicModelHub: React.FC<PublicModelHubProps> = ({ accessToken, isEmbedded
   };
 
   const formatCost = (cost: number) => {
-    return `$${(cost * 1_000_000).toFixed(4)}`;
+    return currentMoney(cost * 1_000_000, 4);
   };
 
   const usageSnippet = (model: ModelGroupInfo): string => passThroughSnippet(model) ?? usageExample(model);

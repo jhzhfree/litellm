@@ -173,7 +173,7 @@ describe("ProviderMarginTable", () => {
     await user.click(rowAction("edit"));
 
     expect(screen.getByPlaceholderText("10")).toHaveValue("10");
-    expect(screen.getByPlaceholderText("0.001")).toHaveValue("");
+    expect(screen.getByPlaceholderText("0.001")).toHaveValue(null);
   });
 
   it("should call onMarginChange with a percentage value when save is clicked", async () => {

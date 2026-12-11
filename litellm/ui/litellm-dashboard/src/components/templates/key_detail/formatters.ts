@@ -1,3 +1,4 @@
+import { currentCurrencySymbol, currentDisplayAmount } from "@/lib/currency";
 import { formatDateWithEnglishPattern } from "@/i18n/formats";
 
 const RELATIVE_STEPS: readonly (readonly [Intl.RelativeTimeFormatUnit, number])[] = [
@@ -14,7 +15,10 @@ const moneyFormat = (value: number): Intl.NumberFormatOptions => {
   return { minimumFractionDigits: 2, maximumFractionDigits: value > 0 && value < 1 ? 4 : 2 };
 };
 
-export const formatMoney = (value: number): string => `$${value.toLocaleString("en-US", moneyFormat(value))}`;
+export const formatMoney = (value: number): string => {
+  const display = currentDisplayAmount(value);
+  return `${currentCurrencySymbol()}${display.toLocaleString("en-US", moneyFormat(display))}`;
+};
 
 export const formatCount = (value: number): string => value.toLocaleString("en-US");
 

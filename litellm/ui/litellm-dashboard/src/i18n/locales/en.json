@@ -2458,7 +2458,7 @@
       },
       "timestamp": "{{date}} at {{time}}",
       "budget": {
-        "teamMemberBudget": "${{budget}} (team member budget)",
+        "teamMemberBudget": "{{budget}} (team member budget)",
         "unlimited": "Unlimited"
       },
       "header": {
@@ -2480,7 +2480,7 @@
         "title": "Reset Key Spend",
         "prompt": "Reset spend for <strong><alias/></strong> to <strong>$0</strong>?",
         "thisKey": "this key",
-        "summary": "Current spend: <strong>$<spend/></strong>. Spend history is preserved in logs. This resets the current period spend counter, the same as an automatic budget reset.",
+        "summary": "Current spend: <strong><spend/></strong>. Spend history is preserved in logs. This resets the current period spend counter, the same as an automatic budget reset.",
         "cancel": "Cancel",
         "confirm": "Reset"
       },
@@ -17887,7 +17887,7 @@
         "budgetOf": "of {{budget}}",
         "unlimitedBudget": "Unlimited",
         "reset": "Reset: ",
-        "teamMemberBudget": "Team Member Budget: ${{amount}}",
+        "teamMemberBudget": "Team Member Budget: {{amount}}",
         "rateLimitsTitle": "Rate Limits",
         "maxParallelRequests": "Max Parallel Requests: ",
         "requestSettingsTitle": "Request Settings",
@@ -22131,7 +22131,7 @@
       "overview": {
         "spend": "Spend",
         "budgetOf": "of {{budget}}",
-        "rolledOver": "${{amount}} carried over",
+        "rolledOver": "{{amount}} carried over",
         "teams": "Teams",
         "addTeam": "Add Team",
         "teamName": "Team Name",

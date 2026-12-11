@@ -26,7 +26,7 @@ import {
   teamUpdateCall,
 } from "@/components/networking";
 import { useGuardrails, GuardrailListItem } from "@/app/(dashboard)/hooks/guardrails/useGuardrails";
-import { formatNumberWithCommas } from "@/utils/dataUtils";
+import { currentMoney } from "@/lib/currency";
 import { numberOrNull } from "@/lib/forms/numberOrNull";
 import type { ObjectPermission } from "@/components/object_permission_types";
 import { isProxyAdminRole } from "@/utils/roles";
@@ -1741,13 +1741,13 @@ const TeamInfoView: React.FC<TeamInfoProps> = ({
               />
             </p>
             <div className="mt-2">
-              <h3 className="text-lg font-medium">${formatNumberWithCommas(info.spend, 2)}</h3>
+              <h3 className="text-lg font-medium">{currentMoney(info.spend, 2)}</h3>
               <p>
                 {t("teams.teamInfo.overview.budgetOf", {
                   budget:
                     info.max_budget === null
                       ? t("teams.teamInfo.overview.unlimitedBudget")
-                      : `$${formatNumberWithCommas(info.max_budget, 2)}`,
+                      : currentMoney(info.max_budget, 2),
                 })}
               </p>
               {info.budget_duration && (
@@ -1760,7 +1760,10 @@ const TeamInfoView: React.FC<TeamInfoProps> = ({
               {info.team_member_budget_table && (
                 <p className="text-muted-foreground">
                   {t("teams.teamInfo.overview.teamMemberBudget", {
-                    amount: formatNumberWithCommas(info.team_member_budget_table.max_budget, 2),
+                    amount:
+                      info.team_member_budget_table.max_budget !== null
+                        ? currentMoney(info.team_member_budget_table.max_budget, 2)
+                        : "-",
                   })}
                 </p>
               )}
@@ -2048,7 +2051,7 @@ const TeamInfoView: React.FC<TeamInfoProps> = ({
                         <div key={model}>
                           {t("teams.teamInfo.settingsView.teamMemberSettings.defaultPerModelBudget", {
                             model,
-                            limit: budgetLimit !== null ? `$${formatNumberWithCommas(budgetLimit, 4)}` : noLimit,
+                            limit: budgetLimit !== null ? currentMoney(budgetLimit, 4) : noLimit,
                             period: timePeriod,
                           })}
                         </div>
@@ -2818,13 +2821,13 @@ const TeamInfoView: React.FC<TeamInfoProps> = ({
                 <div>
                   {t("teams.teamInfo.settingsView.maxBudget")}
                   {info.max_budget !== null
-                    ? `$${formatNumberWithCommas(info.max_budget, 4)}`
+                    ? currentMoney(info.max_budget, 4)
                     : t("teams.teamInfo.settingsView.noLimit")}
                 </div>
                 <div>
                   {t("teams.teamInfo.settingsView.softBudget")}{" "}
                   {info.soft_budget !== null && info.soft_budget !== undefined
-                    ? `$${formatNumberWithCommas(info.soft_budget, 4)}`
+                    ? currentMoney(info.soft_budget, 4)
                     : t("teams.teamInfo.settingsView.noLimit")}
                 </div>
                 <div>

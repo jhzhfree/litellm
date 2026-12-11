@@ -10,7 +10,7 @@ import { UserReference } from "@/components/shared/UserReference";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { formatNumberWithCommas } from "@/utils/dataUtils";
+import { currentMoney } from "@/lib/currency";
 import { teamDetailHref } from "@/utils/entityLinks";
 import { createTeamAliasMap } from "@/utils/teamUtils";
 import { BadgeLink } from "@/components/shared/BadgeLink";
@@ -223,13 +223,13 @@ const OrganizationInfoView: React.FC<OrganizationInfoProps> = ({
                   />
                 </p>
                 <div className="mt-2 text-sm text-foreground">
-                  <p className="text-xl font-semibold">${formatNumberWithCommas(orgData.spend, 4)}</p>
+                  <p className="text-xl font-semibold">{currentMoney(orgData.spend, 4)}</p>
                   <p>
                     {t("organizations.view.overview.budgetOf", {
                       budget:
                         orgData.litellm_budget_table.max_budget === null
                           ? t("organizations.view.overview.unlimited")
-                          : `$${formatNumberWithCommas(orgData.litellm_budget_table.max_budget, 4)}`,
+                          : currentMoney(orgData.litellm_budget_table.max_budget, 4),
                     })}
                   </p>
                   {orgData.litellm_budget_table.budget_duration && (
@@ -380,7 +380,7 @@ const OrganizationInfoView: React.FC<OrganizationInfoProps> = ({
                       {t("organizations.view.settings.maxBudget", {
                         budget:
                           orgData.litellm_budget_table.max_budget !== null
-                            ? `$${formatNumberWithCommas(orgData.litellm_budget_table.max_budget, 4)}`
+                            ? currentMoney(orgData.litellm_budget_table.max_budget, 4)
                             : t("organizations.view.settings.noLimit"),
                       })}
                     </div>

@@ -4,6 +4,8 @@ import { useTranslation } from "react-i18next";
 import { Check, SquarePen, Trash2, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { MoneyInput } from "@/components/shared/MoneyInput";
+import { currentMoney } from "@/lib/currency";
 import { SimpleTable } from "@/components/common_components/simple_table";
 import { MarginConfig } from "./types";
 import { getProviderLogoAndName } from "@/components/provider_info_helpers";
@@ -89,7 +91,7 @@ const ProviderMarginTable: React.FC<ProviderMarginTableProps> = ({
       parts.push(`${(margin.percentage * 100).toFixed(1)}%`);
     }
     if (margin.fixed_amount !== undefined) {
-      parts.push(`$${margin.fixed_amount.toFixed(6)}`);
+      parts.push(currentMoney(margin.fixed_amount, 6));
     }
     return parts.join(" + ") || "0%";
   };
@@ -159,11 +161,10 @@ const ProviderMarginTable: React.FC<ProviderMarginTableProps> = ({
                       {row.provider !== "customer" && (
                         <>
                           <span className="text-muted-foreground">+</span>
-                          <span className="text-muted-foreground">$</span>
-                          <Input
+                          <MoneyInput
                             disabled={disabled}
-                            value={editFixedAmount}
-                            onChange={(e) => setEditFixedAmount(e.target.value)}
+                            value={editFixedAmount.trim() === "" ? null : Number(editFixedAmount)}
+                            onChange={(next) => setEditFixedAmount(next == null ? "" : String(next))}
                             placeholder="0.001"
                             className="w-24"
                           />

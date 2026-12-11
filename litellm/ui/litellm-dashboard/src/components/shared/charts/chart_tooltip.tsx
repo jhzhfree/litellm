@@ -6,6 +6,7 @@ import { useTranslation } from "react-i18next";
 import type { TooltipContentProps, TooltipValueType } from "recharts";
 
 import i18n from "@/i18n/i18n";
+import { currentCurrencySymbol, currentDisplayAmount } from "@/lib/currency";
 
 export type ChartTooltipProps = Pick<
   TooltipContentProps<TooltipValueType, string | number>,
@@ -83,7 +84,8 @@ const rawMetricValue = (row: unknown, dataKey: string): number | undefined => {
 
 const formatMetricValue = (rawValue: number | undefined, isSpend: boolean): string => {
   if (rawValue === undefined) return i18n.t("shared.charts.chartTooltip.notAvailable");
-  if (isSpend) return `$${rawValue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  if (isSpend)
+    return `${currentCurrencySymbol()}${currentDisplayAmount(rawValue).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
   return rawValue.toLocaleString();
 };
 

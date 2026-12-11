@@ -1,5 +1,6 @@
 import { BudgetResetSchedule, describeBudgetResetSchedule } from "@/utils/budgetUtils";
 import { formatNumberWithCommas } from "@/utils/dataUtils";
+import { currentMoney } from "@/lib/currency";
 import { SimpleTooltip } from "@/components/ui/tooltip";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
@@ -25,11 +26,6 @@ const labelWithTooltip = (t: TFunction, label: string, tooltip: string) => (
     </SimpleTooltip>
   </span>
 );
-
-const formatNumber = (value: number | null | undefined, digits = 4): string => {
-  if (value === null || value === undefined) return "0";
-  return formatNumberWithCommas(value, digits);
-};
 
 const formatRateLimit = (t: TFunction, value: number | null | undefined): string => {
   if (value === null || value === undefined) return t("teams.myUserTab.unlimited");
@@ -115,10 +111,10 @@ export default function MyUserTab({ teamId }: MyUserTabProps) {
           <CardContent>
             {labelWithTooltip(t, t("teams.myUserTab.currentPeriodSpend.title"), budgetReset.tooltip)}
             <div className="mt-2">
-              <h3 className="text-2xl font-semibold">${formatNumber(spend, 4)}</h3>
+              <h3 className="text-2xl font-semibold">{currentMoney(spend, 4)}</h3>
               <span className="text-muted-foreground">
                 {t("teams.myUserTab.currentPeriodSpend.ofBudget", {
-                  budget: maxBudget === null ? t("teams.myUserTab.unlimited") : `$${formatNumber(maxBudget, 4)}`,
+                  budget: maxBudget === null ? t("teams.myUserTab.unlimited") : currentMoney(maxBudget, 4),
                 })}
               </span>
             </div>
@@ -140,7 +136,7 @@ export default function MyUserTab({ teamId }: MyUserTabProps) {
         <Card>
           <CardContent>
             {labelWithTooltip(t, t("teams.myUserTab.totalSpend.title"), t("teams.myUserTab.totalSpend.tooltip"))}
-            <h4 className="mt-2 text-xl font-semibold">${formatNumber(totalSpend, 4)}</h4>
+            <h4 className="mt-2 text-xl font-semibold">{currentMoney(totalSpend, 4)}</h4>
           </CardContent>
         </Card>
 

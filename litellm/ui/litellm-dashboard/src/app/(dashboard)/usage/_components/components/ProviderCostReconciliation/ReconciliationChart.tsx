@@ -10,6 +10,7 @@ import {
   ChartTooltip,
   ChartTooltipContent,
 } from "@/components/ui/chart";
+import { currentCurrencySymbol, currentDisplayAmount } from "@/lib/currency";
 import { CAPTURE_RATE_PROVIDER_NAMES, formatUsd, type CaptureRateProvider, type DailyChartRow } from "./captureRate";
 
 const PROVIDER_COLORS: Record<CaptureRateProvider, string> = {
@@ -25,8 +26,10 @@ const PENDING_OPACITY = 0.35;
 
 const shortDay = (day: string): string =>
   new Date(`${day}T00:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
-const compactUsd = (value: number): string =>
-  `${value < 0 ? "-" : ""}$${Intl.NumberFormat("en-US", { notation: "compact" }).format(Math.abs(value))}`;
+const compactUsd = (value: number): string => {
+  const display = currentDisplayAmount(value);
+  return `${display < 0 ? "-" : ""}${currentCurrencySymbol()}${Intl.NumberFormat("en-US", { notation: "compact" }).format(Math.abs(display))}`;
+};
 
 export function ReconciliationChart({
   rows,

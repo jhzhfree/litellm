@@ -31,6 +31,7 @@ import {
 } from "@/components/networking";
 import PublicModelHub from "@/components/public_model_hub";
 import { copyToClipboard } from "@/utils/dataUtils";
+import { currentMoney } from "@/lib/currency";
 import { isAdminRole, isProxyAdminRole } from "@/utils/roles";
 import { filterBySearchTerm } from "@/utils/searchUtils";
 import { SortingState } from "@tanstack/react-table";
@@ -372,7 +373,7 @@ const ModelHubTable: React.FC<ModelHubTableProps> = ({
   };
 
   const formatCost = (cost: number) => {
-    return `$${(cost * 1_000_000).toFixed(2)}`;
+    return currentMoney(cost * 1_000_000, 2);
   };
 
   const handleMakePublicSuccess = () => {

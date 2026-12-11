@@ -12,7 +12,7 @@ export interface MoneyInputProps extends NativeInputProps {
   value: number | null | undefined;
   /** 回传的金额，始终为 USD */
   onChange: (value: number | null) => void;
-  step?: number;
+  step?: number | "any";
   className?: string;
 }
 

@@ -3040,7 +3040,7 @@
         "budgetOf": "共 {{budget}}",
         "unlimitedBudget": "无限制",
         "reset": "重置：",
-        "teamMemberBudget": "团队成员预算：${{amount}}",
+        "teamMemberBudget": "团队成员预算：{{amount}}",
         "rateLimitsTitle": "速率限制",
         "maxParallelRequests": "最大并行请求数：",
         "requestSettingsTitle": "请求设置",
@@ -7574,7 +7574,7 @@
       },
       "timestamp": "{{date}} {{time}}",
       "budget": {
-        "teamMemberBudget": "${{budget}}（团队成员预算）",
+        "teamMemberBudget": "{{budget}}（团队成员预算）",
         "unlimited": "无限制"
       },
       "header": {
@@ -7596,7 +7596,7 @@
         "title": "重置密钥消费额",
         "prompt": "将 <strong><alias/></strong> 的消费额重置为 <strong>$0</strong>？",
         "thisKey": "此密钥",
-        "summary": "当前消费额：<strong>$<spend/></strong>。消费历史将保留在日志中。此操作会重置当前周期的消费计数器，与自动预算重置的效果相同。",
+        "summary": "当前消费额：<strong><spend/></strong>。消费历史将保留在日志中。此操作会重置当前周期的消费计数器，与自动预算重置的效果相同。",
         "cancel": "取消",
         "confirm": "重置"
       },
@@ -21886,7 +21886,7 @@
         "moreTeams_one": "+{{count}} 个更多",
         "moreTeams_other": "+{{count}} 个更多",
         "showLess": "收起",
-        "rolledOver": "已结转 ${{amount}}"
+        "rolledOver": "已结转 {{amount}}"
       },
       "details": {
         "title": "用户设置",

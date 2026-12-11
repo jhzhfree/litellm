@@ -37,7 +37,8 @@ import { teamDetailHref } from "@/utils/entityLinks";
 import { BadgeLink } from "@/components/shared/BadgeLink";
 import { UserEditView } from "../user_edit_view";
 import OnboardingModal, { InvitationLink } from "@/components/onboarding_link";
-import { formatNumberWithCommas, copyToClipboard as utilCopyToClipboard } from "@/utils/dataUtils";
+import { copyToClipboard as utilCopyToClipboard } from "@/utils/dataUtils";
+import { currentMoney } from "@/lib/currency";
 import { ArrowLeft, CheckIcon, CopyIcon, Plus, RefreshCw, Trash2 } from "lucide-react";
 import { useZodForm } from "@/lib/forms/useZodForm";
 import { toast } from "@/lib/toast";
@@ -711,7 +712,7 @@ export default function UserInfoView({
                   <p className="font-medium">{t("users.userInfo.details.maxBudget")}</p>
                   <p>
                     {userData.max_budget !== null && userData.max_budget !== undefined
-                      ? `$${formatNumberWithCommas(userData.max_budget, 4)}`
+                      ? currentMoney(userData.max_budget, 4)
                       : unlimited}
                   </p>
                 </div>

@@ -12,7 +12,7 @@ import useTeams from "@/app/(dashboard)/hooks/useTeams";
 import { useOrganizations } from "@/app/(dashboard)/hooks/organizations/useOrganizations";
 import { formatBudgetResetTime } from "@/utils/budgetUtils";
 import { localTimestampParts } from "@/i18n/formats";
-import { formatNumberWithCommas } from "@/utils/dataUtils";
+import { currentMoney } from "@/lib/currency";
 import { mapEmptyStringToNull } from "@/utils/keyUpdateUtils";
 import { canModifyKey as canModifyVirtualKey } from "@/utils/keyPermissions";
 import { ArrowLeft, SearchX } from "lucide-react";
@@ -606,10 +606,10 @@ export default function KeyInfoView({
     currentKeyData.user?.user_email,
   );
   const budgetDisplay = (() => {
-    if (hasOwnBudget) return `$${formatNumberWithCommas(currentKeyData.max_budget, 2)}`;
+    if (hasOwnBudget) return currentMoney(currentKeyData.max_budget ?? 0, 2);
     if (memberGate)
       return t("keyDetail.keyInfoView.budget.teamMemberBudget", {
-        budget: formatNumberWithCommas(memberGate.maxBudget, 2),
+        budget: currentMoney(memberGate.maxBudget, 2),
       });
     return t("keyDetail.keyInfoView.budget.unlimited");
   })();
@@ -717,7 +717,7 @@ export default function KeyInfoView({
               },
               {
                 label: t("keyDetail.keyInfoView.deleteModal.spend"),
-                value: currentKeyData?.spend ? `$${formatNumberWithCommas(currentKeyData.spend, 4)}` : "$0.0000",
+                value: currentKeyData?.spend ? currentMoney(currentKeyData.spend, 4) : currentMoney(0, 4),
               },
             ]}
             onCancel={() => {
@@ -752,7 +752,7 @@ export default function KeyInfoView({
               <p style={{ color: "#666", fontSize: "0.875rem", marginTop: 8 }}>
                 <Trans
                   i18nKey="keyDetail.keyInfoView.resetSpendDialog.summary"
-                  components={{ strong: <strong />, spend: <>{formatNumberWithCommas(currentKeyData.spend, 4)}</> }}
+                  components={{ strong: <strong />, spend: <>{currentMoney(currentKeyData.spend, 4)}</> }}
                 />
               </p>
               <DialogFooter>
@@ -992,18 +992,12 @@ export default function KeyInfoView({
 
                     <div>
                       <p className="text-sm font-medium">{t("keyDetail.keyInfoView.settings.spend")}</p>
-                      <p className="text-sm">
-                        ${formatNumberWithCommas(currentKeyData.spend, 4)}
-                        {t("keyDetail.keyInfoView.settings.usd")}
-                      </p>
+                      <p className="text-sm">{currentMoney(currentKeyData.spend, 4)}</p>
                     </div>
 
                     <div>
                       <p className="text-sm font-medium">{t("keyDetail.keyInfoView.settings.lifetimeSpend")}</p>
-                      <p className="text-sm">
-                        ${formatNumberWithCommas(currentKeyData.total_spend ?? 0, 4)}
-                        {t("keyDetail.keyInfoView.settings.usd")}
-                      </p>
+                      <p className="text-sm">{currentMoney(currentKeyData.total_spend ?? 0, 4)}</p>
                     </div>
 
                     <div>

@@ -1,5 +1,6 @@
 import { productNames } from "@/i18n/untranslated/productNames";
 import type { components } from "@/lib/http/schema";
+import { currentMoney } from "@/lib/currency";
 
 export type CaptureRateReport = components["schemas"]["CaptureRateReport"];
 export type CaptureRateProvider = CaptureRateReport["provider"];
@@ -50,8 +51,7 @@ export const dayStatus = (rate: number | null, threshold: number, upperThreshold
 
 export const formatRate = (rate: number | null): string => (rate === null ? "-" : `${(rate * 100).toFixed(1)}%`);
 
-export const formatUsd = (value: number): string =>
-  `$${value.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+export const formatUsd = (value: number): string => currentMoney(value, 2);
 
 /** Which side of a billed-minus-tracked gap is larger, once it is rounded to the cent that is displayed. */
 export const gapDirection = (difference: number): "billedMore" | "trackedMore" | "none" => {

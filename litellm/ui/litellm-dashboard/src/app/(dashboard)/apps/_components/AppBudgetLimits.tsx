@@ -93,7 +93,7 @@ export default function AppBudgetLimits({
     spent === null
       ? formatUsd(primary.max_budget)
       : t("apps.usedOf", { used: appSpend(spent), limit: formatUsd(primary.max_budget) });
-  const precise = spent !== null && spent > 0 && spent < 0.01 ? `$${spent}` : null;
+  const precise = spent !== null && spent > 0 && spent < 0.01 ? formatUsd(spent, 6) : null;
   const period = customerBudgetPeriod(primary.budget_duration);
   const periodLabel = period === "other" ? primary.budget_duration : t(`apps.${period}`);
   let caption = t("apps.periodUsageUnavailable");

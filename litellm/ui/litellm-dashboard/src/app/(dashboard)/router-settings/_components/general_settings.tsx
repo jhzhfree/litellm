@@ -6,7 +6,7 @@ import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
+import { MoneyInput } from "@/components/shared/MoneyInput";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -119,16 +119,13 @@ const SettingValueEditor: React.FC<{
   }
   if (setting.field_type === "Dollar") {
     return (
-      <InputGroup className={NUMERIC_INPUT_WIDTH}>
-        <InputGroupAddon>$</InputGroupAddon>
-        <InputGroupInput
-          type="number"
-          min={0.01}
-          step={0.25}
-          value={setting.field_value ?? ""}
-          onChange={(event) => onChange(setting.field_name, toNumericValue(event.target.value))}
-        />
-      </InputGroup>
+      <MoneyInput
+        className={NUMERIC_INPUT_WIDTH}
+        min={0.01}
+        step={0.25}
+        value={typeof setting.field_value === "number" ? setting.field_value : null}
+        onChange={(next) => onChange(setting.field_name, next)}
+      />
     );
   }
   if (setting.field_type === "List") {

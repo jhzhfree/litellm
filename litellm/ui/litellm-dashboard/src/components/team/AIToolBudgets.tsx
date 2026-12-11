@@ -11,7 +11,7 @@ import { Input } from "@/components/ui/input";
 import { backgroundFetchClient } from "@/lib/http/api";
 import type { components } from "@/lib/http/schema";
 import { toast } from "@/lib/toast";
-import { formatNumberWithCommas } from "@/utils/dataUtils";
+import { currentCurrencySymbol, currentDisplayAmount, currentMoney, currentToUsd } from "@/lib/currency";
 
 type ScopeView = components["schemas"]["ScopeView"];
 type Scope = ScopeView & { match: ScopeView["match"] & { ai_tool: string[] } };
@@ -140,18 +140,24 @@ const saveBudget = async (
   await saveScope(memberDefault, change.default_member_max_budget, durationFor(memberDefault), memberScope);
 };
 
-const belowCent = "<$0.01";
-const isSubcent = (value: number) => value > 0 && value < 0.01;
-const money = (value: number) => (isSubcent(value) ? belowCent : `$${formatNumberWithCommas(value, 2)}`);
-const inputAmount = (value: number | null | undefined) => {
+const belowCent = (): string => `<${currentCurrencySymbol()}0.01`;
+const isSubcent = (value: number): boolean => {
+  const display = currentDisplayAmount(value);
+  return display > 0 && display < 0.01;
+};
+const money = (value: number): string => (isSubcent(value) ? belowCent() : currentMoney(value, 2));
+const inputAmount = (value: number | null | undefined): string => {
   if (value == null) return "";
-  return isSubcent(value) ? belowCent : formatNumberWithCommas(value, 2).replaceAll(",", "");
+  if (isSubcent(value)) return belowCent();
+  return currentDisplayAmount(value)
+    .toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+    .replaceAll(",", "");
 };
 const parseAmount = (draft: string | undefined, saved: number | null) => {
   if (draft === undefined) return saved;
   const text = draft.trim();
   if (text === "") return null;
-  return /^(?:\d+\.?\d*|\.\d+)$/.test(text) ? Number(text) : NaN;
+  return /^(?:\d+\.?\d*|\.\d+)$/.test(text) ? currentToUsd(Number(text)) : NaN;
 };
 const toolLabel = (toolId: string) => knownTools.get(toolId) ?? toolId.replace(/^user-agent:/, "");
 const exampleTools = ["claude-code", "cursor", "copilot"] as const;

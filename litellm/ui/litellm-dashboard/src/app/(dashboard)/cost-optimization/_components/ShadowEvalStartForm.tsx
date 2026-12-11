@@ -21,6 +21,7 @@ import { PaginatedMultiSelect } from "@/components/shared/PaginatedMultiSelect";
 import TeamMultiSelect from "@/components/common_components/team_multi_select";
 import { userOptionLabel } from "@/components/common_components/UserDropdown";
 import { SearchSelect, type SearchSelectOption } from "@/components/shared/SearchSelect";
+import { MoneyInput } from "@/components/shared/MoneyInput";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -343,15 +344,13 @@ export const StartForm: React.FC = () => {
           </Field>
           <Field label={t("costOptimization.shadowEval.start.budget.label")}>
             <div className="flex items-center gap-2">
-              <span className="text-sm text-muted-foreground">$</span>
-              <Input
-                type="number"
+              <MoneyInput
+                className="w-24"
                 min={0.01}
                 max={10000}
                 step={0.01}
-                className="w-24"
-                value={maxBudget}
-                onChange={(e) => form.setValue("maxBudget", e.target.value)}
+                value={maxBudget.trim() === "" ? null : Number(maxBudget)}
+                onChange={(next) => form.setValue("maxBudget", next == null ? "" : String(next))}
               />
               <span className="text-sm text-muted-foreground">
                 {t("costOptimization.shadowEval.start.budget.suffix")}

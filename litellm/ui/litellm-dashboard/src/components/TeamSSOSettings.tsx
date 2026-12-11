@@ -19,8 +19,9 @@ import {
   ComboboxValue,
   useComboboxAnchor,
 } from "@/components/ui/combobox";
-import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
 import { Input } from "@/components/ui/input";
+import { MoneyInput } from "@/components/shared/MoneyInput";
+import { currentMoney } from "@/lib/currency";
 import { UiLoadingSpinner } from "@/components/ui/ui-loading-spinner";
 import { useZodForm } from "@/lib/forms/useZodForm";
 
@@ -233,23 +234,16 @@ const TeamSSOSettings: React.FC<TeamSSOSettingsProps> = ({ accessToken }) => {
               description={t("teams.ssoSettings.fields.maxBudget.description")}
               isEditing={isEditing}
               viewContent={
-                values.max_budget != null ? <span>${Number(values.max_budget).toLocaleString()}</span> : <NotSet />
+                values.max_budget != null ? <span>{currentMoney(Number(values.max_budget), 2)}</span> : <NotSet />
               }
               editContent={
-                <InputGroup className="max-w-80">
-                  <InputGroupAddon>$</InputGroupAddon>
-                  <InputGroupInput
-                    type="number"
-                    step="any"
-                    min={0}
-                    value={maxBudget.value ?? ""}
-                    onChange={(event) =>
-                      maxBudget.onChange(event.target.value === "" ? null : Number(event.target.value))
-                    }
-                    placeholder={t("teams.ssoSettings.notSet")}
-                    aria-label={t("teams.ssoSettings.fields.maxBudget.label")}
-                  />
-                </InputGroup>
+                <MoneyInput
+                  className="max-w-80"
+                  value={maxBudget.value ?? null}
+                  onChange={(next) => maxBudget.onChange(next)}
+                  placeholder={t("teams.ssoSettings.notSet")}
+                  aria-label={t("teams.ssoSettings.fields.maxBudget.label")}
+                />
               }
             />
 

@@ -186,7 +186,7 @@ function DashboardShell({ children }: { children: React.ReactNode }) {
   // top bar owns the region tabs and the rail owns its own scroll, so the page
   // can't be dragged past the end of the nav.
   return (
-    <LiteAdminFrame>
+    <LiteAdminFrame hideAriaLauncher={routeSegment === "aria"}>
       <div className="flex h-screen flex-col overflow-hidden bg-background max-md:h-dvh">
         <TopNav className="max-md:hidden" />
         <div className="flex min-h-0 min-w-0 flex-1 overflow-hidden">

@@ -20,8 +20,6 @@ import {
 } from "@/components/shared/Sidebar";
 import { ChevronRight, ExternalLink, PanelLeftClose, PanelLeftOpen, ShieldCheck, Activity } from "lucide-react";
 import Link from "next/link";
-import ViewSwitcher from "@/components/Navbar/ViewSwitcher";
-import { AriaSidebarLink } from "@/components/liteadmin/LiteAdmin";
 import { usePathname } from "next/navigation";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -287,10 +285,6 @@ const Sidebar_: React.FC<SidebarProps> = ({
         collapsedToggle
       )}
 
-      <div className="space-y-1 px-3 pt-3 pb-1">
-        <ViewSwitcher className="h-9 w-full max-w-none justify-start shadow-none group-data-[collapsed=true]/sidebar:size-9 group-data-[collapsed=true]/sidebar:justify-center group-data-[collapsed=true]/sidebar:p-0 [&_[data-slot=workspace-label]]:flex-1 [&_[data-slot=workspace-label]]:text-left group-data-[collapsed=true]/sidebar:[&_[data-slot=workspace-label]]:hidden" />
-        <AriaSidebarLink active={currentRoute === "aria"} />
-      </div>
       <ScrollArea className="min-h-0 flex-1">
         <nav className="flex flex-col gap-0.5 px-3 pb-3">
           {groupsToRender.map((group, gi) => (

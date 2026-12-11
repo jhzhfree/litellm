@@ -17,9 +17,7 @@ import { useTranslation } from "react-i18next";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { uiHref } from "@/utils/uiHref";
-import { SidebarMenu, SidebarMenuButton, SidebarMenuItem } from "@/components/shared/Sidebar";
-import { navMenuButtonClassName } from "@/components/shared/sidebarStyles";
-import { RotateCcw } from "lucide-react";
+import { RotateCcw, X } from "lucide-react";
 import { z } from "zod";
 import useAuthorized from "@/app/(dashboard)/hooks/useAuthorized";
 import { useDisableLiteAdmin } from "@/app/(dashboard)/hooks/useDisableLiteAdmin";
@@ -35,7 +33,6 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { FieldError } from "@/components/ui/field";
-import { Kbd } from "@/components/ui/kbd";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/cva.config";
 import { hasProxyWideSpendView, isProxyAdminRole } from "@/utils/roles";
@@ -98,7 +95,13 @@ function useLiteAdminSession() {
   };
 }
 
-export function LiteAdminFrame({ children }: { children: ReactNode }) {
+export function LiteAdminFrame({
+  children,
+  hideAriaLauncher = false,
+}: {
+  children: ReactNode;
+  hideAriaLauncher?: boolean;
+}) {
   const configured = useLiteAdminSession();
   const sessionKey = configured?.key ?? null;
   const router = useRouter();
@@ -141,6 +144,7 @@ export function LiteAdminFrame({ children }: { children: ReactNode }) {
       }
     >
       {children}
+      <AriaLauncher key={`launcher-${sessionKey ?? "disabled"}`} hidden={hideAriaLauncher} />
       {configured && started && (
         <AriaSession key={configured.key} session={configured.session} open={Boolean(pageContainer)} />
       )}
@@ -148,26 +152,35 @@ export function LiteAdminFrame({ children }: { children: ReactNode }) {
   );
 }
 
-export function AriaSidebarLink({ active }: { active: boolean }) {
+function AriaLauncher({ hidden = false }: { hidden?: boolean }) {
+  const { t } = useTranslation();
   const state = useContext(LiteAdminContext);
-  if (!state) return null;
+  const [dismissed, setDismissed] = useState(false);
+  if (!state || hidden || dismissed) return null;
+  const openLabel = t("aria.launcher.open");
   return (
-    <SidebarMenu role="none">
-      <SidebarMenuItem role="none">
-        <SidebarMenuButton
-          isActive={active}
-          title={ARIA_AGENT_LABEL}
-          className={navMenuButtonClassName}
-          render={
-            <Link href={uiHref("aria")} aria-current={active ? "page" : undefined} aria-label={ARIA_AGENT_LABEL} />
-          }
-        >
-          <AriaAvatar size={18} />
-          <span className="flex-1 group-data-[collapsed=true]/sidebar:hidden">{ARIA_AGENT_LABEL}</span>
-          <Kbd className="bg-transparent text-[10px] group-data-[collapsed=true]/sidebar:hidden">⌘J</Kbd>
-        </SidebarMenuButton>
-      </SidebarMenuItem>
-    </SidebarMenu>
+    <div className="fixed bottom-14 right-6 z-floating flex flex-col items-end gap-1.5">
+      <Button
+        type="button"
+        variant="ghost"
+        size="icon-xs"
+        aria-label={t("aria.launcher.close")}
+        onClick={() => setDismissed(true)}
+        className="rounded-full bg-background/90 text-muted-foreground shadow-md hover:bg-muted"
+      >
+        <X />
+      </Button>
+      <Button
+        nativeButton={false}
+        role="link"
+        variant="default"
+        size="icon-lg"
+        render={<Link href={uiHref("aria")} aria-label={openLabel} title={openLabel} />}
+        className="rounded-full shadow-lg"
+      >
+        <AriaAvatar size={24} className="text-primary-foreground" />
+      </Button>
+    </div>
   );
 }
 

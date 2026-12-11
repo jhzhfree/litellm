@@ -11,8 +11,7 @@ import userEvent from "@testing-library/user-event";
 import { Fragment, useEffect, type ComponentType } from "react";
 import SidebarAccountMenu from "@/components/SidebarAccountMenu/SidebarAccountMenu";
 import UserDropdown from "@/components/Navbar/UserDropdown/UserDropdown";
-import { Sidebar } from "@/components/shared/Sidebar";
-import { AriaUsageTrigger, LiteAdminFrame, LiteAdminPage, AriaSidebarLink } from "./LiteAdmin";
+import { AriaUsageTrigger, LiteAdminFrame, LiteAdminPage } from "./LiteAdmin";
 import { MAX_INPUT_LENGTH } from "./agent";
 import type { ModelGroup } from "@/components/llm_calls/fetch_models";
 
@@ -123,9 +122,6 @@ function renderWidget(
           {Menu && <Menu onLogout={() => undefined} />}
           <LiteAdminFrame>
             <Page />
-            <Sidebar>
-              <AriaSidebarLink active={page} />
-            </Sidebar>
             {page && <LiteAdminPage />}
             {usage && (
               <>
@@ -275,11 +271,13 @@ describe("Aria Agent in the gateway", () => {
     expect(completion?.body.messages).toContainEqual({ role: "user", content: "Is my gateway ready?" });
   });
 
-  it("renders the Aria link inside the shared sidebar the app shell provides", async () => {
+  it("shows a closable native agent launcher linked to Aria", async () => {
     session("proxy_admin", "first-admin", { premium_user: true });
     gateway([], { uiSettings: async () => json({ values: {} }) });
     renderWidget(undefined, false, false, { showPage: false });
-    expect(await screen.findByRole("link", { name: "小恒" })).toHaveAttribute("href", "/ui/aria");
+    expect(await screen.findByRole("link", { name: "Aria Agent" })).toHaveAttribute("href", "/ui/aria");
+    fireEvent.click(screen.getByRole("button", { name: "Close Aria Agent" }));
+    expect(screen.queryByRole("link", { name: "Aria Agent" })).not.toBeInTheDocument();
   });
 
   it.each(["internal_user", "internal_user_viewer"])("hides Aria for %s with no internal access", async (role) => {
@@ -391,7 +389,7 @@ describe("Aria Agent in the gateway", () => {
     },
   );
 
-  it("links Usage and the sidebar to one page without mounting a composer elsewhere", async () => {
+  it("links Usage and the floating launcher to one page without mounting a composer elsewhere", async () => {
     const requests = gateway([]);
     const { client } = renderWidget(undefined, false, true, { showPage: false });
     expect(await screen.findByRole("link", { name: "Ask Aria" })).toHaveAttribute("href", "/ui/aria");

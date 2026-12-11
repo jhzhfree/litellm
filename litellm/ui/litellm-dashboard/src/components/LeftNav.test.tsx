@@ -1,5 +1,4 @@
 import { act, fireEvent, screen, waitFor, within } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { renderWithProviders } from "../../tests/test-utils";
 import { TerminologyProvider } from "@/contexts/TerminologyContext";
@@ -689,11 +688,9 @@ describe("Sidebar (leftnav)", () => {
     expect(screen.getByRole("link", { name: /Projects/ })).toHaveAttribute("href", "/ui/projects");
   });
 
-  it.each([false, true])("keeps workspace and Chat discovery available with collapsed=%s", async (collapsed) => {
-    const user = userEvent.setup();
+  it.each([false, true])("omits the workspace switcher from the sidebar with collapsed=%s", (collapsed) => {
     renderWithProviders(<Sidebar collapsed={collapsed} />);
-    await user.click(screen.getByRole("button", { name: "Switch workspace, current: AI Gateway" }));
-    expect(await screen.findByRole("menuitem", { name: /^Chat / })).toBeVisible();
+    expect(screen.queryByRole("button", { name: "Switch workspace, current: AI Gateway" })).not.toBeInTheDocument();
   });
 
   it("marks the nav item for the current route active", () => {

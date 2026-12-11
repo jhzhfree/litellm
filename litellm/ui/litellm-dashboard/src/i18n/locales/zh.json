@@ -9817,6 +9817,10 @@
     "usageTrigger": {
       "ask": "询问小恒"
     },
+    "launcher": {
+      "open": "小恒",
+      "close": "关闭小恒"
+    },
     "destination": {
       "loadingSettings": "正在加载网关设置",
       "settingsError": "无法加载网关设置。",

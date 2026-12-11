@@ -6409,6 +6409,10 @@
     "usageTrigger": {
       "ask": "Ask Xiao Heng"
     },
+    "launcher": {
+      "open": "Aria Agent",
+      "close": "Close Aria Agent"
+    },
     "destination": {
       "loadingSettings": "Loading gateway settings",
       "settingsError": "Could not load gateway settings.",

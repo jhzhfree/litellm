@@ -30,16 +30,15 @@ RUN mkdir -p /root/.cargo && \
     printf '[source.crates-io]\nreplace-with = "rsproxy"\n\n[source.rsproxy]\nregistry = "sparse+https://rsproxy.cn/index/"\n' \
     > /root/.cargo/config.toml
 
-COPY pyproject.toml README.md rust-toolchain.toml ./
-COPY .cargo ./.cargo
-COPY litellm-rust ./litellm-rust
+COPY pyproject.toml README.md ./
+COPY litellm/rust ./litellm/rust
 COPY model_prices_and_context_window.json ./
-COPY packaging/litellm-proxy/pyproject.toml packaging/litellm-proxy/
+COPY litellm/packaging/litellm-proxy/pyproject.toml packaging/litellm-proxy/
 
 RUN --mount=type=cache,target=/root/.cache/uv \
     --mount=type=cache,target=/root/.cargo/registry \
     --mount=type=cache,target=/root/.cargo/git \
-    --mount=type=cache,id=litellm-rust-wheel-target,target=/app/litellm-rust/target \
+    --mount=type=cache,id=litellm-rust-wheel-target,target=/app/litellm/rust/target \
     mkdir -p litellm/rust_bridge /wheels && \
     touch litellm/__init__.py litellm/rust_bridge/__init__.py && \
     uvx --python python3.13 --from maturin==1.15.0 --with puccinialin==0.1.14 \

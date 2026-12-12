@@ -12,7 +12,7 @@ WORKDIR /app
 COPY litellm/ui/litellm-dashboard/package.json litellm/ui/litellm-dashboard/package-lock.json ./
 RUN --mount=type=cache,target=/root/.npm npm ci --prefer-offline
 COPY litellm/ui/litellm-dashboard/ ./
-RUN NODE_OPTIONS=--max-old-space-size=4096 npm run build
+RUN --mount=type=cache,target=/app/.next/cache NODE_OPTIONS=--max-old-space-size=4096 npm run build
 
 FROM $NGINX_IMAGE AS runtime
 RUN apk upgrade --no-cache brotli-libs

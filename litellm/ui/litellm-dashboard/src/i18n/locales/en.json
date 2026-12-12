@@ -4433,10 +4433,6 @@
         "caching": "Prompt Caching",
         "autoRouter": "Auto-Router"
       },
-      "experimental": {
-        "title": "This is an experimental dashboard",
-        "feedback": "Have feedback? Join the discussion <discussion>here</discussion>"
-      },
       "fetchFailed": "Fetching spend data failed, so the savings below may be empty rather than final. Reload the page to try again."
     },
     "promptCaching": {
@@ -9033,9 +9029,7 @@
         "lens": "Lens",
         "apiReference": "API Reference",
         "learningResources": "Learning Resources",
-        "apiPlayground": "API Playground",
-        "identityPlatform": "Identity Platform",
-        "prometheus": "Prometheus"
+        "apiPlayground": "API Playground"
       },
       "homeLink": "Security Gateway home",
       "regions": {

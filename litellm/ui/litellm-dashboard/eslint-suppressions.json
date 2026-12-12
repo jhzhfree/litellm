@@ -4,11 +4,6 @@
       "count": 1
     }
   },
-  "src/app/(dashboard)/admin-panel/_components/AdminPanel.tsx": {
-    "react-hooks/set-state-in-effect": {
-      "count": 1
-    }
-  },
   "src/app/(dashboard)/agents/_components/add_agent_form.tsx": {
     "local/filename-pascal-case": {
       "count": 1

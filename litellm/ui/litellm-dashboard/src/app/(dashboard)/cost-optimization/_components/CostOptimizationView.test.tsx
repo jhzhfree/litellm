@@ -58,6 +58,7 @@ describe("CostOptimizationView", () => {
 
     expect(screen.getByRole("heading", { level: 1, name: "Cost Optimization" })).toBeInTheDocument();
     expect(screen.getByText(/Track and configure the mechanisms that save you money/)).toBeInTheDocument();
+    expect(screen.queryByText(/experimental dashboard/i)).not.toBeInTheDocument();
     expect(container.querySelector(".lucide-piggy-bank")).not.toBeNull();
   });
 

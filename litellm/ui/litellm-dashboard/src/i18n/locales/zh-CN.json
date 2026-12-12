@@ -4433,10 +4433,6 @@
         "caching": "提示词缓存",
         "autoRouter": "自动路由"
       },
-      "experimental": {
-        "title": "此仪表盘为实验功能",
-        "feedback": "有反馈意见？欢迎<discussion>在此</discussion>参与讨论"
-      },
       "fetchFailed": "费用数据加载失败，下方节省费用可能为空，并非最终结果。请重新加载页面。"
     },
     "promptCaching": {
@@ -9033,9 +9029,7 @@
         "lens": "Lens",
         "apiReference": "API 参考",
         "learningResources": "学习资源",
-        "apiPlayground": "API 调试",
-        "identityPlatform": "身份平台",
-        "prometheus": "Prometheus"
+        "apiPlayground": "API 调试"
       },
       "homeLink": "AI安全网关 首页",
       "regions": {

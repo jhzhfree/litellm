@@ -1,6 +1,5 @@
 "use client";
 
-import useProxySettings from "@/app/(dashboard)/hooks/proxySettings/useProxySettings";
 import useAuthorized from "@/app/(dashboard)/hooks/useAuthorized";
 import { useLogout } from "@/app/(dashboard)/hooks/useLogout";
 import { useTerminology } from "@/contexts/TerminologyContext";
@@ -17,7 +16,7 @@ import {
   SidebarSeparator,
   sidebarMenuButtonVariants,
 } from "@/components/shared/Sidebar";
-import { ChevronRight, ExternalLink, PanelLeftClose, PanelLeftOpen, ShieldCheck, Activity } from "lucide-react";
+import { ChevronRight, ExternalLink, PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useMemo, useState } from "react";
@@ -45,7 +44,7 @@ import {
   type MenuVisibilityContext,
   type NavRegionKey,
 } from "@/components/nav/MenuConfig";
-import { isAdminRole, isProxyAdminRole } from "@/utils/roles";
+import { isAdminRole } from "@/utils/roles";
 
 export type { MenuItem, MenuGroup, MenuVisibilityContext, NavRegionKey };
 export { menuGroups, visibleMenuGroups, getBreadcrumb, groupText, labelText, sectionText, routeOf };
@@ -97,11 +96,7 @@ const Sidebar_: React.FC<SidebarProps> = ({
   allowVectorStoresForTeamAdmins,
 }) => {
   const { t } = useTranslation();
-  const { userId, accessToken, userRole, isViewOnly } = useAuthorized();
-  const canManageSystems = isProxyAdminRole(userRole) && !isViewOnly;
-  const settings = useProxySettings(canManageSystems ? accessToken : null);
-  const identityAdminUrl = settings.LITELLM_UI_IDENTITY_ADMIN_URL ?? settings.AI_GATEWAY_UI_IDENTITY_ADMIN_URL;
-  const prometheusUrl = settings.LITELLM_UI_PROMETHEUS_URL ?? settings.AI_GATEWAY_UI_PROMETHEUS_URL;
+  const { userId, accessToken, userRole } = useAuthorized();
   const term = useTerminology();
   const labelOf = (item: MenuItem) => (typeof item.label === "string" ? term(labelText(item)) : item.label);
   const logout = useLogout(accessToken);
@@ -121,43 +116,13 @@ const Sidebar_: React.FC<SidebarProps> = ({
   };
   const visibleGroups = useVisibleMenuGroups(sidebarVisibilityOverrides);
 
-  const groupsWithManagementLinks = useMemo(() => {
-    if (!canManageSystems) return visibleGroups;
-    const managementLinks: MenuItem[] = [
-      {
-        key: "identity-platform-console",
-        page: "identity-platform-console",
-        label: "shell.nav.items.identityPlatform",
-        icon: <ShieldCheck strokeWidth={1.75} />,
-        external_url: identityAdminUrl ?? undefined,
-      },
-      {
-        key: "prometheus-console",
-        page: "prometheus-console",
-        label: "shell.nav.items.prometheus",
-        icon: <Activity strokeWidth={1.75} />,
-        external_url: prometheusUrl ?? undefined,
-      },
-    ].filter((item) => item.external_url);
-    return visibleGroups.map((group) =>
-      group.groupLabel === "SETTINGS"
-        ? {
-            ...group,
-            items: group.items.map((item) =>
-              item.key === "settings" ? { ...item, children: [...(item.children ?? []), ...managementLinks] } : item,
-            ),
-          }
-        : group,
-    );
-  }, [canManageSystems, identityAdminUrl, prometheusUrl, visibleGroups]);
-
   const regionGroups: readonly string[] | null =
     regionKey && regionKey !== "home" ? NAV_REGION_GROUPS[regionKey] : null;
 
   const groupsToRender = useMemo(() => {
     const scoped = regionGroups
-      ? groupsWithManagementLinks.filter((group) => regionGroups.includes(group.groupLabel))
-      : groupsWithManagementLinks;
+      ? visibleGroups.filter((group) => regionGroups.includes(group.groupLabel))
+      : visibleGroups;
     // The settings parent only adds a level between its group label and its
     // children, so hoist them to the top level like the flat access-control rows.
     return scoped.map((group) => ({
@@ -166,7 +131,7 @@ const Sidebar_: React.FC<SidebarProps> = ({
         item.key === "settings" && item.children?.length ? item.children : [item],
       ),
     }));
-  }, [regionGroups, groupsWithManagementLinks]);
+  }, [regionGroups, visibleGroups]);
 
   const showTopCollapse = Boolean(onToggleCollapsed) && !showBrand;
 

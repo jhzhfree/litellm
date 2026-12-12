@@ -161,23 +161,7 @@ describe("Sidebar (leftnav)", () => {
     uiConfig.data = { admin_ui_disabled: false, use_si_terminology: false };
   });
 
-  it("shows configured management consoles in the settings group for proxy admins", () => {
-    mockUseAuthorized.mockReturnValue({ ...mockUseAuthorized(), userRole: "Admin" });
-    mockUseProxySettings.mockReturnValue({
-      LITELLM_UI_IDENTITY_ADMIN_URL: "https://identity.example/admin/",
-      LITELLM_UI_PROMETHEUS_URL: "https://monitor.example/query",
-    });
-    renderWithProviders(<Sidebar {...defaultProps} />);
-
-    const identity = screen.getByRole("link", { name: "Identity Platform" });
-    expect(identity).toHaveAttribute("href", "https://identity.example/admin/");
-    expect(identity).toHaveAttribute("target", "_blank");
-    expect(identity).toHaveAttribute("rel", "noopener noreferrer");
-    expect(screen.getByRole("link", { name: "Prometheus" })).toHaveAttribute("href", "https://monitor.example/query");
-  });
-
-  it("hides management consoles from view-only administrators", () => {
-    mockUseAuthorized.mockReturnValue({ ...mockUseAuthorized(), userRole: "admin_viewer", isViewOnly: true });
+  it("does not render management console links even when their URLs are configured", () => {
     mockUseProxySettings.mockReturnValue({
       LITELLM_UI_IDENTITY_ADMIN_URL: "https://identity.example/admin/",
       LITELLM_UI_PROMETHEUS_URL: "https://monitor.example/query",

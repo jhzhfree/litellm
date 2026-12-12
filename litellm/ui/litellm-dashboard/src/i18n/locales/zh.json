@@ -63,8 +63,6 @@
         "routerSettings": "路由设置",
         "loggingAndAlerts": "日志与告警",
         "adminSettings": "管理员设置",
-        "identityPlatform": "身份平台",
-        "prometheus": "Prometheus",
         "costTracking": "成本追踪",
         "uiTheme": "界面主题",
         "telemetry": "遥测",
@@ -917,10 +915,6 @@
         "compression": "提示词压缩",
         "caching": "提示词缓存",
         "autoRouter": "自动路由"
-      },
-      "experimental": {
-        "title": "这是一个实验性仪表盘",
-        "feedback": "有反馈建议？<discussion>在此</discussion>参与讨论"
       },
       "fetchFailed": "获取支出数据失败，因此下方的节省数据可能为空而非最终结果。请刷新页面重试。"
     },

@@ -34,8 +34,12 @@ compose_images() {
 
 GW_IMAGES=()
 IDENTITY_IMAGES=()
-mapfile -t GW_IMAGES < <(compose_images "$GW_COMPOSE")
-mapfile -t IDENTITY_IMAGES < <(compose_images "$IDENTITY_COMPOSE")
+while IFS= read -r _image; do
+  GW_IMAGES+=("$_image")
+done < <(compose_images "$GW_COMPOSE")
+while IFS= read -r _image; do
+  IDENTITY_IMAGES+=("$_image")
+done < <(compose_images "$IDENTITY_COMPOSE")
 
 # 解析失败时回退到已知默认列表（保证脚本可用）
 if [[ ${#GW_IMAGES[@]} -eq 0 ]]; then
@@ -45,14 +49,14 @@ if [[ ${#GW_IMAGES[@]} -eq 0 ]]; then
     "192.168.22.6:5000/ai-gw/postgres:16"
     "192.168.22.6:5000/ai-gw/prometheus:1"
   )
-  echo "警告：无法解析 $GW_COMPOSE，使用默认镜像列表" >&2
+  echo "警告：无法解析 ${GW_COMPOSE}，使用默认镜像列表" >&2
 fi
 if [[ ${#IDENTITY_IMAGES[@]} -eq 0 ]]; then
   IDENTITY_IMAGES=(
     "192.168.22.6:5000/ai-gw/identity:1"
     "192.168.22.6:5000/ai-gw/identity-db:16"
   )
-  echo "警告：无法解析 $IDENTITY_COMPOSE，使用默认镜像列表" >&2
+  echo "警告：无法解析 ${IDENTITY_COMPOSE}，使用默认镜像列表" >&2
 fi
 
 DEPLOY=""

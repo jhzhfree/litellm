@@ -23,6 +23,8 @@
 #   bash force-pull-bash3.sh --all-deploy
 set -euo pipefail
 
+export DOCKER_DEFAULT_PLATFORM=linux/amd64
+
 DEPLOY_DIR=/opt/deploy
 GW_COMPOSE="$DEPLOY_DIR/docker-compose.yml"
 IDENTITY_COMPOSE="$DEPLOY_DIR/identity-platform/compose.yaml"

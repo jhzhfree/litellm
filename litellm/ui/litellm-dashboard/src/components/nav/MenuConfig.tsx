@@ -29,7 +29,7 @@ import {
   ScrollText,
   Search,
   Server,
-  Settings as SettingsIcon,
+  SettingsIcon,
   Shield,
   ShieldCheck,
   Tags,
@@ -40,7 +40,7 @@ import {
   Wallet,
   Wrench,
   Workflow,
-} from "lucide-react";
+} from "@/components/nav/NavIcons";
 import BetaBadge from "@/components/BetaBadge";
 import i18n from "@/i18n/i18n";
 import { routeSegmentForPathname } from "@/utils/uiHref";
@@ -480,9 +480,7 @@ export const menuGroups: MenuGroup[] = [
 // (rather than pages) so group-level visibility rules keep applying unchanged.
 export type NavRegionKey = "home" | "runtime" | "observability" | "governance" | "admin";
 
-export const NAV_REGION_GROUPS: Readonly<
-  Record<Exclude<NavRegionKey, "home">, readonly string[]>
-> = {
+export const NAV_REGION_GROUPS: Readonly<Record<Exclude<NavRegionKey, "home">, readonly string[]>> = {
   runtime: ["AI GATEWAY", "DEVELOPER TOOLS"],
   observability: ["OBSERVABILITY"],
   governance: ["ACCESS CONTROL"],
@@ -545,7 +543,10 @@ export const regionForRoute = (groups: readonly MenuGroup[], route: string): Nav
 
 // First page of a region: the entry its top tab navigates to. A parent item
 // (设置) is not itself a page, so its first child's route is used instead.
-export const regionEntryRoute = (groups: readonly MenuGroup[], region: Exclude<NavRegionKey, "home">): string | null => {
+export const regionEntryRoute = (
+  groups: readonly MenuGroup[],
+  region: Exclude<NavRegionKey, "home">,
+): string | null => {
   const regionGroups = NAV_REGION_GROUPS[region];
   const group = groups.find((candidate) => regionGroups.includes(candidate.groupLabel));
   const entry = group?.items.find((item) => routeOf(item) !== HOME_ROUTE);

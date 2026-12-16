@@ -2,7 +2,7 @@
 
 import { useTranslation } from "react-i18next";
 import Link from "next/link";
-import { PanelLeftClose, PanelLeftOpen } from "lucide-react";
+import { PanelLeftClose, PanelLeftOpen } from "@/components/nav/NavIcons";
 import { Button } from "@/components/ui/button";
 import { SidebarHeader } from "@/components/shared/Sidebar";
 import { BrandMark } from "@/components/shared/BrandMark";

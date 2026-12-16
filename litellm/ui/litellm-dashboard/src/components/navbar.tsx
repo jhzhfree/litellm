@@ -8,7 +8,7 @@ import { useTheme } from "@/contexts/ThemeContext";
 import { revokeSessionAndClearClientState, useLogout } from "@/app/(dashboard)/hooks/useLogout";
 import { getLoginUrl } from "@/utils/returnUrlUtils";
 import { Badge } from "@/components/ui/badge";
-import { PanelLeftClose, PanelLeftOpen } from "lucide-react";
+import { PanelLeftClose, PanelLeftOpen } from "@/components/nav/NavIcons";
 import Link from "next/link";
 import React from "react";
 import { useTranslation } from "react-i18next";
@@ -120,12 +120,7 @@ const Navbar: React.FC<NavbarProps> = ({
                     </span>
                   )}
                   <Badge variant="outline" className="relative z-raised cursor-pointer text-xs font-medium">
-                    <a
-                      href="/docs"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="shrink-0"
-                    >
+                    <a href="/docs" target="_blank" rel="noopener noreferrer" className="shrink-0">
                       v{version}
                     </a>
                   </Badge>

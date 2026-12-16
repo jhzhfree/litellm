@@ -16,7 +16,7 @@ import {
   SidebarSeparator,
   sidebarMenuButtonVariants,
 } from "@/components/shared/Sidebar";
-import { ChevronRight, ExternalLink, PanelLeftClose, PanelLeftOpen } from "lucide-react";
+import { ChevronRight, ExternalLink, PanelLeftClose, PanelLeftOpen } from "@/components/nav/NavIcons";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useMemo, useState } from "react";
@@ -127,9 +127,7 @@ const Sidebar_: React.FC<SidebarProps> = ({
     // children, so hoist them to the top level like the flat access-control rows.
     return scoped.map((group) => ({
       ...group,
-      items: group.items.flatMap((item) =>
-        item.key === "settings" && item.children?.length ? item.children : [item],
-      ),
+      items: group.items.flatMap((item) => (item.key === "settings" && item.children?.length ? item.children : [item])),
     }));
   }, [regionGroups, visibleGroups]);
 

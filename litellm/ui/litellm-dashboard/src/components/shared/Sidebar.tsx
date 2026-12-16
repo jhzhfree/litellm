@@ -139,18 +139,18 @@ SidebarMenuBadge.displayName = "SidebarMenuBadge";
 
 const sidebarMenuButtonVariants = cva(
   [
-    "group/menu-btn relative flex w-full items-center gap-2.5 overflow-hidden rounded-md px-2.5 text-left text-[13px] font-medium no-underline max-md:min-h-11",
+    "group/menu-btn relative flex w-full items-center gap-2.5 overflow-hidden rounded-lg px-2.5 text-left text-[13px] font-medium no-underline max-md:min-h-11",
     "text-sidebar-foreground/70 outline-none transition-colors",
-    "hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
+    "hover:bg-nav-hover hover:text-nav-active",
     "focus-visible:ring-2 focus-visible:ring-sidebar-ring",
     "disabled:pointer-events-none disabled:opacity-50",
-    "[&>svg]:size-[18px] [&>svg]:shrink-0",
+    "[&>svg]:size-[18px] [&>svg]:shrink-0 [&>svg]:text-nav-icon",
     "group-data-[collapsed=true]/sidebar:mx-auto group-data-[collapsed=true]/sidebar:size-9 group-data-[collapsed=true]/sidebar:justify-center group-data-[collapsed=true]/sidebar:gap-0 group-data-[collapsed=true]/sidebar:px-0",
   ],
   {
     variants: {
       isActive: {
-        true: "bg-sidebar-accent text-sidebar-accent-foreground before:absolute before:inset-y-1.5 before:left-0 before:w-[3px] before:rounded-r-full before:bg-sidebar-primary group-data-[collapsed=true]/sidebar:before:hidden",
+        true: "bg-nav-active-bg text-nav-active [&>svg]:text-nav-active before:absolute before:inset-y-1.5 before:left-0 before:w-[3px] before:rounded-r-full before:bg-nav-accent group-data-[collapsed=true]/sidebar:before:hidden",
         false: "",
       },
       size: {

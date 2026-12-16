@@ -43,16 +43,22 @@ export function TopNav({
   };
 
   return (
-    <header className={cn("@container flex h-12 shrink-0 items-center gap-4 border-b border-border bg-sidebar px-4", className)}>
+    <header
+      className={cn(
+        "@container flex h-12 shrink-0 items-center gap-4 border-b border-border bg-sidebar px-4",
+        className,
+      )}
+    >
       {navigationTrigger && <div className="flex shrink-0 md:hidden">{navigationTrigger}</div>}
-      <Link href={uiHref("")} aria-label={t("shell.brand.name")} className="hidden flex-none items-center gap-2.5 md:flex">
+      <Link
+        href={uiHref("")}
+        aria-label={t("shell.brand.name")}
+        className="hidden flex-none items-center gap-2.5 md:flex"
+      >
         <BrandMark />
       </Link>
       <div aria-hidden="true" className="hidden h-5 w-px flex-none bg-border md:block" />
-      <nav
-        aria-label={t("shell.dashboardShell.navigation")}
-        className="hidden min-w-0 items-center gap-1.5 md:flex"
-      >
+      <nav aria-label={t("shell.dashboardShell.navigation")} className="hidden min-w-0 items-center gap-1.5 md:flex">
         {(["home", ...REGION_TABS] as readonly NavRegionKey[]).map((region) => {
           const active = region === activeRegion;
           const label = regionText(region);
@@ -64,10 +70,11 @@ export function TopNav({
               aria-current={active ? "page" : undefined}
               title={term(label)}
               className={cn(
-                "rounded-md px-3.5 py-1.5 text-sm font-medium whitespace-nowrap transition-colors",
+                "relative rounded-lg px-3.5 py-1.5 text-sm font-medium whitespace-nowrap transition-colors",
+                "after:absolute after:inset-x-3 after:-bottom-[7px] after:h-[2px] after:rounded-full after:bg-transparent",
                 active
-                  ? "bg-sidebar-accent text-sidebar-accent-foreground"
-                  : "text-muted-foreground hover:bg-sidebar-accent/60 hover:text-sidebar-accent-foreground",
+                  ? "bg-nav-active-bg text-nav-active after:bg-nav-accent"
+                  : "text-muted-foreground hover:bg-nav-hover hover:text-nav-active",
               )}
             >
               {term(label)}

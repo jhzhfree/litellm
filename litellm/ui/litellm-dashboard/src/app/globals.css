@@ -200,6 +200,11 @@
   --sidebar-accent-foreground: oklch(0.21 0.034 264.665);
   --sidebar-border: oklch(0.928 0.006 264.531);
   --sidebar-ring: oklch(0.707 0.022 261.325);
+  --nav-icon: oklch(0.52 0.04 260);
+  --nav-hover: oklch(0.95 0.012 260);
+  --nav-active-bg: oklch(0.93 0.028 260);
+  --nav-active: oklch(0.28 0.11 258);
+  --nav-accent: oklch(0.48 0.17 258);
   --neutral-border: #dcddeb;
   --logo-surface: oklch(1 0 0);
   --trace-text: oklch(0.21 0.03 256);
@@ -283,6 +288,11 @@
   --sidebar-accent-foreground: oklch(0.951 0.006 250);
   --sidebar-border: oklch(0.26 0.02 255);
   --sidebar-ring: oklch(0.55 0.12 250);
+  --nav-icon: oklch(0.68 0.03 250);
+  --nav-hover: oklch(0.24 0.028 255);
+  --nav-active-bg: oklch(0.3 0.055 257);
+  --nav-active: oklch(0.93 0.02 250);
+  --nav-accent: oklch(0.72 0.17 258);
   --neutral-border: var(--border);
   --trace-text: oklch(0.96 0.005 220);
   --trace-text-2: oklch(0.88 0.01 220);
@@ -337,6 +347,11 @@
   --color-trace-row-hover: var(--trace-row-hover);
   --color-trace-row-selected: var(--trace-row-selected);
   --color-trace-brand: var(--trace-brand);
+  --color-nav-icon: var(--nav-icon);
+  --color-nav-hover: var(--nav-hover);
+  --color-nav-active-bg: var(--nav-active-bg);
+  --color-nav-active: var(--nav-active);
+  --color-nav-accent: var(--nav-accent);
   --color-finding-affected: var(--finding-affected);
   --color-finding-unaffected: var(--finding-unaffected);
   --color-finding-quote: var(--finding-quote);

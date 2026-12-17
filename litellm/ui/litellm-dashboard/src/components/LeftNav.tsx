@@ -232,11 +232,11 @@ const Sidebar_: React.FC<SidebarProps> = ({
       )}
 
       <ScrollArea className="min-h-0 flex-1">
-        <nav className="flex flex-col gap-0.5 px-3 pb-3">
+        <nav className="flex flex-col gap-0 px-2.5 pb-2">
           {groupsToRender.map((group, gi) => (
             <SidebarGroup key={group.groupLabel}>
               {gi > 0 && <SidebarSeparator className="hidden group-data-[collapsed=true]/sidebar:block" />}
-              <div className="relative flex min-h-7 items-center">
+              <div className="relative flex min-h-6 items-center">
                 <SidebarGroupLabel className="min-w-0 flex-1 truncate pr-8">
                   {term(groupText(group.groupLabel))}
                 </SidebarGroupLabel>

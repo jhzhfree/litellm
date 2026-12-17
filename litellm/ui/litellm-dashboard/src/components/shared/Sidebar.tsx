@@ -73,7 +73,7 @@ SidebarFooter.displayName = "SidebarFooter";
 
 const SidebarGroup = React.forwardRef<HTMLDivElement, React.ComponentPropsWithoutRef<"div">>(
   ({ className, ...props }, ref) => (
-    <div ref={ref} data-slot="sidebar-group" className={cn("flex flex-col gap-0.5 py-1", className)} {...props} />
+    <div ref={ref} data-slot="sidebar-group" className={cn("flex flex-col gap-0.5 py-0.5", className)} {...props} />
   ),
 );
 SidebarGroup.displayName = "SidebarGroup";
@@ -84,7 +84,7 @@ const SidebarGroupLabel = React.forwardRef<HTMLDivElement, React.ComponentPropsW
       ref={ref}
       data-slot="sidebar-group-label"
       className={cn(
-        "px-2 pt-3 pb-1.5 text-[11px] font-semibold tracking-wider text-muted-foreground uppercase group-data-[collapsed=true]/sidebar:hidden",
+        "w-fit rounded-md bg-nav-group-bg px-2 py-0.5 text-[10px] font-bold tracking-widest text-nav-group-fg uppercase group-data-[collapsed=true]/sidebar:hidden",
         className,
       )}
       {...props}
@@ -95,7 +95,7 @@ SidebarGroupLabel.displayName = "SidebarGroupLabel";
 
 const SidebarMenu = React.forwardRef<HTMLUListElement, React.ComponentPropsWithoutRef<"ul">>(
   ({ className, ...props }, ref) => (
-    <ul ref={ref} data-slot="sidebar-menu" className={cn("flex w-full flex-col gap-0.5", className)} {...props} />
+    <ul ref={ref} data-slot="sidebar-menu" className={cn("flex w-full flex-col gap-px", className)} {...props} />
   ),
 );
 SidebarMenu.displayName = "SidebarMenu";
@@ -113,7 +113,7 @@ const SidebarMenuSub = React.forwardRef<HTMLUListElement, React.ComponentPropsWi
       ref={ref}
       data-slot="sidebar-menu-sub"
       className={cn(
-        "mx-3.5 my-0.5 flex min-w-0 flex-col gap-0.5 border-l border-sidebar-border py-0.5 pl-3 group-data-[collapsed=true]/sidebar:hidden",
+        "mx-3.5 my-0.5 flex min-w-0 flex-col gap-px border-l border-nav-accent/40 py-0.5 pl-3 group-data-[collapsed=true]/sidebar:hidden",
         className,
       )}
       {...props}
@@ -139,23 +139,23 @@ SidebarMenuBadge.displayName = "SidebarMenuBadge";
 
 const sidebarMenuButtonVariants = cva(
   [
-    "group/menu-btn relative flex w-full items-center gap-2.5 overflow-hidden rounded-lg px-2.5 text-left text-[13px] font-medium no-underline max-md:min-h-11",
+    "group/menu-btn relative flex w-full items-center gap-2 overflow-hidden rounded-md px-2 text-left text-[13px] font-medium no-underline",
     "text-sidebar-foreground/70 outline-none transition-colors",
     "hover:bg-nav-hover hover:text-nav-active",
     "focus-visible:ring-2 focus-visible:ring-sidebar-ring",
     "disabled:pointer-events-none disabled:opacity-50",
-    "[&>svg]:size-[18px] [&>svg]:shrink-0 [&>svg]:text-nav-icon",
+    "[&>svg]:size-[17px] [&>svg]:shrink-0 [&>svg]:text-nav-icon",
     "group-data-[collapsed=true]/sidebar:mx-auto group-data-[collapsed=true]/sidebar:size-9 group-data-[collapsed=true]/sidebar:justify-center group-data-[collapsed=true]/sidebar:gap-0 group-data-[collapsed=true]/sidebar:px-0",
   ],
   {
     variants: {
       isActive: {
-        true: "bg-nav-active-bg text-nav-active [&>svg]:text-nav-active before:absolute before:inset-y-1.5 before:left-0 before:w-[3px] before:rounded-r-full before:bg-nav-accent group-data-[collapsed=true]/sidebar:before:hidden",
+        true: "bg-nav-active-bg font-semibold text-nav-active [&>svg]:text-nav-active before:absolute before:inset-y-1 before:left-0 before:w-[3px] before:rounded-r-full before:bg-nav-accent group-data-[collapsed=true]/sidebar:before:hidden",
         false: "",
       },
       size: {
-        default: "h-[34px]",
-        sub: "h-[34px]",
+        default: "h-8",
+        sub: "h-8",
       },
     },
     defaultVariants: { isActive: false, size: "default" },

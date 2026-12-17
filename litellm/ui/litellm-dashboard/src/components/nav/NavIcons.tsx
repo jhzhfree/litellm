@@ -1,94 +1,101 @@
 import type { ComponentProps, ReactElement } from "react";
 import {
   IconActivity,
-  IconAperture,
-  IconBell,
+  IconApertureFilled,
+  IconBellFilled,
   IconBuildings,
-  IconBook,
-  IconBox,
+  IconBookFilled,
+  IconBoxFilled,
   IconChartBar,
-  IconChevronRight,
-  IconClipboardList,
-  IconDatabase,
-  IconExternalLink,
-  IconFileText,
-  IconFlask,
-  IconFolder,
+  IconChevronRightFilled,
+  IconClipboardListFilled,
+  IconDatabaseFilled,
+  IconExternalLinkFilled,
+  IconFileTextFilled,
+  IconFlaskFilled,
+  IconFolderFilled,
   IconGitBranch,
   IconHeartbeat,
-  IconHome,
-  IconKey,
-  IconLayoutGrid,
-  IconLayoutSidebarLeftCollapse,
-  IconLayoutSidebarLeftExpand,
+  IconHomeFilled,
+  IconKeyFilled,
+  IconLayoutGridFilled,
+  IconLayoutSidebarLeftCollapseFilled,
+  IconLayoutSidebarLeftExpandFilled,
   IconNetwork,
-  IconPalette,
+  IconPaletteFilled,
   IconPigMoney,
-  IconPlayerPlay,
+  IconPlayerPlayFilled,
   IconRobot,
   IconRoute,
-  IconSearch,
-  IconServer,
-  IconSettings,
-  IconShield,
-  IconShieldCheck,
-  IconTags,
+  IconSearchFilled,
+  IconServerFilled,
+  IconSettingsFilled,
+  IconShieldFilled,
+  IconShieldCheckFilled,
+  IconTagsFilled,
   IconTerminal,
   IconTools,
-  IconTrophy,
-  IconUser,
+  IconTrophyFilled,
+  IconUserFilled,
   IconUsers,
   IconWallet,
   IconBlocks,
 } from "@tabler/icons-react";
 
-type IconProps = { strokeWidth?: number } & Omit<ComponentProps<typeof IconHome>, "stroke">;
+type TablerIcon = typeof IconHomeFilled;
+type IconProps = Omit<ComponentProps<TablerIcon>, "stroke">;
 
-const branded = (Icon: typeof IconHome) => {
+const filled = (Icon: TablerIcon) => {
+  const Wrapped = (props: IconProps): ReactElement => <Icon {...props} />;
+  Wrapped.displayName = Icon.displayName ?? Icon.name;
+  return Wrapped;
+};
+
+const solid = (Icon: typeof IconActivity) => {
   const Wrapped = ({ strokeWidth = 1.75, ...props }: IconProps): ReactElement => (
-    <Icon stroke={strokeWidth} {...props} />
+    <Icon fill="currentColor" strokeWidth={strokeWidth} {...props} />
   );
   Wrapped.displayName = Icon.displayName ?? Icon.name;
   return Wrapped;
 };
 
-export const Activity = branded(IconActivity);
-export const Aperture = branded(IconAperture);
-export const BarChart3 = branded(IconChartBar);
-export const Bell = branded(IconBell);
-export const Blocks = branded(IconBlocks);
-export const BookOpen = branded(IconBook);
-export const Boxes = branded(IconBox);
-export const Building2 = branded(IconBuildings);
-export const Database = branded(IconDatabase);
-export const ExternalLink = branded(IconExternalLink);
-export const FileText = branded(IconFileText);
-export const FlaskConical = branded(IconFlask);
-export const Folder = branded(IconFolder);
-export const HeartPulse = branded(IconHeartbeat);
-export const House = branded(IconHome);
-export const KeyRound = branded(IconKey);
-export const LayoutGrid = branded(IconLayoutGrid);
-export const Network = branded(IconNetwork);
-export const Palette = branded(IconPalette);
-export const PiggyBank = branded(IconPigMoney);
-export const PlayCircle = branded(IconPlayerPlay);
-export const Route = branded(IconRoute);
-export const ScrollText = branded(IconClipboardList);
-export const Search = branded(IconSearch);
-export const Server = branded(IconServer);
-export const SettingsIcon = branded(IconSettings);
-export const Shield = branded(IconShield);
-export const ShieldCheck = branded(IconShieldCheck);
-export const Tags = branded(IconTags);
-export const Terminal = branded(IconTerminal);
-export const Trophy = branded(IconTrophy);
-export const User = branded(IconUser);
-export const Users = branded(IconUsers);
-export const Wallet = branded(IconWallet);
-export const Bot = branded(IconRobot);
-export const Wrench = branded(IconTools);
-export const Workflow = branded(IconGitBranch);
-export const ChevronRight = branded(IconChevronRight);
-export const PanelLeftClose = branded(IconLayoutSidebarLeftCollapse);
-export const PanelLeftOpen = branded(IconLayoutSidebarLeftExpand);
+export const Activity = solid(IconActivity);
+export const Aperture = filled(IconApertureFilled);
+export const BarChart3 = solid(IconChartBar);
+export const Bell = filled(IconBellFilled);
+export const Blocks = solid(IconBlocks);
+export const BookOpen = filled(IconBookFilled);
+export const Boxes = filled(IconBoxFilled);
+export const Building2 = solid(IconBuildings);
+export const Database = filled(IconDatabaseFilled);
+export const ExternalLink = filled(IconExternalLinkFilled);
+export const FileText = filled(IconFileTextFilled);
+export const FlaskConical = filled(IconFlaskFilled);
+export const Folder = filled(IconFolderFilled);
+export const HeartPulse = solid(IconHeartbeat);
+export const House = filled(IconHomeFilled);
+export const KeyRound = filled(IconKeyFilled);
+export const LayoutGrid = filled(IconLayoutGridFilled);
+export const Network = solid(IconNetwork);
+export const Palette = filled(IconPaletteFilled);
+export const PiggyBank = solid(IconPigMoney);
+export const PlayCircle = filled(IconPlayerPlayFilled);
+export const Route = solid(IconRoute);
+export const ScrollText = filled(IconClipboardListFilled);
+export const Search = filled(IconSearchFilled);
+export const Server = filled(IconServerFilled);
+export const SettingsIcon = filled(IconSettingsFilled);
+export const Shield = filled(IconShieldFilled);
+export const ShieldCheck = filled(IconShieldCheckFilled);
+export const Tags = filled(IconTagsFilled);
+export const Terminal = solid(IconTerminal);
+export const Trophy = filled(IconTrophyFilled);
+export const User = filled(IconUserFilled);
+export const Users = solid(IconUsers);
+export const Wallet = solid(IconWallet);
+export const Bot = solid(IconRobot);
+export const Wrench = solid(IconTools);
+export const Workflow = solid(IconGitBranch);
+export const ChevronRight = filled(IconChevronRightFilled);
+export const PanelLeftClose = filled(IconLayoutSidebarLeftCollapseFilled);
+export const PanelLeftOpen = filled(IconLayoutSidebarLeftExpandFilled);

@@ -1,9 +1,8 @@
 """Response models for the /audit endpoints."""
 
-from collections.abc import Mapping
 from datetime import datetime
 
-from pydantic import Field
+from pydantic import Field, JsonValue
 
 from litellm.types.llms.base import LiteLLMBaseModel
 
@@ -18,8 +17,8 @@ class AuditLogResponse(LiteLLMBaseModel):
     action: str
     table_name: str
     object_id: str
-    before_value: Mapping[str, object] | None = None
-    updated_values: Mapping[str, object] | None = None
+    before_value: JsonValue | None = None
+    updated_values: JsonValue | None = None
 
 
 class PaginatedAuditLogResponse(LiteLLMBaseModel):

@@ -259,3 +259,32 @@ def test_a_row_stored_as_json_text_is_fetched_by_id_as_an_object(mock_prisma_cli
     assert response.status_code == 200, response.text
     assert response.json()["before_value"]["team_id"] == "team-1"
     assert "sk-abcdef1234567890" not in response.text
+
+
+IGNORED_WARNING_STATE: Final = [
+    {"id": "env_credential_login", "ignore": {"ignored_by": "admin", "ignored_until": None}}
+]
+
+
+@pytest.mark.parametrize("field", ["before_value", "updated_values"])
+def test_a_row_stored_as_json_array_is_listed_as_an_array(mock_prisma_client: MagicMock, field: str) -> None:
+    mock_prisma_client.db.litellm_auditlog.find_many.return_value = [
+        _StoredAuditRow.model_validate({field: json.dumps(IGNORED_WARNING_STATE)})
+    ]
+    mock_prisma_client.db.litellm_auditlog.count.return_value = 1
+
+    response: Final = client.get("/audit?object_id=team-1")
+
+    assert response.status_code == 200, response.text
+    assert response.json()["audit_logs"][0][field] == IGNORED_WARNING_STATE
+
+
+def test_a_row_stored_as_json_array_is_fetched_by_id_as_an_array(mock_prisma_client: MagicMock) -> None:
+    mock_prisma_client.db.litellm_auditlog.find_unique.return_value = _StoredAuditRow(
+        before_value=json.dumps(IGNORED_WARNING_STATE)
+    )
+
+    response: Final = client.get("/audit/old-row-1")
+
+    assert response.status_code == 200, response.text
+    assert response.json()["before_value"] == IGNORED_WARNING_STATE

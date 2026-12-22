@@ -1,6 +1,5 @@
 import type { ParseKeys } from "i18next";
 import { EndpointType } from "@/components/chat_ui/mode_endpoint_mapping";
-import { modelPrompts } from "@/i18n/untranslated/modelText";
 import { AUDIO_ACCEPT, CHAT_ATTACHMENT_ACCEPT, IMAGE_EDIT_ACCEPT } from "../chat_ui/uploadValidation";
 
 export type AttachKind = "chat" | "images" | "audio";
@@ -97,41 +96,27 @@ export const ATTACH_LABEL: Readonly<Record<AttachKind, ParseKeys>> = {
   audio: "playground.chat.endpointCapabilities.attach.audio",
 };
 
-export type Suggestion = Readonly<{
-  prompt: string;
-  labelKey: ParseKeys;
-}>;
-
-const CHAT_SUGGESTIONS: readonly Suggestion[] = [
-  { prompt: modelPrompts.chat[0], labelKey: "playground.chat.endpointCapabilities.suggestions.poem" },
-  { prompt: modelPrompts.chat[1], labelKey: "playground.chat.endpointCapabilities.suggestions.quantum" },
-  { prompt: modelPrompts.chat[2], labelKey: "playground.chat.endpointCapabilities.suggestions.email" },
+const CHAT_SUGGESTIONS: readonly ParseKeys[] = [
+  "playground.chat.endpointCapabilities.suggestions.poem",
+  "playground.chat.endpointCapabilities.suggestions.quantum",
+  "playground.chat.endpointCapabilities.suggestions.email",
 ];
 
-const AGENT_SUGGESTIONS: readonly Suggestion[] = [
-  { prompt: modelPrompts.agent[0], labelKey: "playground.chat.endpointCapabilities.suggestions.agentHelp" },
-  { prompt: modelPrompts.agent[1], labelKey: "playground.chat.endpointCapabilities.suggestions.agentAbout" },
-  { prompt: modelPrompts.agent[2], labelKey: "playground.chat.endpointCapabilities.suggestions.agentTasks" },
+const AGENT_SUGGESTIONS: readonly ParseKeys[] = [
+  "playground.chat.endpointCapabilities.suggestions.agentHelp",
+  "playground.chat.endpointCapabilities.suggestions.agentAbout",
+  "playground.chat.endpointCapabilities.suggestions.agentTasks",
 ];
 
-export const SUGGESTIONS: Readonly<Partial<Record<EndpointType, readonly Suggestion[]>>> = {
+export const SUGGESTIONS: Readonly<Partial<Record<EndpointType, readonly ParseKeys[]>>> = {
   [EndpointType.CHAT]: CHAT_SUGGESTIONS,
   [EndpointType.RESPONSES]: CHAT_SUGGESTIONS,
   [EndpointType.ANTHROPIC_MESSAGES]: CHAT_SUGGESTIONS,
   [EndpointType.A2A_AGENTS]: AGENT_SUGGESTIONS,
 };
 
-export const CODE_INTERPRETER_SUGGESTIONS: readonly Suggestion[] = [
-  {
-    prompt: modelPrompts.codeInterpreter[0],
-    labelKey: "playground.chat.endpointCapabilities.codeInterpreterSuggestions.salesChart",
-  },
-  {
-    prompt: modelPrompts.codeInterpreter[1],
-    labelKey: "playground.chat.endpointCapabilities.codeInterpreterSuggestions.providersChart",
-  },
-  {
-    prompt: modelPrompts.codeInterpreter[2],
-    labelKey: "playground.chat.endpointCapabilities.codeInterpreterSuggestions.pricingChart",
-  },
+export const CODE_INTERPRETER_SUGGESTIONS: readonly ParseKeys[] = [
+  "playground.chat.endpointCapabilities.codeInterpreterSuggestions.salesChart",
+  "playground.chat.endpointCapabilities.codeInterpreterSuggestions.providersChart",
+  "playground.chat.endpointCapabilities.codeInterpreterSuggestions.pricingChart",
 ];

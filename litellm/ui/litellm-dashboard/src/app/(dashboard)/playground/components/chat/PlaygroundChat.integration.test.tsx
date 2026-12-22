@@ -130,9 +130,12 @@ describe("PlaygroundChat", () => {
     expect(guardrails).toEqual(["pii-mask"]);
   });
 
-  it("shows Chinese starter prompts but sends the original prompt from a Chinese dashboard", async () => {
+  it.each([
+    { lng: "en", prompt: "Write me a poem", messageLabel: "Message", sendLabel: "Send message" },
+    { lng: "zh", prompt: "为我写一首诗", messageLabel: "消息", sendLabel: "发送消息" },
+  ])("fills and sends the $lng starter prompt", async ({ lng, prompt, messageLabel, sendLabel }) => {
     const i18n = i18next.createInstance();
-    await i18n.init({ lng: "zh", resources: { en: { translation: en }, zh: { translation: zh } } });
+    await i18n.init({ lng, resources: { en: { translation: en }, zh: { translation: zh } } });
     const user = userEvent.setup();
     chatRequest.mockImplementation(replyWith("Hi there"));
     preload({ selectedModel: "gpt-fast" });
@@ -142,14 +145,12 @@ describe("PlaygroundChat", () => {
       </I18nextProvider>,
     );
 
-    expect(screen.getByRole("button", { name: "为我写一首诗" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "解释量子计算" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "起草一封请求会面的礼貌邮件" })).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: "为我写一首诗" }));
-    await user.click(screen.getByRole("button", { name: "发送消息" }));
+    await user.click(screen.getByRole("button", { name: prompt }));
+    expect(screen.getByRole("textbox", { name: messageLabel })).toHaveValue(prompt);
+    await user.click(screen.getByRole("button", { name: sendLabel }));
 
     expect(await screen.findByText("Hi there")).toBeInTheDocument();
-    expect(sentMessages(0)).toEqual([{ role: "user", content: "Write me a poem" }]);
+    expect(sentMessages(0)).toEqual([{ role: "user", content: prompt }]);
   });
 
   it("keeps answered turns in the history but never resends a failed one", async () => {

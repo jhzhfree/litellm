@@ -166,7 +166,7 @@ def isolated_model_cost() -> Iterator[None]:
 
 @pytest.fixture
 def remote_source(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.delenv("LITELLM_LOCAL_MODEL_COST_MAP", raising=False)
+    monkeypatch.setenv("LITELLM_LOCAL_MODEL_COST_MAP", "False")
     monkeypatch.setattr(sys, "argv", ["python"])
 
 
@@ -180,6 +180,22 @@ def own_model_cost(monkeypatch: pytest.MonkeyPatch) -> None:
 def isolated_openai_model_sets(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(litellm, "open_ai_chat_completion_models", set(litellm.open_ai_chat_completion_models))
     monkeypatch.setattr(litellm, "open_ai_text_completion_models", set(litellm.open_ai_text_completion_models))
+
+
+@pytest.mark.usefixtures("own_model_cost")
+def test_default_boot_and_reload_serve_the_local_map_without_fetching(monkeypatch: pytest.MonkeyPatch):
+    monkeypatch.delenv("LITELLM_LOCAL_MODEL_COST_MAP", raising=False)
+    monkeypatch.delenv("LITELLM_MODEL_COST_MAP_PATH", raising=False)
+    monkeypatch.setattr(sys, "argv", ["python"])
+    body: Final = _document_with(**{"lit-must-not-arrive": {"litellm_provider": "openai", "mode": "chat"}})
+    with _serving(_Reply(body=body)) as server:
+        booted: Final = _boot_load(server.url)
+        reloaded: Final = asyncio.run(refetch_model_cost_map(url=server.url))
+
+    assert server.requests == 0
+    assert "lit-must-not-arrive" not in booted
+    assert isinstance(reloaded, ModelCostMapReloaded)
+    assert get_model_cost_map_source_info()["url"] is None
 
 
 @pytest.mark.usefixtures("remote_source")
@@ -364,9 +380,12 @@ assert "lit-env-url-model" in litellm.model_cost
 """
     body: Final = _document_with(**{"lit-env-url-model": {"litellm_provider": "openai", "mode": "chat"}})
     environment: Final = {
-        key: value
-        for key, value in os.environ.items()
-        if key not in {"LITELLM_LOCAL_MODEL_COST_MAP", "LITELLM_OFFLINE_MODE"}
+        **{
+            key: value
+            for key, value in os.environ.items()
+            if key not in {"LITELLM_LOCAL_MODEL_COST_MAP", "LITELLM_OFFLINE_MODE"}
+        },
+        "LITELLM_LOCAL_MODEL_COST_MAP": "False",
     }
     with _serving(_Reply(body=body)) as server:
         result: Final = run_child_interpreter(
@@ -394,7 +413,10 @@ _, status = os.waitpid(pid, 0)
 assert os.waitstatus_to_exitcode(status) == 0
 """
     body: Final = _document_with(**{"lit-fork-model": {"litellm_provider": "openai", "mode": "chat"}})
-    environment: Final = {key: value for key, value in os.environ.items() if key != "LITELLM_LOCAL_MODEL_COST_MAP"}
+    environment: Final = {
+        **{key: value for key, value in os.environ.items() if key != "LITELLM_LOCAL_MODEL_COST_MAP"},
+        "LITELLM_LOCAL_MODEL_COST_MAP": "False",
+    }
     with _serving(_Reply(body=body)) as server:
         result: Final = run_child_interpreter(
             script, env={**environment, "LITELLM_MODEL_COST_MAP_URL": server.url}, timeout=120
@@ -509,9 +531,12 @@ def test_boot_load_under_uwsgi_fetches_once_before_returning(
 
 def _environment_for_a_remote_load() -> Mapping[str, str]:
     return {
-        key: value
-        for key, value in os.environ.items()
-        if key not in {"LITELLM_LOCAL_MODEL_COST_MAP", "LITELLM_OFFLINE_MODE"}
+        **{
+            key: value
+            for key, value in os.environ.items()
+            if key not in {"LITELLM_LOCAL_MODEL_COST_MAP", "LITELLM_OFFLINE_MODE"}
+        },
+        "LITELLM_LOCAL_MODEL_COST_MAP": "False",
     }
 
 
@@ -728,7 +753,7 @@ def test_a_reload_rejected_by_the_integrity_limits_logs_the_counts(caplog: pytes
 def test_a_cli_process_that_booted_on_the_bundled_map_still_fetches_on_reload(
     monkeypatch: pytest.MonkeyPatch, argv0: str
 ):
-    monkeypatch.delenv("LITELLM_LOCAL_MODEL_COST_MAP", raising=False)
+    monkeypatch.setenv("LITELLM_LOCAL_MODEL_COST_MAP", "False")
     monkeypatch.setattr(sys, "argv", [argv0])
     with _serving(_Reply()) as server:
         _boot_load(server.url)

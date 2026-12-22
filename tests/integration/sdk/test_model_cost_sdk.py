@@ -107,6 +107,7 @@ def _run(case: str, peer: Wire, directory: Path) -> list[float | bool | None]:
     document.write_bytes(_document(2.0))
     environment: Final = {
         **{name: value for name, value in os.environ.items() if name != "LITELLM_LOCAL_MODEL_COST_MAP"},
+        "LITELLM_LOCAL_MODEL_COST_MAP": "False",
         "LITELLM_MODEL_COST_MAP_URL": f"{peer.url}/p1.json",
         "MODEL_COST_SDK_BASE_URL": peer.url,
         "MODEL_COST_SDK_DOCUMENT": str(document),

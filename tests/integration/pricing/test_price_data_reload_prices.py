@@ -385,7 +385,11 @@ def _spend(request_id: str) -> float:
 
 
 def _proxy_environment(wire_url: str) -> dict[str, str]:
-    return {**_COST_MAP_LIMITS, "LITELLM_MODEL_COST_MAP_URL": f"{wire_url}/model_prices.json"}
+    return {
+        **_COST_MAP_LIMITS,
+        "LITELLM_LOCAL_MODEL_COST_MAP": "False",
+        "LITELLM_MODEL_COST_MAP_URL": f"{wire_url}/model_prices.json",
+    }
 
 
 def _assert_priced_across_a_reload(gateway: Gateway, tmp_path: Path, deployments: tuple[_Deployment, ...]) -> None:

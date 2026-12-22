@@ -328,7 +328,7 @@ config 要复制一份，让 `router_settings` 的 `redis_host`、`redis_port` �
 | `INSTALL_UBUNTU24.md` | Ubuntu 24 安装说明 |
 | `offline-release/`、`dev-isolated/`、`identity-platform/` | 离线发布、隔离开发、身份平台配置 |
 
-成本表和策略模板通过 `LITELLM_MODEL_COST_MAP_PATH` 和 `LITELLM_POLICY_TEMPLATES_PATH` 从本地挂载，不访问外网，支持 `POST /reload/model_cost_map` 热重载。坏 JSON 重载失败会保留旧数据，这是 fail-safe。
+成本表和策略模板通过 `LITELLM_MODEL_COST_MAP_PATH` 和 `LITELLM_POLICY_TEMPLATES_PATH` 从本地挂载，不访问外网，支持 `POST /reload/model_cost_map` 热重载。坏 JSON 重载失败会保留旧数据，这是 fail-safe。定价默认只读本地文件，远程拉取需要显式设置 `LITELLM_LOCAL_MODEL_COST_MAP=False` 才会启用；`litellm/model_prices_and_context_window_backup.json` 是默认定价源，`deploy/model_prices_and_context_window.json` 与根目录副本保持同步。
 
 任务 1 已把该目录完整拷到 `/opt/deploy`，并把 `docker-compose.prod.yml` 改名为 `docker-compose.yml`。原目录里 4 个软链（SPLIT_IMAGES.md、dev-isolated/README.md、offline-release/README.md、offline-release/SPLIT_IMAGES.md）在副本中已解引用成真实文件，因此 `/opt/deploy` 是自包含的。副本文件清单与源目录唯一差异就是这次重命名。
 

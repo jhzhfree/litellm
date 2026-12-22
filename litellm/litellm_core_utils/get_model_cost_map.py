@@ -12,8 +12,9 @@ Invariant: the Rust core holds the logic every host shares, and each host owns i
 
 A rule the Rust gateway would also need does not belong in this file.
 
-``LITELLM_LOCAL_MODEL_COST_MAP=True`` or offline mode turns the remote map off. The ``lite`` and ``litellm-proxy`` CLI
-entry points also serve the bundled map without fetching.
+The local document is the default. ``LITELLM_MODEL_COST_MAP_PATH`` mounts another local document, and
+``LITELLM_LOCAL_MODEL_COST_MAP=False`` explicitly allows a remote fetch from ``LITELLM_MODEL_COST_MAP_URL``. Offline
+mode and the ``lite`` and ``litellm-proxy`` CLI entry points always serve a local map without fetching.
 """
 
 import atexit
@@ -80,13 +81,20 @@ def _is_uwsgi_process() -> bool:
     return "uwsgi" in sys.modules
 
 
-def _remote(url: str, use_http_settings: bool) -> CostMapSource | None:
-    """The remote cost map, or ``None`` when this process serves the bundled one only."""
+def _remote_allowed() -> bool:
+    """Remote pricing is opt-in; the local document is the default."""
     # Can't use get_secret_bool here: this runs during litellm.__init__ before litellm._key_management_settings is set
+    return os.getenv("LITELLM_LOCAL_MODEL_COST_MAP", "").lower() == "false"
+
+
+def _remote(url: str, use_http_settings: bool) -> CostMapSource | None:
+    """The remote cost map, or ``None`` when this process serves a local one only."""
+    if not _remote_allowed() or is_offline_mode():
+        return None
     return CostMapSource.remote(
         url,
-        local_only=os.getenv("LITELLM_LOCAL_MODEL_COST_MAP", "").lower() == "true",
-        offline=is_offline_mode(),
+        local_only=False,
+        offline=False,
         use_http_settings=use_http_settings,
     )
 
@@ -265,7 +273,7 @@ def get_model_cost_map_source_info() -> CostMapSourceInfo:
     Returns a dict with:
     - source: "local" or "remote"
     - url: the remote URL attempted (or None for local-only)
-    - is_env_forced: True if LITELLM_LOCAL_MODEL_COST_MAP=True forced local usage
+    - is_env_forced: True when a local document was served without attempting a remote one
     - fallback_reason: human-readable reason if remote failed and local was used
     - loaded_at: ISO 8601 time this process last loaded the map
     - source_revision: git blob id of the loaded file's bytes
@@ -331,6 +339,14 @@ def install_model_cost_map(body: bytes, etag: str | None = None) -> ModelCostMap
     if isinstance(installed, RustRejected):
         return ModelCostMapReloadUnavailable(reason=installed.reason)
     return ModelCostMapReloaded(model_count=_install(installed))
+
+
+def _install_local_document() -> RustInstalled:
+    """Install the packaged pricing file from disk, so edits to it take effect without rebuilding the core."""
+    installed: Final = model_cost_inputs.install(GetModelCostMap.read_local_model_cost_map_bytes())
+    if isinstance(installed, RustRejected):
+        raise ValueError(installed.reason)
+    return installed
 
 
 def _mark_rows_with_rules_set(
@@ -402,7 +418,7 @@ async def refetch_model_cost_map(
     source: Final = _remote(url, use_http_settings=True)
     if source is None:
         _mark_rows_with_rules_set("local", None, True, None, datetime.now(timezone.utc))
-        return ModelCostMapReloaded(model_count=_install(model_cost_inputs.install_bundled()))
+        return ModelCostMapReloaded(model_count=_install(_install_local_document()))
 
     refreshed: Final = await model_cost_inputs.refresh(source, fetch_policy(timeout, max_attempts))
     if isinstance(refreshed, CostMapKept):
@@ -525,12 +541,13 @@ def get_model_cost_map(
     """
     Public entry point — returns the model cost map dict.
 
-    1. If ``LITELLM_LOCAL_MODEL_COST_MAP`` is set or this is a ``lite`` /
-       ``litellm-proxy`` CLI process, uses the local backup only.
-    2. Otherwise fetches from ``url`` once, retrying transient HTTP errors
-       (429/5xx/transport) with Retry-After-aware backoff in a background
-       thread, validates integrity, and falls back to the local backup on any
-       failure.
+    1. Uses the bundled document by default, or the one at
+       ``LITELLM_MODEL_COST_MAP_PATH`` when mounted. The ``lite`` and
+       ``litellm-proxy`` CLI entry points also use a local document only.
+    2. With ``LITELLM_LOCAL_MODEL_COST_MAP=False`` it fetches from ``url`` once,
+       retrying transient HTTP errors (429/5xx/transport) with Retry-After-aware
+       backoff in a background thread, validates integrity, and falls back to the
+       local document on any failure.
     """
     _warn_ignored_fetch_hooks(sleep, rng, client)
     started: Final = datetime.now(timezone.utc)
@@ -539,7 +556,7 @@ def get_model_cost_map(
     source: Final = None if _is_cli_process() else _remote(url, use_http_settings=False)
     if source is None:
         _mark_rows_with_rules_set("local", None, True, None, started)
-        return _rows_with_rules_set(model_cost_inputs.install_bundled())
+        return _rows_with_rules_set(_install_local_document())
 
     _mark_rows_with_rules_set("local", source.shown_url, False, None, started)
     refreshed: Final = _refreshed(_BootRefresh(source, timeout, 1, started, _Installs.count))
@@ -549,12 +566,12 @@ def get_model_cost_map(
     retries: Final = fetch_policy(timeout, max_attempts).max_attempts - 1
     if isinstance(refreshed, CostMapKept) and refreshed.retryable and retries > 0:
         _start_refresh(source, timeout, retries, started)
-    return _rows_with_rules_set(model_cost_inputs.install_bundled())
+    return _rows_with_rules_set(_install_local_document())
 
 
 def load_model_cost_map_for_import(url: str) -> dict:  # mutable-ok: live model_cost
-    """``litellm.model_cost`` at import: the bundled map, while a background thread fetches ``url`` and installs it.
-    uWSGI forks its workers without that thread, so there the import waits for one attempt instead."""
+    """``litellm.model_cost`` at import: the local map, while an opt-in remote fetch installs a newer one in the
+    background. uWSGI forks its workers without that thread, so there the import waits for one attempt instead."""
     if _install_mounted_cost_map(datetime.now(timezone.utc)):
         return dict(GetModelCostMap.loaded_model_cost_map())
     source: Final = None if _is_cli_process() or _is_uwsgi_process() else _remote(url, use_http_settings=False)
@@ -562,7 +579,7 @@ def load_model_cost_map_for_import(url: str) -> dict:  # mutable-ok: live model_
         return get_model_cost_map(url, max_attempts=1)
     started: Final = datetime.now(timezone.utc)
     _mark_rows_with_rules_set("local", source.shown_url, False, None, started)
-    bundled: Final = model_cost_inputs.install_bundled()
+    bundled: Final = _install_local_document()
     _start_refresh(source, None, None, started)
     return _rows_with_rules_set(bundled)
 

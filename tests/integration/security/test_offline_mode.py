@@ -106,6 +106,7 @@ def test_offline_mode_stops_every_self_initiated_request(
             "ALL_PROXY": egress.url,
             "NO_PROXY": "127.0.0.1,localhost",
             "AIOHTTP_TRUST_ENV": "True",
+            "LITELLM_LOCAL_MODEL_COST_MAP": "False",
             **_REMOTE_URLS,
             **({"LITELLM_OFFLINE_MODE": offline_mode} if offline_mode is not None else {}),
         }

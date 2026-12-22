@@ -266,7 +266,9 @@ def test_old_format_rule_is_skipped_with_a_warning_pointing_at_a_current_cost_ma
 ) -> None:
     restore_generalizations(rules)
     assert any(
-        "stale-rule" in m and "LITELLM_MODEL_COST_MAP_URL" in m and "LITELLM_LOCAL_MODEL_COST_MAP " in m
+        "stale-rule" in m
+        and "LITELLM_MODEL_COST_MAP_URL" in m
+        and "LITELLM_LOCAL_MODEL_COST_MAP=False" in m
         for m in warning_messages
     )
     assert match_routing_generalization("acme-1") is None

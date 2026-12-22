@@ -25,6 +25,7 @@ from litellm.utils import ProviderConfigManager
 REPO_ROOT = Path(__file__).parents[2]
 PRICES_PATH = REPO_ROOT / "model_prices_and_context_window.json"
 BACKUP_PRICES_PATH = REPO_ROOT / "litellm" / "model_prices_and_context_window_backup.json"
+DEPLOY_PRICES_PATH = REPO_ROOT / "deploy" / "model_prices_and_context_window.json"
 
 CostMap = Mapping[str, Mapping[str, JsonValue]]
 
@@ -32,6 +33,11 @@ CostMap = Mapping[str, Mapping[str, JsonValue]]
 @pytest.fixture(scope="module")
 def prices() -> dict:
     return json.loads(PRICES_PATH.read_text())
+
+
+def test_deploy_and_bundled_pricing_match_the_default(prices: dict) -> None:
+    assert json.loads(BACKUP_PRICES_PATH.read_text()) == prices
+    assert json.loads(DEPLOY_PRICES_PATH.read_text()) == prices
 
 
 @pytest.mark.parametrize(

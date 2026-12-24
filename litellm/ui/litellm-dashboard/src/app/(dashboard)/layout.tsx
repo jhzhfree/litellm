@@ -2,6 +2,8 @@
 
 import React, { Suspense, useState, useRef, useEffect } from "react";
 import { useTranslation } from "react-i18next";
+import { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
+import { DashboardHeaderActions } from "@/components/DashboardHeader";
 import Navbar from "@/components/navbar";
 import LoadingScreen from "@/components/common_components/LoadingScreen";
 import { ThemeProvider } from "@/contexts/ThemeContext";
@@ -11,6 +13,7 @@ import { redirectToLogin } from "@/app/(dashboard)/hooks/redirectToLogin";
 import { clearTokenCookies } from "@/utils/cookieUtils";
 import { decodeToken } from "@/utils/jwtUtils";
 import { useCurrencySync } from "@/lib/useCurrency";
+import SidebarProvider from "@/app/(dashboard)/components/SidebarProvider";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import {
   createDeploymentHealthHandle,
@@ -20,13 +23,22 @@ import {
 } from "@/components/DeploymentHealth/DeploymentHealth";
 import { DeploymentHealthPanel } from "@/components/DeploymentHealth/DeploymentHealthPanel";
 import { UserBanner } from "@/components/UserBanner";
+import { LiteAdminFrame } from "@/components/liteadmin/LiteAdmin";
 import { routeSegmentForPathname, uiHref } from "@/utils/uiHref";
 import { PluginModeProvider, usePluginMode } from "@/contexts/PluginModeContext";
 import { createApiClient } from "@/lib/http/client";
 import { getProxyBaseUrl } from "@/components/networking";
+import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { Button } from "@/components/ui/button";
+import { Menu } from "lucide-react";
+import { useMediaQuery } from "usehooks-ts";
+import { CommandPaletteProvider } from "@/components/CommandPalette/CommandPaletteProvider";
 import { recordUiEvent } from "@/lib/telemetry/uiEvents";
+import TelemetryEnvBanner from "@/app/(dashboard)/telemetry/_components/TelemetryEnvBanner";
+import { BottomToolbar } from "@/components/shared/BottomToolbar";
+import { TopNav } from "@/components/nav/TopNav";
 import { GatewayLensNavigationProvider } from "@/components/lens/GatewayLensNavigation";
-import { PrototypeDashboard } from "@/components/prototype/PrototypeDashboard";
+import { WrappedProvider } from "@/components/Wrapped/Wrapped";
 
 const pluginApiClient = createApiClient({ getBaseUrl: () => getProxyBaseUrl() ?? "" });
 
@@ -110,7 +122,8 @@ export function AgentControlPlaneView() {
 
 const CUSTOMER_PORTAL_SEGMENTS = new Set(["customers", "apps", "app-groups"]);
 
-function DashboardShell() {
+function DashboardShell({ children }: { children: React.ReactNode }) {
+  const { t } = useTranslation();
   const { accessToken } = useAuth();
   const { mode, setMode } = usePluginMode();
   const pathname = usePathname();
@@ -123,9 +136,45 @@ function DashboardShell() {
   useEffect(() => {
     void recordUiEvent({ page: routeSegment || "home", action: "view" });
   }, [routeSegment]);
+  const searchParams = useSearchParams();
+  const navigationKey = `${pathname}?${searchParams.toString()}`;
+  const isDesktop = useMediaQuery("(min-width: 768px)", { initializeWithValue: false });
+  const [mobileNavigationKey, setMobileNavigationKey] = useState<string | null>(null);
+  const [mobileNavigationHandle] = useState(() => DialogPrimitive.createHandle());
   const [deploymentHealthHandle] = useState(createDeploymentHealthHandle);
+  if (mobileNavigationKey !== null && (isDesktop || mobileNavigationKey !== navigationKey)) {
+    setMobileNavigationKey(null);
+  }
+  const mobileNavigationOpen = !isDesktop && mobileNavigationKey === navigationKey;
+  // A manual toggle holds only for the route it was made on.
+  const [sidebarOverride, setSidebarOverride] = useState<{ segment: string; collapsed: boolean } | null>(null);
+  const sidebarCollapsed = sidebarOverride?.segment === routeSegment ? sidebarOverride.collapsed : false;
+  const toggleSidebar = () => setSidebarOverride({ segment: routeSegment, collapsed: !sidebarCollapsed });
 
   const isGateway = mode === "ai-gateway" || mode === "customer-portal";
+
+  const mobileNavigationTrigger = (
+    <SheetTrigger
+      handle={mobileNavigationHandle}
+      render={
+        <Button
+          variant="ghost"
+          size="icon"
+          className="size-11 md:hidden"
+          aria-label={t("shell.dashboardShell.openNavigation")}
+        />
+      }
+    >
+      <Menu />
+    </SheetTrigger>
+  );
+  const topBarActions = (
+    <DashboardHeaderActions
+      accessToken={accessToken}
+      deploymentHealth={<DeploymentHealthIcon handle={deploymentHealthHandle} />}
+      deploymentHealthLink={<DeploymentHealthLink handle={deploymentHealthHandle} />}
+    />
+  );
 
   // Non-gateway (agent control plane) mode keeps the original full-width Navbar,
   // which carries the account menu; the redesigned sidebar + header shell is
@@ -150,10 +199,75 @@ function DashboardShell() {
     );
   }
 
-  return <PrototypeDashboard />;
+  // Standard app shell: the viewport is fixed height and never scrolls. The
+  // top bar owns the region tabs and the rail owns its own scroll, so the page
+  // can't be dragged past the end of the nav.
+  return (
+    <LiteAdminFrame hideAriaLauncher={routeSegment === "aria"}>
+      <CommandPaletteProvider>
+        <div className="flex h-screen flex-col overflow-hidden bg-background max-md:h-dvh">
+          <TopNav navigationTrigger={mobileNavigationTrigger} actions={topBarActions} showBrand={false} />
+          <div className="flex min-h-0 min-w-0 flex-1 overflow-hidden">
+            <div className="hidden h-full md:flex">
+              <SidebarProvider
+                sidebarCollapsed={sidebarCollapsed}
+                onToggleCollapsed={toggleSidebar}
+                regionKey={null}
+                showBrand
+              />
+            </div>
+            <Sheet
+              handle={mobileNavigationHandle}
+              open={mobileNavigationOpen}
+              onOpenChange={(open) => setMobileNavigationKey(open ? navigationKey : null)}
+            >
+              <SheetContent
+                side="left"
+                showCloseButton={false}
+                className="gap-0 p-0 data-[side=left]:w-[min(280px,calc(100vw-3rem))] [&_[data-slot=sidebar]]:w-full"
+                onClickCapture={(event) => {
+                  if (event.target instanceof Element && event.target.closest("a[href]")) setMobileNavigationKey(null);
+                }}
+              >
+                <SheetTitle className="sr-only">{t("shell.dashboardShell.navigation")}</SheetTitle>
+                <SidebarProvider sidebarCollapsed={false} onToggleCollapsed={() => setMobileNavigationKey(null)} />
+              </SheetContent>
+            </Sheet>
+            <WrappedProvider accessToken={mode === "ai-gateway" ? accessToken : null}>
+              <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
+                <DeploymentHealthBanner handle={deploymentHealthHandle} />
+                <DeploymentHealthPanel handle={deploymentHealthHandle} />
+                <UserBanner accessToken={accessToken} />
+                <main
+                  className={
+                    routeSegment === "aria"
+                      ? "flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden"
+                      : "min-h-0 min-w-0 flex-1 overflow-y-auto"
+                  }
+                >
+                  {routeSegment === "aria" ? (
+                    <>
+                      <TelemetryEnvBanner />
+                      {children}
+                    </>
+                  ) : (
+                    <div className="flex min-h-full flex-col gap-6 p-4 sm:p-6">
+                      <TelemetryEnvBanner embedded />
+                      {children}
+                    </div>
+                  )}
+                </main>
+                <BottomToolbar />
+              </div>
+            </WrappedProvider>
+          </div>
+        </div>
+      </CommandPaletteProvider>
+    </LiteAdminFrame>
+  );
 }
 
-function LayoutContent() {
+function LayoutContent({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const pathname = usePathname();
@@ -198,7 +312,7 @@ function LayoutContent() {
   return (
     <ThemeProvider accessToken={accessToken}>
       <GatewayLensNavigationProvider>
-        <DashboardShell key={displayCurrency} />
+        <DashboardShell key={displayCurrency}>{children}</DashboardShell>
       </GatewayLensNavigationProvider>
     </ThemeProvider>
   );
@@ -208,7 +322,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <Suspense fallback={<LoadingScreen />}>
       <PluginModeProviderWithAuth>
-        <LayoutContent />
+        <LayoutContent>{children}</LayoutContent>
       </PluginModeProviderWithAuth>
     </Suspense>
   );

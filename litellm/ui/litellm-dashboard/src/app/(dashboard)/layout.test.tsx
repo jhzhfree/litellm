@@ -32,6 +32,32 @@ vi.mock("next/navigation", () => ({
   usePathname: vi.fn(),
 }));
 
+vi.mock("@/components/liteadmin/LiteAdmin", () => ({
+  LiteAdminFrame: ({ children }: { children: React.ReactNode }) => children,
+}));
+
+vi.mock("@/components/nav/TopNav", () => ({
+  TopNav: ({ navigationTrigger }: { navigationTrigger?: React.ReactNode }) => (
+    <div data-testid="top-nav">{navigationTrigger}</div>
+  ),
+}));
+
+vi.mock("@/app/(dashboard)/components/AppSidebar", async () => {
+  const { Sidebar, useSidebar } = await import("@/components/ui/sidebar");
+  return {
+    default: function FakeAppSidebar() {
+      const { state, toggleSidebar } = useSidebar();
+      return (
+        <Sidebar collapsible="icon">
+          <div data-testid="sidebar" data-collapsed={String(state === "collapsed")}>
+            <button onClick={toggleSidebar}>Close navigation</button>
+          </div>
+        </Sidebar>
+      );
+    },
+  };
+});
+
 vi.mock("@/components/UserBanner", () => ({
   UserBanner: () => null,
 }));
@@ -66,12 +92,6 @@ vi.mock("@/components/networking", async (importOriginal) => {
   };
 });
 
-const dashboard = (children?: React.ReactNode) => (
-  <AuthProvider>
-    <Layout>{children}</Layout>
-  </AuthProvider>
-);
-
 describe("(dashboard) Layout", () => {
   beforeEach(() => {
     vi.clearAllMocks();
@@ -91,49 +111,24 @@ describe("(dashboard) Layout", () => {
     vi.unstubAllGlobals();
   });
 
-  it("renders the persistent five-region sidebar and switches pages from it", async () => {
-    render(dashboard());
+  it("starts mobile navigation closed, opens a modal drawer and closes it from inside", async () => {
+    vi.stubGlobal("innerWidth", 390);
+    render(
+      <AuthProvider>
+        <Layout>
+          <p>Gateway content</p>
+        </Layout>
+      </AuthProvider>,
+    );
     pendingUiConfig.resolve();
 
-    const nav = await screen.findByRole("navigation", { name: "主导航" });
-    for (const group of ["总览", "网关运行", "可观测", "治理管控", "平台设置"]) {
-      expect(within(nav).getByText(group)).toBeInTheDocument();
-    }
+    const trigger = await screen.findByRole("button", { name: "Toggle Sidebar" });
+    expect(screen.queryByRole("dialog", { name: "Sidebar" })).not.toBeInTheDocument();
 
-    expect(screen.getByText("总览大盘", { selector: "h1" })).toBeInTheDocument();
-    fireEvent.click(within(nav).getByRole("link", { name: /虚拟密钥/ }));
-    expect(screen.getByText("虚拟密钥", { selector: "h1" })).toBeInTheDocument();
-    expect(screen.getByText("AI 安全网关 /", { exact: false })).toBeInTheDocument();
-    expect(screen.getByText("虚拟密钥", { selector: "b" })).toBeInTheDocument();
-  });
-
-  it("opens the three-step create-key drawer and advances through its steps", async () => {
-    render(dashboard());
-    pendingUiConfig.resolve();
-
-    const nav = await screen.findByRole("navigation", { name: "主导航" });
-    fireEvent.click(within(nav).getByRole("link", { name: /虚拟密钥/ }));
-    fireEvent.click(screen.getByRole("button", { name: "＋ 创建新密钥" }));
-
-    expect(screen.getByRole("heading", { name: "创建新密钥" })).toBeInTheDocument();
-    expect(screen.getByText("归属与名称")).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "下一步" }));
-    expect(screen.getByText("权限边界")).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "下一步" }));
-    expect(screen.getByText("确认并生成")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "创建密钥（仅展示一次）" })).toBeInTheDocument();
-  });
-
-  it("toggles the prototype light theme from the topbar", async () => {
-    render(dashboard());
-    pendingUiConfig.resolve();
-    await screen.findByRole("navigation", { name: "主导航" });
-
-    const shell = document.querySelector(".proto");
-    expect(shell).not.toBeNull();
-    expect(shell).not.toHaveClass("light");
-    fireEvent.click(screen.getByTitle("切换深浅色"));
-    expect(shell).toHaveClass("light");
+    fireEvent.click(trigger);
+    const navigation = await screen.findByRole("dialog", { name: "Sidebar" });
+    fireEvent.click(within(navigation).getByRole("button", { name: "Close navigation" }));
+    await waitFor(() => expect(screen.queryByRole("dialog", { name: "Sidebar" })).not.toBeInTheDocument());
   });
 
   it.each(["/app-groups", "/ui/app-groups/"])(
@@ -141,16 +136,30 @@ describe("(dashboard) Layout", () => {
     async (pathname) => {
       localStorage.setItem("litellm_plugin_mode", "ai-gateway");
       vi.mocked(usePathname).mockReturnValue(pathname);
-      render(dashboard());
+      render(
+        <AuthProvider>
+          <Layout>
+            <p>App groups content</p>
+          </Layout>
+        </AuthProvider>,
+      );
       pendingUiConfig.resolve();
+      await screen.findByText("App groups content");
       await waitFor(() => expect(localStorage.getItem("litellm_plugin_mode")).toBe("customer-portal"));
     },
   );
 
   it("records one page view per route segment, not per query change", async () => {
+    const dashboard = () => (
+      <AuthProvider>
+        <Layout>
+          <p>Gateway content</p>
+        </Layout>
+      </AuthProvider>
+    );
     const { rerender } = render(dashboard());
     pendingUiConfig.resolve();
-    await screen.findByRole("navigation", { name: "主导航" });
+    await screen.findByRole("button", { name: "Toggle Sidebar" });
     searchParamsValue = new URLSearchParams("tab=members");
     rerender(dashboard());
     vi.mocked(usePathname).mockReturnValue("/ui/teams/abc-123");
@@ -166,39 +175,111 @@ describe("(dashboard) Layout", () => {
     );
   });
 
-  it.each(["", "caching", "api-keys", "playground", "teams", "lens"])(
-    "keeps the five-region shell on /ui/%s",
-    async (segment) => {
-      vi.mocked(usePathname).mockReturnValue(`/ui/${segment}`);
-      render(dashboard());
-      pendingUiConfig.resolve();
-      expect(await screen.findByRole("navigation", { name: "主导航" })).toBeInTheDocument();
-      expect(document.querySelector(".proto")).toBeInTheDocument();
-    },
-  );
+  it("closes the mobile drawer when navigation changes outside the drawer", async () => {
+    vi.stubGlobal("innerWidth", 390);
+    const dashboard = () => (
+      <AuthProvider>
+        <Layout>
+          <p>Gateway content</p>
+        </Layout>
+      </AuthProvider>
+    );
+    const { rerender } = render(dashboard());
+    pendingUiConfig.resolve();
+    fireEvent.click(await screen.findByRole("button", { name: "Toggle Sidebar" }));
+    expect(await screen.findByRole("dialog", { name: "Sidebar" })).toBeInTheDocument();
 
-  it("does not mount the gateway shell until getUiConfig has resolved", async () => {
-    render(dashboard());
+    vi.mocked(usePathname).mockReturnValue("/ui/api-keys");
+    rerender(dashboard());
+    await waitFor(() => expect(screen.queryByRole("dialog", { name: "Sidebar" })).not.toBeInTheDocument());
+    vi.mocked(usePathname).mockReturnValue("/ui/guardrails");
+    rerender(dashboard());
+    expect(screen.queryByRole("dialog", { name: "Sidebar" })).not.toBeInTheDocument();
+  });
+
+  it("collapses the sidebar on Logs for a full-screen view and expands it again after leaving", async () => {
+    const dashboard = () => (
+      <AuthProvider>
+        <Layout>
+          <div data-testid="page-content" />
+        </Layout>
+      </AuthProvider>
+    );
+    const { rerender } = render(dashboard());
+    pendingUiConfig.resolve();
+    expect(await screen.findByTestId("sidebar")).toHaveAttribute("data-collapsed", "false");
+
+    vi.mocked(usePathname).mockReturnValue("/ui/logs");
+    rerender(dashboard());
+    expect(screen.getByTestId("sidebar")).toHaveAttribute("data-collapsed", "true");
+
+    vi.mocked(usePathname).mockReturnValue("/ui/api-keys");
+    rerender(dashboard());
+    expect(screen.getByTestId("sidebar")).toHaveAttribute("data-collapsed", "false");
+  });
+
+  it.each([
+    { segment: "caching", present: ["p-4", "sm:p-6"], absent: ["h-full", "overflow-hidden", "pb-0"] },
+    { segment: "api-keys", present: ["p-4", "sm:p-6", "h-full"], absent: ["overflow-hidden", "pb-0"] },
+    { segment: "playground", present: ["p-4", "sm:p-6", "h-full", "overflow-hidden", "pb-0", "sm:pb-0"], absent: [] },
+    { segment: "", present: ["p-4", "sm:p-6"], absent: ["h-full", "overflow-hidden", "pb-0"] },
+    { segment: "teams", present: ["p-4", "sm:p-6", "h-full"], absent: ["overflow-hidden", "pb-0"] },
+    { segment: "lens", present: [], absent: ["p-4", "sm:p-6", "h-full", "pb-0"] },
+  ])("wraps /ui/$segment in only the classes of its page frame variant", async ({ segment, present, absent }) => {
+    vi.mocked(usePathname).mockReturnValue(`/ui/${segment}`);
+    render(
+      <AuthProvider>
+        <Layout>
+          <p>Route content</p>
+        </Layout>
+      </AuthProvider>,
+    );
+    pendingUiConfig.resolve();
+
+    const wrapperClasses = [...((await screen.findByText("Route content")).parentElement?.classList ?? [])];
+    expect(wrapperClasses).toEqual(expect.arrayContaining(present));
+    expect(wrapperClasses.filter((name) => absent.includes(name))).toEqual([]);
+  });
+
+  it("does not mount route content until getUiConfig has resolved", async () => {
+    render(
+      <AuthProvider>
+        <Layout>
+          <div data-testid="page-content" />
+        </Layout>
+      </AuthProvider>,
+    );
 
     expect(await screen.findByTestId("loading-screen")).toBeInTheDocument();
-    expect(document.querySelector(".proto")).toBeNull();
+    expect(screen.queryByTestId("page-content")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("top-nav")).not.toBeInTheDocument();
 
     pendingUiConfig.resolve();
 
-    expect(await screen.findByRole("navigation", { name: "主导航" })).toBeInTheDocument();
+    expect(await screen.findByTestId("page-content")).toBeInTheDocument();
+    expect(screen.getByTestId("top-nav")).toBeInTheDocument();
     expect(screen.queryByTestId("loading-screen")).not.toBeInTheDocument();
   });
 
   it("redirects an invitation link to the onboarding route instead of rendering the dashboard shell", async () => {
     searchParamsValue = new URLSearchParams("invitation_id=abc123");
 
-    render(dashboard());
+    render(
+      <AuthProvider>
+        <Layout>
+          <div data-testid="page-content" />
+        </Layout>
+      </AuthProvider>,
+    );
+
     pendingUiConfig.resolve();
 
     await waitFor(() =>
       expect(replaceMock).toHaveBeenCalledWith(expect.stringContaining("/onboarding?invitation_id=abc123")),
     );
-    expect(document.querySelector(".proto")).toBeNull();
+    expect(screen.queryByTestId("page-content")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("top-nav")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("sidebar")).not.toBeInTheDocument();
   });
 
   describe("forced password reset routing", () => {
@@ -223,7 +304,14 @@ describe("(dashboard) Layout", () => {
       };
       document.cookie = `token=${sessionCookie(flaggedClaims)}; Path=/`;
 
-      render(dashboard());
+      render(
+        <AuthProvider>
+          <Layout>
+            <div data-testid="page-content" />
+          </Layout>
+        </AuthProvider>,
+      );
+
       pendingUiConfig.resolve();
 
       await waitFor(() => expect(replaceMock).toHaveBeenCalledWith(expect.stringContaining("/change-password")));
@@ -241,10 +329,17 @@ describe("(dashboard) Layout", () => {
         };
         document.cookie = `token=${sessionCookie(flaggedClaims)}; Path=/`;
 
-        render(dashboard());
+        render(
+          <AuthProvider>
+            <Layout>
+              <div data-testid="page-content" />
+            </Layout>
+          </AuthProvider>,
+        );
+
         pendingUiConfig.resolve();
 
-        expect(await screen.findByRole("navigation", { name: "主导航" })).toBeInTheDocument();
+        expect(await screen.findByTestId("page-content")).toBeInTheDocument();
         expect(replaceMock).not.toHaveBeenCalled();
       },
     );
@@ -256,10 +351,17 @@ describe("(dashboard) Layout", () => {
         login_method: "username_password",
       })}; Path=/`;
 
-      render(dashboard());
+      render(
+        <AuthProvider>
+          <Layout>
+            <div data-testid="page-content" />
+          </Layout>
+        </AuthProvider>,
+      );
+
       pendingUiConfig.resolve();
 
-      expect(await screen.findByRole("navigation", { name: "主导航" })).toBeInTheDocument();
+      expect(await screen.findByTestId("page-content")).toBeInTheDocument();
       expect(replaceMock).not.toHaveBeenCalled();
     });
 
@@ -268,7 +370,13 @@ describe("(dashboard) Layout", () => {
       currentUserReply = () => new Promise((resolve) => (resolveCurrentUser = resolve));
       document.cookie = `token=${sessionCookie({ user_id: "normal-user", key: "sk-pending-session", user_role: "proxy_admin" })}; Path=/`;
 
-      render(dashboard());
+      render(
+        <AuthProvider>
+          <Layout>
+            <div data-testid="page-content" />
+          </Layout>
+        </AuthProvider>,
+      );
       pendingUiConfig.resolve();
 
       await waitFor(() =>
@@ -277,11 +385,13 @@ describe("(dashboard) Layout", () => {
         ]),
       );
       expect(screen.getByTestId("loading-screen")).toBeInTheDocument();
-      expect(document.querySelector(".proto")).toBeNull();
+      expect(screen.queryByTestId("sidebar")).not.toBeInTheDocument();
+      expect(screen.queryByTestId("page-content")).not.toBeInTheDocument();
 
       resolveCurrentUser(Response.json({ user_id: "normal-user", user_role: "internal_user", user_email: null }));
 
-      expect(await screen.findByRole("navigation", { name: "主导航" })).toBeInTheDocument();
+      expect(await screen.findByTestId("page-content")).toBeInTheDocument();
+      expect(screen.getByTestId("sidebar")).toBeInTheDocument();
     });
 
     it("signs out instead of mounting the shell when the current user cannot be loaded", async () => {
@@ -295,7 +405,13 @@ describe("(dashboard) Layout", () => {
       document.cookie = `token=${sessionCookie({ user_id: "gone-user", key: "sk-rejected-session" })}; Path=/`;
 
       try {
-        render(dashboard());
+        render(
+          <AuthProvider>
+            <Layout>
+              <div data-testid="page-content" />
+            </Layout>
+          </AuthProvider>,
+        );
         pendingUiConfig.resolve();
 
         await waitFor(() => expect(locationReplace).toHaveBeenCalledWith(expect.stringContaining("/login")), {
@@ -303,7 +419,8 @@ describe("(dashboard) Layout", () => {
         });
         expect(document.cookie).not.toContain("token=");
         expect(document.cookie).toContain("litellm_return_url=");
-        expect(document.querySelector(".proto")).toBeNull();
+        expect(screen.queryByTestId("sidebar")).not.toBeInTheDocument();
+        expect(screen.queryByTestId("page-content")).not.toBeInTheDocument();
         expect(currentUserRequests()).toHaveLength(2);
       } finally {
         Object.defineProperty(window, "location", { value: originalLocation, writable: true });
@@ -322,7 +439,13 @@ describe("(dashboard) Layout", () => {
       document.cookie = `token=${sessionCookie({ user_id: "invited-user", key: "sk-invited-session" })}; Path=/`;
 
       try {
-        render(dashboard());
+        render(
+          <AuthProvider>
+            <Layout>
+              <div data-testid="page-content" />
+            </Layout>
+          </AuthProvider>,
+        );
         pendingUiConfig.resolve();
 
         await waitFor(() => expect(currentUserRequests()).toHaveLength(2), { timeout: 4000 });
@@ -335,5 +458,28 @@ describe("(dashboard) Layout", () => {
         Object.defineProperty(window, "location", { value: originalLocation, writable: true });
       }
     });
+  });
+
+  it("keeps all navigation groups visible and makes the Agents entry reachable alongside real route content", async () => {
+    vi.mocked(usePathname).mockReturnValue("/ui/logs");
+    render(
+      <AuthProvider>
+        <Layout>
+          <p>Gateway content</p>
+        </Layout>
+      </AuthProvider>,
+    );
+    pendingUiConfig.resolve();
+
+    expect(await screen.findByText("Gateway content")).toBeInTheDocument();
+    const nav = (await screen.findByText("AI GATEWAY")).closest("nav");
+    expect(nav).not.toBeNull();
+    const sidebarNav = nav as HTMLElement;
+    for (const group of ["AI GATEWAY", "OBSERVABILITY", "ACCESS CONTROL", "DEVELOPER TOOLS"]) {
+      expect(within(sidebarNav).getByText(group)).toBeInTheDocument();
+    }
+
+    fireEvent.click(within(sidebarNav).getByText("Agentic"));
+    expect(within(sidebarNav).getByRole("link", { name: "Agents" })).toHaveAttribute("href", "/ui/agents");
   });
 });

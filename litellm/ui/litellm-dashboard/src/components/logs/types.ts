@@ -59,6 +59,7 @@ export type LogEntry = {
   session_cache_hit_count?: number;
   mcp_tool_call_count?: number;
   mcp_tool_call_spend?: number;
+  mcp_namespaced_tool_name?: string | null;
   session_llm_count?: number;
   session_agent_count?: number;
   session_models?: string[];

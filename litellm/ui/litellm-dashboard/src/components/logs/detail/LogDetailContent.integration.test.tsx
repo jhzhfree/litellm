@@ -746,6 +746,63 @@ describe("LogDetailContent", () => {
   });
 });
 
+describe("MCP tool call details", () => {
+  const mcpToolLog = (overrides: Partial<LogEntry> = {}): LogEntry =>
+    createLogEntry({
+      call_type: "call_mcp_tool",
+      model: "MCP: ausc-execute_secure_command",
+      mcp_namespaced_tool_name: "ausc/execute_secure_command",
+      messages: {},
+      proxy_server_request: {
+        name: "ausc-execute_secure_command",
+        arguments: { command: "df -h", targetIp: "192.168.24.201" },
+        metadata: { headers: { "x-trace-id": "trace-123" } },
+      },
+      response: {
+        meta: null,
+        content: [{ type: "text", text: JSON.stringify({ stdout: "Filesystem Size Used", exitCode: 0 }) }],
+        isError: false,
+      },
+      ...overrides,
+    });
+
+  it("shows MCP tool arguments and parsed return value", () => {
+    render(<LogDetailContent logEntry={mcpToolLog()} />);
+
+    expect(screen.getByText("MCP Tool Call")).toBeInTheDocument();
+    expect(screen.getByText("ausc-execute_secure_command")).toBeInTheDocument();
+    expect(screen.getByText("Tool Arguments")).toBeInTheDocument();
+    expect(screen.getByText("Tool Result")).toBeInTheDocument();
+    expect(screen.getByText(/df -h/)).toBeInTheDocument();
+    expect(screen.getByText(/192\.168\.24\.201/)).toBeInTheDocument();
+    expect(screen.getByText(/Filesystem Size Used/)).toBeInTheDocument();
+    expect(screen.getByText(/exitCode/)).toBeInTheDocument();
+    expect(screen.queryByText("Request & Response")).not.toBeInTheDocument();
+  });
+
+  it("shows error status and plain-text return value for failed MCP tool calls", () => {
+    render(
+      <LogDetailContent
+        logEntry={mcpToolLog({
+          response: { content: [{ type: "text", text: "permission denied" }], isError: true },
+        })}
+      />,
+    );
+
+    expect(screen.getByText("Tool returned an error")).toBeInTheDocument();
+    expect(screen.getByText(/permission denied/)).toBeInTheDocument();
+  });
+
+  it("shows raw request and response payloads in raw JSON mode", async () => {
+    render(<LogDetailContent logEntry={mcpToolLog()} />);
+
+    await userEvent.click(screen.getByRole("tab", { name: "Raw JSON" }));
+
+    expect(screen.getByText(/x-trace-id/)).toBeInTheDocument();
+    expect(screen.getByText(/stdout/)).toBeInTheDocument();
+  });
+});
+
 describe("GuardrailJumpLink", () => {
   it.each([
     [["success", "success"], "text-success", "\u2713"],

@@ -16872,6 +16872,17 @@
         "copyJson": "复制 JSON",
         "responseUnavailable": "响应数据不可用"
       },
+      "mcpToolCall": {
+        "title": "MCP 工具调用",
+        "parsed": "解析视图",
+        "raw": "原始 JSON",
+        "arguments": "工具参数",
+        "result": "调用返回值",
+        "copy": "复制",
+        "noArguments": "无参数",
+        "noResult": "无返回值",
+        "toolError": "工具返回错误"
+      },
       "guardrailJumpLink": {
         "evaluated_one": "已评估 {{count}} 个护栏",
         "evaluated_other": "已评估 {{count}} 个护栏",

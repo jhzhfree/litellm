@@ -15549,6 +15549,17 @@
         "responseUnavailable": "Response data not available",
         "json": "JSON"
       },
+      "mcpToolCall": {
+        "title": "MCP Tool Call",
+        "parsed": "Parsed",
+        "raw": "Raw JSON",
+        "arguments": "Tool Arguments",
+        "result": "Tool Result",
+        "copy": "Copy",
+        "noArguments": "No arguments",
+        "noResult": "No result data",
+        "toolError": "Tool returned an error"
+      },
       "guardrailJumpLink": {
         "evaluated_one": "{{count}} guardrail evaluated",
         "evaluated_other": "{{count}} guardrails evaluated",

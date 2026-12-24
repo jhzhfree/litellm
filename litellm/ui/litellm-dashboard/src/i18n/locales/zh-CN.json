@@ -13690,6 +13690,11 @@
         "tooltip": "启用后，请求必须来自内部网络，除非服务 ID 已在 public_mcp_servers 中明确公开。关闭后允许来自公网 IP 的请求，但仍执行身份认证和访问权限检查。",
         "description": "开启以限制公网 IP，明确发布的服务器 ID 仍可从公网访问。"
       },
+      "skipSslVerification": {
+        "label": "跳过 SSL 证书校验",
+        "tooltip": "启用后，网关仅对此 MCP 服务器跳过 TLS 证书校验，适用于使用自签名证书或私有 CA 证书的内网服务。关闭证书校验会降低传输安全性，请仅对可信服务器启用。",
+        "description": "连接此上游 MCP 服务器时跳过 TLS 证书校验。"
+      },
       "delegateAuth": {
         "label": "将认证委托给上游（PKCE 透传）",
         "tooltip": "启用后，AI安全网关 将跳过对此服务器的 API 密钥和 SSO 检查，由客户端直接与上游 MCP 服务器完成 PKCE。仅认证类型为 oauth2 时生效。此路由不会记录费用，也不执行按密钥限速。",
@@ -15543,6 +15548,17 @@
         "copyJson": "复制 JSON",
         "responseUnavailable": "响应数据不可用",
         "json": "JSON"
+      },
+      "mcpToolCall": {
+        "title": "MCP 工具调用",
+        "parsed": "解析视图",
+        "raw": "原始 JSON",
+        "arguments": "工具参数",
+        "result": "调用返回值",
+        "copy": "复制",
+        "noArguments": "无参数",
+        "noResult": "无返回值",
+        "toolError": "工具返回错误"
       },
       "guardrailJumpLink": {
         "evaluated_one": "已评估 {{count}} 个护栏",

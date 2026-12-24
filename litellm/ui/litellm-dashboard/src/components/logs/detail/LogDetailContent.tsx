@@ -44,6 +44,7 @@ import {
 } from "./utils";
 import { ToolsSection } from "./sections/ToolsSection";
 import { PrettyMessagesView } from "./PrettyMessagesView";
+import { McpToolCallSection } from "./McpToolCallSection";
 import { ClassifierAuditView } from "./ClassifierAuditView";
 import { AUTOROUTER_CLASSIFIER_ORIGIN } from "./ClassifyTag";
 
@@ -83,8 +84,10 @@ export function LogDetailContent({
 
   const hasMessages = checkHasMessages(logEntry.messages);
   const hasResponse = checkHasResponse(logEntry.response);
-  // Don't show "missing data" warning while details are still loading
-  const missingData = !hasMessages && !hasResponse && !hasError && !isLoadingDetails;
+  const isMcpToolCall = logEntry.call_type === "call_mcp_tool";
+  const hasDetailData = [hasMessages, hasResponse, hasError, isMcpToolCall].some(Boolean);
+  const missingData = !hasDetailData && !isLoadingDetails;
+  const showRequestDetails = !isLoadingDetails && !hasClassifierAudit;
 
   // Guardrail data
   const guardrailInfo = metadata?.guardrail_information;
@@ -232,7 +235,8 @@ export function LogDetailContent({
       {!isLoadingDetails && hasClassifierAudit && (
         <ClassifierAuditView request={rawRequest} response={getFormattedResponse()} />
       )}
-      {!isLoadingDetails && !hasClassifierAudit && (
+      {showRequestDetails && isMcpToolCall && <McpToolCallSection logEntry={logEntry} />}
+      {showRequestDetails && !isMcpToolCall && (
         <RequestResponseSection
           hasResponse={hasResponse}
           hasError={hasError}

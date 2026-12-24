@@ -25,7 +25,7 @@ const MONTHS: readonly ParseKeys[] = [
 
 export type DatePrecision = "datetime" | "date";
 
-export type DateCellTimeZone = "local" | "UTC";
+export type DateCellTimeZone = "local" | "UTC" | "Asia/Shanghai";
 
 interface DateCellProps {
   value: string | null | undefined;
@@ -45,24 +45,41 @@ interface DateParts {
 
 const pad = (n: number): string => String(n).padStart(2, "0");
 
-const dateParts = (date: Date, timeZone: DateCellTimeZone): DateParts =>
-  timeZone === "UTC"
-    ? {
-        year: date.getUTCFullYear(),
-        month: date.getUTCMonth(),
-        day: date.getUTCDate(),
-        hours: date.getUTCHours(),
-        minutes: date.getUTCMinutes(),
-        seconds: date.getUTCSeconds(),
-      }
-    : {
-        year: date.getFullYear(),
-        month: date.getMonth(),
-        day: date.getDate(),
-        hours: date.getHours(),
-        minutes: date.getMinutes(),
-        seconds: date.getSeconds(),
-      };
+const fixedZoneIdentifier = (timeZone: DateCellTimeZone): string | undefined =>
+  timeZone === "UTC" || timeZone === "Asia/Shanghai" ? timeZone : undefined;
+
+const dateParts = (date: Date, timeZone: DateCellTimeZone): DateParts => {
+  const zone = fixedZoneIdentifier(timeZone);
+  if (zone === undefined) {
+    return {
+      year: date.getFullYear(),
+      month: date.getMonth(),
+      day: date.getDate(),
+      hours: date.getHours(),
+      minutes: date.getMinutes(),
+      seconds: date.getSeconds(),
+    };
+  }
+  const formatter = new Intl.DateTimeFormat("en-US", {
+    timeZone: zone,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hourCycle: "h23",
+  });
+  const parts = Object.fromEntries(formatter.formatToParts(date).map((part) => [part.type, part.value]));
+  return {
+    year: Number(parts.year),
+    month: Number(parts.month) - 1,
+    day: Number(parts.day),
+    hours: Number(parts.hour),
+    minutes: Number(parts.minute),
+    seconds: Number(parts.second),
+  };
+};
 
 const clockTime = ({ hours, minutes, seconds }: DateParts): string => `${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
 
@@ -85,7 +102,7 @@ export const formatCellDate = (
       : `${monthName(parts)} ${parts.day}, ${clockTime(parts)}`;
   const options = {
     ...(precision === "date" ? DATE : { ...MONTH_DAY, ...CLOCK }),
-    timeZone: timeZone === "UTC" ? timeZone : undefined,
+    timeZone: fixedZoneIdentifier(timeZone),
   };
   const formatted = formatDateWithEnglishPattern(date, language, english, options);
   return timeZone === "UTC" ? `${formatted} UTC` : formatted;
@@ -97,7 +114,7 @@ export const formatFullTimestamp = (
   language = i18n.language,
 ): string => {
   const parts = dateParts(date, timeZone);
-  const zoneName = timeZone === "UTC" ? "UTC" : Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const zoneName = fixedZoneIdentifier(timeZone) ?? Intl.DateTimeFormat().resolvedOptions().timeZone;
   const english = `${monthName(parts)} ${parts.day}, ${parts.year}, ${clockTime(parts)}`;
   const options = { ...DATE, ...CLOCK, timeZone: zoneName };
   return `${formatDateWithEnglishPattern(date, language, english, options)} (${zoneName})`;

@@ -1,4 +1,3 @@
-import { RequestLogTimeZone } from "../request/RequestLogTimeZone";
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
@@ -692,16 +691,12 @@ describe("LogDetailContent", () => {
     expect(within(retriesItem()).getByText("-")).toBeInTheDocument();
   });
 
-  it("renders the same start and end instants with the selected zone and accurate offset", () => {
+  it("renders start and end instants in Asia/Shanghai regardless of browser timezone", () => {
     vi.stubEnv("TZ", "America/Chicago");
     try {
-      const detail = <LogDetailContent logEntry={createLogEntry()} />;
-      const view = render(<RequestLogTimeZone.Provider value="UTC">{detail}</RequestLogTimeZone.Provider>);
-      expect(screen.getByText("2025-11-14T00:00:00.000Z")).toBeInTheDocument();
-      expect(screen.getByText("2025-11-14T00:00:01.000Z")).toBeInTheDocument();
-      view.rerender(<RequestLogTimeZone.Provider value="local">{detail}</RequestLogTimeZone.Provider>);
-      expect(screen.getByText("2025-11-13T18:00:00.000-06:00")).toBeInTheDocument();
-      expect(screen.getByText("2025-11-13T18:00:01.000-06:00")).toBeInTheDocument();
+      render(<LogDetailContent logEntry={createLogEntry()} />);
+      expect(screen.getByText("2025-11-14 08:00:00")).toBeInTheDocument();
+      expect(screen.getByText("2025-11-14 08:00:01")).toBeInTheDocument();
     } finally {
       vi.unstubAllEnvs();
     }

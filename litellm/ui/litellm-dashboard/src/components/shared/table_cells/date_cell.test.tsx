@@ -109,3 +109,25 @@ describe("DateCell with timeZone UTC", () => {
     expect(formatCellDate(new Date("2026-11-01T00:00:00Z"), "datetime")).toBe("Oct 31, 17:00:00");
   });
 });
+
+describe("DateCell with timeZone Asia/Shanghai", () => {
+  const originalTimezone: string | undefined = process.env.TZ;
+
+  afterEach(() => {
+    if (originalTimezone === undefined) {
+      delete process.env.TZ;
+      return;
+    }
+    process.env.TZ = originalTimezone;
+  });
+
+  it("formats the instant in the fixed zone regardless of browser timezone", () => {
+    process.env.TZ = "America/Los_Angeles";
+    expect(formatCellDate(new Date("2026-11-01T00:00:00Z"), "datetime", "Asia/Shanghai", "en")).toBe(
+      "Nov 1, 08:00:00",
+    );
+    expect(formatFullTimestamp(new Date("2026-11-01T00:00:00Z"), "Asia/Shanghai", "en")).toBe(
+      "Nov 1, 2026, 08:00:00 (Asia/Shanghai)",
+    );
+  });
+});

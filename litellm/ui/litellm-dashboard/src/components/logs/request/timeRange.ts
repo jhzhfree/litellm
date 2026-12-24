@@ -4,25 +4,27 @@ import moment from "moment";
 import i18n from "@/i18n/i18n";
 import { formatDateWithEnglishPattern } from "@/i18n/formats";
 
+import { LOG_TIME_ZONE, LOG_TIME_ZONE_WALL_FORMAT, toLogWallTime } from "./RequestLogTimeZone";
+
 // Add this function to format the time range display
 export const getTimeRangeDisplay = (
   isCustomDate: boolean,
   startTime: string,
   endTime: string,
-  { t = i18n.t, language = i18n.language, utc = false }: { t?: TFunction; language?: string; utc?: boolean } = {},
+  { t = i18n.t, language = i18n.language }: { t?: TFunction; language?: string } = {},
 ) => {
   if (isCustomDate) {
     const format = (value: string) => {
-      const date = moment(value);
-      if (utc) date.utc();
+      const wall = toLogWallTime(value);
+      const instant = moment.utc(wall, LOG_TIME_ZONE_WALL_FORMAT, true).toDate();
       const rangeDateOptions: Intl.DateTimeFormatOptions = {
         month: "short",
         day: "numeric",
         hour: "numeric",
         minute: "2-digit",
-        timeZone: utc ? "UTC" : undefined,
+        timeZone: LOG_TIME_ZONE,
       };
-      return formatDateWithEnglishPattern(date.toDate(), language, date.format("MMM D, h:mm A"), rangeDateOptions);
+      return formatDateWithEnglishPattern(instant, language, moment(wall).format("MMM D, h:mm A"), rangeDateOptions);
     };
     return `${format(startTime)} - ${format(endTime)}`;
   }

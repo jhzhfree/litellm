@@ -3,7 +3,6 @@
 import { useDebouncedValue } from "@tanstack/react-pacer/debouncer";
 import { useQuery, type UseQueryOptions } from "@tanstack/react-query";
 import type { ColumnFiltersState, OnChangeFn, PaginationState, SortingState } from "@tanstack/react-table";
-import moment from "moment";
 import { Download, Loader2 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -26,8 +25,7 @@ import {
   useLogFilterLogic,
 } from "./useLogFilterLogic";
 import { useLogDetailRouting } from "./logDetailRouting";
-import { RequestLogTimeZone } from "./RequestLogTimeZone";
-import type { DateCellTimeZone } from "@/components/shared/table_cells/date_cell";
+import { toUtcQueryDate } from "./RequestLogTimeZone";
 import { LogDetailsDrawer } from "../detail";
 import {
   defaultLogsTimeRange,
@@ -62,7 +60,6 @@ export default function RequestLogsPanel({ accessToken, token, userRole, userID,
   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
   const [sessionCursors, setSessionCursors] = useState<Record<number, string>>({});
 
-  const [timeZone, setTimeZone] = useState<DateCellTimeZone>("local");
   const [timeRange, setTimeRange] = useState<LogsTimeRange>(defaultLogsTimeRange);
   const { startTime, endTime, isCustomDate } = timeRange;
 
@@ -314,8 +311,7 @@ export default function RequestLogsPanel({ accessToken, token, userRole, userID,
   }
 
   return (
-    <RequestLogTimeZone.Provider value={timeZone}>
-      <AutoRouterModelGroupsProvider>
+    <AutoRouterModelGroupsProvider>
         <RequestLogsTable
           data={rows}
           rowCount={rowCount}
@@ -359,11 +355,7 @@ export default function RequestLogsPanel({ accessToken, token, userRole, userID,
                 {isExporting ? <Loader2 className="size-4 animate-spin" /> : <Download className="size-4" />}
                 {t("logs.request.toolbar.export")}
               </Button>
-              <LogsTimeRangePicker
-                onTimeZoneChange={setTimeZone}
-                value={timeRange}
-                onValueChange={handleTimeRangeChange}
-              />
+              <LogsTimeRangePicker value={timeRange} onValueChange={handleTimeRangeChange} />
               <LogsToolbarSwitch
                 label={t("logs.request.panel.liveTail")}
                 checked={isLiveTail}
@@ -394,9 +386,8 @@ export default function RequestLogsPanel({ accessToken, token, userRole, userID,
           accessToken={accessToken}
           allLogs={rows}
           onSelectLog={handleSelectLog}
-          startTime={moment(startTime).utc().format("YYYY-MM-DD HH:mm:ss")}
+          startTime={toUtcQueryDate(startTime)}
         />
-      </AutoRouterModelGroupsProvider>
-    </RequestLogTimeZone.Provider>
+    </AutoRouterModelGroupsProvider>
   );
 }

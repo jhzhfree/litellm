@@ -1,7 +1,7 @@
 import { copyToClipboard } from "@/utils/dataUtils";
 import { useState } from "react";
 import { Check, ChevronDown, ChevronRight, CircleAlert, Copy, Info } from "lucide-react";
-import { useRequestLogTimeZone } from "../request/RequestLogTimeZone";
+import { LOG_TIME_ZONE_OFFSET_MINUTES } from "../request/RequestLogTimeZone";
 import moment from "moment";
 import type { ParseKeys } from "i18next";
 import { useTranslation } from "react-i18next";
@@ -485,8 +485,8 @@ function BatchResultsSection({ logEntry, metadata }: { logEntry: LogEntry; metad
 
 function MetricsSection({ logEntry, metadata }: { logEntry: LogEntry; metadata: Record<string, any> }) {
   const { t } = useTranslation();
-  const zone = useRequestLogTimeZone();
-  const formatTimestamp = (value: string) => moment(value).toISOString(zone === "local");
+  const formatTimestamp = (value: string) =>
+    moment(value).utcOffset(LOG_TIME_ZONE_OFFSET_MINUTES).format("YYYY-MM-DD HH:mm:ss");
   const completionStartTime = logEntry.completionStartTime;
   const ttftMs =
     completionStartTime && completionStartTime !== logEntry.endTime

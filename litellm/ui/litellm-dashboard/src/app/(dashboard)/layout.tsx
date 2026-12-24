@@ -199,21 +199,20 @@ function DashboardShell({ children }: { children: React.ReactNode }) {
     );
   }
 
-  // Standard app shell: the viewport is fixed height and never scrolls. The
-  // top bar owns the region tabs and the rail owns its own scroll, so the page
-  // can't be dragged past the end of the nav.
+  // Standard app shell: the viewport is fixed height and never scrolls, with
+  // the rail owning its own scroll so the page can't be dragged past the nav.
   return (
     <LiteAdminFrame hideAriaLauncher={routeSegment === "aria"}>
       <CommandPaletteProvider>
         <div className="flex h-screen flex-col overflow-hidden bg-background max-md:h-dvh">
-          <TopNav navigationTrigger={mobileNavigationTrigger} actions={topBarActions} showBrand={false} />
+          <TopNav navigationTrigger={mobileNavigationTrigger} actions={topBarActions} showRegionTabs={false} />
           <div className="flex min-h-0 min-w-0 flex-1 overflow-hidden">
             <div className="hidden h-full md:flex">
               <SidebarProvider
                 sidebarCollapsed={sidebarCollapsed}
                 onToggleCollapsed={toggleSidebar}
                 regionKey={null}
-                showBrand
+                showBrand={false}
               />
             </div>
             <Sheet

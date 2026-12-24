@@ -24,12 +24,12 @@ export function TopNav({
   className,
   actions,
   navigationTrigger,
-  showBrand = true,
+  showRegionTabs = true,
 }: {
   className?: string;
   actions?: ReactNode;
   navigationTrigger?: ReactNode;
-  showBrand?: boolean;
+  showRegionTabs?: boolean;
 }) {
   const { t } = useTranslation();
   const term = useTerminology();
@@ -52,42 +52,40 @@ export function TopNav({
       )}
     >
       {navigationTrigger && <div className="flex shrink-0 md:hidden">{navigationTrigger}</div>}
-      {showBrand && (
-        <>
-          <Link
-            href={uiHref("")}
-            aria-label={t("shell.brand.name")}
-            className="hidden flex-none items-center gap-2.5 md:flex"
-          >
-            <BrandMark />
-          </Link>
-          <div aria-hidden="true" className="hidden h-5 w-px flex-none bg-border md:block" />
-        </>
+      <Link
+        href={uiHref("")}
+        aria-label={t("shell.brand.name")}
+        className="hidden flex-none items-center gap-2.5 md:flex"
+      >
+        <BrandMark />
+      </Link>
+      <div aria-hidden="true" className="hidden h-5 w-px flex-none bg-border md:block" />
+      {showRegionTabs && (
+        <nav aria-label={t("shell.dashboardShell.navigation")} className="hidden min-w-0 items-center gap-1.5 md:flex">
+          {(["home", ...REGION_TABS] as readonly NavRegionKey[]).map((region) => {
+            const active = region === activeRegion;
+            const label = regionText(region);
+            return (
+              <button
+                key={region}
+                type="button"
+                onClick={() => openRegion(region)}
+                aria-current={active ? "page" : undefined}
+                title={term(label)}
+                className={cn(
+                  "relative rounded-lg px-3.5 py-1.5 text-sm font-medium whitespace-nowrap transition-colors",
+                  "after:absolute after:inset-x-3 after:-bottom-[7px] after:h-[2px] after:rounded-full after:bg-transparent",
+                  active
+                    ? "bg-nav-active-bg text-nav-active after:bg-nav-accent"
+                    : "text-muted-foreground hover:bg-nav-hover hover:text-nav-active",
+                )}
+              >
+                {term(label)}
+              </button>
+            );
+          })}
+        </nav>
       )}
-      <nav aria-label={t("shell.dashboardShell.navigation")} className="hidden min-w-0 items-center gap-1.5 md:flex">
-        {(["home", ...REGION_TABS] as readonly NavRegionKey[]).map((region) => {
-          const active = region === activeRegion;
-          const label = regionText(region);
-          return (
-            <button
-              key={region}
-              type="button"
-              onClick={() => openRegion(region)}
-              aria-current={active ? "page" : undefined}
-              title={term(label)}
-              className={cn(
-                "relative rounded-lg px-3.5 py-1.5 text-sm font-medium whitespace-nowrap transition-colors",
-                "after:absolute after:inset-x-3 after:-bottom-[7px] after:h-[2px] after:rounded-full after:bg-transparent",
-                active
-                  ? "bg-nav-active-bg text-nav-active after:bg-nav-accent"
-                  : "text-muted-foreground hover:bg-nav-hover hover:text-nav-active",
-              )}
-            >
-              {term(label)}
-            </button>
-          );
-        })}
-      </nav>
       <div className="ml-auto flex shrink-0 items-center justify-end gap-1">{actions}</div>
     </header>
   );

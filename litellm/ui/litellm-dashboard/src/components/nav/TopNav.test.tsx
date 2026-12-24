@@ -54,4 +54,13 @@ describe("TopNav", () => {
     expect(onNavigate).toHaveBeenCalledTimes(1);
     expect(screen.getByRole("button", { name: "Global actions" })).toBeInTheDocument();
   });
+
+  it("shows the brand in the top bar without region tabs when they are hidden", () => {
+    render(<TopNav showRegionTabs={false} />);
+    expect(screen.getByRole("link", { name: i18n.t("shell.brand.name") })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: i18n.t("shell.nav.regions.home") })).not.toBeInTheDocument();
+    for (const region of REGIONS) {
+      expect(screen.queryByRole("button", { name: i18n.t(`shell.nav.regions.${region}`) })).not.toBeInTheDocument();
+    }
+  });
 });

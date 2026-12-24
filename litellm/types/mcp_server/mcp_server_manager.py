@@ -48,6 +48,8 @@ def _validate_mcp_protocol_metadata(value: dict[str, object]) -> dict[str, objec
         TypeAdapter[MCPResourceURIMatch](MCPResourceURIMatch).validate_python(value["resource_uri_match"])
     if "tools_list_cache_ttl_seconds" in value:
         _TOOLS_LIST_CACHE_TTL_SECONDS.validate_python(value["tools_list_cache_ttl_seconds"], strict=True)
+    if "ssl_verify" in value:
+        TypeAdapter[bool](bool).validate_python(value["ssl_verify"], strict=True)
     return value
 
 
@@ -405,6 +407,10 @@ class MCPServer(LiteLLMBaseModel):
     def tools_list_cache_ttl_seconds(self) -> int | None:
         configured: Final[object] = (self.mcp_info or {}).get("tools_list_cache_ttl_seconds")
         return configured if isinstance(configured, int) else None
+
+    @property
+    def ssl_verify(self) -> Literal[False] | None:
+        return False if (self.mcp_info or {}).get("ssl_verify") is False else None
 
     @model_validator(mode="after")
     def resolve_protocol_version(self) -> Self:

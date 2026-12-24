@@ -4,6 +4,7 @@ import type { MountedFormValues } from "@/components/common_components/MountedFo
 export const CREATE_DEFAULTS: MountedFormValues = {
   allow_all_keys: false,
   available_on_public_internet: true,
+  skip_ssl_verification: false,
   delegate_auth_to_upstream: false,
   oauth_passthrough: false,
 };
@@ -24,6 +25,7 @@ export const mapMcpEditDefaults = (server: MCPServer): MountedFormValues => ({
       }))
     : [],
   extra_headers: server.extra_headers || [],
+  skip_ssl_verification: server.mcp_info?.ssl_verify === false,
   oauth_flow_type: oauth2FlowToFormValue(server.oauth2_flow),
   dcr_bridge: Boolean(server.dcr_bridge),
   token_validation_json: server.token_validation ? JSON.stringify(server.token_validation, null, 2) : undefined,

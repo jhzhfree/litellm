@@ -98,4 +98,22 @@ describe("MCPPermissionManagement", () => {
     await user.click(toggle);
     expect(toggle).not.toBeChecked();
   });
+
+  it("defaults skip SSL verification to off for new servers", async () => {
+    renderWithForm();
+    await expandPanel();
+    expect(screen.getByRole("switch", { name: "Skip SSL certificate verification" })).not.toBeChecked();
+  });
+
+  it("reflects mcp_info.ssl_verify=false when editing an existing server", async () => {
+    renderWithForm({
+      mcpServer: {
+        server_id: "server-ssl",
+        url: "https://example.com/mcp",
+        mcp_info: { ssl_verify: false },
+      },
+    });
+    await expandPanel();
+    expect(screen.getByRole("switch", { name: "Skip SSL certificate verification" })).toBeChecked();
+  });
 });

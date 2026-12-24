@@ -137,6 +137,11 @@ export const useTestMCPConnection = ({
 
       // For OpenAPI transport, map to "http" for backend compatibility
       const effectiveTransport = formValues.transport === TRANSPORT.OPENAPI ? "http" : formValues.transport;
+      const baseMcpInfo = Object.fromEntries(
+        Object.entries(
+          formValues.mcp_info && typeof formValues.mcp_info === "object" ? formValues.mcp_info : {},
+        ).filter(([key]) => key !== "ssl_verify"),
+      );
 
       const mcpServerConfig: MCPServerConfig = {
         server_id: formValues.server_id || "",
@@ -148,7 +153,10 @@ export const useTestMCPConnection = ({
         authorization_url: formValues.authorization_url,
         token_url: formValues.token_url,
         registration_url: formValues.registration_url,
-        mcp_info: formValues.mcp_info,
+        mcp_info: {
+          ...baseMcpInfo,
+          ...(formValues.skip_ssl_verification === true ? { ssl_verify: false } : {}),
+        },
         static_headers: staticHeaders,
       };
 
@@ -215,6 +223,7 @@ export const useTestMCPConnection = ({
     enabled,
     oauthAccessToken,
     canFetchTools,
+    formValues.skip_ssl_verification,
     staticHeadersKey,
     credentialsKey,
   ]);

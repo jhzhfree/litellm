@@ -456,3 +456,23 @@ it.each([
   if (result.kind !== "ok") throw new Error("Expected valid MCP server payload");
   expect(result.payload.credentials).toEqual({ scopes: expected, client_id: null, client_secret: null });
 });
+
+it("sets or clears mcp_info.ssl_verify from the skip toggle without leaking it as a top-level field", () => {
+  const enabling = buildEditServerPayload(
+    { ...EDIT_FORM_VALUES, skip_ssl_verification: true },
+    { ...baseUi, mcpServer: { ...baseUi.mcpServer, mcp_info: { server_name: "srv", ssl_verify: true } } },
+  );
+  expect(enabling.kind).toBe("ok");
+  if (enabling.kind !== "ok") throw new Error("Expected valid MCP server payload");
+  expect(enabling.payload.mcp_info).toMatchObject({ server_name: "srv", ssl_verify: false });
+  expect(enabling.payload.skip_ssl_verification).toBeUndefined();
+
+  const disabling = buildEditServerPayload(
+    { ...EDIT_FORM_VALUES, skip_ssl_verification: false },
+    { ...baseUi, mcpServer: { ...baseUi.mcpServer, mcp_info: { server_name: "srv", ssl_verify: false } } },
+  );
+  expect(disabling.kind).toBe("ok");
+  if (disabling.kind !== "ok") throw new Error("Expected valid MCP server payload");
+  expect(disabling.payload.mcp_info?.ssl_verify).toBeUndefined();
+  expect(disabling.payload.mcp_info?.server_name).toBe("srv");
+});

@@ -162,4 +162,25 @@ describe("CreateMCPServer permission toggles reaching the payload", () => {
 
     expect(payload.delegate_auth_to_upstream).toBe(false);
   });
+
+  it("passes skip SSL verification to both the tool preview and the create payload", async () => {
+    render(<CreateMCPServer {...defaultProps} />);
+    await fillMinimalHttpServer("Perm_Server");
+
+    const skipSsl = await switchFor("Skip SSL certificate verification");
+    expect(skipSsl).toHaveAttribute("aria-checked", "false");
+
+    await act(async () => {
+      fireEvent.click(skipSsl);
+    });
+    expect(skipSsl).toHaveAttribute("aria-checked", "true");
+
+    await waitFor(() => {
+      const previewCalls = vi.mocked(networking.testMCPToolsListRequest).mock.calls;
+      expect(previewCalls.some((call) => call[1]?.mcp_info?.ssl_verify === false)).toBe(true);
+    });
+
+    const payload = await submitAndReadPayload();
+    expect(payload.mcp_info.ssl_verify).toBe(false);
+  });
 });

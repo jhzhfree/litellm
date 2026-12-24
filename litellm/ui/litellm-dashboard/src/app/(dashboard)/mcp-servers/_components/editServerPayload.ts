@@ -296,6 +296,7 @@ export const buildEditServerPayload = (values: EditServerFormValues, ui: EditSer
     args: rawArgs,
     allow_all_keys: allowAllKeysRaw,
     available_on_public_internet: availableOnPublicInternetRaw,
+    skip_ssl_verification: skipSslVerificationRaw,
     delegate_auth_to_upstream: delegateAuthToUpstreamRaw,
     oauth_passthrough: oauthPassthroughRaw,
     dcr_bridge: dcrBridgeRaw,
@@ -367,6 +368,10 @@ export const buildEditServerPayload = (values: EditServerFormValues, ui: EditSer
   };
   const credentialsEntry = resolveCredentialsEntry(credentialsEntryInput);
 
+  const storedMcpInfo = Object.fromEntries(
+    Object.entries(mcpServer.mcp_info ?? {}).filter(([key]) => key !== "ssl_verify"),
+  );
+
   const payload: EditServerPayload = {
     ...restValues,
     ...stdio.fields,
@@ -382,12 +387,13 @@ export const buildEditServerPayload = (values: EditServerFormValues, ui: EditSer
       : {}),
     server_id: mcpServer.server_id,
     mcp_info: {
-      ...(mcpServer.mcp_info ?? {}),
+      ...storedMcpInfo,
       server_name: mcpInfoServerName,
       description: restValues.description,
       logo_url: logoUrl || undefined,
       mcp_server_cost_info: Object.keys(costConfig).length > 0 ? costConfig : null,
       tool_allowlist_enforced: toolAllowlistEnforced,
+      ...(skipSslVerificationRaw === true ? { ssl_verify: false } : {}),
     },
     mcp_access_groups: accessGroups,
     alias: restValues.alias,

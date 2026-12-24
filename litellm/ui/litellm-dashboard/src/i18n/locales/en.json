@@ -13690,6 +13690,11 @@
         "tooltip": "When on, requests must come from your internal network unless the server ID is explicitly published in public_mcp_servers. Turn off to allow public IPs. Authentication and access permissions still apply.",
         "description": "Turn on to restrict public IPs. Explicitly published server IDs remain accessible from public IPs."
       },
+      "skipSslVerification": {
+        "label": "Skip SSL certificate verification",
+        "tooltip": "When on, the gateway skips TLS certificate verification for this MCP server only. Use this for internal servers with self-signed or private CA certificates. Disabling verification weakens transport security, so enable only for servers you trust.",
+        "description": "Skip TLS certificate checks when connecting to this upstream MCP server."
+      },
       "delegateAuth": {
         "label": "Delegate auth to upstream (PKCE Pass-Through)",
         "tooltip": "When on, Security Gateway skips its own API key/SSO check for this server and lets the client complete PKCE directly with the upstream MCP server. Only honored when Auth Type is oauth2. No spend tracking or per-key rate limiting will run on this route.",

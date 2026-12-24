@@ -164,6 +164,7 @@ const MCPPermissionManagement: React.FC<MCPPermissionManagementProps> = ({
       if (typeof mcpServer.available_on_public_internet === "boolean") {
         setValue("available_on_public_internet", mcpServer.available_on_public_internet);
       }
+      setValue("skip_ssl_verification", mcpServer.mcp_info?.ssl_verify === false);
       if (typeof mcpServer.delegate_auth_to_upstream === "boolean") {
         setValue("delegate_auth_to_upstream", mcpServer.delegate_auth_to_upstream);
       }
@@ -173,6 +174,7 @@ const MCPPermissionManagement: React.FC<MCPPermissionManagementProps> = ({
     } else {
       setValue("allow_all_keys", false);
       setValue("available_on_public_internet", true);
+      setValue("skip_ssl_verification", false);
       setValue("delegate_auth_to_upstream", false);
       setValue("oauth_passthrough", false);
     }
@@ -248,6 +250,28 @@ const MCPPermissionManagement: React.FC<MCPPermissionManagementProps> = ({
                 <Switch
                   aria-label={t("mcpServers.permissionManagement.internalNetworkOnly.label")}
                   {...invertedSwitchControl(control)}
+                />
+              )}
+            </MountedFormField>
+          </div>
+
+          <div className="flex items-start justify-between gap-4">
+            <div>
+              <span className="text-sm font-medium text-foreground flex items-center">
+                {t("mcpServers.permissionManagement.skipSslVerification.label")}
+                <SimpleTooltip content={t("mcpServers.permissionManagement.skipSslVerification.tooltip")}>
+                  <Info className="ml-2 size-4 text-info hover:text-info/80 cursor-help" />
+                </SimpleTooltip>
+              </span>
+              <p className="text-sm text-muted-foreground mt-1">
+                {t("mcpServers.permissionManagement.skipSslVerification.description")}
+              </p>
+            </div>
+            <MountedFormField name="skip_ssl_verification" defaultValue={false} className="mb-0">
+              {(control) => (
+                <Switch
+                  aria-label={t("mcpServers.permissionManagement.skipSslVerification.label")}
+                  {...switchControl(control)}
                 />
               )}
             </MountedFormField>

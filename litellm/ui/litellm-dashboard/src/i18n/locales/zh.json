@@ -15023,6 +15023,11 @@
         "tooltip": "启用后，除非服务器 ID 已明确发布在 public_mcp_servers 中，否则请求必须来自你的内部网络。关闭后允许公网 IP 访问。身份验证和访问权限仍然生效。",
         "description": "启用以限制公网 IP 访问。已明确发布的服务器 ID 仍可从公网 IP 访问。"
       },
+      "skipSslVerification": {
+        "label": "跳过 SSL 证书校验",
+        "tooltip": "启用后，网关仅对此 MCP 服务器跳过 TLS 证书校验，适用于使用自签名证书或私有 CA 证书的内网服务。关闭证书校验会降低传输安全性，请仅对可信服务器启用。",
+        "description": "连接此上游 MCP 服务器时跳过 TLS 证书校验。"
+      },
       "delegateAuth": {
         "label": "将身份验证委托给上游（PKCE 透传）",
         "tooltip": "启用后，AI安全网关 会跳过自身的 API Key/SSO 校验，让客户端直接与上游 MCP 服务器完成 PKCE。仅在身份验证类型为 oauth2 时生效。此路由上不会进行用量统计，也不会执行按 Key 的速率限制。",

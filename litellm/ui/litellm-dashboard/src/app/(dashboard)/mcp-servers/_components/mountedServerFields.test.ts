@@ -48,6 +48,7 @@ describe("edit root: transport gates", () => {
       "env_vars",
       "allow_all_keys",
       "available_on_public_internet",
+      "skip_ssl_verification",
       "mcp_access_groups",
       "extra_headers",
       "static_headers",
@@ -215,6 +216,7 @@ const ALWAYS = ["server_name", "alias", "description", "transport", "max_concurr
 const PERMS = [
   "allow_all_keys",
   "available_on_public_internet",
+  "skip_ssl_verification",
   "mcp_access_groups",
   "extra_headers",
   "static_headers",

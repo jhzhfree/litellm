@@ -5029,6 +5029,30 @@ async def test_preview_client_honors_protocol_metadata(revision: MCPUpstreamProt
 
 
 @pytest.mark.asyncio
+@pytest.mark.parametrize(
+    ("mcp_info", "expected"),
+    ((None, None), ({}, None), ({"ssl_verify": True}, None), ({"ssl_verify": False}, False)),
+)
+async def test_preview_client_honors_per_server_ssl_verify(
+    mcp_info: dict[str, bool] | None, expected: bool | None
+) -> None:
+    from litellm.mcp_client.client import MCPClient
+
+    payload: Final = NewMCPServerRequest(
+        server_name="preview",
+        url="https://127.0.0.1:9/mcp",
+        transport="http",
+        auth_type=MCPAuth.none,
+        mcp_info=mcp_info,
+    )
+
+    async def inspect_client(client: MCPClient) -> bool | None:
+        return client.ssl_verify
+
+    assert await rest_endpoints._execute_with_mcp_client(payload, inspect_client) == expected
+
+
+@pytest.mark.asyncio
 @pytest.mark.parametrize("auth_type", (MCPAuth.none, MCPAuth.bearer_token, MCPAuth.oauth2))
 @pytest.mark.parametrize(
     ("metadata", "expected"),

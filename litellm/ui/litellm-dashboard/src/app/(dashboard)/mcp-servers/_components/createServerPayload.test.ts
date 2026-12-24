@@ -309,4 +309,14 @@ describe("buildCreateServerPayload mcp_info", () => {
     expect((payload.mcp_info as Record<string, unknown>).logo_url).toBe("https://cdn/logo.png");
     expect(payload.stdio_config).toBeUndefined();
   });
+
+  it("stores ssl_verify=false in mcp_info only when the skip toggle is on", () => {
+    const defaultPayload = payloadOf(build({ auth_type: "none" }));
+    expect((defaultPayload.mcp_info as Record<string, unknown>).ssl_verify).toBeUndefined();
+    expect(defaultPayload.skip_ssl_verification).toBeUndefined();
+
+    const skipped = payloadOf(build({ auth_type: "none", skip_ssl_verification: true }));
+    expect((skipped.mcp_info as Record<string, unknown>).ssl_verify).toBe(false);
+    expect(skipped.skip_ssl_verification).toBeUndefined();
+  });
 });

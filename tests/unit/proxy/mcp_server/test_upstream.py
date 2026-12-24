@@ -362,3 +362,26 @@ async def test_upstream_client_ignores_the_setting_where_the_call_already_lists_
     )
 
     assert client.skip_tool_output_validation is expected
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    ("mcp_info", "expected"),
+    [({}, None), ({"ssl_verify": True}, None), ({"ssl_verify": False}, False)],
+)
+async def test_upstream_client_honors_per_server_ssl_verify(mcp_info: dict[str, bool], expected: bool | None) -> None:
+    server: Final = MCPServer.model_validate(
+        {
+            "server_id": "ssl-verify",
+            "name": "ssl_verify",
+            "url": _HTTP_URL,
+            "transport": MCPTransport.http,
+            "mcp_info": mcp_info,
+        }
+    )
+
+    client: Final = await prepare_upstream_client(
+        server, provider=UpstreamCredentialProvider(), root_path="/mcp", protocol_version="auto"
+    )
+
+    assert client.ssl_verify is expected

@@ -20,6 +20,7 @@ const ALWAYS_MOUNTED_ROOT = [
 const PERMISSION_SECTION_ROOT = [
   "allow_all_keys",
   "available_on_public_internet",
+  "skip_ssl_verification",
   "mcp_access_groups",
   "extra_headers",
   "static_headers",

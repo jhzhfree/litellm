@@ -1278,6 +1278,7 @@ const MCPServerEdit: React.FC<MCPServerEditProps> = ({
                       transport: transportType ?? mcpServer.transport,
                       auth_type: currentAuthType ?? mcpServer.auth_type,
                       mcp_info: mcpServer.mcp_info,
+                      skip_ssl_verification: mountedValues.skip_ssl_verification,
                       oauth_flow_type:
                         oauthFlowTypeValue ?? oauth2FlowToFormValue(mcpServer.oauth2_flow) ?? OAUTH_FLOW.INTERACTIVE,
                       static_headers: currentStaticHeaders ?? mcpServer.static_headers,

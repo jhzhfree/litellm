@@ -113,7 +113,8 @@ RUN echo "https://packages.wolfi.dev/os" >> /etc/apk/repositories
 RUN apk add --no-cache bash openssl libssl3 tzdata nodejs python-3.13 libsndfile libevent
 
 WORKDIR /app
-ENV PATH="/app/.venv/bin:${PATH}" \
+ENV TZ=Asia/Shanghai \
+    PATH="/app/.venv/bin:${PATH}" \
     PYTHONPATH="/app" \
     PYTHONDONTWRITEBYTECODE=1 \
     PRISMA_BINARY_CACHE_DIR=/opt/prisma/binaries \
@@ -131,7 +132,9 @@ COPY --from=pgbouncer-builder /usr/local/bin/pgbouncer /usr/local/bin/pgbouncer
 COPY deploy/proxy_config.yaml /app/proxy_config.yaml
 COPY --from=builder /opt/prisma /opt/prisma
 
-RUN chmod +x /app/docker-entrypoint.sh && \
+RUN ln -snf /usr/share/zoneinfo/Asia/Shanghai /etc/localtime && \
+    echo "Asia/Shanghai" > /etc/timezone && \
+    chmod +x /app/docker-entrypoint.sh && \
     find /app/.venv -type f -path "*/tornado/test/*" -delete && \
     find /app/.venv -type d -path "*/tornado/test" -delete && \
     chmod -R a+rX /opt/prisma && \

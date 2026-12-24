@@ -18,6 +18,7 @@ general_settings:
   master_key: os.environ/LITELLM_MASTER_KEY # 管理密钥（deploy/.env）
   store_model_in_db: true # 允许 UI 动态添加模型
   store_prompts_in_spend_logs: true # 内容审计: 日志中记录请求与响应内容（UI「日志」页可查）
+  use_x_forwarded_for: true # 记录宿主机端口收到的真实客户端 IP（nginx 写入 X-Forwarded-For）
 
 litellm_settings:
   success_callback: ["prometheus"] # 挂载 /metrics 供监控服务抓取

@@ -6,6 +6,7 @@ services:
     image: ${REGISTRY_HOST:?Set REGISTRY_HOST}/ai-gw/python:${IMAGE_TAG:-1}
     container_name: ai-tokengw-core
     environment:
+      TZ: Asia/Shanghai
       DATABASE_URL: postgresql://llmproxy:${DB_PASSWORD:-dbpassword9090}@db:5432/litellm
       STORE_MODEL_IN_DB: 'True'
       LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY:-sk-ai-gw-default}
@@ -44,6 +45,8 @@ services:
       start_period: 180s
     expose:
     - '4000'
+    ports:
+    - 127.0.0.1:4011:4000
   db:
     image: ${REGISTRY_HOST:?Set REGISTRY_HOST}/ai-gw/postgres:16
     container_name: ai-tokengw-db
@@ -77,8 +80,9 @@ services:
     restart: always
   ui:
     image: ${REGISTRY_HOST:?Set REGISTRY_HOST}/ai-gw/ui:${IMAGE_TAG:-1}
-    ports:
-    - ${CORE_PORT:-4000}:3000
+    network_mode: host
+    environment:
+      TZ: Asia/Shanghai
     volumes:
     - ./nginx.split.conf:/etc/nginx/nginx.conf:ro
     depends_on:
@@ -91,7 +95,7 @@ services:
       - wget
       - -q
       - --spider
-      - http://127.0.0.1:3000/healthz
+      - http://127.0.0.1:${CORE_PORT:-4000}/healthz
       interval: 15s
       timeout: 5s
       retries: 5

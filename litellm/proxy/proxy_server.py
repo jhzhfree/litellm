@@ -7675,6 +7675,11 @@ class ProxyConfig:
                 llm_router=router,
             )
 
+        if prisma_client is not None:
+            from litellm.proxy.guardrails.policy_guardrail_seeder import seed_policy_guardrails
+
+            await seed_policy_guardrails(prisma_client)
+
         # Policy Engine settings
         await self._init_policy_engine(
             config=config,

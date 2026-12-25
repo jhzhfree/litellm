@@ -632,6 +632,25 @@ async def create_guardrail(
         raise HTTPException(status_code=500, detail=str(e))
 
 
+@router.post(
+    "/guardrails/seed-policy-guardrails",
+    tags=["Guardrails"],
+)
+async def seed_policy_template_guardrails(
+    user_api_key_dict: UserAPIKeyAuth = Depends(user_api_key_auth),
+) -> dict[str, int]:
+    """Seed missing policy-template guardrails into the database without modifying existing rows."""
+    from litellm.proxy.guardrails.policy_guardrail_seeder import seed_policy_guardrails
+    from litellm.proxy.proxy_server import prisma_client
+
+    if user_api_key_dict.user_role != LitellmUserRoles.PROXY_ADMIN:
+        raise HTTPException(status_code=403, detail="Admin access required to manage guardrails")
+    if prisma_client is None:
+        raise HTTPException(status_code=500, detail="Prisma client not initialized")
+    created: Final = await seed_policy_guardrails(prisma_client, force=True)
+    return {"created": created}
+
+
 class UpdateGuardrailRequest(LiteLLMBaseModel):
     guardrail: Guardrail
 
@@ -2916,7 +2935,6 @@ async def set_config_guardrail_default_on(
     change back to config.yaml (comment/format preserving) so it survives restarts.
     """
     import litellm
-
     from litellm.proxy.guardrails.guardrail_registry import IN_MEMORY_GUARDRAIL_HANDLER
     from litellm.proxy.proxy_server import user_config_file_path
 

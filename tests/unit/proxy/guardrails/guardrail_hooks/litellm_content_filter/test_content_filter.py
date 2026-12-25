@@ -27,7 +27,7 @@ from litellm.types.guardrails import BlockedWord, ContentFilterAction, ContentFi
 from litellm.types.proxy.guardrails.guardrail_hooks.litellm_content_filter import (
     ContentFilterCategoryConfig,
 )
-from litellm.types.utils import Choices, GenericGuardrailAPIInputs, Message, ModelResponse
+from litellm.types.utils import Choices, Message, ModelResponse
 from tests._vcr_conftest_common import install_live_call_probe, record_vcr_outcome
 
 # Test cases: (sentence, expected_result, reason)
@@ -2033,35 +2033,3 @@ async def test_logging_only_scan_does_not_relax_another_filter_called_during_it(
     await _log_call(_observing_filter(image_describer=describer), prompt, Message(role="assistant", content="ok"))
 
     assert describer.enforcer_blocked == [True]
-
-
-@pytest.mark.asyncio
-@pytest.mark.parametrize(
-    "accept_language,text,expected_block",
-    [
-        ("zh-CN,zh;q=0.9", "这里包含测试中文敏感词", True),
-        ("zh-CN,zh;q=0.9", "this has english-secret-token", False),
-        ("en-US,en;q=0.9", "this has english-secret-token", True),
-        ("en-US,en;q=0.9", "这里包含测试中文敏感词", False),
-    ],
-)
-async def test_localized_keyword_library_selects_by_request_language(
-    accept_language: str, text: str, expected_block: bool
-) -> None:
-    async def provider(language: str):
-        return {"zh": {"test": ("测试中文敏感词",)}, "en": {"test": ("english-secret-token",)}}[language]
-
-    from litellm.proxy.guardrails.guardrail_hooks.litellm_content_filter.localized_keywords import (
-        invalidate_keyword_cache,
-    )
-
-    invalidate_keyword_cache()
-    guardrail = ContentFilterGuardrail(guardrail_name="localized-keywords", keyword_provider=provider)
-    request_data = {"metadata": {"headers": {"accept-language": accept_language}}}
-    inputs = GenericGuardrailAPIInputs(texts=[text])
-    if expected_block:
-        with pytest.raises(HTTPException):
-            await guardrail.apply_guardrail(inputs=inputs, request_data=request_data, input_type="request")
-    else:
-        result = await guardrail.apply_guardrail(inputs=inputs, request_data=request_data, input_type="request")
-        assert result["texts"] == [text]

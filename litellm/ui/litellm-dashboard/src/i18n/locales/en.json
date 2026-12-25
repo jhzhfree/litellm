@@ -5538,6 +5538,26 @@
     },
     "templateCatalog": {
       "templates": {
+        "cn-gb-t-45654-content-safety": {
+          "name": "GB/T 45654-2025 Content Safety Baseline",
+          "description": "Chinese input and output content filtering for core values, discrimination, illegal activities and rights infringement risk categories."
+        },
+        "cn-pipl-personal-information": {
+          "name": "PIPL Personal Information Protection",
+          "description": "Detects and masks Chinese ID card numbers, mobile numbers, UnionPay bank cards, China passports and RMB amounts."
+        },
+        "cn-dsl-data-security": {
+          "name": "DSL Data Security Controls",
+          "description": "Detects and masks Chinese sensitive identifiers and financial amounts, and blocks file uploads under the Data Security Law."
+        },
+        "cn-csl-network-security": {
+          "name": "CSL Network Security Controls",
+          "description": "Blocks external network tool calls, file uploads and prompt injection under the Cybersecurity Law."
+        },
+        "cn-content-ecology": {
+          "name": "Online Content Ecology Governance",
+          "description": "Screens illegal and undesirable Chinese content under the Provisions on the Governance of Online Information Content Ecology."
+        },
         "advanced-au-pii-protection": {
           "name": "Advanced PII Protection (Australia)",
           "description": "Protects Australian-specific identifiers, international employee data, financial information, credentials, protected class information, and industry-specific sensitive data."
@@ -5627,7 +5647,13 @@
         "Singapore": "Singapore",
         "Topic Control": "Topic Control",
         "Topic Restriction": "Topic Restriction",
-        "UAE": "UAE"
+        "UAE": "UAE",
+        "China": "China",
+        "CSL": "CSL",
+        "DSL": "DSL",
+        "Content Ecology": "Content Ecology",
+        "GB/T 45654": "GB/T 45654",
+        "PIPL": "PIPL"
       }
     }
   },
@@ -8994,7 +9020,6 @@
         "mcpServers": "MCP Servers",
         "skills": "Skills Hub",
         "guardrails": "Guardrails",
-        "complianceCenter": "Compliance Center",
         "policies": "Policies",
         "tools": "Tools",
         "searchTools": "Search Tools",
@@ -9052,7 +9077,6 @@
       "mcpServers": "Configure Model Context Protocol servers",
       "memory": "Inspect and manage agent memory entries stored under /v1/memory",
       "guardrails": "Set up content moderation and safety guardrails",
-      "complianceCenter": "Manage domestic and international standards, recommended guardrail templates and keyword libraries",
       "policies": "Define access control and usage policies",
       "searchTools": "Configure RAG search and retrieval tools",
       "toolPolicies": "Configure tool use policies and permissions",
@@ -22933,44 +22957,5 @@
     "description": "The link you followed is invalid or the page has been moved. Check the URL, or go back to the home page.",
     "goBack": "Go back",
     "backHome": "Back to home"
-  },
-  "complianceCenter": {
-    "languageZh": "Chinese (zh)",
-    "languageEn": "English (en)",
-    "formatText": "text",
-    "formatJson": "json",
-    "formatYaml": "yaml",
-    "allStandards": "All language standards",
-    "standard": "Standard",
-    "title": "Compliance Center",
-    "description": "Enable standards, toggle recommended domestic guardrail templates and manage language-specific keyword libraries.",
-    "standardsTab": "Standards",
-    "templatesTab": "Recommended Templates",
-    "keywordsTab": "Keyword Libraries",
-    "domestic": "Domestic",
-    "foreign": "Foreign",
-    "enabled": "Enabled",
-    "disabled": "Disabled",
-    "enable": "Enable",
-    "disable": "Disable",
-    "refresh": "Refresh",
-    "save": "Save",
-    "cancel": "Cancel",
-    "delete": "Delete",
-    "add": "Add Library",
-    "language": "Language",
-    "category": "Category",
-    "keywords": "Keywords",
-    "sourceUrl": "Update Source URL",
-    "sourceFormat": "Source Format",
-    "version": "Version",
-    "lastUpdated": "Last Updated",
-    "enabledState": "Active",
-    "noLibraries": "No keyword libraries configured for this language.",
-    "keywordCount": "entries",
-    "saveSuccess": "Keyword library saved",
-    "refreshSuccess": "Keyword library refreshed",
-    "toggleSuccess": "Setting updated",
-    "error": "Request failed"
   }
 }

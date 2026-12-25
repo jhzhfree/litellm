@@ -220,12 +220,6 @@ export const menuGroups: MenuGroup[] = [
       },
       { key: "guardrails", page: "guardrails", label: "shell.nav.items.guardrails", icon: <Shield {...ICON} /> },
       {
-        key: "compliance-center",
-        page: "compliance-center",
-        label: "shell.nav.items.complianceCenter",
-        icon: <ShieldCheck {...ICON} />,
-      },
-      {
         key: "policies",
         page: "policies",
         label: "shell.nav.items.policies",

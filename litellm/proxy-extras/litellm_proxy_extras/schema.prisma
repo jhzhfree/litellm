@@ -1585,31 +1585,6 @@ model LiteLLM_GuardrailsTable {
   @@index([status])
 }
 
-model LiteLLM_ComplianceStandard {
-  standard_id String   @id
-  enabled     Boolean
-  updated_at  DateTime @updatedAt
-}
-
-model LiteLLM_GuardrailKeywordLibrary {
-  id              String    @id @default(uuid())
-  language        String
-  standard_id     String?
-  category        String
-  keywords        Json
-  source_url      String?
-  source_format   String?
-  version         String?
-  last_updated_at DateTime?
-  enabled         Boolean   @default(true)
-  created_at      DateTime  @default(now())
-  updated_at      DateTime  @updatedAt
-
-  @@unique([language, category])
-  @@index([language])
-  @@index([standard_id])
-}
-
 // Daily guardrail metrics for usage dashboard (one row per guardrail per day)
 model LiteLLM_DailyGuardrailMetrics {
   guardrail_id        String   // logical id; may not FK if guardrail from config

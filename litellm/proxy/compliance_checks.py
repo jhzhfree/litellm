@@ -244,19 +244,3 @@ class ComplianceChecker:
             self._check_art_5_1c_sensitive_data_protected(),
             self._check_art_30_audit_complete(),
         ]
-
-    def check_gb_t_45654(self) -> list[ComplianceCheckResult]:
-        source_checks: Final = (
-            self._check_art_5_content_screened(),
-            self._check_art_9_guardrails_applied(),
-            self._check_art_12_audit_complete(),
-        )
-        labels: Final = (
-            ("Input content screening", "GB/T 45654-2025 Appendix A"),
-            ("Guardrails applied", "GB/T 45654-2025 Clause 7"),
-            ("Audit record complete", "GB/T 45654-2025 Clause 9"),
-        )
-        return [
-            check.model_copy(update={"check_name": name, "article": article})
-            for check, (name, article) in zip(source_checks, labels, strict=True)
-        ]

@@ -235,7 +235,7 @@ const PolicyTemplates: React.FC<PolicyTemplatesProps> = ({
                   >
                     <div className="flex items-center gap-2">
                       <Checkbox checked={selectedTags.has(tag)} onCheckedChange={() => handleTagToggle(tag)} />
-                      <span className="text-sm">{tag}</span>
+                      <span className="text-sm">{templateTag(t, tag)}</span>
                     </div>
                     <span className="text-xs font-medium text-muted-foreground">{count}</span>
                   </label>

@@ -684,7 +684,7 @@ async def get_policy_templates(
     templates_file_path: Final = _get_policy_templates_file_path()
     if templates_file_path is not None:
         try:
-            return await _filter_disabled_standard_templates(_load_policy_templates_from_file(templates_file_path))
+            return _load_policy_templates_from_file(templates_file_path)
         except (OSError, ValueError) as e:
             verbose_proxy_logger.warning(
                 "Failed to load policy templates from local file %s: %s. Falling back to bundled backup.",
@@ -698,7 +698,7 @@ async def get_policy_templates(
         "yes",
     )
     if use_local:
-        return await _filter_disabled_standard_templates(_load_policy_templates_from_local_backup())
+        return _load_policy_templates_from_local_backup()
 
     try:
         from litellm.llms.custom_httpx.http_handler import get_async_httpx_client
@@ -710,30 +710,11 @@ async def get_policy_templates(
         )
         response: Final = await async_client.get(POLICY_TEMPLATES_GITHUB_URL)
         if response.status_code == 200:
-            return await _filter_disabled_standard_templates(response.json())
+            return response.json()
     except Exception as e:
         verbose_proxy_logger.debug("Failed to fetch policy templates from GitHub, using local backup: %s", e)
 
-    return await _filter_disabled_standard_templates(_load_policy_templates_from_local_backup())
-
-
-async def _filter_disabled_standard_templates(templates: list) -> list:
-    from litellm.proxy.guardrails.compliance_standards import TEMPLATE_TO_STANDARD
-    from litellm.proxy.proxy_server import prisma_client
-    from litellm.repositories.compliance_standards_repository import ComplianceStandardRepository
-
-    if prisma_client is None:
-        return templates
-    toggles: Final = await ComplianceStandardRepository(prisma_client).find_all()
-    disabled: Final[frozenset[str]] = frozenset(toggle.standard_id for toggle in toggles if not toggle.enabled)
-    if not disabled:
-        return templates
-    return [
-        template
-        for template in templates
-        if isinstance(template, dict)
-        and TEMPLATE_TO_STANDARD.get(str(template.get("id", ""))) not in disabled
-    ]
+    return _load_policy_templates_from_local_backup()
 
 
 class EnrichTemplateRequest(LiteLLMBaseModel):

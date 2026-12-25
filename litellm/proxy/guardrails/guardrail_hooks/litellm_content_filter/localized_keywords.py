@@ -4,7 +4,7 @@ from collections.abc import Awaitable, Callable, Mapping
 from dataclasses import dataclass
 from typing import Final
 
-from litellm.proxy.guardrails.compliance_standards import KeywordLanguage
+from litellm.proxy.guardrails.compliance_standards import KeywordLanguage, is_library_active_for_language
 
 KeywordMap = Mapping[str, tuple[str, ...]]
 KeywordProvider = Callable[[KeywordLanguage], Awaitable[KeywordMap]]
@@ -95,6 +95,10 @@ async def load_keywords_for_language(language: KeywordLanguage) -> KeywordMap:
         libraries = await GuardrailKeywordLibraryRepository(prisma_client).find_by_language(language)
     except Exception:
         return {}
-    result: Final[dict[str, tuple[str, ...]]] = {library.category: library.keywords for library in libraries}
+    result: Final[dict[str, tuple[str, ...]]] = {
+        library.category: library.keywords
+        for library in libraries
+        if is_library_active_for_language(library.standard_id, language)
+    }
     _KEYWORD_CACHE.set(language, result)
     return result

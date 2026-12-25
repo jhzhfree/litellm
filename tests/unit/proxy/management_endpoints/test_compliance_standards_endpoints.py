@@ -55,3 +55,28 @@ def test_gb_t_45654_checks_use_domestic_labels():
     checks = {c.check_name: c.passed for c in ComplianceChecker(data).check_gb_t_45654()}
     assert set(checks) == {"Input content screening", "Guardrails applied", "Audit record complete"}
     assert all(checks.values())
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "standard_id,language,expected_status",
+    [
+        ("gdpr", "zh", 409),
+        ("gb_t_45654_2025", "en", 409),
+        ("unknown_standard", "zh", 404),
+    ],
+)
+async def test_standard_language_scope_is_enforced(standard_id, language, expected_status):
+    from litellm.proxy.management_endpoints.compliance_endpoints import _require_standard_enabled
+
+    with pytest.raises(HTTPException) as exc:
+        await _require_standard_enabled(standard_id, language)
+    assert exc.value.status_code == expected_status
+
+
+@pytest.mark.asyncio
+async def test_active_standard_for_matching_language_passes():
+    from litellm.proxy.management_endpoints.compliance_endpoints import _require_standard_enabled
+
+    await _require_standard_enabled("gdpr", "en")
+    await _require_standard_enabled("gb_t_45654_2025", "zh")

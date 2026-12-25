@@ -33,8 +33,11 @@ interface ExistingGuardrail {
   litellm_params?: Record<string, unknown>;
 }
 
+const ALL_STANDARDS_SENTINEL = "__all__";
+
 const EMPTY_FORM = {
   category: "",
+  standard_id: ALL_STANDARDS_SENTINEL,
   keywords: "",
   source_url: "",
   source_format: "text" as "text" | "json" | "yaml",
@@ -45,17 +48,16 @@ export default function ComplianceCenterPanel() {
   const { t, i18n } = useTranslation();
   const { accessToken } = useAuthorized();
   const queryClient = useQueryClient();
-  const isZh = i18n.language.startsWith("zh");
   const [activeTab, setActiveTab] = useState("standards");
-  const [language, setLanguage] = useState<"zh" | "en">("zh");
+  const [language, setLanguage] = useState<"zh" | "en">(() => (i18n.language.startsWith("zh") ? "zh" : "en"));
   const [form, setForm] = useState(EMPTY_FORM);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const standardsQuery = useQuery({
-    queryKey: ["compliance-standards", accessToken],
-    queryFn: () => getComplianceStandards(accessToken),
+    queryKey: ["compliance-standards", accessToken, language],
+    queryFn: () => getComplianceStandards(accessToken, language),
     enabled: Boolean(accessToken),
   });
   const guardrailsQuery = useQuery({
@@ -81,8 +83,6 @@ export default function ComplianceCenterPanel() {
   const templates = standardsQuery.data?.recommended_templates ?? [];
   const existingGuardrails = (guardrailsQuery.data?.guardrails ?? []) as ExistingGuardrail[];
   const libraries = librariesQuery.data ?? [];
-  const domestic = standards.filter((s) => s.scope === "domestic");
-  const foreign = standards.filter((s) => s.scope === "foreign");
 
   const runAction = async (action: () => Promise<void>) => {
     setBusy(true);
@@ -132,6 +132,7 @@ export default function ComplianceCenterPanel() {
   const startEdit = (library: KeywordLibraryItem) => {
     const nextForm = {
       category: library.category,
+      standard_id: library.standard_id ?? ALL_STANDARDS_SENTINEL,
       keywords: library.keywords.join("\n"),
       source_url: library.source_url ?? "",
       source_format: library.source_format ?? "text",
@@ -145,6 +146,7 @@ export default function ComplianceCenterPanel() {
     runAction(async () => {
       const payload: KeywordLibraryPayload = {
         language,
+        standard_id: form.standard_id === ALL_STANDARDS_SENTINEL ? null : form.standard_id,
         category: form.category.trim(),
         keywords: form.keywords
           .split("\n")
@@ -178,10 +180,10 @@ export default function ComplianceCenterPanel() {
     <div key={standard.standard_id} className="flex items-center justify-between gap-4 border-b py-3 last:border-b-0">
       <div className="space-y-1">
         <div className="flex items-center gap-2">
-          <span className="font-medium">{isZh ? standard.title_zh : standard.title}</span>
+          <span className="font-medium">{standard.title}</span>
           <Badge variant="outline">{standard.standard_id}</Badge>
         </div>
-        <p className="text-sm text-muted-foreground">{isZh ? standard.summary_zh : standard.summary}</p>
+        <p className="text-sm text-muted-foreground">{standard.summary}</p>
       </div>
       <div className="flex items-center gap-2">
         <span className="text-xs text-muted-foreground">
@@ -202,6 +204,18 @@ export default function ComplianceCenterPanel() {
         <PageHeaderTitle>{t("complianceCenter.title")}</PageHeaderTitle>
         <PageHeaderDescription>{t("complianceCenter.description")}</PageHeaderDescription>
       </PageHeader>
+      <div className="flex items-center gap-3">
+        <Label htmlFor="compliance-language">{t("complianceCenter.language")}</Label>
+        <Select value={language} onValueChange={(value) => setLanguage(value as "zh" | "en")}>
+          <SelectTrigger id="compliance-language" className="w-40">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="zh">{t("complianceCenter.languageZh")}</SelectItem>
+            <SelectItem value="en">{t("complianceCenter.languageEn")}</SelectItem>
+          </SelectContent>
+        </Select>
+      </div>
       <PageTabs value={activeTab} onValueChange={setActiveTab}>
         <PageTabsBar>
           <PageTabsTrigger value="standards">{t("complianceCenter.standardsTab")}</PageTabsTrigger>
@@ -211,15 +225,9 @@ export default function ComplianceCenterPanel() {
         <TabsContent value="standards" className="space-y-4">
           <Card>
             <CardHeader>
-              <CardTitle>{t("complianceCenter.domestic")}</CardTitle>
+              <CardTitle>{language === "zh" ? t("complianceCenter.domestic") : t("complianceCenter.foreign")}</CardTitle>
             </CardHeader>
-            <CardContent>{domestic.map(renderStandard)}</CardContent>
-          </Card>
-          <Card>
-            <CardHeader>
-              <CardTitle>{t("complianceCenter.foreign")}</CardTitle>
-            </CardHeader>
-            <CardContent>{foreign.map(renderStandard)}</CardContent>
+            <CardContent>{standards.map(renderStandard)}</CardContent>
           </Card>
         </TabsContent>
         <TabsContent value="templates" className="space-y-4">
@@ -228,8 +236,8 @@ export default function ComplianceCenterPanel() {
             return (
               <Card key={template.template_id}>
                 <CardHeader>
-                  <CardTitle>{isZh ? template.name_zh : template.name}</CardTitle>
-                  <CardDescription>{isZh ? template.description_zh : template.description}</CardDescription>
+                  <CardTitle>{template.name}</CardTitle>
+                  <CardDescription>{template.description}</CardDescription>
                 </CardHeader>
                 <CardContent className="flex items-center justify-between gap-4">
                   <div className="flex flex-wrap gap-1">
@@ -252,18 +260,6 @@ export default function ComplianceCenterPanel() {
           })}
         </TabsContent>
         <TabsContent value="keywords" className="space-y-4">
-          <div className="flex items-center gap-3">
-            <Label htmlFor="keyword-language">{t("complianceCenter.language")}</Label>
-            <Select value={language} onValueChange={(value) => setLanguage(value as "zh" | "en")}>
-              <SelectTrigger id="keyword-language" className="w-40">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="zh">{t("complianceCenter.languageZh")}</SelectItem>
-                <SelectItem value="en">{t("complianceCenter.languageEn")}</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
           <Card>
             <CardHeader>
               <CardTitle>{form.category ? t("complianceCenter.save") : t("complianceCenter.add")}</CardTitle>
@@ -277,6 +273,25 @@ export default function ComplianceCenterPanel() {
                   onChange={(e) => setForm({ ...form, category: e.target.value })}
                   placeholder="cn_core_values_zh"
                 />
+              </div>
+              <div className="flex items-center gap-3">
+                <Label htmlFor="library-standard">{t("complianceCenter.standard")}</Label>
+                <Select
+                  value={form.standard_id}
+                  onValueChange={(value) => setForm({ ...form, standard_id: value ?? ALL_STANDARDS_SENTINEL })}
+                >
+                  <SelectTrigger id="library-standard" className="w-64">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value={ALL_STANDARDS_SENTINEL}>{t("complianceCenter.allStandards")}</SelectItem>
+                    {standards.map((s) => (
+                      <SelectItem key={s.standard_id} value={s.standard_id}>
+                        {s.title}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
               </div>
               <div className="space-y-1">
                 <Label htmlFor="library-keywords">{t("complianceCenter.keywords")}</Label>
@@ -348,7 +363,8 @@ export default function ComplianceCenterPanel() {
                     </Badge>
                   </div>
                   <CardDescription>
-                    {library.source_url ?? "-"}
+                    {library.standard_id ?? t("complianceCenter.allStandards")}
+                    {library.source_url ? ` | ${library.source_url}` : ""}
                     {library.version ? ` | ${t("complianceCenter.version")}: ${library.version}` : ""}
                   </CardDescription>
                 </CardHeader>

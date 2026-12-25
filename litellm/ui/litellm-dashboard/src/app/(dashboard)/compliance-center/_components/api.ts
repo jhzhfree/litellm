@@ -4,9 +4,11 @@ export interface StandardItem {
   standard_id: string;
   title: string;
   title_zh: string;
+  title_en: string;
   scope: "domestic" | "foreign";
   summary: string;
   summary_zh: string;
+  summary_en: string;
   default_enabled: boolean;
   enabled: boolean;
   template_ids: string[];
@@ -30,6 +32,7 @@ export interface RecommendedTemplateItem {
 export interface KeywordLibraryItem {
   id: string;
   language: "zh" | "en";
+  standard_id?: string | null;
   category: string;
   keywords: string[];
   source_url: string | null;
@@ -46,6 +49,7 @@ export interface ComplianceStandardsResponse {
 
 export interface KeywordLibraryPayload {
   language: "zh" | "en";
+  standard_id?: string | null;
   category: string;
   keywords: string[];
   source_url: string | null;
@@ -54,8 +58,11 @@ export interface KeywordLibraryPayload {
   enabled: boolean;
 }
 
-export const getComplianceStandards = (accessToken: string | null) =>
-  apiClient.get<ComplianceStandardsResponse>("/compliance/standards", { accessToken });
+export const getComplianceStandards = (accessToken: string | null, language: "zh" | "en") =>
+  apiClient.get<ComplianceStandardsResponse>("/compliance/standards", {
+    accessToken,
+    query: { language },
+  });
 
 export const setStandardEnabled = (accessToken: string | null, standardId: string, enabled: boolean) =>
   apiClient.post(`/compliance/standards/${standardId}/toggle`, {

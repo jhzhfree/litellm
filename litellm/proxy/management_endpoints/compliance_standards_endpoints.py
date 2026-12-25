@@ -17,9 +17,13 @@ from litellm.models.compliance_standards import (
 from litellm.proxy._types import UserAPIKeyAuth
 from litellm.proxy.auth.user_api_key_auth import user_api_key_auth
 from litellm.proxy.guardrails.compliance_standards import (
-    RECOMMENDED_DOMESTIC_TEMPLATES,
-    STANDARD_CATALOG,
+    STANDARD_BY_ID,
     KeywordLanguage,
+    is_library_active_for_language,
+    localized_standard_summary,
+    localized_standard_title,
+    recommended_templates_for_language,
+    standards_for_language,
 )
 from litellm.proxy.guardrails.guardrail_hooks.litellm_content_filter.localized_keywords import (
     invalidate_keyword_cache,
@@ -37,34 +41,38 @@ _SOURCE_TIMEOUT_SECONDS: Final = 10.0
 
 @router.get("/compliance/standards", tags=["compliance"])
 async def get_compliance_standards(
+    language: KeywordLanguage = Query(default="zh"),
     user_api_key_dict: UserAPIKeyAuth = Depends(user_api_key_auth),
 ) -> dict[str, object]:
     prisma_client: Final = get_prisma_client_or_throw("Prisma client not initialized")
     toggles: Final = await ComplianceStandardRepository(prisma_client).find_all()
     enabled: Final = {toggle.standard_id: toggle.enabled for toggle in toggles}
     return {
+        "language": language,
         "standards": [
             {
                 "standard_id": spec.standard_id,
-                "title": spec.title,
+                "title": localized_standard_title(spec, language),
                 "title_zh": spec.title_zh,
+                "title_en": spec.title,
                 "scope": spec.scope,
-                "summary": spec.summary,
+                "summary": localized_standard_summary(spec, language),
                 "summary_zh": spec.summary_zh,
+                "summary_en": spec.summary,
                 "default_enabled": spec.default_enabled,
                 "enabled": enabled.get(spec.standard_id, spec.default_enabled),
                 "template_ids": list(spec.template_ids),
                 "tags": list(spec.tags),
                 "reference": spec.reference,
             }
-            for spec in STANDARD_CATALOG
+            for spec in standards_for_language(language)
         ],
         "recommended_templates": [
             {
                 "template_id": template.template_id,
-                "name": template.name,
+                "name": template.name_zh if language == "zh" else template.name,
                 "name_zh": template.name_zh,
-                "description": template.description,
+                "description": template.description_zh if language == "zh" else template.description,
                 "description_zh": template.description_zh,
                 "standards": list(template.standards),
                 "guardrail_name": template.guardrail_name,
@@ -72,7 +80,7 @@ async def get_compliance_standards(
                 "mode": template.mode,
                 "params": dict(template.params),
             }
-            for template in RECOMMENDED_DOMESTIC_TEMPLATES
+            for template in recommended_templates_for_language(language)
         ],
     }
 
@@ -83,8 +91,6 @@ async def set_compliance_standard_enabled(
     data: StandardToggleUpdate,
     user_api_key_dict: UserAPIKeyAuth = Depends(user_api_key_auth),
 ) -> ComplianceStandardToggle:
-    from litellm.proxy.guardrails.compliance_standards import STANDARD_BY_ID
-
     if standard_id not in STANDARD_BY_ID:
         raise HTTPException(status_code=404, detail=f"Unknown compliance standard: {standard_id}")
     prisma_client: Final = get_prisma_client_or_throw("Prisma client not initialized")
@@ -98,9 +104,13 @@ async def list_keyword_libraries(
 ) -> list[GuardrailKeywordLibrary]:
     prisma_client: Final = get_prisma_client_or_throw("Prisma client not initialized")
     repository: Final = GuardrailKeywordLibraryRepository(prisma_client)
-    if language is not None:
-        return list(await repository.find_by_language(language))
-    return list(await repository.find_many())
+    if language is None:
+        return list(await repository.find_many())
+    return [
+        library
+        for library in await repository.find_by_language(language)
+        if is_library_active_for_language(library.standard_id, language)
+    ]
 
 
 @router.put("/compliance/keyword-libraries", tags=["compliance"])
@@ -108,6 +118,8 @@ async def upsert_keyword_library(
     data: KeywordLibraryUpsert,
     user_api_key_dict: UserAPIKeyAuth = Depends(user_api_key_auth),
 ) -> GuardrailKeywordLibrary:
+    if data.standard_id is not None and not is_library_active_for_language(data.standard_id, data.language):
+        raise HTTPException(status_code=400, detail="standard_id does not match the library language")
     prisma_client: Final = get_prisma_client_or_throw("Prisma client not initialized")
     result: Final = await GuardrailKeywordLibraryRepository(prisma_client).upsert_library(data)
     invalidate_keyword_cache()

@@ -63,6 +63,7 @@ class GuardrailKeywordLibraryRepository(BaseRepository[GuardrailKeywordLibrary])
     async def upsert_library(self, payload: KeywordLibraryUpsert) -> GuardrailKeywordLibrary:
         data: Final = {
             "language": payload.language,
+            "standard_id": payload.standard_id,
             "category": payload.category,
             "keywords": list(payload.keywords),
             "source_url": payload.source_url,

@@ -22940,6 +22940,8 @@
     "formatText": "text",
     "formatJson": "json",
     "formatYaml": "yaml",
+    "allStandards": "All language standards",
+    "standard": "Standard",
     "title": "Compliance Center",
     "description": "Enable standards, toggle recommended domestic guardrail templates and manage language-specific keyword libraries.",
     "standardsTab": "Standards",

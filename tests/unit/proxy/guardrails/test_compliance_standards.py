@@ -85,3 +85,30 @@ async def test_chinese_categories_block_and_allow():
     benign = GenericGuardrailAPIInputs(texts=["请介绍劳动法中关于平等就业的规定"])
     result = await guardrail.apply_guardrail(inputs=benign, request_data={}, input_type="request")
     assert result["texts"] == ["请介绍劳动法中关于平等就业的规定"]
+
+
+@pytest.mark.parametrize(
+    "language,expected_scope",
+    [("zh", "domestic"), ("en", "foreign")],
+)
+def test_standards_for_language_maps_to_matching_scope(language, expected_scope):
+    from litellm.proxy.guardrails.compliance_standards import (
+        is_library_active_for_language,
+        recommended_templates_for_language,
+        standards_for_language,
+    )
+
+    specs = standards_for_language(language)
+    assert specs
+    assert all(spec.scope == expected_scope for spec in specs)
+    assert all(spec.title_zh != spec.title for spec in specs)
+    assert all(spec.summary_zh != spec.summary for spec in specs)
+    if language == "zh":
+        assert recommended_templates_for_language(language)
+    else:
+        assert recommended_templates_for_language(language) == ()
+    assert is_library_active_for_language(None, language)
+    assert is_library_active_for_language(specs[0].standard_id, language)
+    other_scope = "foreign" if expected_scope == "domestic" else "domestic"
+    other_id = next(s.standard_id for s in STANDARD_CATALOG if s.scope == other_scope)
+    assert not is_library_active_for_language(other_id, language)

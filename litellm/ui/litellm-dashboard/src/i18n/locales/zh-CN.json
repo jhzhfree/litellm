@@ -22940,6 +22940,8 @@
     "formatText": "text",
     "formatJson": "json",
     "formatYaml": "yaml",
+    "allStandards": "该语言下全部标准",
+    "standard": "所属标准",
     "title": "合规中心",
     "description": "开关国内外合规标准、一键启停国内推荐护栏模板，并维护中英文词库与更新来源。",
     "standardsTab": "标准管理",

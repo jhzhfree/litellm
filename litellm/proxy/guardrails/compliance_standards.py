@@ -158,6 +158,23 @@ DEFAULT_ENABLED_STANDARDS: Final[frozenset[str]] = frozenset(s.standard_id for s
 TEMPLATE_TO_STANDARD: Final[Mapping[str, str]] = MappingProxyType(
     {template_id: spec.standard_id for spec in STANDARD_CATALOG for template_id in spec.template_ids}
 )
+LANGUAGE_TO_SCOPE: Final[Mapping[KeywordLanguage, StandardScope]] = MappingProxyType(
+    {"zh": "domestic", "en": "foreign"}
+)
+
+
+def standards_for_language(language: KeywordLanguage) -> tuple[ComplianceStandardSpec, ...]:
+    scope: Final = LANGUAGE_TO_SCOPE[language]
+    return tuple(spec for spec in STANDARD_CATALOG if spec.scope == scope)
+
+
+def localized_standard_title(spec: ComplianceStandardSpec, language: KeywordLanguage) -> str:
+    return spec.title_zh if language == "zh" else spec.title
+
+
+def localized_standard_summary(spec: ComplianceStandardSpec, language: KeywordLanguage) -> str:
+    return spec.summary_zh if language == "zh" else spec.summary
+
 
 
 @dataclass(frozen=True, slots=True)
@@ -294,3 +311,14 @@ def _preferred_language(accept_language: str) -> str:
             best_quality = quality
             best_language = language
     return best_language.split("-", 1)[0] if best_language else ""
+
+
+def recommended_templates_for_language(language: KeywordLanguage) -> tuple[RecommendedDomesticTemplate, ...]:
+    return RECOMMENDED_DOMESTIC_TEMPLATES if LANGUAGE_TO_SCOPE[language] == "domestic" else ()
+
+
+def is_library_active_for_language(standard_id: str | None, language: KeywordLanguage) -> bool:
+    if standard_id is None:
+        return True
+    spec: Final = STANDARD_BY_ID.get(standard_id)
+    return spec is not None and spec.scope == LANGUAGE_TO_SCOPE[language]

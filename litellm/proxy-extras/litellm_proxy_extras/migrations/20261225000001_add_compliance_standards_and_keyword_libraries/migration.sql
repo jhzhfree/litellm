@@ -10,6 +10,7 @@ CREATE TABLE IF NOT EXISTS "LiteLLM_ComplianceStandard" (
 CREATE TABLE IF NOT EXISTS "LiteLLM_GuardrailKeywordLibrary" (
     "id" TEXT NOT NULL,
     "language" TEXT NOT NULL,
+    "standard_id" TEXT,
     "category" TEXT NOT NULL,
     "keywords" JSONB NOT NULL,
     "source_url" TEXT,
@@ -26,3 +27,5 @@ CREATE UNIQUE INDEX IF NOT EXISTS "LiteLLM_GuardrailKeywordLibrary_language_cate
     ON "LiteLLM_GuardrailKeywordLibrary"("language", "category");
 CREATE INDEX IF NOT EXISTS "LiteLLM_GuardrailKeywordLibrary_language_idx"
     ON "LiteLLM_GuardrailKeywordLibrary"("language");
+CREATE INDEX IF NOT EXISTS "LiteLLM_GuardrailKeywordLibrary_standard_id_idx"
+    ON "LiteLLM_GuardrailKeywordLibrary"("standard_id");

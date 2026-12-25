@@ -21,6 +21,7 @@ class GuardrailKeywordLibrary(LiteLLMBaseModel):
 
     id: str
     language: Literal["zh", "en"]
+    standard_id: str | None = None
     category: str
     keywords: tuple[str, ...] = Field(default_factory=tuple)
     source_url: str | None = None
@@ -36,6 +37,7 @@ class KeywordLibraryUpsert(LiteLLMBaseModel):
     model_config = ConfigDict(frozen=True)
 
     language: Literal["zh", "en"]
+    standard_id: str | None = None
     category: str
     keywords: tuple[str, ...] = Field(default_factory=tuple)
     source_url: str | None = None

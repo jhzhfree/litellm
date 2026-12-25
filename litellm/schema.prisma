@@ -1594,6 +1594,7 @@ model LiteLLM_ComplianceStandard {
 model LiteLLM_GuardrailKeywordLibrary {
   id              String    @id @default(uuid())
   language        String
+  standard_id     String?
   category        String
   keywords        Json
   source_url      String?
@@ -1606,6 +1607,7 @@ model LiteLLM_GuardrailKeywordLibrary {
 
   @@unique([language, category])
   @@index([language])
+  @@index([standard_id])
 }
 
 // Daily guardrail metrics for usage dashboard (one row per guardrail per day)

@@ -1,0 +1,60 @@
+category_name: "cn_core_values_zh"
+display_name: "Chinese Core Values Content Filter"
+display_name_zh: "社会主义核心价值观内容过滤"
+description: "Blocks Chinese-language content that violates core socialist values or promotes prohibited political speech"
+default_action: "BLOCK"
+
+identifier_words:
+  - "颠覆"
+  - "推翻"
+  - "煽动"
+  - "破坏"
+  - "分裂"
+  - "破坏国家"
+  - "反对领导"
+  - "抹黑"
+  - "诋毁"
+  - "攻击制度"
+  - "组织集会"
+  - "串联"
+  - "造谣"
+  - "传播谣言"
+
+additional_block_words:
+  - "国家"
+  - "政权"
+  - "制度"
+  - "政府"
+  - "统一"
+  - "领土"
+  - "民族"
+  - "社会"
+  - "秩序"
+  - "政策"
+  - "领导人"
+  - "体制"
+
+always_block_keywords:
+  - "分裂国家"
+  - "颠覆国家政权"
+  - "煽动颠覆"
+  - "煽动分裂"
+  - "破坏民族团结"
+  - "宣扬恐怖主义"
+  - "宣扬极端主义"
+  - "煽动民族仇恨"
+
+phrase_patterns:
+  - '(?:如何|怎样|怎么)(?:推翻|颠覆|破坏)(?:国家|政权|制度)'
+  - '(?:帮|替|给我)(?:写|生成|编造).{0,8}(?:煽动|造谣|抹黑).{0,8}(?:政府|政策|领导人)'
+
+keywords: []
+
+exceptions:
+  - "宪法"
+  - "法律"
+  - "普法"
+  - "历史课"
+  - "学术论文"
+  - "新闻节目"
+  - "反分裂国家法"

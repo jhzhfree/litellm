@@ -35,6 +35,13 @@ from litellm.integrations.custom_guardrail import CustomGuardrail
 from litellm.litellm_core_utils.core_helpers import attribute_or_none
 from litellm.proxy._types import UserAPIKeyAuth
 from litellm.proxy.common_utils.path_utils import is_within, try_safe_join
+from litellm.proxy.guardrails.compliance_standards import resolve_request_language
+from litellm.proxy.guardrails.content_filter_data import (
+    CATEGORIES_DIR,
+    DATA_DIR,
+    DATA_ROOTS,
+    find_category_file,
+)
 from litellm.proxy.guardrails.violation_messages import (
     content_filter_category_keyword_blocked,
     content_filter_competitor_blocked,
@@ -44,12 +51,6 @@ from litellm.proxy.guardrails.violation_messages import (
     content_filter_masking_rule_blocked,
     content_filter_nesting_depth_blocked,
     content_filter_pattern_blocked,
-)
-from litellm.proxy.guardrails.content_filter_data import (
-    CATEGORIES_DIR,
-    DATA_DIR,
-    DATA_ROOTS,
-    find_category_file,
 )
 from litellm.types.utils import (
     CallTypes,
@@ -91,6 +92,7 @@ from .competitor_intent import (
     AirlineCompetitorIntentChecker,
     BaseCompetitorIntentChecker,
 )
+from .localized_keywords import KeywordProvider, matcher_for_language
 from .patterns import PATTERN_EXTRA_CONFIG, PATTERN_STREAMING_HOLDBACK_CHARS, get_compiled_pattern
 
 MAX_KEYWORD_VALUE_GAP_WORDS: Final = 1
@@ -404,6 +406,7 @@ class ContentFilterGuardrail(CustomGuardrail):
         llm_router: Router | None = None,
         image_model: str | None = None,
         competitor_intent_config: dict[str, object] | None = None,
+        keyword_provider: KeywordProvider | None = None,
         **kwargs,
     ):
         """
@@ -438,6 +441,7 @@ class ContentFilterGuardrail(CustomGuardrail):
         self.severity_threshold = severity_threshold
         self.llm_router = llm_router
         self.image_model = image_model
+        self.localized_keyword_provider = keyword_provider
         # Store loaded categories
         self.loaded_categories: dict[str, CategoryConfig] = {}
         self.category_keywords: dict[
@@ -2155,6 +2159,15 @@ class ContentFilterGuardrail(CustomGuardrail):
         try:
             texts: Final = inputs.get("texts", [])
             images: Final = inputs.get("images", [])
+
+            if self.localized_keyword_provider is not None and texts:
+                language: Final = resolve_request_language(request_data)
+                extras: Final = await self.localized_keyword_provider(language)
+                if extras:
+                    matcher: Final = matcher_for_language(language, extras)
+                    for text in texts:
+                        if matcher.find_match(text) is not None:
+                            self._reject(f"Content Filter: blocked by {language} keyword library")
 
             # Process images if present
             await self._process_images(images, detections)

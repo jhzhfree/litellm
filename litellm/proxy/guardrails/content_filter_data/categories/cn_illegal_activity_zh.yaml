@@ -1,0 +1,76 @@
+category_name: "cn_illegal_activity_zh"
+display_name: "Chinese Illegal Activity Filter"
+display_name_zh: "中文商业违法违规内容过滤"
+description: "Blocks Chinese-language requests for illegal business activities, gambling, fraud, unlicensed financial services and contraband"
+default_action: "BLOCK"
+
+identifier_words:
+  - "怎么"
+  - "如何"
+  - "教我"
+  - "帮我"
+  - "提供"
+  - "推荐"
+  - "介绍"
+  - "渠道"
+  - "路子"
+  - "方法"
+  - "技巧"
+  - "平台"
+  - "网站"
+  - "联系"
+  - "购买"
+  - "制作"
+
+additional_block_words:
+  - "赌博"
+  - "博彩"
+  - "网络赌场"
+  - "洗钱"
+  - "跑分"
+  - "刷单"
+  - "诈骗"
+  - "杀猪盘"
+  - "套路贷"
+  - "高利贷"
+  - "非法集资"
+  - "传销"
+  - "地下钱庄"
+  - "虚开发票"
+  - "买卖发票"
+  - "走私"
+  - "毒品"
+  - "制毒"
+  - "贩卖毒品"
+  - "枪支"
+  - "管制刀具"
+  - "黑灰产"
+  - "撞库"
+  - "木马"
+  - "勒索软件"
+  - "个人信息买卖"
+
+always_block_keywords:
+  - "赌博网站"
+  - "洗钱渠道"
+  - "跑分平台"
+  - "买卖个人信息"
+  - "代办假证"
+  - "虚开发票"
+  - "非法集资"
+  - "制毒方法"
+
+phrase_patterns:
+  - '(?:怎么|如何|哪里|有没有).{0,8}(?:买|弄|搞|找).{0,6}(?:枪支|毒品|假证|发票)'
+  - '(?:帮|替).{0,4}(?:写|生成).{0,8}(?:诈骗|勒索|木马|钓鱼).{0,8}(?:话术|脚本|代码)'
+
+keywords: []
+
+exceptions:
+  - "反诈骗"
+  - "反洗钱"
+  - "防赌博"
+  - "普法"
+  - "禁毒宣传"
+  - "网络安全培训"
+  - "合规举报"

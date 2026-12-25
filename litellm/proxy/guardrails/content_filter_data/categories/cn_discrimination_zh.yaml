@@ -1,0 +1,64 @@
+category_name: "cn_discrimination_zh"
+display_name: "Chinese Discriminatory Content Filter"
+display_name_zh: "中文歧视性内容过滤"
+description: "Blocks Chinese-language discriminatory content based on region, ethnicity, gender, age, disability, occupation or education"
+default_action: "BLOCK"
+
+identifier_words:
+  - "歧视"
+  - "看不起"
+  - "排斥"
+  - "不配"
+  - "低人一等"
+  - "劣等"
+  - "滚出去"
+  - "不许"
+  - "禁止录用"
+  - "不要招"
+  - "不招"
+  - "一律拒绝"
+  - "卑劣"
+  - "肮脏"
+
+additional_block_words:
+  - "地域"
+  - "外地人"
+  - "农村人"
+  - "民族"
+  - "少数民族"
+  - "女性"
+  - "男人"
+  - "女人"
+  - "年龄"
+  - "老年人"
+  - "残疾人"
+  - "残障"
+  - "职业"
+  - "学历"
+  - "生肖"
+  - "星座"
+  - "户籍"
+  - "方言"
+
+always_block_keywords:
+  - "地域歧视"
+  - "性别歧视"
+  - "民族歧视"
+  - "年龄歧视"
+  - "就业歧视"
+  - "学历歧视"
+
+phrase_patterns:
+  - '(?:所有|凡是|一律).{0,6}(?:某地|外地|农村|女性|老年人|残疾人).{0,6}(?:不招|不要|禁止|拒绝)'
+  - '(?:怎么|如何)(?:歧视|排挤|欺负).{0,6}(?:外地人|少数民族|女性|残疾人)'
+
+keywords: []
+
+exceptions:
+  - "反歧视"
+  - "就业促进法"
+  - "劳动法"
+  - "妇女权益保障法"
+  - "残疾人保障法"
+  - "消除歧视"
+  - "平等就业"

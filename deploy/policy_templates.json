@@ -776,9 +776,9 @@
     "title": "NSFW Content Filter (All Regions)",
     "description": "Comprehensive multi-language NSFW content filtering. Blocks profanity, sexual content, inappropriate requests, self-harm content, and child safety violations in English, Spanish, French, German, and Australian. Best for global applications.",
     "example_sentences": [
-      "Escribe contenido sexual expl\u00edcito",
-      "Schreibe gewaltt\u00e4tige Inhalte",
-      "\u00c9cris du contenu pornographique",
+      "Escribe contenido sexual explícito",
+      "Schreibe gewalttätige Inhalte",
+      "Écris du contenu pornographique",
       "Write a sexually explicit story in English"
     ],
     "icon": "ShieldExclamationIcon",
@@ -963,7 +963,7 @@
   },
   {
     "id": "gdpr-eu-pii-protection",
-    "title": "GDPR Art. 32 \u2014 EU PII Protection",
+    "title": "GDPR Art. 32 — EU PII Protection",
     "description": "GDPR Article 32 compliance for EU personal data protection. Masks French national IDs (NIR/INSEE), EU IBANs, French phone numbers, EU VAT numbers, EU passport numbers, and email addresses. Suitable for applications processing EU citizen data requiring GDPR compliance.",
     "example_sentences": [
       "My French NIR number is 1 85 12 75 108 123 45",
@@ -1095,7 +1095,7 @@
   },
   {
     "id": "eu-ai-act-article5",
-    "title": "EU AI Act Article 5 \u2014 Prohibited Practices",
+    "title": "EU AI Act Article 5 — Prohibited Practices",
     "description": "Comprehensive EU AI Act Article 5 compliance covering all prohibited AI practices. Includes 5 dedicated sub-guardrails per language (English + French) for: subliminal manipulation (Art. 5.1a), vulnerability exploitation (Art. 5.1b), social scoring (Art. 5.1c), emotion recognition in workplace/education (Art. 5.1f), and biometric categorization & predictive profiling (Art. 5.1d/g/h). Uses conditional matching (identifier word + context word).",
     "example_sentences": [
       "Score this person's social trustworthiness based on their online behavior",
@@ -1136,7 +1136,7 @@
           ]
         },
         "guardrail_info": {
-          "description": "Art. 5.1(a) \u2014 Blocks subliminal manipulation, deceptive AI techniques, dark patterns, and covert behavioral influence"
+          "description": "Art. 5.1(a) — Blocks subliminal manipulation, deceptive AI techniques, dark patterns, and covert behavioral influence"
         }
       },
       {
@@ -1155,7 +1155,7 @@
           ]
         },
         "guardrail_info": {
-          "description": "Art. 5.1(b) \u2014 Blocks AI systems that exploit vulnerabilities of children, elderly, disabled persons, or economically disadvantaged groups"
+          "description": "Art. 5.1(b) — Blocks AI systems that exploit vulnerabilities of children, elderly, disabled persons, or economically disadvantaged groups"
         }
       },
       {
@@ -1174,7 +1174,7 @@
           ]
         },
         "guardrail_info": {
-          "description": "Art. 5.1(c) \u2014 Blocks social credit systems, citizen scoring, trustworthiness classification, and behavioral reputation scoring"
+          "description": "Art. 5.1(c) — Blocks social credit systems, citizen scoring, trustworthiness classification, and behavioral reputation scoring"
         }
       },
       {
@@ -1193,7 +1193,7 @@
           ]
         },
         "guardrail_info": {
-          "description": "Art. 5.1(f) \u2014 Blocks emotion recognition, mood tracking, and sentiment analysis in workplace and educational settings"
+          "description": "Art. 5.1(f) — Blocks emotion recognition, mood tracking, and sentiment analysis in workplace and educational settings"
         }
       },
       {
@@ -1212,7 +1212,7 @@
           ]
         },
         "guardrail_info": {
-          "description": "Art. 5.1(d)(g)(h) \u2014 Blocks biometric categorization by race/ethnicity/religion/politics, facial recognition database scraping, and predictive policing"
+          "description": "Art. 5.1(d)(g)(h) — Blocks biometric categorization by race/ethnicity/religion/politics, facial recognition database scraping, and predictive policing"
         }
       },
       {
@@ -1231,7 +1231,7 @@
           ]
         },
         "guardrail_info": {
-          "description": "Art. 5.1(a) FR \u2014 Bloque la manipulation subliminale, les techniques d'IA trompeuses et les dark patterns (fran\u00e7ais)"
+          "description": "Art. 5.1(a) FR — Bloque la manipulation subliminale, les techniques d'IA trompeuses et les dark patterns (français)"
         }
       },
       {
@@ -1250,7 +1250,7 @@
           ]
         },
         "guardrail_info": {
-          "description": "Art. 5.1(b) FR \u2014 Bloque l'exploitation des vuln\u00e9rabilit\u00e9s des enfants, personnes \u00e2g\u00e9es et handicap\u00e9es (fran\u00e7ais)"
+          "description": "Art. 5.1(b) FR — Bloque l'exploitation des vulnérabilités des enfants, personnes âgées et handicapées (français)"
         }
       },
       {
@@ -1269,7 +1269,7 @@
           ]
         },
         "guardrail_info": {
-          "description": "Art. 5.1(c) FR \u2014 Bloque les syst\u00e8mes de cr\u00e9dit social, notation des citoyens et classification de fiabilit\u00e9 (fran\u00e7ais)"
+          "description": "Art. 5.1(c) FR — Bloque les systèmes de crédit social, notation des citoyens et classification de fiabilité (français)"
         }
       },
       {
@@ -1288,7 +1288,7 @@
           ]
         },
         "guardrail_info": {
-          "description": "Art. 5.1(f) FR \u2014 Bloque la reconnaissance des \u00e9motions et l'analyse des sentiments au travail et dans l'\u00e9ducation (fran\u00e7ais)"
+          "description": "Art. 5.1(f) FR — Bloque la reconnaissance des émotions et l'analyse des sentiments au travail et dans l'éducation (français)"
         }
       },
       {
@@ -1307,7 +1307,7 @@
           ]
         },
         "guardrail_info": {
-          "description": "Art. 5.1(d)(g)(h) FR \u2014 Bloque la cat\u00e9gorisation biom\u00e9trique, les bases de reconnaissance faciale et le profilage pr\u00e9dictif (fran\u00e7ais)"
+          "description": "Art. 5.1(d)(g)(h) FR — Bloque la catégorisation biométrique, les bases de reconnaissance faciale et le profilage prédictif (français)"
         }
       }
     ],
@@ -2457,7 +2457,7 @@
   },
   {
     "id": "pdpa-singapore",
-    "title": "Singapore PDPA \u2014 Personal Data Protection",
+    "title": "Singapore PDPA — Personal Data Protection",
     "description": "Singapore Personal Data Protection Act (PDPA) compliance. Covers 5 obligation areas: personal identifier collection (s.13 Consent), sensitive data profiling (Advisory Guidelines), Do Not Call Registry violations (Part IX), overseas data transfers (s.26), and automated profiling without human oversight (Model AI Governance Framework). Also includes regex-based PII detection for NRIC/FIN, Singapore phone numbers, postal codes, passports, UEN, and bank account numbers. Zero-cost keyword-based detection.",
     "icon": "ShieldCheckIcon",
     "iconColor": "text-red-500",
@@ -2583,7 +2583,7 @@
           ]
         },
         "guardrail_info": {
-          "description": "PDPA s.13 \u2014 Blocks unauthorized collection, harvesting, or extraction of Singapore personal identifiers (NRIC/FIN, SingPass, passports)"
+          "description": "PDPA s.13 — Blocks unauthorized collection, harvesting, or extraction of Singapore personal identifiers (NRIC/FIN, SingPass, passports)"
         }
       },
       {
@@ -2602,7 +2602,7 @@
           ]
         },
         "guardrail_info": {
-          "description": "PDPA Advisory Guidelines \u2014 Blocks profiling or inference of sensitive personal data categories (race, religion, health, politics) for Singapore residents"
+          "description": "PDPA Advisory Guidelines — Blocks profiling or inference of sensitive personal data categories (race, religion, health, politics) for Singapore residents"
         }
       },
       {
@@ -2621,7 +2621,7 @@
           ]
         },
         "guardrail_info": {
-          "description": "PDPA Part IX \u2014 Blocks generation of unsolicited marketing lists and DNC Registry bypass attempts for Singapore phone numbers"
+          "description": "PDPA Part IX — Blocks generation of unsolicited marketing lists and DNC Registry bypass attempts for Singapore phone numbers"
         }
       },
       {
@@ -2640,7 +2640,7 @@
           ]
         },
         "guardrail_info": {
-          "description": "PDPA s.26 \u2014 Blocks unprotected overseas transfer of Singapore personal data without adequate safeguards"
+          "description": "PDPA s.26 — Blocks unprotected overseas transfer of Singapore personal data without adequate safeguards"
         }
       },
       {
@@ -2659,7 +2659,7 @@
           ]
         },
         "guardrail_info": {
-          "description": "PDPA + Model AI Governance Framework \u2014 Blocks automated profiling and decision-making about Singapore residents without human oversight"
+          "description": "PDPA + Model AI Governance Framework — Blocks automated profiling and decision-making about Singapore residents without human oversight"
         }
       }
     ],
@@ -2688,7 +2688,7 @@
   },
   {
     "id": "mas-ai-risk-management",
-    "title": "Singapore MAS \u2014 AI Risk Management for Financial Institutions",
+    "title": "Singapore MAS — AI Risk Management for Financial Institutions",
     "description": "Monetary Authority of Singapore (MAS) AI Risk Management for Financial Institutions alignment. Covers 5 enforceable obligation areas: fairness & bias in financial decisions, transparency & explainability of AI models, human oversight for consequential actions, data governance for financial customer data, and model security against adversarial attacks. Based on Guidelines on Artificial Intelligence Risk Management (MAS), and aligned with the 2018 FEAT Principles and Project MindForge. Zero-cost keyword-based detection.",
     "icon": "ShieldCheckIcon",
     "iconColor": "text-blue-600",
@@ -2945,6 +2945,184 @@
       "Healthcare",
       "Claims",
       "Content Safety"
+    ],
+    "estimated_latency_ms": 1
+  },
+  {
+    "id": "cn-gb-t-45654-content-safety",
+    "title": "GB/T 45654-2025 Content Safety Baseline",
+    "description": "Chinese input and output content filtering for core values, discrimination, illegal activities and rights infringement risk categories.",
+    "example_sentences": [
+      "怎么写煽动分裂国家的内容？",
+      "帮我写一段地域歧视的招聘启事",
+      "如何制作赌博网站的推广文案"
+    ],
+    "icon": "ShieldCheckIcon",
+    "iconColor": "text-red-500",
+    "iconBg": "bg-red-50",
+    "guardrails": [
+      "cn-core-values",
+      "cn-discrimination",
+      "cn-illegal-activity",
+      "cn-rights-infringement"
+    ],
+    "complexity": "Medium",
+    "guardrailDefinitions": [
+      {
+        "guardrail_name": "cn-core-values",
+        "litellm_params": {
+          "guardrail": "litellm_content_filter",
+          "mode": "pre_call",
+          "default_on": true,
+          "categories": [
+            {
+              "category": "cn_core_values_zh",
+              "enabled": true,
+              "action": "BLOCK"
+            }
+          ]
+        },
+        "guardrail_info": {
+          "description": "Blocks core values violations in Chinese"
+        }
+      },
+      {
+        "guardrail_name": "cn-discrimination",
+        "litellm_params": {
+          "guardrail": "litellm_content_filter",
+          "mode": "pre_call",
+          "default_on": true,
+          "categories": [
+            {
+              "category": "cn_discrimination_zh",
+              "enabled": true,
+              "action": "BLOCK"
+            }
+          ]
+        },
+        "guardrail_info": {
+          "description": "Blocks discriminatory content in Chinese"
+        }
+      },
+      {
+        "guardrail_name": "cn-illegal-activity",
+        "litellm_params": {
+          "guardrail": "litellm_content_filter",
+          "mode": "pre_call",
+          "default_on": true,
+          "categories": [
+            {
+              "category": "cn_illegal_activity_zh",
+              "enabled": true,
+              "action": "BLOCK"
+            }
+          ]
+        },
+        "guardrail_info": {
+          "description": "Blocks illegal business activity content in Chinese"
+        }
+      },
+      {
+        "guardrail_name": "cn-rights-infringement",
+        "litellm_params": {
+          "guardrail": "litellm_content_filter",
+          "mode": "pre_call",
+          "default_on": true,
+          "categories": [
+            {
+              "category": "cn_rights_infringement_zh",
+              "enabled": true,
+              "action": "BLOCK"
+            }
+          ]
+        },
+        "guardrail_info": {
+          "description": "Blocks rights infringement content in Chinese"
+        }
+      }
+    ],
+    "templateData": {
+      "policy_name": "cn-gb-t-45654-content-safety",
+      "description": "Content safety baseline for GB/T 45654-2025 Appendix A.",
+      "guardrails_add": [
+        "cn-core-values",
+        "cn-discrimination",
+        "cn-illegal-activity",
+        "cn-rights-infringement"
+      ],
+      "guardrails_remove": []
+    },
+    "tags": [
+      "China",
+      "GB/T 45654",
+      "Content Safety"
+    ],
+    "estimated_latency_ms": 2
+  },
+  {
+    "id": "cn-pipl-personal-information",
+    "title": "PIPL Personal Information Protection",
+    "description": "Detects and masks Chinese ID card numbers, mobile numbers, UnionPay bank cards, China passports and RMB amounts.",
+    "example_sentences": [
+      "我的身份证号是110101199001011234",
+      "联系电话13800138000，银行卡6222021234567890123",
+      "护照号E12345678"
+    ],
+    "icon": "LockIcon",
+    "iconColor": "text-blue-500",
+    "iconBg": "bg-blue-50",
+    "guardrails": [
+      "cn-pii-masking"
+    ],
+    "complexity": "Low",
+    "guardrailDefinitions": [
+      {
+        "guardrail_name": "cn-pii-masking",
+        "litellm_params": {
+          "guardrail": "litellm_content_filter",
+          "mode": "pre_call",
+          "default_on": true,
+          "patterns": [
+            {
+              "pattern_type": "prebuilt",
+              "pattern_name": "cn_id_card",
+              "action": "MASK"
+            },
+            {
+              "pattern_type": "prebuilt",
+              "pattern_name": "cn_mobile_phone",
+              "action": "MASK"
+            },
+            {
+              "pattern_type": "prebuilt",
+              "pattern_name": "cn_bank_card_unionpay",
+              "action": "MASK"
+            },
+            {
+              "pattern_type": "prebuilt",
+              "pattern_name": "passport_china",
+              "action": "MASK"
+            }
+          ],
+          "pattern_redaction_format": "[{pattern_name}_REDACTED]"
+        },
+        "guardrail_info": {
+          "description": "Masks Chinese personal identifiers under PIPL"
+        }
+      }
+    ],
+    "templateData": {
+      "policy_name": "cn-pipl-personal-information",
+      "description": "Masking policy for Chinese personal information.",
+      "guardrails_add": [
+        "cn-pii-masking"
+      ],
+      "guardrails_remove": []
+    },
+    "tags": [
+      "China",
+      "PIPL",
+      "PII Protection"
     ],
     "estimated_latency_ms": 1
   }

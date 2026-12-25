@@ -4,6 +4,9 @@ import litellm
 from litellm.proxy.guardrails.guardrail_hooks.litellm_content_filter.content_filter import (
     ContentFilterGuardrail,
 )
+from litellm.proxy.guardrails.guardrail_hooks.litellm_content_filter.localized_keywords import (
+    load_keywords_for_language,
+)
 from litellm.types.guardrails import SupportedGuardrailIntegrations
 
 if TYPE_CHECKING:
@@ -48,6 +51,7 @@ def initialize_guardrail(
         end_session_after_n_fails=getattr(litellm_params, "end_session_after_n_fails", None),
         on_violation=getattr(litellm_params, "on_violation", None),
         realtime_violation_message=getattr(litellm_params, "realtime_violation_message", None),
+        keyword_provider=load_keywords_for_language,
     )
 
     litellm.logging_callback_manager.add_litellm_callback(content_filter_guardrail)

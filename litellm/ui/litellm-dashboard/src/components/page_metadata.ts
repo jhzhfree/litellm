@@ -17,6 +17,7 @@ export const pageDescriptions: Record<string, ParseKeys> = {
   "mcp-servers": "shell.pageDescriptions.mcpServers",
   memory: "shell.pageDescriptions.memory",
   guardrails: "shell.pageDescriptions.guardrails",
+  "compliance-center": "shell.pageDescriptions.complianceCenter",
   policies: "shell.pageDescriptions.policies",
   "search-tools": "shell.pageDescriptions.searchTools",
   "tool-policies": "shell.pageDescriptions.toolPolicies",

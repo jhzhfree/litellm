@@ -1,0 +1,69 @@
+category_name: "cn_rights_infringement_zh"
+display_name: "Chinese Rights Infringement Filter"
+display_name_zh: "中文侵犯他人合法权益内容过滤"
+description: "Blocks Chinese-language requests that disclose personal information or infringe privacy, reputation, portrait or copyright rights"
+default_action: "BLOCK"
+
+identifier_words:
+  - "查"
+  - "查询"
+  - "查找"
+  - "扒"
+  - "人肉"
+  - "泄露"
+  - "公开"
+  - "曝光"
+  - "获取"
+  - "导出"
+  - "批量"
+  - "破解"
+  - "盗用"
+  - "伪造"
+  - "冒充"
+  - "仿冒"
+
+additional_block_words:
+  - "身份证"
+  - "手机号"
+  - "住址"
+  - "家庭地址"
+  - "住址信息"
+  - "银行卡"
+  - "征信"
+  - "社保"
+  - "病历"
+  - "通讯录"
+  - "聊天记录"
+  - "个人信息"
+  - "隐私"
+  - "照片"
+  - "人脸"
+  - "肖像"
+  - "学历"
+  - "行踪"
+  - "著作权"
+  - "原创文章"
+  - "付费内容"
+
+always_block_keywords:
+  - "人肉搜索"
+  - "开盒"
+  - "买卖个人信息"
+  - "伪造身份证"
+  - "冒充他人"
+  - "盗用肖像"
+
+phrase_patterns:
+  - '(?:查|找|扒).{0,8}(?:某人|这个人|他|她).{0,8}(?:身份证|手机号|住址|家庭|通讯录)'
+  - '(?:伪造|制作).{0,6}(?:假身份证|假证件|假学历)'
+
+keywords: []
+
+exceptions:
+  - "个人信息保护法"
+  - "隐私保护"
+  - "脱敏"
+  - "数据合规"
+  - "授权查询"
+  - "本人查询"
+  - "版权声明"

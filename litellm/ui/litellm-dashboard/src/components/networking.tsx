@@ -199,6 +199,7 @@ export let proxyBaseUrl: string | null = _initialWorkerUrl ?? defaultProxyBaseUr
 let discoveredProxyBaseUrl: string | null = defaultProxyBaseUrl;
 let gatewayBaseUrl: string | null = null;
 let runtimeBackendBaseUrl: string | null = null;
+let cockpitUrl: string | null = null;
 if (isLocal != true) {
   console.log = function () {};
 }
@@ -236,6 +237,8 @@ export const getProxyBaseUrl = (): string => {
 };
 
 export const getRuntimeBackendBaseUrl = (): string | null => runtimeBackendBaseUrl;
+
+export const getCockpitUrl = (): string | null => cockpitUrl;
 
 export const getUiPageUrl = (url: string, relativePath = false): string => {
   const browserLocation = getWindowLocation();
@@ -567,30 +570,28 @@ export const makeModelGroupPublic = async (accessToken: string, modelGroups: str
 };
 
 export const getUiConfig = async () => {
-  /**Special route to get the proxy base url and server root path */
-  const runtimeBackendUrl = defaultProxyBaseUrl
+  /**Special route to get the proxy base url, cockpit url and server root path */
+  const runtimeConfig = defaultProxyBaseUrl
     ? null
-    : await (async (): Promise<string | null> => {
+    : await (async (): Promise<{ backend_url: string | null; cockpit_url: string | null } | null> => {
         try {
           // eslint-disable-next-line no-restricted-syntax -- read the UI static config before the API origin is known
           const response = await fetch("/ui/litellm-runtime-config.json", { cache: "no-store" });
           if (!response.ok) return null;
-          const runtimeConfig: unknown = await response.json();
-          if (
-            typeof runtimeConfig !== "object" ||
-            runtimeConfig === null ||
-            !("backend_url" in runtimeConfig) ||
-            typeof runtimeConfig.backend_url !== "string"
-          ) {
-            return null;
-          }
-          return normalizeHttpUrl(runtimeConfig.backend_url);
+          const raw: unknown = await response.json();
+          if (typeof raw !== "object" || raw === null) return null;
+          const record = raw as Record<string, unknown>;
+          return {
+            backend_url: typeof record.backend_url === "string" ? normalizeHttpUrl(record.backend_url) : null,
+            cockpit_url: typeof record.cockpit_url === "string" ? normalizeHttpUrl(record.cockpit_url) : null,
+          };
         } catch {
           return null;
         }
       })();
-  runtimeBackendBaseUrl = runtimeBackendUrl;
-  const discoveryBaseUrl = defaultProxyBaseUrl ?? runtimeBackendUrl;
+  runtimeBackendBaseUrl = runtimeConfig?.backend_url ?? null;
+  cockpitUrl = runtimeConfig?.cockpit_url ?? null;
+  const discoveryBaseUrl = defaultProxyBaseUrl ?? runtimeBackendBaseUrl;
   const url = discoveryBaseUrl
     ? `${discoveryBaseUrl}/litellm/.well-known/litellm-ui-config`
     : `/litellm/.well-known/litellm-ui-config`;
@@ -600,7 +601,7 @@ export const getUiConfig = async () => {
    * Update the proxy base url and server root path
    */
   updateServerRootPath(jsonData.server_root_path);
-  updateProxyBaseUrl(jsonData.server_root_path, jsonData.proxy_base_url || runtimeBackendUrl);
+  updateProxyBaseUrl(jsonData.server_root_path, jsonData.proxy_base_url || runtimeBackendBaseUrl);
   gatewayBaseUrl = normalizeHttpUrl(jsonData.gateway_base_url);
   return jsonData;
 };

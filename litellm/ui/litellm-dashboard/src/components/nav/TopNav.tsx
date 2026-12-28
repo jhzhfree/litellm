@@ -8,6 +8,7 @@ import { useTerminology } from "@/contexts/TerminologyContext";
 import { useVisibleMenuGroups } from "@/components/nav/useVisibleMenuGroups";
 import {
   NAV_REGION_GROUPS,
+  NAV_REGION_KEYS,
   regionEntryRoute,
   regionForRoute,
   regionText,
@@ -17,8 +18,6 @@ import {
 import { BrandMark } from "@/components/shared/BrandMark";
 import { uiHref } from "@/utils/uiHref";
 import { cn } from "@/lib/cva.config";
-
-const REGION_TABS: readonly Exclude<NavRegionKey, "home">[] = ["runtime", "observability", "governance", "admin"];
 
 export function TopNav({
   className,
@@ -40,7 +39,7 @@ export function TopNav({
 
   const openRegion = (region: NavRegionKey) => {
     if (region === activeRegion) return;
-    const entry = region === "home" ? "" : regionEntryRoute(groups, region);
+    const entry = regionEntryRoute(groups, region);
     if (entry !== null) router.push(uiHref(entry));
   };
 
@@ -62,7 +61,7 @@ export function TopNav({
       <div aria-hidden="true" className="hidden h-5 w-px flex-none bg-border md:block" />
       {showRegionTabs && (
         <nav aria-label={t("shell.dashboardShell.navigation")} className="hidden min-w-0 items-center gap-1.5 md:flex">
-          {(["home", ...REGION_TABS] as readonly NavRegionKey[]).map((region) => {
+          {NAV_REGION_KEYS.map((region) => {
             const active = region === activeRegion;
             const label = regionText(region);
             return (

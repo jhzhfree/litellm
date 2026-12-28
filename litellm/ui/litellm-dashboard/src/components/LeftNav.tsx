@@ -116,8 +116,7 @@ const Sidebar_: React.FC<SidebarProps> = ({
   };
   const visibleGroups = useVisibleMenuGroups(sidebarVisibilityOverrides);
 
-  const regionGroups: readonly string[] | null =
-    regionKey && regionKey !== "home" ? NAV_REGION_GROUPS[regionKey] : null;
+  const regionGroups: readonly string[] | null = regionKey ? NAV_REGION_GROUPS[regionKey] : null;
 
   const groupsToRender = useMemo(() => {
     const scoped = regionGroups

@@ -5,7 +5,7 @@
 
 import { describe, it, expect } from "vitest";
 import { getAvailablePages } from "./page_utils";
-import { menuGroups } from "./LeftNav";
+import { groupText, menuGroups } from "./LeftNav";
 import { pageDescriptions } from "./page_metadata";
 import { internalUserRoles } from "@/utils/roles";
 
@@ -179,7 +179,7 @@ describe("Page Utils - LeftNav Sync", () => {
 
       // Parent should be one of the group labels
       const parentGroup = parts[0];
-      const groupLabels = menuGroups.map((g) => g.groupLabel);
+      const groupLabels = menuGroups.map((g) => groupText(g.groupLabel));
       expect(
         groupLabels,
         `Parent group "${parentGroup}" for page "${page.page}" should be a valid group label`,
@@ -198,7 +198,7 @@ describe("Page Utils - LeftNav Sync", () => {
   it("offers Projects in the internal-user page picker so team admins can be granted it", () => {
     expect(getAvailablePages().find((page) => page.page === "projects")).toMatchObject({
       label: "Projects",
-      group: "ACCESS CONTROL",
+      group: "ACCESS MANAGEMENT",
     });
   });
 

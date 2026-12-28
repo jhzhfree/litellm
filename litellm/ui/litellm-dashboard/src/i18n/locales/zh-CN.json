@@ -8994,20 +8994,26 @@
   "shell": {
     "nav": {
       "groups": {
-        "aiGateway": "AI 网关",
-        "observability": "可观测性",
-        "accessControl": "访问控制",
-        "developerTools": "开发工具",
-        "settings": "设置",
-        "customerPortal": "客户管理"
+        "customerPortal": "客户管理",
+        "overview": "运营总览",
+        "modelResources": "模型资源",
+        "accessManagement": "接入管理",
+        "trafficGovernance": "流量治理",
+        "securityGovernance": "安全治理",
+        "costOperations": "成本运营",
+        "auditObservability": "审计与观测",
+        "systemManagement": "系统管理"
       },
       "sections": {
-        "aiGateway": "AI 网关",
-        "observability": "可观测性",
-        "accessControl": "访问控制",
-        "developerTools": "开发工具",
-        "settings": "设置",
-        "customerPortal": "客户管理"
+        "customerPortal": "客户管理",
+        "overview": "运营总览",
+        "modelResources": "模型资源",
+        "accessManagement": "接入管理",
+        "trafficGovernance": "流量治理",
+        "securityGovernance": "安全治理",
+        "costOperations": "成本运营",
+        "auditObservability": "审计与观测",
+        "systemManagement": "系统管理"
       },
       "items": {
         "home": "首页",
@@ -9055,15 +9061,19 @@
         "lens": "Lens",
         "apiReference": "API 参考",
         "learningResources": "学习资源",
-        "apiPlayground": "API 调试"
+        "apiPlayground": "API 调试",
+        "cockpit": "主控台"
       },
       "homeLink": "AI安全网关 首页",
       "regions": {
-        "home": "总览",
-        "runtime": "服务运行",
-        "observability": "用量观测",
-        "governance": "治理管控",
-        "admin": "系统管理"
+        "overview": "运营总览",
+        "modelResources": "模型资源",
+        "accessManagement": "接入管理",
+        "trafficGovernance": "流量治理",
+        "securityGovernance": "安全治理",
+        "costOperations": "成本运营",
+        "auditObservability": "审计与观测",
+        "systemManagement": "系统管理"
       }
     },
     "pageDescriptions": {
@@ -9107,7 +9117,8 @@
       "adminPanel": "访问管理面板与设置",
       "modelInsights": "模型排行：对比本网关的用量、费用、令牌与任务分布",
       "apiRef": "浏览 API 文档与端点",
-      "learningResources": "访问教程与文档"
+      "learningResources": "访问教程与文档",
+      "basicSettings": "网关基础设置"
     },
     "sidebarAccountMenu": {
       "toggles": {

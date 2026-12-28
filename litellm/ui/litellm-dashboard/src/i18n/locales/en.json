@@ -8994,20 +8994,26 @@
   "shell": {
     "nav": {
       "groups": {
-        "aiGateway": "AI GATEWAY",
-        "observability": "OBSERVABILITY",
-        "accessControl": "ACCESS CONTROL",
-        "developerTools": "DEVELOPER TOOLS",
-        "settings": "SETTINGS",
-        "customerPortal": "CUSTOMER MANAGEMENT"
+        "customerPortal": "CUSTOMER MANAGEMENT",
+        "overview": "OPERATIONS OVERVIEW",
+        "modelResources": "MODEL RESOURCES",
+        "accessManagement": "ACCESS MANAGEMENT",
+        "trafficGovernance": "TRAFFIC GOVERNANCE",
+        "securityGovernance": "SECURITY GOVERNANCE",
+        "costOperations": "COST OPERATIONS",
+        "auditObservability": "AUDIT & OBSERVABILITY",
+        "systemManagement": "SYSTEM MANAGEMENT"
       },
       "sections": {
-        "aiGateway": "AI Gateway",
-        "observability": "Observability",
-        "accessControl": "Access Control",
-        "developerTools": "Developer Tools",
-        "settings": "Settings",
-        "customerPortal": "Customer Management"
+        "customerPortal": "Customer Management",
+        "overview": "Operations Overview",
+        "modelResources": "Model Resources",
+        "accessManagement": "Access Management",
+        "trafficGovernance": "Traffic Governance",
+        "securityGovernance": "Security Governance",
+        "costOperations": "Cost Operations",
+        "auditObservability": "Audit & Observability",
+        "systemManagement": "System Management"
       },
       "items": {
         "home": "Home",
@@ -9055,15 +9061,19 @@
         "lens": "Lens",
         "apiReference": "API Reference",
         "learningResources": "Learning Resources",
-        "apiPlayground": "API Playground"
+        "apiPlayground": "API Playground",
+        "cockpit": "Main Console"
       },
       "homeLink": "Security Gateway home",
       "regions": {
-        "home": "Overview",
-        "runtime": "Runtime",
-        "observability": "Usage & Monitoring",
-        "governance": "Governance",
-        "admin": "Administration"
+        "overview": "Operations Overview",
+        "modelResources": "Model Resources",
+        "accessManagement": "Access Management",
+        "trafficGovernance": "Traffic Governance",
+        "securityGovernance": "Security Governance",
+        "costOperations": "Cost Operations",
+        "auditObservability": "Audit & Observability",
+        "systemManagement": "System Management"
       }
     },
     "pageDescriptions": {
@@ -9107,7 +9117,8 @@
       "adminPanel": "Access admin panel and settings",
       "modelInsights": "Model Leaderboard: compare usage, spend, tokens, and task mix across this gateway",
       "apiRef": "Browse API documentation and endpoints",
-      "learningResources": "Access tutorials and documentation"
+      "learningResources": "Access tutorials and documentation",
+      "basicSettings": "Basic gateway settings"
     },
     "sidebarAccountMenu": {
       "toggles": {

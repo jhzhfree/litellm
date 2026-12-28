@@ -5,20 +5,26 @@
     },
     "nav": {
       "groups": {
-        "aiGateway": "AI 网关",
-        "observability": "可观测性",
-        "accessControl": "访问控制",
-        "developerTools": "开发者工具",
-        "settings": "设置",
-        "customerPortal": "客户管理"
+        "customerPortal": "客户管理",
+        "overview": "运营总览",
+        "modelResources": "模型资源",
+        "accessManagement": "接入管理",
+        "trafficGovernance": "流量治理",
+        "securityGovernance": "安全治理",
+        "costOperations": "成本运营",
+        "auditObservability": "审计与观测",
+        "systemManagement": "系统管理"
       },
       "sections": {
-        "aiGateway": "AI 网关",
-        "observability": "可观测性",
-        "accessControl": "访问控制",
-        "developerTools": "开发者工具",
-        "settings": "设置",
-        "customerPortal": "客户管理"
+        "customerPortal": "客户管理",
+        "overview": "运营总览",
+        "modelResources": "模型资源",
+        "accessManagement": "接入管理",
+        "trafficGovernance": "流量治理",
+        "securityGovernance": "安全治理",
+        "costOperations": "成本运营",
+        "auditObservability": "审计与观测",
+        "systemManagement": "系统管理"
       },
       "items": {
         "home": "首页",
@@ -66,15 +72,19 @@
         "costTracking": "成本追踪",
         "uiTheme": "界面主题",
         "telemetry": "遥测",
-        "customers": "$t(customerPortal.entities.organizations)"
+        "customers": "$t(customerPortal.entities.organizations)",
+        "cockpit": "主控台"
       },
       "homeLink": "AI安全网关 首页",
       "regions": {
-        "home": "总览",
-        "runtime": "服务运行",
-        "observability": "用量观测",
-        "governance": "治理管控",
-        "admin": "系统管理"
+        "overview": "运营总览",
+        "modelResources": "模型资源",
+        "accessManagement": "接入管理",
+        "trafficGovernance": "流量治理",
+        "securityGovernance": "安全治理",
+        "costOperations": "成本运营",
+        "auditObservability": "审计与观测",
+        "systemManagement": "系统管理"
       }
     },
     "footer": {
@@ -121,7 +131,8 @@
       "routerSettings": "配置路由与负载均衡",
       "telemetry": "选择本代理收集哪些匿名使用遥测并查看最近一次报告",
       "loggingAndAlerts": "设置日志与告警配置",
-      "adminPanel": "访问管理面板与设置"
+      "adminPanel": "访问管理面板与设置",
+      "basicSettings": "网关基础设置"
     },
     "sidebarAccountMenu": {
       "toggles": {

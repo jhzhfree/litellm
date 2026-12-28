@@ -472,10 +472,19 @@ describe("(dashboard) Layout", () => {
     pendingUiConfig.resolve();
 
     expect(await screen.findByText("Gateway content")).toBeInTheDocument();
-    const nav = (await screen.findByText("AI GATEWAY")).closest("nav");
+    const nav = (await screen.findByText("OPERATIONS OVERVIEW")).closest("nav");
     expect(nav).not.toBeNull();
     const sidebarNav = nav as HTMLElement;
-    for (const group of ["AI GATEWAY", "OBSERVABILITY", "ACCESS CONTROL", "DEVELOPER TOOLS"]) {
+    for (const group of [
+      "OPERATIONS OVERVIEW",
+      "MODEL RESOURCES",
+      "ACCESS MANAGEMENT",
+      "TRAFFIC GOVERNANCE",
+      "SECURITY GOVERNANCE",
+      "COST OPERATIONS",
+      "AUDIT & OBSERVABILITY",
+      "SYSTEM MANAGEMENT",
+    ]) {
       expect(within(sidebarNav).getByText(group)).toBeInTheDocument();
     }
 

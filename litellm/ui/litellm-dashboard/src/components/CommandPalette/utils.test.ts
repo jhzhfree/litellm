@@ -36,7 +36,7 @@ describe("flattenNavItems", () => {
     ];
 
     expect(flattenNavItems(groups, toSiTerminology).map(({ label, section }) => ({ label, section }))).toEqual([
-      { label: "SI Hub", section: "SI Gateway" },
+      { label: "SI Hub", section: "SI GATEWAY" },
     ]);
   });
 });
@@ -47,6 +47,8 @@ describe("visibleMenuGroups", () => {
     isViewOnly: false,
     isOrgAdmin: false,
     isTeamAdmin: false,
+    enableProjectsUI: true,
+    enterpriseEnabled: true,
   };
 
   it.each(["internal_user", "internal_user_viewer", "proxy_admin", "proxy_admin_viewer", "org_admin"])(

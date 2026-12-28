@@ -2,7 +2,8 @@ import { act, fireEvent, screen, waitFor, within } from "@testing-library/react"
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { renderWithProviders } from "../../tests/test-utils";
 import { TerminologyProvider } from "@/contexts/TerminologyContext";
-import Sidebar, { menuGroups, getBreadcrumb } from "./LeftNav";
+import Sidebar, { menuGroups, getBreadcrumb, groupText } from "./LeftNav";
+import { NAV_REGION_KEYS } from "./nav/MenuConfig";
 
 vi.mock("../utils/roles", async (importOriginal) => {
   const actual = await importOriginal<typeof import("../utils/roles")>();
@@ -180,7 +181,7 @@ describe("Sidebar (leftnav)", () => {
       </TerminologyProvider>,
     );
 
-    expect(screen.getByText("SI GATEWAY")).toBeInTheDocument();
+    expect(screen.getByText(groupText("overview"))).toBeInTheDocument();
     expect(screen.getByText("SI Hub")).toBeInTheDocument();
     expect(screen.queryByText("AI Hub")).not.toBeInTheDocument();
   });
@@ -327,7 +328,7 @@ describe("Sidebar (leftnav)", () => {
     expect(onToggleCollapsed).toHaveBeenCalledTimes(1);
   });
 
-  it.each(["home", "runtime", "observability", "governance", "admin"] as const)(
+  it.each(NAV_REGION_KEYS)(
     "keeps the collapse control at the top on the %s top menu",
     (regionKey) => {
       const onToggleCollapsed = vi.fn();
@@ -369,14 +370,14 @@ describe("Sidebar (leftnav)", () => {
   });
 
   it("keeps Basic Settings as a single Settings child", () => {
-    expect(placementsOf("basic-settings")).toEqual(["SETTINGS > settings"]);
+    expect(placementsOf("basic-settings")).toEqual(["system-management > settings"]);
   });
 
-  it("keeps Router Settings as a single Settings child", () => {
+  it("keeps Router Settings as a single Traffic Governance entry", () => {
     // Router Settings is admin-only, so getAvailablePages() filters it out entirely and the
     // page_utils duplicate-key guard cannot see it. Walk menuGroups directly, otherwise a
     // stray duplicate placement ships silently.
-    expect(placementsOf("router-settings")).toEqual(["SETTINGS > settings"]);
+    expect(placementsOf("router-settings")).toEqual(["traffic-governance"]);
   });
 
   it("has no duplicate keys among all menu items and their children", () => {
@@ -801,25 +802,25 @@ describe("Sidebar (leftnav)", () => {
 
 describe("getBreadcrumb", () => {
   it("resolves a top-level route to its section + title", () => {
-    expect(getBreadcrumb("/ui/api-keys")).toEqual({ section: "AI Gateway", title: "Virtual Keys" });
-    expect(getBreadcrumb("/ui/logs")).toEqual({ section: "Observability", title: "Logs" });
+    expect(getBreadcrumb("/ui/api-keys")).toEqual({ section: "Access Management", title: "Virtual Keys" });
+    expect(getBreadcrumb("/ui/logs")).toEqual({ section: "Audit & Observability", title: "Logs" });
   });
 
   it("resolves routes whose segment differs from the sidebar page id", () => {
-    expect(getBreadcrumb("/ui/models-and-endpoints")).toEqual({ section: "AI Gateway", title: "Models + Endpoints" });
-    expect(getBreadcrumb("/ui/usage")).toEqual({ section: "Observability", title: "Usage" });
+    expect(getBreadcrumb("/ui/models-and-endpoints")).toEqual({ section: "Model Resources", title: "Models + Endpoints" });
+    expect(getBreadcrumb("/ui/usage")).toEqual({ section: "Operations Overview", title: "Usage" });
   });
 
   it("titles the dashboard root as Home", () => {
-    expect(getBreadcrumb("/ui/")).toEqual({ section: "AI Gateway", title: "Home" });
+    expect(getBreadcrumb("/ui/")).toEqual({ section: "Operations Overview", title: "Home" });
   });
 
   it("resolves a nested child route to its parent section", () => {
-    expect(getBreadcrumb("/ui/search-tools/")).toEqual({ section: "AI Gateway", title: "Search Tools" });
+    expect(getBreadcrumb("/ui/search-tools/")).toEqual({ section: "Model Resources", title: "Search Tools" });
   });
 
-  it("resolves router-settings under the Settings section", () => {
-    expect(getBreadcrumb("/ui/router-settings")).toEqual({ section: "Settings", title: "Router Settings" });
+  it("resolves router-settings under the Traffic Governance section", () => {
+    expect(getBreadcrumb("/ui/router-settings")).toEqual({ section: "Traffic Governance", title: "Router Settings" });
   });
 
   it("falls back to a prettified title with no section for unknown routes", () => {

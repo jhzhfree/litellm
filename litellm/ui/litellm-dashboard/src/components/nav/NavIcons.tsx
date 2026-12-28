@@ -18,6 +18,7 @@ import {
   IconHeartbeat,
   IconHomeFilled,
   IconKeyFilled,
+  IconLayoutDashboardFilled,
   IconLayoutGridFilled,
   IconLayoutSidebarLeftCollapseFilled,
   IconLayoutSidebarLeftExpandFilled,
@@ -75,6 +76,7 @@ export const Folder = filled(IconFolderFilled);
 export const HeartPulse = solid(IconHeartbeat);
 export const House = filled(IconHomeFilled);
 export const KeyRound = filled(IconKeyFilled);
+export const Dashboard = filled(IconLayoutDashboardFilled);
 export const LayoutGrid = filled(IconLayoutGridFilled);
 export const Network = solid(IconNetwork);
 export const Palette = filled(IconPaletteFilled);

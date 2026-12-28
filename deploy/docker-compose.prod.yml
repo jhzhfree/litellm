@@ -84,6 +84,7 @@ services:
     network_mode: host
     environment:
       TZ: Asia/Shanghai
+      COCKPIT_URL: ${COCKPIT_URL:-}
     volumes:
     - ./nginx.split.conf:/etc/nginx/nginx.conf:ro
     depends_on:

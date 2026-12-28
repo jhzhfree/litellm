@@ -1179,6 +1179,25 @@ describe("getUiConfig runtime backend discovery", () => {
     expect(networking.getGatewayBaseUrl()).toBe("https://gateway.example.com");
   });
 
+  it("exposes a normalized cockpit URL from runtime config when configured", async () => {
+    const mockFetch = vi
+      .fn()
+      .mockResolvedValueOnce({
+        ok: true,
+        json: async () => ({
+          backend_url: "https://backend.example.com/",
+          cockpit_url: "  http://192.168.24.202:4002///  ",
+        }),
+      } as Response)
+      .mockResolvedValueOnce({ ok: true, json: async () => discoveryConfig() } as Response);
+    vi.stubGlobal("fetch", mockFetch);
+    const networking = await loadFreshNetworking();
+
+    expect(networking.getCockpitUrl()).toBeNull();
+    await networking.getUiConfig();
+    expect(networking.getCockpitUrl()).toBe("http://192.168.24.202:4002");
+  });
+
   it.each([
     ["404", { ok: false }],
     [

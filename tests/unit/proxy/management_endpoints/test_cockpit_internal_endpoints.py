@@ -1,3 +1,4 @@
+import json
 from types import SimpleNamespace
 
 import pytest
@@ -21,7 +22,9 @@ class _FakeConfigOverridesTable:
 
     async def upsert(self, *, where: dict[str, str], data: dict[str, object]) -> object:
         assert where == {"config_type": CONFIG_TYPE}
-        self.row = SimpleNamespace(config_value=data["create"]["config_value"])
+        config_value = data["create"]["config_value"]
+        assert isinstance(config_value, str)
+        self.row = SimpleNamespace(config_value=config_value)
         return self.row
 
 
@@ -48,16 +51,16 @@ async def test_apply_cockpit_config_rejects_stale_revision_and_applies_newer() -
     result = await apply_cockpit_config(table, first)
     assert result.applied is True
     assert result.revision == 3
-    assert table.row.config_value["config"] == {"timezone": "Asia/Shanghai"}
+    assert json.loads(table.row.config_value)["config"] == {"timezone": "Asia/Shanghai"}
 
     for stale in (1, 2, 3):
         result = await apply_cockpit_config(table, CockpitConfigPush(revision=stale, config={"timezone": "UTC"}))
         assert result.applied is False
         assert result.revision == 3
-    assert table.row.config_value["config"] == {"timezone": "Asia/Shanghai"}
+    assert json.loads(table.row.config_value)["config"] == {"timezone": "Asia/Shanghai"}
 
     newer = CockpitConfigPush(revision=4, config={"timezone": "UTC"}, updated_by="bob")
     result = await apply_cockpit_config(table, newer)
     assert result.applied is True
     assert result.revision == 4
-    assert table.row.config_value["updated_by"] == "bob"
+    assert json.loads(table.row.config_value)["updated_by"] == "bob"

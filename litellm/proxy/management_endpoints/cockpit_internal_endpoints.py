@@ -6,6 +6,8 @@ from fastapi import APIRouter, Header, HTTPException, status
 from pydantic import BaseModel, ConfigDict, Field
 
 from litellm._logging import verbose_proxy_logger
+from litellm.litellm_core_utils.safe_json_dumps import safe_dumps
+from litellm.proxy.management_endpoints.config_override_endpoints import parse_config_value
 from litellm.repositories.table_repositories import ConfigOverridesRepository
 
 CONFIG_TYPE: Final = "cockpit_system_config"
@@ -47,7 +49,7 @@ async def apply_cockpit_config(table: _ConfigOverridesTable, payload: CockpitCon
     current_revision = 0
     if existing is not None:
         raw = getattr(existing, "config_value", None)
-        value = raw if isinstance(raw, dict) else {}
+        value = parse_config_value(raw) if isinstance(raw, (str, dict)) else {}
         candidate = value.get("revision")
         if isinstance(candidate, int):
             current_revision = candidate
@@ -61,11 +63,12 @@ async def apply_cockpit_config(table: _ConfigOverridesTable, payload: CockpitCon
         "updated_by": payload.updated_by,
         "updated_at": payload.updated_at,
     }
+    config_value = safe_dumps(stored)
     await table.upsert(
         where={"config_type": CONFIG_TYPE},
         data={
-            "create": {"config_type": CONFIG_TYPE, "config_value": stored},
-            "update": {"config_value": stored},
+            "create": {"config_type": CONFIG_TYPE, "config_value": config_value},
+            "update": {"config_value": config_value},
         },
     )
     verbose_proxy_logger.info("Applied cockpit system config revision %s", payload.revision)

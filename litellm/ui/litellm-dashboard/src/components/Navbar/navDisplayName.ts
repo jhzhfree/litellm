@@ -5,8 +5,9 @@ export function navAccountDisplayName(
   userEmail: string | null,
   userId: string | null,
   userAlias?: string | null,
+  userName?: string | null,
 ): string {
-  const identity = userEmail?.trim() || userAlias?.trim();
+  const identity = userEmail?.trim() || userAlias?.trim() || userName?.trim();
   if (identity) {
     return identity;
   }

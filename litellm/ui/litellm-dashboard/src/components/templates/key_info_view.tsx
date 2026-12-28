@@ -1,7 +1,3 @@
-import { LensControls } from "@/components/lens/LensControls";
-import { readLensPolicy, type LensPolicy } from "@/components/lens/lensPolicy";
-import { useTeam } from "@/app/(dashboard)/hooks/teams/useTeams";
-import { lensEntityHref } from "@/components/lens/entityLinks";
 import { useUrlTab } from "@/hooks/useUrlTab";
 import ResourceActivity from "@/components/UsagePage/ResourceActivity";
 import useAuthorized from "@/app/(dashboard)/hooks/useAuthorized";
@@ -123,7 +119,7 @@ export default function KeyInfoView({
   const accessGroupNames = useModelAccessGroupNames();
   const activityDateRange = useActivityDateRange();
   const [activeTab, setActiveTab] = useUrlTab(
-    ["overview", "activity", "lens", "savings", "auto-router-usage", "settings"],
+    ["overview", "activity", "savings", "auto-router-usage", "settings"],
     "overview",
     tabParam,
   );
@@ -145,7 +141,6 @@ export default function KeyInfoView({
   const { mutate: setKeyBlockedState, isPending: blockLoading } = useSetKeyBlockedState();
   // Add local state to maintain key data and track regeneration
   const [currentKeyData, setCurrentKeyData] = useState<KeyResponse | undefined>(keyData);
-  const lensTeam = useTeam(activeTab === "lens" ? currentKeyData?.team_id ?? undefined : undefined);
   const memberBudgetUserIds = useMemo(
     (): Record<string, string[]> =>
       currentKeyData?.team_id && currentKeyData.user_id ? { [currentKeyData.team_id]: [currentKeyData.user_id] } : {},
@@ -526,18 +521,6 @@ export default function KeyInfoView({
     t("keyDetail.keyInfoView.timestamp", localTimestampParts(timestamp, locale.language));
 
   const canModifyKey = canModifyVirtualKey(currentKeyData, teamsData, userID, userRole);
-  const canEditLens = canModifyKey && !isViewOnly && !editingMemberKeyAsTeamAdmin;
-  const lensTeamStatus = currentKeyData.team_id && lensTeam.isPending ? "loading" : "ready";
-  const inheritedLensStatus = lensTeam.isError ? "error" : lensTeamStatus;
-
-  const updateLensPolicy = async (policy: LensPolicy): Promise<void> => {
-    if (!accessToken || !canEditLens) return;
-    const metadata = { ...currentKeyData.metadata, lens_enabled: policy };
-    await keyUpdateCall(accessToken, { key: currentKeyData.token, lens_enabled: policy });
-    setCurrentKeyData((current) => (current ? { ...current, metadata } : current));
-    onKeyDataUpdate?.({ metadata });
-    void queryClient.invalidateQueries({ queryKey: keyKeys.all });
-  };
 
   const isKeyAdmin =
     isProxyAdminRole(userRole || "") ||
@@ -832,22 +815,6 @@ export default function KeyInfoView({
 
             <TabsContent value="activity">
               <ResourceActivity scope="key" id={currentKeyData.token} activity={activityDateRange} />
-            </TabsContent>
-
-            <TabsContent value="lens">
-              <LensControls
-                kind="key"
-                policy={readLensPolicy(currentKeyData.metadata)}
-                teamPolicy={readLensPolicy(lensTeam.data?.metadata)}
-                teamPolicyStatus={inheritedLensStatus}
-                canEdit={canEditLens}
-                href={lensEntityHref({
-                  kind: "key",
-                  teamId: currentKeyData.team_id,
-                  keyHash: currentKeyData.token_id || currentKeyData.token,
-                })}
-                onPolicyChange={updateLensPolicy}
-              />
             </TabsContent>
 
             {/* Savings Panel. No keepMounted: this tab sweeps the daily rollup, and staying mounted

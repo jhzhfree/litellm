@@ -296,16 +296,6 @@ function LoginPageContent() {
                         }}
                       />
                     </p>
-                    <p className="mt-2 text-sm">
-                      <Trans
-                        i18nKey="login.form.defaultCredentials.help"
-                        components={{
-                          docs: (
-                            <a href="/docs" target="_blank" rel="noopener noreferrer" />
-                          ),
-                        }}
-                      />
-                    </p>
                   </AlertDescription>
                 </Alert>
               )}

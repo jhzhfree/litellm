@@ -15,8 +15,6 @@ interface CodeInterpreterToolProps {
   disabled?: boolean;
 }
 
-const GITHUB_FEATURE_REQUEST_URL = "/docs";
-
 const isOpenAIModel = (model: string): boolean => {
   if (!model) return false;
   const lowerModel = model.toLowerCase();
@@ -75,14 +73,6 @@ const CodeInterpreterTool: React.FC<CodeInterpreterToolProps> = ({
             <TriangleAlert className="mt-0.5 size-4 shrink-0 text-warning" />
             <div className="text-xs text-muted-foreground">
               <span>{t("playground.chatUi.codeInterpreterTool.unsupported")}</span>
-              <a
-                href={GITHUB_FEATURE_REQUEST_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-info hover:text-info/80 underline"
-              >
-                {t("playground.chatUi.codeInterpreterTool.requestSupport")}
-              </a>
             </div>
           </div>
         </div>

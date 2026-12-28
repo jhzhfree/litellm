@@ -4,10 +4,9 @@ import { PageHeader, PageHeaderTitle, PageHeaderDescription } from "@/components
 import type { ParseKeys, TFunction } from "i18next";
 import React, { useEffect, useState } from "react";
 import { Controller, FormProvider, useFormContext } from "react-hook-form";
-import { Trans, useTranslation } from "react-i18next";
+import { useTranslation } from "react-i18next";
 
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
-import { Page } from "@/components/shared/Page";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import {
@@ -677,16 +676,7 @@ const Settings: React.FC<SettingsPageProps> = ({ accessToken, userRole, userID, 
           </TabsContent>
           <TabsContent value="alerting-types" keepMounted>
             <Card className="p-6">
-              <p className="my-2">
-                <Trans
-                  i18nKey="loggingAndAlerts.alertTypes.intro"
-                  components={{
-                    docs: (
-                      <a href="https://api.slack.com/messaging/webhooks" target="_blank" className="text-primary underline" />
-                    ),
-                  }}
-                />
-              </p>
+              <p className="my-2">{t("loggingAndAlerts.alertTypes.intro")}</p>
               <Table>
                 <TableHeader>
                   <TableRow>

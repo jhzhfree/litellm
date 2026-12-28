@@ -3,8 +3,6 @@
 // 关闭时下列导航项与营销面全部隐藏；开启后恢复上游行为。
 export const ENTERPRISE_NAV_KEYS: ReadonlySet<string> = new Set([
   "model-insights", // Model Leaderboard
-  "lens", // Lens agent activity viewer
-  "learning-resources", // external cookbook link
   "experimental", // Experimental group incl. prompts/API playground
   "organizations", // 企业版组织管理
   "projects", // Beta 模块

@@ -82,21 +82,7 @@ const MSTeamsSettings: React.FC<MSTeamsSettingsProps> = ({ accessToken, userID, 
     <Card>
       <CardHeader>
         <CardTitle className="text-base">{t("loggingAndAlerts.msTeams.title")}</CardTitle>
-        <p className="text-sm">
-          <Trans
-            i18nKey="loggingAndAlerts.msTeams.intro"
-            components={{
-              docs: (
-                <a
-                  href="https://learn.microsoft.com/en-us/microsoftteams/platform/webhooks-and-connectors/how-to/add-incoming-webhook"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-primary underline underline-offset-4"
-                />
-              ),
-            }}
-          />
-        </p>
+        <p className="text-sm">{t("loggingAndAlerts.msTeams.intro")}</p>
       </CardHeader>
 
       <CardContent>

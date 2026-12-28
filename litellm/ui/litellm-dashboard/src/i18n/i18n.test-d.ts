@@ -4,7 +4,7 @@ import { expectTypeOf, test } from "vitest";
 test("translation keys come from the English message file", () => {
   const t = {} as TFunction;
 
-  expectTypeOf(t("workflows.drawer.eventCount", { count: 2 })).toBeString();
+  expectTypeOf(t("shell.viewSwitcher.chat")).toBeString();
   // @ts-expect-error
-  t("workflows.header.titel");
+  t("shell.viewSwitcher.chta");
 });

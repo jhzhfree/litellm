@@ -8,7 +8,7 @@ import { getUiSettings } from "@/components/networking";
  * 企业版功能总开关（来自后端 /get/ui_settings，源头为 proxy 配置
  * general_settings.enterprise_features_enabled，默认关闭）。
  *
- * 关闭：隐藏组织管理、模型排行榜、Lens、Projects、遥测、学习资源、
+ * 关闭：隐藏组织管理、模型排行榜、Projects、遥测、学习资源、
  *       社区/文档链接、Beta 标识、区域中断告警、账户菜单"隐藏***"开关等企业功能。
  * 开启：全部显示。
  */

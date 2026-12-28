@@ -1,23 +1,4 @@
 {
-  "lensControls": {
-    "title": "Lens",
-    "tracing": "追踪",
-    "new": "新增",
-    "description": "追踪 · 告警 · 评估",
-    "on": "开启",
-    "off": "关闭",
-    "open": "打开 Lens",
-    "teamDefault": "团队密钥的默认设置",
-    "keyInherited": "使用团队设置",
-    "keyCustom": "自定义设置",
-    "useTeam": "使用团队设置",
-    "saveFailed": "无法保存 Lens 日志设置",
-    "loading": "加载中…",
-    "unknown": "未知",
-    "teamUnavailable": "无法获取团队 Lens 设置",
-    "statusUnavailable": "无法获取 Lens 连接状态",
-    "notConfigured": "请配置网关的 Lens 连接以记录追踪"
-  },
   "apps": {
     "editSettings": "编辑 {{alias}}",
     "title": "应用",
@@ -4411,9 +4392,6 @@
       }
     }
   },
-  "docsMenu": {
-    "trigger": "文档"
-  },
   "simpleTable": {
     "loading": "加载中…",
     "empty": "暂无数据"
@@ -4818,90 +4796,11 @@
       }
     }
   },
-  "workflows": {
-    "page": {
-      "title": "工作流运行记录",
-      "featureName": "工作流"
-    },
-    "header": {
-      "title": "工作流运行记录",
-      "subtitle": "持久追踪智能体和自动化工作流的状态"
-    },
-    "table": {
-      "columns": {
-        "run": "运行",
-        "type": "类型",
-        "status": "状态",
-        "created": "创建时间"
-      },
-      "loading": "正在加载工作流运行记录…",
-      "empty": "暂无工作流运行记录",
-      "searchPlaceholder": "搜索运行记录…"
-    },
-    "filters": {
-      "title": "筛选条件",
-      "description": "筛选工作流运行记录",
-      "status": "状态",
-      "type": "类型",
-      "allStatuses": "所有状态",
-      "typePlaceholder": "按类型筛选…"
-    },
-    "status": {
-      "pending": "待处理",
-      "running": "运行中",
-      "paused": "已暂停",
-      "completed": "已完成",
-      "failed": "失败"
-    },
-    "drawer": {
-      "srTitle": "工作流运行详情",
-      "srDescription": "所选工作流运行的元数据、时间线和消息",
-      "close": "关闭",
-      "refresh": "刷新",
-      "timeline": "时间线",
-      "eventCount_one": "{{count}} 个事件",
-      "eventCount_other": "{{count}} 个事件",
-      "messages": "消息",
-      "noMessages": "暂无消息",
-      "noEvents": "暂无事件记录"
-    },
-    "metadata": {
-      "status": "状态",
-      "created": "已创建",
-      "pr": "PR",
-      "state": "状态",
-      "worktree": "工作树",
-      "grillSession": "质询会话",
-      "session": "会话"
-    },
-    "truncate": {
-      "more": "更多",
-      "less": "收起"
-    },
-    "tooltip": {
-      "type": "类型：",
-      "step": "步骤：",
-      "seq": "序号：",
-      "time": "时间：",
-      "data": "数据："
-    },
-    "timeAgo": {
-      "seconds": "{{count}} 秒前",
-      "minutes": "{{count}} 分钟前",
-      "hours": "{{count}} 小时前",
-      "days": "{{count}} 天前"
-    },
-    "duration": {
-      "ms": "{{count}} 毫秒",
-      "seconds": "{{value}} 秒"
-    }
-  },
   "policies": {
     "panel": {
       "tabs": {
         "templates": "模板",
         "policies": "策略",
-        "attachments": "关联项",
         "simulator": "策略模拟器"
       },
       "dismissAlert": "忽略 {{title}}",
@@ -4916,28 +4815,9 @@
         },
         "learnMore": "查看文档了解更多"
       },
-      "aboutAttachments": {
-        "title": "关于策略关联",
-        "description": "策略关联用于控制策略的适用范围。将策略关联到指定团队、密钥、模型、标签或全局范围后，策略才会生效。",
-        "scopesTitle": "关联范围：",
-        "scopes": {
-          "global": "<strong>全局（*）</strong> - 适用于所有请求",
-          "teams": "<strong>团队</strong> - 仅适用于特定团队",
-          "keys": "<strong>密钥</strong> - 仅适用于特定 API 密钥（支持通配符，例如 dev-*）",
-          "models": "<strong>模型</strong> - 仅在使用特定模型时适用",
-          "tags": "<strong>标签</strong> - 匹配密钥/团队 <code>metadata.tags</code> 中的标签，或在请求体中动态传入的标签（<code>metadata.tags</code>）。可用于跨组强制执行策略，例如“所有带有 <code>healthcare</code> 标签的密钥都应用 HIPAA 护栏”。支持通配符（<code>prod-*</code>）。"
-        },
-        "learnMore": "了解策略关联"
-      },
-      "enterpriseNotice": {
-        "title": "企业版功能说明",
-        "description": "在后续版本中，策略关联的部分功能将纳入 AI安全网关 Enterprise。"
-      },
       "addPolicy": "+ 添加策略",
-      "addAttachment": "+ 添加新关联",
       "toasts": {
         "fetchPoliciesFailed": "获取策略失败",
-        "fetchAttachmentsFailed": "获取关联失败",
         "authRequired": "需要身份认证",
         "loadGuardrailsFailed": "加载护栏失败，请重试。",
         "configureTemplateFailed": "配置模板失败，请重试。",
@@ -4961,20 +4841,6 @@
       "toasts": {
         "success": "策略“{{name}}”已删除",
         "error": "删除策略失败"
-      }
-    },
-    "deleteAttachment": {
-      "title": "删除关联",
-      "message": "确定要删除此关联吗？此操作无法撤销。",
-      "infoTitle": "关联信息",
-      "fields": {
-        "attachmentId": "关联 ID",
-        "policy": "策略",
-        "scope": "范围"
-      },
-      "toasts": {
-        "success": "关联已删除",
-        "error": "删除关联失败"
       }
     },
     "policyTable": {
@@ -5004,36 +4870,6 @@
         "delete": "删除策略"
       },
       "unnamedPolicy": "未命名策略"
-    },
-    "attachmentTable": {
-      "loading": "正在加载关联…",
-      "empty": {
-        "title": "未找到关联",
-        "description": "将策略关联至团队、密钥、模型或标签，以控制适用范围。"
-      },
-      "columns": {
-        "attachmentId": "关联 ID",
-        "policy": "策略",
-        "scope": "范围",
-        "teams": "团队",
-        "keys": "密钥",
-        "models": "模型",
-        "tags": "标签",
-        "priority": "优先级",
-        "default": "默认",
-        "createdAt": "创建时间",
-        "actions": "操作"
-      },
-      "globalScope": "全局（*）",
-      "defaultBadge": "默认",
-      "defaultHint": "仅在没有非默认关联匹配时应用",
-      "configHint": "配置关联定义在配置文件中，无法在控制台中删除。",
-      "actions": {
-        "open": "打开关联操作菜单",
-        "copyId": "复制关联 ID",
-        "copied": "关联配置 ID 已复制",
-        "delete": "删除关联"
-      }
     },
     "policyInfo": {
       "notFound": "未找到策略",
@@ -5135,64 +4971,6 @@
       "modelScope": {
         "title": "模型范围",
         "description": "默认对所有模型执行此策略，也可在下方将其限制到指定模型。"
-      }
-    },
-    "addAttachmentForm": {
-      "title": "创建策略关联",
-      "errors": {
-        "policyRequired": "请至少选择一项策略",
-        "priorityWhole": "优先级必须为整数",
-        "priorityMin": "优先级不得小于 {{min}}",
-        "priorityMax": "优先级不得大于 {{max}}",
-        "unknownTeams": "以下团队不存在：{{teams}}。请选择现有团队，或使用 \"team-*\" 这样的通配符按前缀匹配。"
-      },
-      "fields": {
-        "policies": "策略",
-        "policiesPlaceholder": "选择要关联的策略",
-        "policiesEmpty": "没有匹配的策略",
-        "scopeSection": "范围",
-        "scopeType": "范围类型",
-        "teams": "团队",
-        "teamsHint": "选择团队别名或输入自定义模式，支持通配符，例如 healthcare-*。",
-        "teamsLoading": "正在加载团队...",
-        "teamsPlaceholder": "选择或输入团队别名",
-        "teamsEmpty": "没有匹配的团队",
-        "keys": "密钥",
-        "keysHint": "选择密钥别名或输入自定义模式，支持通配符，例如 dev-*。",
-        "keysLoading": "正在加载密钥…",
-        "keysPlaceholder": "选择或输入密钥别名",
-        "keysEmpty": "无匹配密钥",
-        "models": "模型",
-        "modelsHint": "此关联适用的模型名称，支持通配符，例如 gpt-4*。留空则适用于全部模型。",
-        "modelsLoading": "正在加载模型...",
-        "modelsPlaceholder": "选择或输入模型名称（例如 gpt-4、bedrock/*）",
-        "modelsEmpty": "没有匹配的模型",
-        "tags": "标签",
-        "tagsHint": "匹配密钥或团队元数据中的标签。可填写精确值，例如 healthcare，或通配符模式，例如 health-*，其中 * 匹配任意后缀。",
-        "tagsDescription": "匹配密钥/团队 <code>metadata.tags</code> 中的标签，或请求体中动态传入的标签。使用 <code>*</code> 作为后缀通配符（例如，<code>prod-*</code> 可匹配 <code>prod-us</code>、<code>prod-eu</code>）。",
-        "tagsPlaceholder": "输入标签并按 Enter（例如 healthcare、prod-*）",
-        "priority": "优先级",
-        "priorityHint": "数值越小，执行顺序越靠前。已设置优先级的关联先于未设置优先级的关联执行。",
-        "priorityDescription": "可选。留空保留默认顺序：全局、团队、密钥、标签、模型。",
-        "priorityPlaceholder": "例如 10",
-        "default": "默认（兜底）",
-        "defaultHint": "仅在没有其他非默认关联匹配请求时，才应用默认关联。",
-        "defaultDescription": "用于所有人默认使用的护栏，除非其选择其他关联。"
-      },
-      "scopeTypes": {
-        "specific": "指定范围（团队、密钥、模型或标签）",
-        "global": "全局（适用于所有请求）"
-      },
-      "buttons": {
-        "cancel": "取消",
-        "estimate": "评估影响",
-        "create": "创建关联"
-      },
-      "toasts": {
-        "created_one": "关联配置已创建",
-        "created_other": "已成功创建 {{count}} 个关联",
-        "partial": "已创建 {{created}} 个关联，{{failed}} 个失败",
-        "failed": "创建关联失败：{{error}}"
       }
     },
     "impactPopover": {
@@ -7387,7 +7165,7 @@
       }
     },
     "alertTypes": {
-      "intro": "告警会发送到任意兼容 Slack 的传入 Webhook URL（Slack、Rocket.Chat、Mattermost 等）。请从<docs>此处</docs>获取 Slack Webhook URL",
+      "intro": "告警会发送到任意兼容 Slack 的传入 Webhook URL（Slack、Rocket.Chat、Mattermost 等）。",
       "columns": {
         "webhookUrl": "Webhook URL（兼容 Slack）"
       },
@@ -7530,7 +7308,7 @@
     },
     "msTeams": {
       "title": "Microsoft Teams 告警设置",
-      "intro": "通过传入 Webhook 将 AI安全网关 告警发送到 Microsoft Teams 频道。请参阅<docs>Microsoft 文档：传入 Webhook</docs>进行创建",
+      "intro": "通过传入 Webhook 将 AI安全网关 告警发送到 Microsoft Teams 频道。",
       "required": " 必填 * ",
       "help": {
         "webhookUrl": "Teams 频道的传入 Webhook URL，可使用 Workflows 或传入 Webhook 连接器"
@@ -9021,7 +8799,6 @@
         "modelsAndEndpoints": "模型管理",
         "agentic": "智能体应用",
         "agents": "智能体",
-        "workflowRuns": "工作流运行记录",
         "memory": "记忆",
         "mcpServers": "MCP 服务器",
         "skills": "技能中心",
@@ -9038,7 +8815,7 @@
         "guardrailsMonitor": "护栏监控",
         "teams": "团队",
         "projects": "项目",
-        "internalUsers": "用户管理",
+        "internalUsers": "用户",
         "organizations": "组织",
         "accessGroups": "访问组",
         "budgets": "预算",
@@ -9058,7 +8835,6 @@
         "customers": "$t(customerPortal.entities.organizations)",
         "playground": "调试场",
         "modelLeaderboard": "模型排行",
-        "lens": "Lens",
         "apiReference": "API 参考",
         "learningResources": "学习资源",
         "apiPlayground": "API 调试",
@@ -9083,7 +8859,6 @@
       "models": "配置和管理 LLM 模型及端点",
       "agents": "创建和管理 AI 智能体",
       "agentic": "管理智能体、工作流运行记录和记忆",
-      "workflows": "跟踪和查看持久化工作流的运行历史",
       "mcpServers": "配置 Model Context Protocol（MCP）服务器",
       "memory": "查看和管理 /v1/memory 中存储的智能体记忆",
       "guardrails": "配置内容审核和安全护栏",
@@ -9095,7 +8870,6 @@
       "alerts": "查看并处理各密钥和团队中的模型弃用告警",
       "costOptimization": "跟踪并配置节省成本的功能：提示词压缩、缓存和自动路由",
       "logs": "查看请求和响应日志",
-      "lens": "查看智能体活动，结合证据分析行为模式",
       "guardrailsMonitor": "监控护栏性能并查看日志",
       "users": "管理内部用户账户和权限",
       "teams": "创建和管理用于访问控制的团队",
@@ -9187,7 +8961,6 @@
       "aiGateway": "AI 网关",
       "chatDescription": "用于 LLM、MCP 和智能体的聊天 UI",
       "chatDisabled": "管理员可在设置中启用",
-      "lensDescription": "智能体追踪与发现结果",
       "trigger": "切换工作区，当前为 {{workspace}}",
       "moyaiDescription": "云端编码智能体"
     },
@@ -9447,7 +9220,7 @@
     },
     "deprecationBanner": {
       "title": "{{featureName}} 已弃用",
-      "description": "<feature/> 将在近期移除。详情请参阅<discussion>弃用讨论</discussion>。"
+      "description": "<feature/> 将在近期移除。"
     },
     "loadingScreen": {
       "loading": "加载中…"
@@ -21774,8 +21547,8 @@
   },
   "users": {
     "bulkCreate": {
-      "openButton": "+ 批量邀请用户",
-      "title": "批量邀请用户",
+      "openButton": "+ 批量添加用户",
+      "title": "批量添加用户",
       "steps": {
         "download": "下载并填写模板",
         "upload": "上传填写完成的 CSV",
@@ -21888,11 +21661,11 @@
     },
     "createUser": {
       "openButton": "+ 添加用户",
-      "title": "邀请用户",
+      "title": "添加用户",
       "subtitle": "创建可拥有密钥的用户",
       "emailNotice": {
-        "title": "邮件邀请",
-        "body": "仅在配置邮件集成（SMTP、Resend 或 SendGrid）后，新用户才会收到邀请邮件。",
+        "title": "邮件通知",
+        "body": "仅在配置邮件集成（SMTP、Resend 或 SendGrid）后，新用户才会收到通知邮件。",
         "docsLink": "了解如何配置邮件通知"
       },
       "fields": {
@@ -21912,7 +21685,7 @@
         "organizationPlaceholder": "选择组织",
         "metadata": "元数据",
         "metadataPlaceholder": "以 JSON 格式输入元数据",
-        "sendInviteEmail": "发送邀请邮件",
+        "sendInviteEmail": "发送通知邮件",
         "personalKeyCreation": "个人密钥创建",
         "models": "模型",
         "modelsHint": "用户在团队权限之外可以访问的模型。",
@@ -21922,14 +21695,14 @@
         "noDefaultModels": "不设置默认模型"
       },
       "createButton": "创建用户",
-      "submitButton": "邀请用户",
+      "submitButton": "添加用户",
       "toasts": {
         "makingApiCall": "正在调用 API",
         "created": "API 用户已创建",
         "createFailed": "创建用户时出错"
       },
       "guest": {
-        "title": "邀请访客",
+        "title": "添加访客",
         "email": "访客邮箱",
         "prepare": "准备访客账号",
         "status": "查询状态",
@@ -21946,7 +21719,7 @@
       },
       "employeeLink": {
         "title": "关联已有员工",
-        "local": "使用现有邀请流程",
+        "local": "使用现有添加流程",
         "submit": "确认关联",
         "subject": "Keycloak 用户 ID",
         "help": "填写已配置 realm 中的员工用户 ID。关联后可分配网关权限。",
@@ -22832,86 +22605,6 @@
     "appGroupBudgetGroups": {
       "title": "应用组预算组",
       "help": "可重复使用的预算，适用于整个应用组。创建或编辑应用组时可选择一个预算组。更改会应用到使用该预算的所有应用组。"
-    }
-  },
-  "lensPrivacy": {
-    "preference": "退出 Lens 数据收集",
-    "preferenceLoadFailed": "无法加载你的 Lens 偏好。",
-    "preferenceSaveFailed": "无法保存你的 Lens 偏好。",
-    "excludedByAdmin": "已被管理员排除",
-    "allowSelfOptOut": "允许用户退出 Lens 数据收集",
-    "allowSelfOptOutDescription": "在每位用户的账户菜单中显示 Lens 退出开关。关闭此设置不会清除现有的退出偏好。",
-    "settingsTab": "Lens 设置",
-    "exclusionsTitle": "Lens 数据收集排除列表",
-    "exclusionsDescription": "停止通过网关收集分配给这些用户的所有密钥的新数据并发送给 Lens。移除排除项不会更改用户自己的选择。",
-    "userId": "用户 ID",
-    "addExclusion": "添加排除项",
-    "exclusionAdded": "已将 {{userId}} 排除在 Lens 数据收集之外。",
-    "loadingExclusions": "正在加载排除项…",
-    "loadExclusionsFailed": "无法加载 Lens 排除列表。",
-    "retry": "重试",
-    "actions": "操作",
-    "noExclusions": "没有被排除的用户。",
-    "remove": "移除",
-    "removeUser": "移除对 {{userId}} 的排除",
-    "loadMore": "加载更多"
-  },
-  "lensWorkspace": {
-    "reconnecting": "网关暂时无法连接到 Lens，将自动重试。",
-    "stalled": "Lens 尚未完成加载。请重新加载后再试。",
-    "reload": "重新加载 Lens",
-    "opening": "正在打开 Lens…",
-    "frameTitle": "Lens",
-    "unsupported": {
-      "title": "更新 Lens 以在此使用",
-      "body": "Lens 已连接，但此版本不支持在网关内打开。请更新 Lens 部署，以在此使用工作区。",
-      "open": "打开 Lens",
-      "noBrowserUrl": "如需单独打开 Lens，请让管理员配置浏览器可访问的 Lens 地址。"
-    },
-    "unavailable": {
-      "title": "无法连接到 Lens",
-      "body": "网关无法连接到 Lens。请重新检查连接或重新打开此页面。"
-    },
-    "signedOut": {
-      "title": "登录已过期",
-      "body": "请重新登录网关，然后打开 Lens。"
-    },
-    "forbidden": {
-      "title": "没有 Lens 访问权限",
-      "body": "你的账户无法在此网关上打开 Lens。请联系代理管理员。"
-    },
-    "retry": "检查连接",
-    "docs": "Lens 文档",
-    "introduction": {
-      "title": "帮助智能体持续改进的网关",
-      "description": "将记录的智能体运行转化为关联具体步骤的发现，了解发生了什么以及如何改进。",
-      "setup": "设置 Lens",
-      "tracing": "追踪",
-      "sampleTrace": "示例追踪 · 14.2s",
-      "timeline": "示例追踪时间线",
-      "failed": "失败",
-      "benchmarkError": "错误：基准测试运行器不可用 (503)",
-      "sampleAnswer": "“对于您的工作负载，列存储比行存储快 40%。”",
-      "findings": "Lens 发现",
-      "sampleRuns": "已审查 500 次示例运行",
-      "claimTitle": "声称未经测量的数值",
-      "claimBody": "基准测试失败后仍报告性能提升。",
-      "claimQuote": "“…对于您的工作负载，比行存储快 40%。”",
-      "claimAction": "报告基准测试失败，而不是估算结果。",
-      "claimPriority": "38 次关联运行 · 高优先级",
-      "followupTitle": "承诺跟进后却停止运行",
-      "followupBody": "订单查询超时后，智能体承诺继续检查，却结束了运行。",
-      "followupPriority": "12 次关联运行 · 中优先级",
-      "nextStep": "下一步",
-      "highlight": "{{name}}，{{duration}} 秒。突出显示相关发现",
-      "output": "{{name}} · 输出",
-      "duration": "{{duration}}s",
-      "gateway": "AI安全网关 网关",
-      "agents": "智能体集群",
-      "agentSteps": "每次运行，每个记录的步骤",
-      "infrastructure": "集中管理，运行于您的基础设施",
-      "findProblems": "找到需要修复的问题",
-      "nextRun": "为下次运行提供洞察"
     }
   },
   "apiReference": {

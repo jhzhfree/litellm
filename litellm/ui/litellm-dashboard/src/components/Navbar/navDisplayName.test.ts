@@ -17,6 +17,11 @@ describe("navAccountDisplayName", () => {
     expect(navAccountDisplayName(null, "DEFAULT_USER_ID")).toBe("Account");
   });
 
+  it("shows the signed-in username when email and alias are unavailable", () => {
+    expect(navAccountDisplayName(null, "default_user_id", null, "admin")).toBe("admin");
+    expect(navAccountDisplayName(null, "default_user_id", "Acme Developer", "admin")).toBe("Acme Developer");
+  });
+
   it("should show a sensible token when user id is non-placeholder", () => {
     expect(navAccountDisplayName(null, "user-uuid-123")).toBe("user-uuid-123");
   });

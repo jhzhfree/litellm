@@ -9,12 +9,9 @@ describe("DeprecationBanner", () => {
     expect(screen.getByRole("alert")).toHaveTextContent("Workflows");
   });
 
-  it("links to the deprecation discussion in a new tab without leaking the opener", () => {
+  it("does not render a documentation link", () => {
     render(<DeprecationBanner featureName="Workflows" />);
 
-    const link = screen.getByRole("link", { name: "deprecation discussion" });
-    expect(link).toHaveAttribute("href", "/docs");
-    expect(link).toHaveAttribute("target", "_blank");
-    expect(link).toHaveAttribute("rel", "noopener noreferrer");
+    expect(screen.queryByRole("link")).not.toBeInTheDocument();
   });
 });

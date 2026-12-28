@@ -25,17 +25,13 @@ vi.mock("usehooks-ts", () => ({ useMediaQuery: () => state.isDesktop }));
 vi.mock("@/hooks/useWorker", () => ({ useWorker: () => ({ isControlPlane: false, selectedWorker: null }) }));
 vi.mock("@/app/(dashboard)/hooks/useDisableShowPrompts", () => ({ useDisableShowPrompts: () => false }));
 vi.mock("@/components/Navbar/BlogDropdown/BlogDropdown", () => ({ BlogDropdown: () => null }));
-vi.mock("@/components/Navbar/CommunityEngagementButtons/CommunityEngagementButtons", () => ({
-  CommunityEngagementButtons: () => null,
-}));
 vi.mock("@/components/Navbar/NotificationsBell/NotificationsBell", () => ({ NotificationsBell: () => null }));
 vi.mock("@/components/Navbar/WorkerDropdown/WorkerDropdown", () => ({ default: () => null }));
-vi.mock("@/components/liteadmin/LiteAdmin", () => ({ default: () => <button>小恒</button> }));
 
 const renderDashboardHeader = () =>
   renderWithProviders(
     <CommandPaletteProvider>
-      <DashboardHeader accessToken={null} />
+      <DashboardHeader />
     </CommandPaletteProvider>,
   );
 
@@ -64,12 +60,6 @@ describe("DashboardHeader breadcrumb", () => {
     renderDashboardHeader();
 
     expect(screen.getByText("Home")).toBeInTheDocument();
-  });
-
-  it("names the Aria workspace in the header", () => {
-    state.pathname = "/ui/aria";
-    renderDashboardHeader();
-    expect(screen.getByText("小恒")).toBeInTheDocument();
   });
 
   it("exposes the language selector in the header", () => {

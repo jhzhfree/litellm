@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Trans, useTranslation } from "react-i18next";
+import { useTranslation } from "react-i18next";
 import { CircleHelp, Info } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/shared/Alert";
 import { fetchAvailableModels, ModelGroup } from "@/components/llm_calls/fetch_models";
@@ -85,20 +85,6 @@ const S3VectorsConfig: React.FC<S3VectorsConfigProps> = ({ accessToken, provider
               <li>{t("vectorStores.s3Config.setup.autoCreate")}</li>
               <li>{t("vectorStores.s3Config.setup.dimensions")}</li>
               <li>{t("vectorStores.s3Config.setup.permissions")}</li>
-              <li>
-                <Trans
-                  i18nKey="vectorStores.s3Config.setup.learnMore"
-                  components={{
-                    docs: (
-                      <a
-                        href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vector-buckets.html"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      />
-                    ),
-                  }}
-                />
-              </li>
             </ul>
           </div>
         </AlertDescription>

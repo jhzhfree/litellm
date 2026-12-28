@@ -12,7 +12,6 @@ import {
 } from "@/app/(dashboard)/hooks/useAnnouncementRead";
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
-import { DashboardResources } from "@/components/Navbar/DashboardResources";
 import { useWrappedAnnouncement, type WrappedAnnouncement } from "@/components/Wrapped/Wrapped";
 import { Popover, PopoverContent, PopoverTitle, PopoverTrigger } from "@/components/ui/popover";
 import { Separator } from "@/components/ui/separator";
@@ -292,7 +291,9 @@ export const NotificationsBellView: React.FC<NotificationsBellViewProps> = ({
 
             <BellAnnouncements announcements={announcements} wrapped={wrapped} />
           </div>
-          <DashboardResources>{deploymentHealthLink}</DashboardResources>
+          {deploymentHealthLink && (
+            <div className="sticky bottom-0 border-t border-border bg-popover p-2">{deploymentHealthLink}</div>
+          )}
         </div>
       </PopoverContent>
     </Popover>

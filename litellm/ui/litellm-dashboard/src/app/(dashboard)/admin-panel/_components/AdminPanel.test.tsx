@@ -37,28 +37,6 @@ describe("AdminPanel", () => {
     expect(screen.getByText(/go to 'internal users' page to add other admins/i)).toBeInTheDocument();
   });
 
-  it.each([
-    { userRole: "Admin", isViewOnly: false, visible: true },
-    { userRole: "Admin", isViewOnly: true, visible: false },
-    { userRole: "Internal User", isViewOnly: false, visible: false },
-  ])(
-    "shows Lens Settings only to proxy admins ($userRole, read-only: $isViewOnly)",
-    ({ userRole, isViewOnly, visible }) => {
-      mockUseAuthorized.mockReturnValue({
-        accessToken: "test-token",
-        userId: "user-1",
-        userRole,
-        isViewOnly,
-      });
-      render(<AdminPanel />);
-      if (visible) {
-        expect(screen.getByRole("tab", { name: "Lens Settings" })).toBeVisible();
-      } else {
-        expect(screen.queryByRole("tab", { name: "Lens Settings" })).not.toBeInTheDocument();
-      }
-    },
-  );
-
   describe("Tabs", () => {
     it("renders the remaining tabs without Security Settings", () => {
       render(<AdminPanel />);

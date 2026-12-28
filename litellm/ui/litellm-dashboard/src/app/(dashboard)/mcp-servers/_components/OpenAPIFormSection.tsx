@@ -19,8 +19,6 @@ interface OpenAPIFormSectionProps {
   onKeyToolsChange?: (tools: OpenAPIKeyTool[]) => void;
   /** Called when a preset is selected so the parent can set the logo URL from icon_url. */
   onLogoUrlChange?: (url: string | undefined) => void;
-  /** Called when the OAuth docs URL changes (e.g. link to create a GitHub OAuth App). */
-  onOAuthDocsUrlChange?: (url: string | null) => void;
 }
 
 /**
@@ -34,7 +32,6 @@ const OpenAPIFormSection: React.FC<OpenAPIFormSectionProps> = ({
   onValuesChange,
   onKeyToolsChange,
   onLogoUrlChange,
-  onOAuthDocsUrlChange,
 }) => {
   const { t } = useTranslation();
   const [selectedPreset, setSelectedPreset] = useState<string | null>(null);
@@ -54,11 +51,9 @@ const OpenAPIFormSection: React.FC<OpenAPIFormSectionProps> = ({
       updates.authorization_url = entry.oauth.authorization_url;
       updates.token_url = entry.oauth.token_url;
       setFieldsValue(form, updates);
-      onOAuthDocsUrlChange?.(entry.oauth.docs_url ?? null);
     } else {
       resetFields(form, ["auth_type", "authorization_url", "token_url"]);
       setFieldsValue(form, updates);
-      onOAuthDocsUrlChange?.(null);
     }
     onValuesChange(updates);
   };
@@ -91,8 +86,7 @@ const OpenAPIFormSection: React.FC<OpenAPIFormSectionProps> = ({
               // so stale suggested tools from a previous preset don't persist.
               setSelectedPreset(null);
               onKeyToolsChange?.([]);
-              onOAuthDocsUrlChange?.(null);
-            }}
+                    }}
           />
         )}
       </MountedFormField>

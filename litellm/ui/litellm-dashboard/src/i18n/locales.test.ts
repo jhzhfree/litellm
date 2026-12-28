@@ -49,6 +49,6 @@ describe("en.json", () => {
   });
 
   it("is what the i18n instance resolves keys from", () => {
-    expect(i18n.t("workflows.drawer.eventCount", { count: 2 })).toBe("2 events");
+    expect(i18n.t("shell.viewSwitcher.chat", { count: 2 })).toBe("Chat");
   });
 });

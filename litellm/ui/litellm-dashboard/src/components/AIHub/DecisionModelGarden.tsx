@@ -1,6 +1,5 @@
 import React, { useMemo, useState } from "react";
-import type { ParseKeys } from "i18next";
-import { BookOpen, Plus, Sparkles } from "lucide-react";
+import { Plus, Sparkles } from "lucide-react";
 import { Trans, useTranslation } from "react-i18next";
 
 import { useModelCostMap } from "@/app/(dashboard)/hooks/models/useModelCostMap";
@@ -10,36 +9,15 @@ import { Logo } from "@/components/molecules/logo/Logo";
 import { getProviderLogoAndName } from "@/components/provider_info_helpers";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import {
-  DECISIONS_DOCS_URL,
-  DECISIONS_PROVIDERS_DOCS_URL,
-  DECISIONS_SELF_HOSTED_DOCS_URL,
-  DecisionGardenModel,
-  DecisionRoute,
-  buildDecisionGarden,
-} from "@/lib/decisionModels";
+import { DecisionGardenModel, buildDecisionGarden } from "@/lib/decisionModels";
 import { uiHref } from "@/utils/uiHref";
 
 const PREVIEW_COUNT = 8;
 
-const ROUTE_LINKS: Readonly<Record<DecisionRoute, { readonly href: string; readonly label: ParseKeys }>> = {
-  decisions: { href: DECISIONS_DOCS_URL, label: "aiHub.decisionModelGarden.routes.decisions" },
-  "self-hosted": { href: DECISIONS_SELF_HOSTED_DOCS_URL, label: "aiHub.decisionModelGarden.routes.selfHosted" },
-  "needs-upgrade": { href: DECISIONS_PROVIDERS_DOCS_URL, label: "aiHub.decisionModelGarden.routes.needsUpgrade" },
-};
-
 const DEPLOYMENT_NAMED_PROVIDERS: ReadonlySet<string> = new Set(["azure", "azure_ai"]);
-
-const OWN_DEPLOYMENT_LINK = {
-  href: DECISIONS_PROVIDERS_DOCS_URL,
-  label: "aiHub.decisionModelGarden.routes.ownDeployment",
-} as const;
 
 const needsOwnDeploymentName = (row: DecisionGardenModel): boolean =>
   row.route === "decisions" && DEPLOYMENT_NAMED_PROVIDERS.has(row.provider);
-
-const cardLink = (row: DecisionGardenModel) =>
-  needsOwnDeploymentName(row) ? OWN_DEPLOYMENT_LINK : ROUTE_LINKS[row.route];
 
 export const addModelHref = (row: DecisionGardenModel): string => {
   const params = new URLSearchParams({ tab: "add", provider: row.provider, litellm_model: row.model });
@@ -54,7 +32,6 @@ interface DecisionModelCardProps {
 function DecisionModelCard({ row, canAddModels }: DecisionModelCardProps) {
   const { t } = useTranslation();
   const { displayName } = getProviderLogoAndName(row.provider);
-  const link = cardLink(row);
   return (
     <div
       className="flex flex-col gap-3 rounded-lg border bg-background p-4"
@@ -67,15 +44,7 @@ function DecisionModelCard({ row, canAddModels }: DecisionModelCardProps) {
       <code className="truncate text-xs text-muted-foreground" title={row.model}>
         {row.model}
       </code>
-      <div className="mt-auto flex items-center justify-between gap-2">
-        <a
-          href={link.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-xs text-muted-foreground underline"
-        >
-          {t(link.label)}
-        </a>
+      <div className="mt-auto flex items-center justify-end gap-2">
         {canAddModels && (
           <Button size="xs" variant="outline" nativeButton={false} role="link" render={<a href={addModelHref(row)} />}>
             <Plus />
@@ -135,16 +104,6 @@ const DecisionModelGarden: React.FC<DecisionModelGardenProps> = ({ accessToken, 
             {needsUpgradeCount > 0 && ` ${t("aiHub.decisionModelGarden.needsUpgrade", { count: needsUpgradeCount })}`}
           </p>
         </div>
-        <Button
-          variant="outline"
-          className="shrink-0"
-          nativeButton={false}
-          role="link"
-          render={<a href={DECISIONS_DOCS_URL} target="_blank" rel="noopener noreferrer" />}
-        >
-          <BookOpen />
-          {t("aiHub.decisionModelGarden.docs")}
-        </Button>
       </div>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {visibleRows.map((row) => (

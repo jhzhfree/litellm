@@ -7,26 +7,17 @@ import { usePathname } from "next/navigation";
 import { useTerminology } from "@/contexts/TerminologyContext";
 import { getBreadcrumb } from "@/components/LeftNav";
 import { CommandPaletteTrigger } from "@/components/CommandPalette/CommandPaletteTrigger";
-import { DashboardCommunityLinks } from "@/components/Navbar/DashboardResources";
-import { NotificationsBell } from "@/components/Navbar/NotificationsBell/NotificationsBell";
 import WorkerDropdown from "@/components/Navbar/WorkerDropdown/WorkerDropdown";
 import { useWorker } from "@/hooks/useWorker";
 import { clearTokenCookies } from "@/utils/cookieUtils";
 import { clearStoredReturnUrl, getLoginUrl } from "@/utils/returnUrlUtils";
 
 type DashboardHeaderActionsProps = {
-  accessToken: string | null;
   workspace?: "gateway" | "chat";
   deploymentHealth?: ReactNode;
-  deploymentHealthLink?: ReactNode;
 };
 
-export function DashboardHeaderActions({
-  accessToken,
-  workspace = "gateway",
-  deploymentHealth,
-  deploymentHealthLink,
-}: DashboardHeaderActionsProps) {
+export function DashboardHeaderActions({ workspace = "gateway", deploymentHealth }: DashboardHeaderActionsProps) {
   const { isControlPlane, selectedWorker } = useWorker();
   const showWorkerSelector = workspace === "gateway" && isControlPlane && selectedWorker !== null;
   const handleWorkerSwitch = (workerId: string) => {
@@ -55,31 +46,23 @@ export function DashboardHeaderActions({
           </div>
         </>
       )}
-      <DashboardCommunityLinks
-        className={showWorkerSelector ? "hidden @min-[840px]:flex" : "hidden @min-[400px]:flex"}
-      />
       <LanguageField variant="compact" />
       <ThemeToggle />
       {deploymentHealth}
-      <NotificationsBell accessToken={accessToken} deploymentHealthLink={deploymentHealthLink} />
     </div>
   );
 }
 
 export function DashboardHeader({
-  accessToken,
   title: pageTitle,
   workspace = "gateway",
   navigationTrigger,
   deploymentHealth,
-  deploymentHealthLink,
 }: {
-  accessToken: string | null;
   title?: string;
   workspace?: "gateway" | "chat";
   navigationTrigger?: ReactNode;
   deploymentHealth?: ReactNode;
-  deploymentHealthLink?: ReactNode;
 }) {
   const term = useTerminology();
   const { title } = getBreadcrumb(usePathname());
@@ -91,12 +74,7 @@ export function DashboardHeader({
           {navigationTrigger}
           <p className="truncate text-sm font-medium">{pageTitle ?? term(title)}</p>
         </div>
-        <DashboardHeaderActions
-          accessToken={accessToken}
-          workspace={workspace}
-          deploymentHealth={deploymentHealth}
-          deploymentHealthLink={deploymentHealthLink}
-        />
+        <DashboardHeaderActions workspace={workspace} deploymentHealth={deploymentHealth} />
       </div>
     </header>
   );

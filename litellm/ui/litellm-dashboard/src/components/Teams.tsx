@@ -1,5 +1,3 @@
-import { LensCreateField } from "@/components/lens/LensControls";
-import { lensCreationMetadata, readLensPolicy, type LensPolicy } from "@/components/lens/lensPolicy";
 import { PageTabs, PageTabsBar, PageTabsTrigger } from "@/components/shared/Page";
 import { useOrganizations } from "@/app/(dashboard)/hooks/organizations/useOrganizations";
 import { useEnterpriseFeatures } from "@/app/(dashboard)/hooks/enterpriseFeatures/useEnterpriseFeatures";
@@ -291,7 +289,6 @@ const Teams: React.FC<TeamProps> = ({ accessToken, userID, userRole, isViewOnly 
   const canViewPolicies = useCan("viewPolicies");
   const [policiesList, setPoliciesList] = useState<string[]>([]);
   const [loggingSettings, setLoggingSettings] = useState<any[]>([]);
-  const [lensPolicy, setLensPolicy] = useState<LensPolicy>(null);
   const [modelAliases, setModelAliases] = useState<{ [key: string]: string }>({});
   const [modelMaxBudget, setModelMaxBudget] = useState<ModelMaxBudget>({});
   const [teamMemberModelMaxBudget, setTeamMemberModelMaxBudget] = useState<ModelMaxBudget>({});
@@ -374,7 +371,6 @@ const Teams: React.FC<TeamProps> = ({ accessToken, userID, userRole, isViewOnly 
     setAgentSettingsOpen(false);
     setSearchToolSettingsOpen(false);
     setLoggingSettings([]);
-    setLensPolicy(null);
     setModelAliases({});
     setModelMaxBudget({});
     setTeamMemberModelMaxBudget({});
@@ -451,15 +447,12 @@ const Teams: React.FC<TeamProps> = ({ accessToken, userID, userRole, isViewOnly 
 
         toast.info(t("teams.page.toasts.creating"));
 
-        const metadataObject = lensCreationMetadata(
-          {
-            ...metadataPairsToObject(formValues.metadata),
-            ...(loggingSettings.length > 0
-              ? { logging: loggingSettings.filter((config) => config.callback_name) }
-              : {}),
-          },
-          lensPolicy,
-        );
+        const metadataObject = {
+          ...metadataPairsToObject(formValues.metadata),
+          ...(loggingSettings.length > 0
+            ? { logging: loggingSettings.filter((config) => config.callback_name) }
+            : {}),
+        };
         formValues.metadata = Object.keys(metadataObject).length > 0 ? JSON.stringify(metadataObject) : undefined;
 
         if (formValues.secret_manager_settings) {
@@ -758,10 +751,6 @@ const Teams: React.FC<TeamProps> = ({ accessToken, userID, userRole, isViewOnly 
             <TooltipProvider>
               <form onSubmit={form.handleSubmit(onCreateSubmit)}>
                 <FieldGroup>
-                  <LensCreateField
-                    policy={lensPolicy ?? readLensPolicy(metadataPairsToObject(form.watch("metadata")))}
-                    onChange={setLensPolicy}
-                  />
                   <FormField control={form.control} name="team_alias" label={t("teams.page.create.fields.teamName")}>
                     {({ ref, value, ...field }) => (
                       <UIInput {...field} ref={ref} value={value ?? ""} data-testid="team-name-input" />

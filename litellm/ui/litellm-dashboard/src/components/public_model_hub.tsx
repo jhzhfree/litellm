@@ -1207,24 +1207,6 @@ const PublicModelHub: React.FC<PublicModelHubProps> = ({ accessToken, isEmbedded
                     </div>
                   </div>
 
-                  {/* Documentation */}
-                  {selectedAgent.documentationUrl && (
-                    <div>
-                      <p className="text-lg font-semibold mb-4">
-                        {t("aiHub.publicModelHub.agentDialog.documentation")}
-                      </p>
-                      <a
-                        href={selectedAgent.documentationUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-info hover:text-info/80 flex items-center space-x-2"
-                      >
-                        <ExternalLinkIcon className="w-4 h-4" />
-                        <span>{t("aiHub.publicModelHub.agentDialog.viewDocumentation")}</span>
-                      </a>
-                    </div>
-                  )}
-
                   {/* A2A Usage Example */}
                   <div>
                     <p className="text-lg font-semibold mb-4">{t("aiHub.publicModelHub.agentDialog.usageExample")}</p>

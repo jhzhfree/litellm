@@ -8,7 +8,6 @@ import { useDisableShowPrompts } from "@/app/(dashboard)/hooks/useDisableShowPro
 import { emitLocalStorageChange, removeLocalStorageItem, setLocalStorageItem } from "@/utils/localStorageUtils";
 import { navAccountDisplayName } from "@/components/Navbar/navDisplayName";
 import CopyButton from "@/components/shared/CopyButton";
-import { LensPrivacyPreference } from "@/components/lens/LensPrivacyPreference";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -18,7 +17,7 @@ import { Separator } from "@/components/ui/separator";
 import { Switch } from "@/components/ui/switch";
 import { cn } from "@/lib/cva.config";
 import { uiHref } from "@/utils/uiHref";
-import { ChevronsUpDown, Crown, IdCard, KeyRound, LogOut, Mail, ShieldCheck } from "lucide-react";
+import { ChevronDown, Crown, IdCard, KeyRound, LogOut, Mail, ShieldCheck } from "lucide-react";
 import { useRouter } from "next/navigation";
 import React from "react";
 import { useTranslation } from "react-i18next";
@@ -158,24 +157,24 @@ const AccountTrigger: React.FC<{
           </span>
           {userRole && !isTopbar && <span className="block truncate text-[11px] text-muted-foreground">{userRole}</span>}
         </span>
-        <ChevronsUpDown size={16} strokeWidth={1.75} className="shrink-0 text-muted-foreground" aria-hidden />
+        <ChevronDown size={16} strokeWidth={1.75} className="shrink-0 text-muted-foreground" aria-hidden />
       </>
     )}
   </PopoverTrigger>
 );
 
 const useAccountIdentity = () => {
-  const { userId, userEmail, userAlias, userRoleLabel: userRole, premiumUser, accessToken } = useAuthorized();
+  const { userId, userEmail, userAlias, userName, userRoleLabel: userRole, premiumUser, accessToken } = useAuthorized();
   const { t } = useTranslation();
   const seed = userEmail || userId || "user";
   const initials = initialsFromIdentity(userEmail?.trim() || userAlias, userId);
   const hue = hueFromString(seed);
-  const displayName = navAccountDisplayName(userEmail, userId, userAlias);
+  const displayName = navAccountDisplayName(userEmail, userId, userAlias, userName);
   const triggerLabel = t("shell.sidebarAccountMenu.triggerLabel", {
     role: userRole ?? t("shell.sidebarAccountMenu.unknownRole"),
     identity: displayName,
   });
-  return { userId, userEmail, userAlias, userRole, premiumUser, accessToken, initials, hue, displayName, triggerLabel };
+  return { userId, userEmail, userAlias, userName, userRole, premiumUser, accessToken, initials, hue, displayName, triggerLabel };
 };
 
 const TopbarAccountMenu: React.FC<{ onLogout: () => void }> = ({ onLogout }) => {
@@ -273,7 +272,6 @@ const SidebarPanelMenu: React.FC<{ onLogout: () => void; collapsed: boolean }> =
   const disableBlogPosts = useDisableBlogPosts();
   const disableBouncingIcon = useDisableBouncingIcon();
   const disableShowNewBadge = useDisableShowNewBadge();
-  const lensPrivacyUserId = open && identity.accessToken ? identity.userId : null;
   const { loginMethod } = useAuthorized();
 
   const setFlag = (key: string, checked: boolean) => {
@@ -371,7 +369,6 @@ const SidebarPanelMenu: React.FC<{ onLogout: () => void; collapsed: boolean }> =
         <Separator />
 
         <div className="py-1">
-          {lensPrivacyUserId && <LensPrivacyPreference key={lensPrivacyUserId} userId={lensPrivacyUserId} />}
           {toggles.map((toggle) => (
             <div key={toggle.key} className="flex h-[38px] items-center justify-between gap-3 px-3">
               <span className="text-[13px] text-foreground">{toggle.label}</span>

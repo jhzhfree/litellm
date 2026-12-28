@@ -36,8 +36,6 @@ interface OAuthFormFieldsProps {
   isEditing?: boolean;
   oauthFlow?: OAuthFlowStatus;
   initialFlowType?: string;
-  /** Link to provider docs for creating an OAuth app (e.g. GitHub). */
-  docsUrl?: string | null;
 }
 
 const fieldClassName = "rounded-lg border-border focus:border-info focus:ring-ring";
@@ -84,7 +82,6 @@ const OAuthFormFields: React.FC<OAuthFormFieldsProps> = ({
   isEditing = false,
   oauthFlow,
   initialFlowType,
-  docsUrl,
 }) => {
   const { t } = useTranslation();
   const oauthFlowItems = OAUTH_FLOW_ITEMS.map((item) => ({ value: item.value, label: t(item.labelKey) }));
@@ -227,17 +224,6 @@ const OAuthFormFields: React.FC<OAuthFormFieldsProps> = ({
                   label={t("mcpServers.oauthFormFields.interactive.clientId.label")}
                   tooltip={t("mcpServers.oauthFormFields.interactive.clientId.tooltip")}
                 />
-                {docsUrl && (
-                  <a
-                    href={docsUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-xs text-info hover:text-info/80 ml-2 font-normal"
-                    onClick={(e) => e.stopPropagation()}
-                  >
-                    {t("mcpServers.oauthFormFields.interactive.clientId.createOAuthApp")}
-                  </a>
-                )}
               </span>
             }
             name={["credentials", "client_id"]}

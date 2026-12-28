@@ -488,23 +488,6 @@ const MCPConnect: React.FC<MCPConnectProps> = ({ currentServerAccessGroups = [] 
             )}
             copyKey="http-headers"
           />
-          <div className="mt-4">
-            <Button
-              variant="link"
-              className="p-0 h-auto text-info hover:text-info/80"
-              nativeButton={false}
-              render={
-                <a
-                  href="https://modelcontextprotocol.io/docs/concepts/transports"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                />
-              }
-            >
-              <ExternalLinkIcon size={14} />
-              {t("mcpServers.connect.httpTab.learnMore")}
-            </Button>
-          </div>
         </div>
       </FeatureCard>
     </div>

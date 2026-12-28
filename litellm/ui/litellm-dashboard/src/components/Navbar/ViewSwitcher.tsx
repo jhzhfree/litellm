@@ -4,7 +4,6 @@ import React from "react";
 import { useTranslation } from "react-i18next";
 import { usePathname, useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
-import { navMenuButtonClassName } from "@/components/shared/sidebarStyles";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -12,9 +11,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Check, ChevronDown, ChevronsUpDown } from "lucide-react";
-import { SidebarMenuButton } from "@/components/ui/sidebar";
-import BetaBadge from "@/components/BetaBadge";
-import { BUILT_IN_MODES, usePluginMode } from "@/contexts/PluginModeContext";
+import { usePluginMode } from "@/contexts/PluginModeContext";
 import { useUISettings } from "@/app/(dashboard)/hooks/uiSettings/useUISettings";
 import { routeSegmentForPathname, uiHref } from "@/utils/uiHref";
 import { cn } from "@/lib/cva.config";
@@ -25,7 +22,6 @@ const GATEWAY = "ai-gateway";
 const CUSTOMER_PORTAL = "customer-portal";
 const CHAT = "chat";
 const MOYAI = "moyai";
-const LENS = "lens";
 
 function isWorkspaceRoute(pathname: string, workspace: string): boolean {
   return routeSegmentForPathname(pathname) === workspace;
@@ -34,7 +30,6 @@ function isWorkspaceRoute(pathname: string, workspace: string): boolean {
 function routeWorkspaceLabel(pathname: string): string | undefined {
   if (isWorkspaceRoute(pathname, CHAT)) return i18n.t("shell.viewSwitcher.chat");
   if (isWorkspaceRoute(pathname, MOYAI)) return productNames.moyai;
-  if (isWorkspaceRoute(pathname, LENS)) return productNames.lens;
   return undefined;
 }
 
@@ -58,12 +53,10 @@ function WorkspaceSwitcherTrigger({
   activeLabel,
   className,
   collapsed,
-  compactLens,
 }: {
   activeLabel: string;
   className?: string;
   collapsed: boolean;
-  compactLens: boolean;
 }) {
   const { t } = useTranslation();
   const triggerLabel = t("shell.viewSwitcher.trigger", { workspace: activeLabel });
@@ -71,26 +64,22 @@ function WorkspaceSwitcherTrigger({
     <DropdownMenuTrigger
       aria-label={triggerLabel}
       render={
-        compactLens ? (
-          <SidebarMenuButton type="button" title={triggerLabel} className={navMenuButtonClassName} />
-        ) : (
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            title={collapsed ? triggerLabel : undefined}
-            className={cn(
-              "max-w-[220px] gap-1.5 px-3 dark:bg-transparent",
-              className,
-              collapsed &&
-                "mx-auto flex size-9 justify-center gap-0 border-sidebar-border p-0 text-sidebar-foreground/70 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
-            )}
-          />
-        )
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          title={collapsed ? triggerLabel : undefined}
+          className={cn(
+            "max-w-[220px] gap-1.5 px-3 dark:bg-transparent",
+            className,
+            collapsed &&
+              "mx-auto flex size-9 justify-center gap-0 border-sidebar-border p-0 text-sidebar-foreground/70 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
+          )}
+        />
       }
     >
       {collapsed ? (
-        <ChevronDown aria-hidden className={compactLens ? undefined : "size-4 text-muted-foreground"} />
+        <ChevronDown aria-hidden className="size-4 text-muted-foreground" />
       ) : (
         <>
           <span data-slot="workspace-label" className="truncate">
@@ -117,9 +106,8 @@ export default function ViewSwitcher({ className, contentClassName, collapsed = 
   const normalizedPathname = (pathname ?? "").replace(/\/+$/, "");
   const isChatRoute = isWorkspaceRoute(normalizedPathname, CHAT);
   const isMoyaiRoute = isWorkspaceRoute(normalizedPathname, MOYAI);
-  const isLensRoute = isWorkspaceRoute(normalizedPathname, LENS);
   const isStandaloneRoute = isChatRoute || isMoyaiRoute;
-  const isGatewayModeActive = !isStandaloneRoute && !isLensRoute;
+  const isGatewayModeActive = !isStandaloneRoute;
 
   const gatewayLabel = term(t("shell.viewSwitcher.aiGateway"));
   const activeLabel =
@@ -144,18 +132,7 @@ export default function ViewSwitcher({ className, contentClassName, collapsed = 
     setMode(key);
     if (isStandaloneRoute) {
       window.location.assign(uiHref(""));
-      return;
     }
-    if (isLensRoute) router.push(uiHref(""));
-  };
-
-  const openLens = () => {
-    if (!BUILT_IN_MODES.has(mode)) setMode(GATEWAY);
-    if (isStandaloneRoute) {
-      window.location.assign(uiHref(LENS));
-      return;
-    }
-    router.push(uiHref(LENS));
   };
 
   const chatItem: ViewSwitcherItem = {
@@ -204,23 +181,6 @@ export default function ViewSwitcher({ className, contentClassName, collapsed = 
     })),
     ...[customerPortalItem].filter(() => opensCustomerManagement),
     chatItem,
-    {
-      key: LENS,
-      label: (
-        <div className="flex w-full items-center justify-between gap-6 py-0.5">
-          <span className="flex flex-col">
-            <span className="font-medium">
-              {productNames.lens} <BetaBadge />
-            </span>{" "}
-            <span className="text-xs leading-snug text-muted-foreground">
-              {t("shell.viewSwitcher.lensDescription")}
-            </span>
-          </span>
-          {isLensRoute && <Check className="size-4 text-info" />}
-        </div>
-      ),
-      onClick: openLens,
-    },
   ];
 
   return (
@@ -229,7 +189,6 @@ export default function ViewSwitcher({ className, contentClassName, collapsed = 
         activeLabel={activeLabel}
         className={className}
         collapsed={collapsed}
-        compactLens={collapsed && isLensRoute}
       />
       <DropdownMenuContent className={cn("w-auto", contentClassName)}>
         {items.map((item) => (

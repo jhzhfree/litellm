@@ -1,6 +1,6 @@
 from typing import Literal
 
-from typing_extensions import ReadOnly, TypedDict
+from typing_extensions import NotRequired, ReadOnly, TypedDict
 
 
 class ReturnedUITokenObject(TypedDict):
@@ -18,6 +18,7 @@ class ReturnedUITokenObject(TypedDict):
     disabled_non_admin_personal_key_creation: bool
     server_root_path: str  # e.g. `/litellm`
     password_reset_required: ReadOnly[bool]
+    username: NotRequired[str | None]
 
 
 class ParsedOpenIDResult(TypedDict, total=False):

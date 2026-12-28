@@ -227,15 +227,12 @@ describe("BlogDropdown", () => {
         });
       });
 
-      it("should render the 'View all posts' link", async () => {
+      it("should not render a View all posts docs link", async () => {
         renderWithProviders(<BlogDropdown />);
 
         await openDropdown();
 
-        const viewAllLink = await screen.findByRole("link", { name: /view all posts/i });
-        expect(viewAllLink).toHaveAttribute("href", "/docs");
-        expect(viewAllLink).toHaveAttribute("rel", "noopener noreferrer");
-        expect(viewAllLink).toHaveAttribute("target", "_blank");
+        expect(screen.queryByRole("link", { name: /view all posts/i })).not.toBeInTheDocument();
       });
     });
 

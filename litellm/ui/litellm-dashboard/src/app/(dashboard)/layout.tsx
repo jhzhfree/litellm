@@ -20,7 +20,6 @@ import {
   createDeploymentHealthHandle,
   DeploymentHealthBanner,
   DeploymentHealthIcon,
-  DeploymentHealthLink,
 } from "@/components/DeploymentHealth/DeploymentHealth";
 import { DeploymentHealthPanel } from "@/components/DeploymentHealth/DeploymentHealthPanel";
 import { UserBanner } from "@/components/UserBanner";
@@ -41,7 +40,6 @@ import { TopNav } from "@/components/nav/TopNav";
 import { useVisibleMenuGroups } from "@/components/nav/useVisibleMenuGroups";
 import { regionForRoute } from "@/components/nav/MenuConfig";
 import SidebarAccountMenu from "@/components/SidebarAccountMenu/SidebarAccountMenu";
-import { GatewayLensNavigationProvider } from "@/components/lens/GatewayLensNavigation";
 import { WrappedProvider } from "@/components/Wrapped/Wrapped";
 
 const pluginApiClient = createApiClient({ getBaseUrl: () => getProxyBaseUrl() ?? "" });
@@ -176,11 +174,7 @@ function DashboardShell({ children }: { children: React.ReactNode }) {
   );
   const topBarActions = (
     <>
-      <DashboardHeaderActions
-        accessToken={accessToken}
-        deploymentHealth={<DeploymentHealthIcon handle={deploymentHealthHandle} />}
-        deploymentHealthLink={<DeploymentHealthLink handle={deploymentHealthHandle} />}
-      />
+      <DashboardHeaderActions deploymentHealth={<DeploymentHealthIcon handle={deploymentHealthHandle} />} />
       <SidebarAccountMenu onLogout={logout} variant="topbar" />
     </>
   );
@@ -196,7 +190,6 @@ function DashboardShell({ children }: { children: React.ReactNode }) {
           accessToken={accessToken}
           isPublicPage={false}
           deploymentHealth={<DeploymentHealthIcon handle={deploymentHealthHandle} />}
-          deploymentHealthLink={<DeploymentHealthLink handle={deploymentHealthHandle} />}
         />
         <DeploymentHealthBanner handle={deploymentHealthHandle} />
         <DeploymentHealthPanel handle={deploymentHealthHandle} />
@@ -323,9 +316,7 @@ function LayoutContent({ children }: { children: React.ReactNode }) {
 
   return (
     <ThemeProvider accessToken={accessToken}>
-      <GatewayLensNavigationProvider>
-        <DashboardShell key={displayCurrency}>{children}</DashboardShell>
-      </GatewayLensNavigationProvider>
+      <DashboardShell key={displayCurrency}>{children}</DashboardShell>
     </ThemeProvider>
   );
 }

@@ -1,6 +1,5 @@
 import { useHealthReadinessDetails } from "@/app/(dashboard)/hooks/healthReadiness/useHealthReadinessDetails";
 import { useDisableBouncingIcon } from "@/app/(dashboard)/hooks/useDisableBouncingIcon";
-import { useDisableShowPrompts } from "@/app/(dashboard)/hooks/useDisableShowPrompts";
 import { useWorker } from "@/hooks/useWorker";
 import { getProxyBaseUrl } from "@/components/networking";
 import { uiHref } from "@/utils/uiHref";
@@ -13,10 +12,7 @@ import Link from "next/link";
 import React from "react";
 import { useTranslation } from "react-i18next";
 import { BlogDropdown } from "./Navbar/BlogDropdown/BlogDropdown";
-import { DocsLink } from "./Navbar/DocsLink/DocsLink";
-import { CommunityEngagementButtons } from "./Navbar/CommunityEngagementButtons/CommunityEngagementButtons";
 import { cn } from "@/lib/cva.config";
-import { NotificationsBell } from "./Navbar/NotificationsBell/NotificationsBell";
 import UserDropdown from "./Navbar/UserDropdown/UserDropdown";
 import ThemeToggle from "./ThemeToggle/ThemeToggle";
 import ViewSwitcher from "./Navbar/ViewSwitcher";
@@ -28,7 +24,6 @@ interface NavbarProps {
   sidebarCollapsed?: boolean;
   onToggleSidebar?: () => void;
   deploymentHealth?: React.ReactNode;
-  deploymentHealthLink?: React.ReactNode;
   publicNavigation?: React.ReactNode;
 }
 
@@ -40,7 +35,6 @@ const Navbar: React.FC<NavbarProps> = ({
   sidebarCollapsed = false,
   onToggleSidebar,
   deploymentHealth,
-  deploymentHealthLink,
   publicNavigation,
 }) => {
   const { t } = useTranslation();
@@ -49,7 +43,6 @@ const Navbar: React.FC<NavbarProps> = ({
   const { data: healthData } = useHealthReadinessDetails(accessToken);
   const version = healthData?.litellm_version;
   const disableBouncingIcon = useDisableBouncingIcon();
-  const hideCommunityLinks = useDisableShowPrompts();
   const { isControlPlane, selectedWorker } = useWorker();
   const showWorkerSwitch = isControlPlane && selectedWorker !== null;
 
@@ -119,10 +112,8 @@ const Navbar: React.FC<NavbarProps> = ({
                       🌑
                     </span>
                   )}
-                  <Badge variant="outline" className="relative z-raised cursor-pointer text-xs font-medium">
-                    <a href="/docs" target="_blank" rel="noopener noreferrer" className="shrink-0">
-                      v{version}
-                    </a>
+                  <Badge variant="outline" className="relative z-raised text-xs font-medium">
+                    v{version}
                   </Badge>
                 </div>
               )}
@@ -148,15 +139,8 @@ const Navbar: React.FC<NavbarProps> = ({
               aria-label={t("shell.navbar.productDocs")}
               className={`flex min-w-0 items-center gap-2 ${showWorkerSwitch ? "border-l border-border pl-4" : ""}`}
             >
-              <DocsLink />
               <BlogDropdown />
             </nav>
-
-            {!hideCommunityLinks && (
-              <div className="hidden shrink-0 items-center border-l border-border pl-4 sm:flex">
-                <CommunityEngagementButtons />
-              </div>
-            )}
 
             {!isPublicPage && (
               <div className="flex shrink-0 items-center border-l border-border pl-4">
@@ -164,7 +148,6 @@ const Navbar: React.FC<NavbarProps> = ({
                   <ThemeToggle />
                   <span className="mx-0.5 h-6 w-px shrink-0 bg-border" aria-hidden />
                   {deploymentHealth}
-                  <NotificationsBell accessToken={accessToken} deploymentHealthLink={deploymentHealthLink} />
                   <span className="mx-0.5 h-6 w-px shrink-0 bg-border" aria-hidden />
                   <UserDropdown onLogout={handleLogout} />
                 </div>

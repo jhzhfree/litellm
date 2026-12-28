@@ -523,7 +523,7 @@ describe("Sidebar (leftnav)", () => {
       mockUseAuthorized.mockReset();
     });
 
-    it("hides Workflow Runs and Memory from an internal user under Agentic", async () => {
+    it("hides Memory from an internal user under Agentic", async () => {
       mockUseAuthorized.mockReturnValue(authFor("internal"));
       renderWithProviders(<Sidebar {...defaultProps} />);
 
@@ -535,7 +535,6 @@ describe("Sidebar (leftnav)", () => {
       await waitFor(() => {
         expect(screen.getByText("Agents")).toBeInTheDocument();
       });
-      expect(screen.queryByText("Workflow Runs")).not.toBeInTheDocument();
       expect(screen.queryByText("Memory")).not.toBeInTheDocument();
     });
 
@@ -552,7 +551,6 @@ describe("Sidebar (leftnav)", () => {
       // Liveness gate: Logs carries no role list, so it proves the sidebar rendered.
       expect(screen.getByText("Logs")).toBeInTheDocument();
       expect(screen.queryByText("Agentic")).not.toBeInTheDocument();
-      expect(screen.queryByText("Workflow Runs")).not.toBeInTheDocument();
       expect(screen.queryByText("Memory")).not.toBeInTheDocument();
     });
 
@@ -563,25 +561,24 @@ describe("Sidebar (leftnav)", () => {
       expect(screen.getByText("Agentic")).toBeInTheDocument();
     });
 
-    it("shows Workflow Runs and Memory to admins", async () => {
+    it("shows Memory to admins", async () => {
       renderWithProviders(<Sidebar {...defaultProps} />);
 
       act(() => {
         fireEvent.click(screen.getByText("Agentic"));
       });
       await waitFor(() => {
-        expect(screen.getByText("Workflow Runs")).toBeInTheDocument();
+        expect(screen.getByText("Memory")).toBeInTheDocument();
       });
-      expect(screen.getByText("Memory")).toBeInTheDocument();
     });
 
-    it("hides Guardrails Monitor from an internal user while keeping Usage and Cost Optimization", () => {
+    it("hides Guardrails Monitor and Lens from an internal user while keeping Usage and Cost Optimization", () => {
       mockUseAuthorized.mockReturnValue(authFor("internal"));
       renderWithProviders(<Sidebar {...defaultProps} />);
 
       expect(screen.queryByText("Guardrails Monitor")).not.toBeInTheDocument();
       expect(screen.getByText("Usage")).toBeInTheDocument();
-      expect(screen.getByRole("link", { name: "Lens Beta" })).toHaveAttribute("href", "/ui/lens");
+      expect(screen.queryByRole("link", { name: /Lens/ })).not.toBeInTheDocument();
       expect(screen.getByText("Cost Optimization")).toBeInTheDocument();
     });
 

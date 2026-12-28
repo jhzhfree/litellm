@@ -2,11 +2,8 @@
 
 import React from "react";
 import { Trans, useTranslation } from "react-i18next";
-import Link from "next/link";
 import { Info } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-
-const DEPRECATION_DISCUSSION_URL = "/docs";
 
 interface DeprecationBannerProps {
   featureName: string;
@@ -23,7 +20,6 @@ export const DeprecationBanner: React.FC<DeprecationBannerProps> = ({ featureNam
           i18nKey="shell.deprecationBanner.description"
           components={{
             feature: <>{featureName}</>,
-            discussion: <Link href={DEPRECATION_DISCUSSION_URL} target="_blank" rel="noopener noreferrer" />,
           }}
         />
       </AlertDescription>

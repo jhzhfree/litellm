@@ -1,10 +1,10 @@
 import { Select as SelectPrimitive } from "@base-ui/react/select";
 import { CheckIcon, Languages } from "lucide-react";
 import { useId } from "react";
-import { Trans, useTranslation } from "react-i18next";
+import { useTranslation } from "react-i18next";
 
 import BetaBadge from "@/components/BetaBadge";
-import { Field, FieldDescription, FieldLabel } from "@/components/ui/field";
+import { Field, FieldLabel } from "@/components/ui/field";
 import { Select, SelectContent, SelectTrigger, SelectValue } from "@/components/ui/select";
 import {
   browserLanguageStore,
@@ -16,8 +16,6 @@ import {
   nativeName,
   supportedLanguages,
 } from "@/i18n/languages";
-
-const TRANSLATIONS_URL = "/docs";
 
 type LanguageFieldProps = {
   locales?: Locales;
@@ -88,16 +86,6 @@ export default function LanguageField({
         </SelectTrigger>
         {selectContent}
       </Select>
-      <FieldDescription className="text-xs">
-        <Trans
-          i18nKey="shell.sidebarAccountMenu.language.fallbackNote"
-          components={{
-            githubLink: (
-              <a href={TRANSLATIONS_URL} target="_blank" rel="noopener noreferrer" className="whitespace-nowrap" />
-            ),
-          }}
-        />
-      </FieldDescription>
     </Field>
   );
 }

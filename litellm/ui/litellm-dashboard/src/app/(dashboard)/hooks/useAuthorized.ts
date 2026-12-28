@@ -44,6 +44,7 @@ const useAuthorized = () => {
     userId: currentUser?.user_id ?? null,
     userEmail: currentUser?.user_email ?? null,
     userAlias: currentUser?.user_alias ?? null,
+    userName: decoded?.username ?? null,
     userRole: effectiveSessionRole(serverRole),
     userRoleLabel: userRoleDisplayLabel(formatUserRole(serverRole)),
     isViewOnly: isViewOnlySessionRole(serverRole),

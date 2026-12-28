@@ -4070,56 +4070,6 @@ export const getPolicyInfo = async (accessToken: string, policyId: string) => {
   }
 };
 
-// Policy Attachments API Calls
-
-export const getPolicyAttachmentsList = async (accessToken: string) => {
-  try {
-    const data = await apiClient.get(`/policies/attachments/list`, { accessToken });
-    return data;
-  } catch (error) {
-    console.error("Failed to get policy attachments list:", error);
-    throw error;
-  }
-};
-
-export const createPolicyAttachmentCall = async (accessToken: string, attachmentData: any) => {
-  try {
-    const data = await apiClient.post(`/policies/attachments`, { accessToken, body: attachmentData });
-    return data;
-  } catch (error) {
-    console.error("Failed to create policy attachment:", error);
-    throw error;
-  }
-};
-
-export const deletePolicyAttachmentCall = async (accessToken: string, attachmentId: string) => {
-  try {
-    const url = proxyBaseUrl
-      ? `${proxyBaseUrl}/policies/attachments/${attachmentId}`
-      : `/policies/attachments/${attachmentId}`;
-    const response = await fetch(url, {
-      method: "DELETE",
-      headers: {
-        [globalLitellmHeaderName]: `Bearer ${accessToken}`,
-        "Content-Type": "application/json",
-      },
-    });
-
-    if (!response.ok) {
-      const errorData = await response.json();
-      const errorMessage = deriveErrorMessage(errorData);
-      handleError(errorMessage);
-      throw new Error(errorMessage);
-    }
-
-    const data = await response.json();
-    return data;
-  } catch (error) {
-    console.error("Failed to delete policy attachment:", error);
-    throw error;
-  }
-};
-
 export const testPipelineCall = async (
   accessToken: string,
   pipeline: any,
@@ -4173,34 +4123,6 @@ export const resolvePoliciesCall = async (
     return await apiClient.post(`/policies/resolve`, { accessToken, body: context });
   } catch (error) {
     console.error("Failed to resolve policies:", error);
-    throw error;
-  }
-};
-
-export const estimateAttachmentImpactCall = async (accessToken: string, attachmentData: any) => {
-  try {
-    const url = proxyBaseUrl
-      ? `${proxyBaseUrl}/policies/attachments/estimate-impact`
-      : `/policies/attachments/estimate-impact`;
-    const response = await fetch(url, {
-      method: "POST",
-      headers: {
-        [globalLitellmHeaderName]: `Bearer ${accessToken}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(attachmentData),
-    });
-
-    if (!response.ok) {
-      const errorData = await response.json();
-      const errorMessage = deriveErrorMessage(errorData);
-      handleError(errorMessage);
-      throw new Error(errorMessage);
-    }
-
-    return await response.json();
-  } catch (error) {
-    console.error("Failed to estimate attachment impact:", error);
     throw error;
   }
 };

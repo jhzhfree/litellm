@@ -451,6 +451,17 @@ describe("useAuthorized", () => {
       expect(result.current.isAuthorized).toBe(true);
     });
 
+    it("exposes the signed-in username from the session cookie", async () => {
+      getUiConfigMock.mockResolvedValue(uiConfig);
+      setSessionCookie({ key: "admin-key", user_id: "default_user_id", username: "admin" });
+      serveCurrentUser({ user_id: "default_user_id", user_email: null, user_role: "proxy_admin" });
+
+      const { result } = renderHook(() => useAuthorized(), { wrapper });
+
+      await waitFor(() => expect(result.current.userId).toBe("default_user_id"));
+      expect(result.current.userName).toBe("admin");
+    });
+
     it("stays loading with no role until the server answers", async () => {
       getUiConfigMock.mockResolvedValue(uiConfig);
       setSessionCookie({ key: "admin-claim-key", user_id: "u-1", user_role: "proxy_admin" });

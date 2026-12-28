@@ -29,19 +29,6 @@ const TagFilteringToggle: React.FC<TagFilteringToggleProps> = ({
           {ownedByConfig && <ConfigOwnedBadge />}
           <p className="text-xs text-muted-foreground mt-0.5">
             {routerFieldsMetadata["enable_tag_filtering"]?.field_description || ""}
-            {routerFieldsMetadata["enable_tag_filtering"]?.link && (
-              <>
-                {" "}
-                <a
-                  href={routerFieldsMetadata["enable_tag_filtering"].link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-info hover:text-info/80 underline"
-                >
-                  {t("routerSettingsForm.tagFiltering.learnMore")}
-                </a>
-              </>
-            )}
           </p>
         </div>
         <Switch

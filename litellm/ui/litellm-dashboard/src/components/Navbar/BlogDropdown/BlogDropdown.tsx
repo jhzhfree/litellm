@@ -6,7 +6,6 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { ChevronDown, LoaderCircle } from "lucide-react";
@@ -71,12 +70,6 @@ export const BlogDropdown: React.FC = () => {
             </a>
           </DropdownMenuItem>
         ))}
-        <DropdownMenuSeparator />
-        <DropdownMenuItem>
-          <a href="/docs" target="_blank" rel="noopener noreferrer">
-            {t("shell.blogDropdown.viewAll")}
-          </a>
-        </DropdownMenuItem>
       </>
     );
   };

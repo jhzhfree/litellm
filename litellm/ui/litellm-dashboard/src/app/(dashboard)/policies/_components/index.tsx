@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from "react";
-import { Trans, useTranslation } from "react-i18next";
+import { useTranslation } from "react-i18next";
 import { Alert, AlertDescription, AlertTitle, AlertAction } from "@/components/shared/Alert";
 import { Button } from "@/components/ui/button";
 import { TabsContent } from "@/components/ui/tabs";
@@ -7,33 +7,28 @@ import { PageContent, PageTabs, PageTabsBar, PageTabsTrigger } from "@/component
 import { PageHeader, PageHeaderControls, PageHeaderDescription, PageHeaderTitle } from "@/components/shared/PageHeader";
 
 import { toast } from "@/lib/toast";
-import { Info, ScrollText, TriangleAlert, X } from "lucide-react";
+import { Info, ScrollText, X } from "lucide-react";
 import { isAdminRole } from "@/utils/roles";
 import PolicyTable from "./PolicyTable";
 import PolicyInfoView from "./policy_info";
 import AddPolicyForm from "./add_policy_form";
 import { FlowBuilderPage } from "./pipeline_flow_builder";
-import AttachmentTable from "./AttachmentTable";
-import AddAttachmentForm from "./add_attachment_form";
 import PolicyTestPanel from "./policy_test_panel";
 import PolicyTemplates from "./policy_templates";
 import GuardrailSelectionModal from "./guardrail_selection_modal";
 import TemplateParameterModal from "./template_parameter_modal";
 import AiSuggestionModal from "./ai_suggestion_modal";
-import { useDeletePolicyAttachment } from "@/hooks/policies/useDeletePolicyAttachment";
 import {
   getPoliciesList,
   deletePolicyCall,
-  getPolicyAttachmentsList,
   getGuardrailsList,
   getPolicyInfo,
   createPolicyCall,
   updatePolicyCall,
-  createPolicyAttachmentCall,
   createGuardrailCall,
   enrichPolicyTemplate,
 } from "@/components/networking";
-import { Policy, PolicyAttachment } from "@/components/policies/types";
+import { Policy } from "@/components/policies/types";
 import { Guardrail } from "@/components/guardrails/types";
 import DeleteResourceModal from "@/components/common_components/DeleteResourceModal";
 
@@ -91,20 +86,15 @@ interface PoliciesPanelProps {
 const PoliciesPanel: React.FC<PoliciesPanelProps> = ({ accessToken, userRole }) => {
   const { t } = useTranslation();
   const [policiesList, setPoliciesList] = useState<Policy[]>([]);
-  const [attachmentsList, setAttachmentsList] = useState<PolicyAttachment[]>([]);
   const [guardrailsList, setGuardrailsList] = useState<Guardrail[]>([]);
   const [isLoading, setIsLoading] = useState(false);
-  const [isAttachmentsLoading, setIsAttachmentsLoading] = useState(false);
   const [isAddPolicyModalVisible, setIsAddPolicyModalVisible] = useState(false);
-  const [isAddAttachmentModalVisible, setIsAddAttachmentModalVisible] = useState(false);
   const [editingPolicy, setEditingPolicy] = useState<Policy | null>(null);
   const [selectedPolicyId, setSelectedPolicyId] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<string>("templates");
   const [isDeleting, setIsDeleting] = useState(false);
   const [policyToDelete, setPolicyToDelete] = useState<Policy | null>(null);
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
-  const [attachmentToDelete, setAttachmentToDelete] = useState<PolicyAttachment | null>(null);
-  const [isDeleteAttachmentModalOpen, setIsDeleteAttachmentModalOpen] = useState(false);
   const [isGuardrailSelectionModalOpen, setIsGuardrailSelectionModalOpen] = useState(false);
   const [selectedTemplate, setSelectedTemplate] = useState<any>(null);
   const [existingGuardrailNames, setExistingGuardrailNames] = useState<Set<string>>(new Set());
@@ -135,21 +125,6 @@ const PoliciesPanel: React.FC<PoliciesPanelProps> = ({ accessToken, userRole }) 
     }
   }, [accessToken, t]);
 
-  const fetchAttachments = useCallback(async () => {
-    if (!accessToken) return;
-
-    setIsAttachmentsLoading(true);
-    try {
-      const response = await getPolicyAttachmentsList(accessToken);
-      setAttachmentsList(response.attachments || []);
-    } catch (error) {
-      console.error("Error fetching attachments:", error);
-      toast.error(t("policies.panel.toasts.fetchAttachmentsFailed"));
-    } finally {
-      setIsAttachmentsLoading(false);
-    }
-  }, [accessToken, t]);
-
   const fetchGuardrails = useCallback(async () => {
     if (!accessToken) return;
 
@@ -163,9 +138,8 @@ const PoliciesPanel: React.FC<PoliciesPanelProps> = ({ accessToken, userRole }) 
 
   useEffect(() => {
     fetchPolicies();
-    fetchAttachments();
     fetchGuardrails();
-  }, [fetchPolicies, fetchAttachments, fetchGuardrails]);
+  }, [fetchPolicies, fetchGuardrails]);
 
   const handleAddPolicy = () => {
     if (selectedPolicyId) {
@@ -212,36 +186,6 @@ const PoliciesPanel: React.FC<PoliciesPanelProps> = ({ accessToken, userRole }) 
   const handleDeleteCancel = () => {
     setIsDeleteModalOpen(false);
     setPolicyToDelete(null);
-  };
-
-  const deleteAttachmentMutation = useDeletePolicyAttachment({
-    accessToken,
-    onSuccess: fetchAttachments,
-  });
-
-  const handleDeleteAttachmentClick = (attachmentId: string) => {
-    const attachment = attachmentsList.find((a) => a.attachment_id === attachmentId) || null;
-    setAttachmentToDelete(attachment);
-    setIsDeleteAttachmentModalOpen(true);
-  };
-
-  const handleAttachmentDeleteCancel = () => {
-    setIsDeleteAttachmentModalOpen(false);
-    setAttachmentToDelete(null);
-  };
-
-  const handleAttachmentDeleteConfirm = () => {
-    if (!attachmentToDelete) return;
-    deleteAttachmentMutation.mutate(attachmentToDelete.attachment_id, {
-      onSettled: () => {
-        setIsDeleteAttachmentModalOpen(false);
-        setAttachmentToDelete(null);
-      },
-    });
-  };
-
-  const handleAttachmentSuccess = () => {
-    fetchAttachments();
   };
 
   const handleUseTemplate = async (template: any) => {
@@ -463,7 +407,6 @@ const PoliciesPanel: React.FC<PoliciesPanelProps> = ({ accessToken, userRole }) 
               >
                 <PageTabsTrigger value="templates">{t("policies.panel.tabs.templates")}</PageTabsTrigger>
                 <PageTabsTrigger value="policies">{t("policies.panel.tabs.policies")}</PageTabsTrigger>
-                <PageTabsTrigger value="attachments">{t("policies.panel.tabs.attachments")}</PageTabsTrigger>
                 <PageTabsTrigger value="simulator">{t("policies.panel.tabs.simulator")}</PageTabsTrigger>
               </PageTabsBar>
             </PageHeaderControls>
@@ -542,87 +485,11 @@ const PoliciesPanel: React.FC<PoliciesPanelProps> = ({ accessToken, userRole }) 
             />
           </TabsContent>
 
-          <TabsContent value="attachments" keepMounted>
-            <DismissibleAlert title={t("policies.panel.aboutAttachments.title")} icon={<Info />}>
-              <p className="mb-3">{t("policies.panel.aboutAttachments.description")}</p>
-              <p className="mb-2 font-semibold">{t("policies.panel.aboutAttachments.scopesTitle")}</p>
-              <ul className="mb-3 ml-2 list-inside list-disc space-y-1">
-                <li>
-                  <Trans i18nKey="policies.panel.aboutAttachments.scopes.global" components={{ strong: <strong /> }} />
-                </li>
-                <li>
-                  <Trans i18nKey="policies.panel.aboutAttachments.scopes.teams" components={{ strong: <strong /> }} />
-                </li>
-                <li>
-                  <Trans i18nKey="policies.panel.aboutAttachments.scopes.keys" components={{ strong: <strong /> }} />
-                </li>
-                <li>
-                  <Trans i18nKey="policies.panel.aboutAttachments.scopes.models" components={{ strong: <strong /> }} />
-                </li>
-                <li>
-                  <Trans
-                    i18nKey="policies.panel.aboutAttachments.scopes.tags"
-                    components={{ strong: <strong />, code: <code /> }}
-                  />
-                </li>
-              </ul>
-            </DismissibleAlert>
-
-            <DismissibleAlert title={t("policies.panel.enterpriseNotice.title")} icon={<TriangleAlert />}>
-              {t("policies.panel.enterpriseNotice.description")}
-            </DismissibleAlert>
-
-            <div className="mb-4 flex items-center justify-between">
-              <Button
-                onClick={() => setIsAddAttachmentModalVisible(true)}
-                disabled={!accessToken || policiesList.length === 0}
-              >
-                {t("policies.panel.addAttachment")}
-              </Button>
-            </div>
-
-            <AttachmentTable
-              attachments={attachmentsList}
-              isLoading={isAttachmentsLoading}
-              onDeleteClick={handleDeleteAttachmentClick}
-              isAdmin={isAdmin}
-              accessToken={accessToken}
-            />
-
-            <AddAttachmentForm
-              visible={isAddAttachmentModalVisible}
-              onClose={() => setIsAddAttachmentModalVisible(false)}
-              onSuccess={handleAttachmentSuccess}
-              accessToken={accessToken}
-              policies={policiesList}
-              createAttachment={createPolicyAttachmentCall}
-            />
-          </TabsContent>
-
           <TabsContent value="simulator" keepMounted>
             <PolicyTestPanel accessToken={accessToken} />
           </TabsContent>
         </PageTabs>
       </PageContent>
-
-      <DeleteResourceModal
-        isOpen={isDeleteAttachmentModalOpen}
-        title={t("policies.deleteAttachment.title")}
-        message={t("policies.deleteAttachment.message")}
-        resourceInformationTitle={t("policies.deleteAttachment.infoTitle")}
-        resourceInformation={[
-          {
-            label: t("policies.deleteAttachment.fields.attachmentId"),
-            value: attachmentToDelete?.attachment_id,
-            code: true,
-          },
-          { label: t("policies.deleteAttachment.fields.policy"), value: attachmentToDelete?.policy_name ?? "-" },
-          { label: t("policies.deleteAttachment.fields.scope"), value: attachmentToDelete?.scope ?? "-" },
-        ]}
-        onCancel={handleAttachmentDeleteCancel}
-        onOk={handleAttachmentDeleteConfirm}
-        confirmLoading={deleteAttachmentMutation.isPending}
-      />
 
       <GuardrailSelectionModal
         visible={isGuardrailSelectionModalOpen}

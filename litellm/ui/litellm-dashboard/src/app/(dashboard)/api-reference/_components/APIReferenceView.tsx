@@ -3,7 +3,6 @@ import React from "react";
 import { useTranslation } from "react-i18next";
 import CodeBlock from "@/components/CodeBlock";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import DocLink from "./DocLink";
 import { productNames } from "@/i18n/untranslated/productNames";
 
 interface ApiRefProps {
@@ -26,10 +25,8 @@ const APIReferenceView: React.FC<ApiRefProps> = ({ proxySettings }) => {
   return (
     <div className="grid grid-cols-1 gap-2 p-8 h-[80vh] w-full mt-2">
       <div className="mb-5">
-        {/* Header row with Docs link on the right */}
         <div className="flex items-center justify-between">
           <h1 className="text-2xl font-semibold text-foreground">{t("apiReference.view.title")}</h1>
-          <DocLink className="ml-3 shrink-0" href="/docs" />
         </div>
 
         <p className="mt-2 mb-2 text-sm text-muted-foreground">{t("apiReference.view.description")} </p>
@@ -52,7 +49,7 @@ const APIReferenceView: React.FC<ApiRefProps> = ({ proxySettings }) => {
               code={`import openai
 client = openai.OpenAI(
     api_key="your_api_key",
-    base_url="${base_url}" # Security Gateway is OpenAI compatible, Read More: /docs
+    base_url="${base_url}" # Security Gateway is OpenAI compatible
 )
 
 response = client.chat.completions.create(

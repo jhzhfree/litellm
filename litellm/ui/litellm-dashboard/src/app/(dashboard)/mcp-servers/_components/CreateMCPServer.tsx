@@ -136,7 +136,6 @@ const CreateMCPServer: React.FC<CreateMCPServerProps> = ({
   const [keyTools, setKeyTools] = useState<OpenAPIKeyTool[]>([]);
   const [oauthAccessToken, setOauthAccessToken] = useState<string | null>(null);
   const [logoUrl, setLogoUrl] = useState<string | undefined>(undefined);
-  const [oauthDocsUrl, setOauthDocsUrl] = useState<string | null>(null);
   // The OAuth authorization identity (see getOAuthAuthorizationIdentity) captured at the moment a token
   // was fetched; undefined when no valid token is held. If any mint-relevant field diverges from this,
   // the held token is stale and is discarded so the admin must re-authorize.
@@ -813,7 +812,6 @@ const CreateMCPServer: React.FC<CreateMCPServerProps> = ({
                       }
                       onKeyToolsChange={setKeyTools}
                       onLogoUrlChange={setLogoUrl}
-                      onOAuthDocsUrlChange={setOauthDocsUrl}
                     />
                   )}
 
@@ -943,7 +941,6 @@ const CreateMCPServer: React.FC<CreateMCPServerProps> = ({
                           <OAuthFormFields
                             isM2M={isM2MFlow}
                             initialFlowType={OAUTH_FLOW.INTERACTIVE}
-                            docsUrl={oauthDocsUrl}
                             oauthFlow={{
                               startOAuthFlow,
                               status: oauthStatus,

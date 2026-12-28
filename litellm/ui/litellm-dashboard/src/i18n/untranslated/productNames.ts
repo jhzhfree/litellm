@@ -6,7 +6,6 @@ export const productNames = {
   liteLLMProxy: "Security Gateway Proxy",
   liteLLMMcpOAuth: "Security Gateway MCP OAuth",
   moyai: "Moyai",
-  lens: "Lens",
   playground: "Playground",
   apiPlayground: "API Playground",
   moyaiRepository: "github.com/BerriAI/moyai",

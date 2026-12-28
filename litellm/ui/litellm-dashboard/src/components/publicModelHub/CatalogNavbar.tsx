@@ -6,9 +6,7 @@ import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 
-import { useDisableBlogPosts } from "@/app/(dashboard)/hooks/useDisableBlogPosts";
 import { useDisableShowPrompts } from "@/app/(dashboard)/hooks/useDisableShowPrompts";
-import { DOCS_URL } from "@/components/Navbar/DocsLink/DocsLink";
 import { useThemeToggle } from "@/components/ThemeToggle/ThemeToggle";
 import { Button } from "@/components/ui/button";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
@@ -39,7 +37,6 @@ export function CatalogNavbar({
   const { t } = useTranslation();
   const { label: themeLabel, toggleTheme } = useThemeToggle();
   const { logoUrl, logoUrlDark } = useBranding();
-  const hideBlog = useDisableBlogPosts();
   const hideCommunity = useDisableShowPrompts();
   const inputRef = useRef<HTMLInputElement>(null);
   const iconButton =
@@ -145,15 +142,6 @@ export function CatalogNavbar({
           </InputGroup>
         </form>
         <div className="flex shrink-0 items-center gap-4 max-[1180px]:gap-2.5 max-[1000px]:order-1 max-[1000px]:ml-auto min-[641px]:max-[900px]:gap-1.5">
-          <a
-            href={DOCS_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-xs leading-[1.6] whitespace-nowrap text-muted-foreground no-underline hover:text-foreground max-[1180px]:hidden"
-            aria-label={t("shell.docsLink.label")}
-          >
-            {`${t("shell.docsLink.label")} ↗`}
-          </a>
           <Button
             type="button"
             variant="outline"
@@ -208,20 +196,6 @@ export function CatalogNavbar({
               sideOffset={11}
               className={`${catalogTypography} min-w-[210px] rounded-lg border border-border bg-card p-2 shadow-[0_12px_30px_rgb(0_0_0/16%)] ring-0`}
             >
-              <DropdownMenuItem
-                className={menuItem}
-                render={<a href={DOCS_URL} target="_blank" rel="noopener noreferrer" />}
-              >
-                {t("shell.docsLink.label")}
-              </DropdownMenuItem>
-              {!hideBlog && (
-                <DropdownMenuItem
-                  className={menuItem}
-                  render={<a href="https://docs.litellm.ai/blog" target="_blank" rel="noopener noreferrer" />}
-                >
-                  {t("shell.blogDropdown.trigger")}
-                </DropdownMenuItem>
-              )}
               {!hideCommunity && (
                 <>
                   <DropdownMenuItem

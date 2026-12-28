@@ -5,12 +5,10 @@ import React from "react";
 import { Trans } from "react-i18next";
 import {
   Activity,
-  Aperture,
   BarChart3,
   Bell,
   Blocks,
   Bot,
-  BookOpen,
   Building2,
   Boxes,
   Database,
@@ -40,7 +38,6 @@ import {
   Users,
   Wallet,
   Wrench,
-  Workflow,
 } from "@/components/nav/NavIcons";
 import BetaBadge from "@/components/BetaBadge";
 import i18n from "@/i18n/i18n";
@@ -308,13 +305,6 @@ export const menuGroups: MenuGroup[] = [
           },
         ],
       },
-      {
-        key: "learning-resources",
-        page: "learning-resources",
-        label: "shell.nav.items.learningResources",
-        icon: <BookOpen {...ICON} />,
-        external_url: "/docs",
-      },
     ],
   },
   {
@@ -345,13 +335,6 @@ export const menuGroups: MenuGroup[] = [
             label: "shell.nav.items.agents",
             icon: <Bot {...ICON} />,
             roles: rolesAllowedToViewWriteScopedPages,
-          },
-          {
-            key: "workflows",
-            page: "workflows",
-            label: "shell.nav.items.workflowRuns",
-            icon: <Workflow {...ICON} />,
-            roles: rolesWithCapability("viewWorkflowRuns"),
           },
           {
             key: "memory",
@@ -454,16 +437,6 @@ export const menuGroups: MenuGroup[] = [
     groupLabel: "audit-observability",
     items: [
       { key: "logs", page: "logs", label: "shell.nav.items.logs", icon: <Activity {...ICON} /> },
-      {
-        key: "lens",
-        page: "lens",
-        label: (
-          <span className="flex items-center gap-2">
-            <Trans i18nKey="shell.nav.items.lens" /> <BetaBadge />
-          </span>
-        ),
-        icon: <Aperture {...ICON} />,
-      },
       {
         key: "logging-and-alerts",
         page: "logging-and-alerts",

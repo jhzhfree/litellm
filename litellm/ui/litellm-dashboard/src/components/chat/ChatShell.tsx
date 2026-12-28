@@ -267,7 +267,6 @@ function ChatShellLayout({ children }: { children: React.ReactNode }) {
       />
       <SidebarInset className="min-w-0 overflow-hidden">
         <DashboardHeader
-          accessToken={accessToken}
           title={title}
           workspace="chat"
           navigationTrigger={<SidebarTrigger className="size-11 md:hidden" />}

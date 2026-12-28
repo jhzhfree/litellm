@@ -1,7 +1,6 @@
 import { PageContent } from "@/components/shared/Page";
 import { PageHeader, PageHeaderTitle, PageHeaderDescription } from "@/components/shared/PageHeader";
 import useAuthorized from "@/app/(dashboard)/hooks/useAuthorized";
-import { LensExclusions } from "@/components/lens/LensExclusions";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Settings } from "lucide-react";
 import React from "react";
@@ -16,7 +15,6 @@ import CyberArk from "@/components/Settings/AdminSettings/CyberArk/CyberArk";
 import HashicorpVault from "@/components/Settings/AdminSettings/HashicorpVault/HashicorpVault";
 import PluginSettings from "@/components/Settings/AdminSettings/PluginSettings/PluginSettings";
 import WebSearchInterceptionSettings from "@/components/Settings/AdminSettings/WebSearchInterceptionSettings/WebSearchInterceptionSettings";
-import { isProxyAdminRole } from "@/utils/roles";
 
 interface AdminPanelProps {
   proxySettings?: any;
@@ -24,7 +22,7 @@ interface AdminPanelProps {
 
 const AdminPanel: React.FC<AdminPanelProps> = ({ proxySettings }) => {
   const { t } = useTranslation();
-  const { accessToken, userId: userID, userRole, isViewOnly } = useAuthorized();
+  const { accessToken, userId: userID } = useAuthorized();
 
   const tabItems = [
     {
@@ -53,9 +51,6 @@ const AdminPanel: React.FC<AdminPanelProps> = ({ proxySettings }) => {
       label: t("adminPanel.page.tabs.loggingSettings"),
       children: <LoggingSettings />,
     },
-    ...(userID && isProxyAdminRole(userRole) && !isViewOnly
-      ? [{ key: "lens-settings", label: t("lensPrivacy.settingsTab"), children: <LensExclusions adminId={userID} /> }]
-      : []),
     {
       key: "hashicorp-vault",
       label: "Hashicorp Vault",

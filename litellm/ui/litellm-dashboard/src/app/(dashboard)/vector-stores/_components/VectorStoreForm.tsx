@@ -424,20 +424,6 @@ const VectorStoreForm: React.FC<VectorStoreFormProps> = ({
                       {t("vectorStores.form.vertexRagEngine.renameNote")}
                     </p>
                     <ol style={{ marginLeft: "16px", marginTop: "8px", listStyleType: "decimal" }}>
-                      <li>
-                        <Trans
-                          i18nKey="vectorStores.form.vertexRagEngine.steps.guide"
-                          components={{
-                            guide: (
-                              <a
-                                href="https://cloud.google.com/vertex-ai/generative-ai/docs/rag-engine/rag-overview"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                              />
-                            ),
-                          }}
-                        />
-                      </li>
                       <li>{t("vectorStores.form.vertexRagEngine.steps.createCorpus")}</li>
                       <li>{t("vectorStores.form.vertexRagEngine.steps.noteCorpusId")}</li>
                       <li>{t("vectorStores.form.vertexRagEngine.steps.enterCorpusId")}</li>
@@ -456,21 +442,6 @@ const VectorStoreForm: React.FC<VectorStoreFormProps> = ({
                       {t("vectorStores.form.vertexAiSearch.renameNote")}
                     </p>
                     <ol style={{ marginLeft: "16px", marginTop: "8px", listStyleType: "decimal" }}>
-                      <li>
-                        <Trans
-                          i18nKey="vectorStores.form.vertexAiSearch.steps.guide"
-                          components={{
-                            guide: (
-                              <a
-                                href="https://cloud.google.com/generative-ai-app-builder/docs/create-data-store-es"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                style={{ textDecoration: "underline" }}
-                              />
-                            ),
-                          }}
-                        />
-                      </li>
                       <li>{t("vectorStores.form.vertexAiSearch.steps.location")}</li>
                       <li>{t("vectorStores.form.vertexAiSearch.steps.dataStoreId")}</li>
                       <li>

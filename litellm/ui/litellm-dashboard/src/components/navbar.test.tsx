@@ -77,20 +77,6 @@ vi.mock("./Navbar/UserDropdown/UserDropdown", async (importOriginal) => {
   };
 });
 
-// Mock CommunityEngagementButtons component
-vi.mock("./Navbar/CommunityEngagementButtons/CommunityEngagementButtons", () => ({
-  CommunityEngagementButtons: () => (
-    <div data-testid="community-engagement-buttons">
-      <a href="/docs" target="_blank" rel="noopener noreferrer">
-        Join Slack
-      </a>
-      <a href="/docs" target="_blank" rel="noopener noreferrer">
-        Star us on GitHub
-      </a>
-    </div>
-  ),
-}));
-
 // Create mock functions that can be controlled in tests
 let mockUseThemeImpl = (): { logoUrl: string | null; logoUrlDark?: string | null } => ({ logoUrl: null });
 let mockUseHealthReadinessDetailsImpl = () => ({ data: null as any });
@@ -150,21 +136,21 @@ describe("Navbar", () => {
   it("should render without crashing", () => {
     renderWithProviders(<Navbar {...defaultProps} />);
 
-    expect(screen.getByRole("button", { name: /^notifications/i })).toBeInTheDocument();
-    expect(screen.getByText("Docs")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /open account menu/i })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /^notifications/i })).not.toBeInTheDocument();
+    expect(screen.queryByText("Docs")).not.toBeInTheDocument();
   });
 
   it("should link the logo to the UI home route rather than the proxy origin", () => {
     renderWithProviders(<Navbar {...defaultProps} />);
 
-    expect(screen.getByRole("link", { name: /litellm brand/i })).toHaveAttribute("href", "/ui");
+    expect(screen.getByRole("link", { name: /security gateway brand/i })).toHaveAttribute("href", "/ui");
   });
 
   it("pairs the logo with a dark-mode variant that swaps on the dark class", () => {
     renderWithProviders(<Navbar {...defaultProps} />);
 
-    const [light, dark] = Array.from(screen.getByRole("link", { name: /litellm brand/i }).querySelectorAll("img"));
+    const [light, dark] = Array.from(screen.getByRole("link", { name: /security gateway brand/i }).querySelectorAll("img"));
     const classesOf = (el: Element) => new Set(el.className.split(/\s+/));
 
     const lightSrc = light.getAttribute("src") ?? "";
@@ -264,7 +250,7 @@ describe("Navbar", () => {
 
       renderWithProviders(<Navbar {...defaultProps} />);
 
-      const brand = within(screen.getByRole("link", { name: /litellm brand/i }));
+      const brand = within(screen.getByRole("link", { name: /security gateway brand/i }));
       const light = brand.getByAltText("Security Gateway Brand");
       const dark = brand.getByAltText("");
       expect(light).toHaveAttribute("src", logoUrl);

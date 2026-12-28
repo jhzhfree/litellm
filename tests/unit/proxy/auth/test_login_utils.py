@@ -696,6 +696,22 @@ class TestEncodeUiSessionJwt:
         remaining = self._decode(token)["exp"] - int(time.time())
         assert 0 < remaining <= 3600
 
+    def test_login_username_is_carried_into_the_ui_session_cookie(self):
+        from litellm.proxy.auth.login_utils import create_ui_token_object, encode_ui_session_jwt
+
+        login_result = LoginResult(
+            user_id="u1",
+            key="sk-abc",
+            user_email=None,
+            user_role="proxy_admin",
+            login_method="username_password",
+            username="admin",
+        )
+        token_object = create_ui_token_object(login_result, {}, False)
+        with patch("litellm.proxy.auth.login_utils.LITELLM_UI_SESSION_DURATION", "24h"):
+            claims = self._decode(encode_ui_session_jwt(token_object, "sk-master-for-tests"))
+        assert claims["username"] == "admin"
+
     def test_cookie_is_accepted_by_the_exp_requiring_session_reader(self):
         """The regression this change exists for: before it, the UI cookie carried no
         exp and _user_id_from_session_cookie (require=["exp"]) rejected every real login,
@@ -2230,6 +2246,7 @@ class TestPasswordResetRequiredSessionMinting:
         assert key_kwargs["allowed_routes"] == ["/user/password/change", "/session/logout", "/management/v1/users/me"]
         assert key_kwargs["metadata"] == {"login_method": "username_password", "password_reset_required": True}
         assert result.password_reset_required is True
+        assert result.username == "reset@example.com"
 
     @pytest.mark.asyncio
     async def test_unflagged_user_gets_unrestricted_key(self):

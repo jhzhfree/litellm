@@ -255,7 +255,7 @@ describe("PublicAiHub", () => {
     vi.mocked(fetch).mockResolvedValue(new Response(JSON.stringify(settings)));
     renderWithProviders(<PublicAiHub accessToken={null} />);
 
-    await waitFor(() => expect(screen.getByAltText("LiteLLM Brand")).toHaveAttribute("src", expected));
+    await waitFor(() => expect(screen.getByAltText("Security Gateway Brand")).toHaveAttribute("src", expected));
   });
 
   it.each([
@@ -298,7 +298,7 @@ describe("PublicAiHub", () => {
     expect(screen.getByRole("tab", { name: "Model Hub" })).toHaveAttribute("aria-selected", "true");
     expect(screen.getByRole("tab", { name: "Skills Hub" })).toHaveAttribute("aria-selected", "false");
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: "Quick start with LiteLLM" }));
+    await user.click(screen.getByRole("button", { name: "Quick start with Security Gateway" }));
     expect(screen.getByRole("textbox", { name: "Base URL" })).toHaveValue("https://gateway.example.com");
 
     await user.click(screen.getByRole("tab", { name: "Skills Hub" }));
@@ -362,18 +362,13 @@ describe("PublicAiHub", () => {
     expect(search).toHaveValue("");
   });
 
-  it("keeps documentation, blog, and community destinations available in the overflow menu", async () => {
+  it("keeps community destinations in the overflow menu without docs or blog links", async () => {
     const user = userEvent.setup();
     renderWithProviders(<PublicAiHub accessToken={null} />);
 
     await user.click(screen.getByRole("button", { name: "More navigation" }));
 
-    expect(await screen.findByRole("menuitem", { name: "Docs" })).toHaveAttribute(
-      "href",
-      "https://docs.litellm.ai/docs/",
-    );
-    expect(screen.getByRole("menuitem", { name: "Blog" })).toHaveAttribute("href", "https://docs.litellm.ai/blog");
-    expect(screen.getByRole("menuitem", { name: "LiteLLM on GitHub" })).toHaveAttribute(
+    expect(await screen.findByRole("menuitem", { name: "Security Gateway on GitHub" })).toHaveAttribute(
       "href",
       "https://github.com/BerriAI/litellm",
     );
@@ -381,13 +376,15 @@ describe("PublicAiHub", () => {
       "href",
       "https://www.litellm.ai/support",
     );
+    expect(screen.queryByRole("menuitem", { name: "Docs" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("menuitem", { name: "Blog" })).not.toBeInTheDocument();
   });
 
   it("lists the admin's links and the gateway version", async () => {
     const user = userEvent.setup();
     renderWithProviders(<PublicAiHub accessToken={null} />);
 
-    await user.click(screen.getByRole("button", { name: "Quick start with LiteLLM" }));
+    await user.click(screen.getByRole("button", { name: "Quick start with Security Gateway" }));
     await user.click(await screen.findByRole("button", { name: "Links" }));
 
     expect(await screen.findByRole("menuitem", { name: "Getting started" })).toHaveAttribute(

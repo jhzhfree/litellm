@@ -41,10 +41,6 @@ vi.mock("@/components/llm_calls/fetch_models", () => ({
   fetchAvailableModels: vi.fn().mockResolvedValue([]),
 }));
 
-vi.mock("@/components/DocsMenu", () => ({
-  DocsMenu: () => null,
-}));
-
 vi.mock("./how_it_works", () => ({
   default: () => <div data-testid="how-it-works">How It Works</div>,
 }));

@@ -6,6 +6,8 @@ import SidebarAccountMenu from "./SidebarAccountMenu";
 interface AuthMock {
   userId: string | null;
   userEmail: string | null;
+  userAlias?: string | null;
+  userName?: string | null;
   userRoleLabel: string;
   premiumUser: boolean;
   accessToken: string;
@@ -24,10 +26,6 @@ const mockRouterPush = vi.fn();
 
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: mockRouterPush }),
-}));
-
-vi.mock("@/components/lens/LensPrivacyPreference", () => ({
-  LensPrivacyPreference: () => null,
 }));
 
 let mockUseDisableShowPromptsImpl = () => false;
@@ -115,6 +113,20 @@ describe("SidebarAccountMenu", () => {
     expect(screen.getByTestId("account-menu-change-password")).toHaveTextContent("Change Password");
     expect(screen.getByTestId("account-menu-logout")).toHaveTextContent("Log Out");
     expect(screen.queryByRole("switch")).not.toBeInTheDocument();
+  });
+
+  it("shows the signed-in username in the topbar trigger for env admin logins", () => {
+    mockUseAuthorizedImpl = () => ({
+      userId: "default_user_id",
+      userEmail: null,
+      userName: "admin",
+      userRoleLabel: "Admin",
+      premiumUser: false,
+      accessToken: "test-token",
+    });
+    renderWithProviders(<SidebarAccountMenu onLogout={mockOnLogout} variant="topbar" />);
+
+    expect(getAccountTrigger()).toHaveTextContent("admin");
   });
 
   it("shows account details when basic info is selected from the top bar menu", async () => {
@@ -205,17 +217,6 @@ describe("SidebarAccountMenu", () => {
     await openMenu(user);
 
     expect(screen.getByText("Premium")).toBeInTheDocument();
-  });
-
-  it("should render a clickable version badge linking to the release notes", async () => {
-    const user = userEvent.setup();
-    renderWithProviders(<SidebarAccountMenu onLogout={mockOnLogout} />);
-
-    await openMenu(user);
-
-    const versionLink = screen.getByRole("link", { name: /v1\.99\.0/ });
-    expect(versionLink).toHaveAttribute("href", "/docs");
-    expect(versionLink).toHaveAttribute("target", "_blank");
   });
 
   it("should not render the version badge when the version is unavailable", async () => {

@@ -5,7 +5,6 @@ import { renderWithProviders, screen, testQueryClient, within } from "@/../tests
 import { PluginModeProvider, type Plugin } from "@/contexts/PluginModeContext";
 import { TerminologyProvider } from "@/contexts/TerminologyContext";
 import { setServerRootPath } from "@/lib/serverRootPath";
-import { SidebarProvider } from "@/components/ui/sidebar";
 
 import ViewSwitcher from "./ViewSwitcher";
 
@@ -206,72 +205,12 @@ describe("ViewSwitcher", () => {
     },
   );
 
-  it("should open Lens from Chat with a full page load", async () => {
-    state.pathname = "/ui/chat";
-    getUiSettingsMock.mockResolvedValue({ values: { enable_chat_ui: true } });
-    const user = userEvent.setup();
-    renderSwitcher();
-
-    await user.click(screen.getByRole("button", { name: "Switch workspace, current: Chat" }));
-    await user.click(await screen.findByRole("menuitem", { name: "Lens Beta Agent traces and findings" }));
-    expect(assignSpy).toHaveBeenCalledWith("/ui/lens");
-    expect(pushMock).not.toHaveBeenCalled();
-  });
-
-  it("should open Lens from the gateway and no longer offer Moyai", async () => {
+  it("does not offer Lens in the workspace switcher", async () => {
     const user = userEvent.setup();
     renderSwitcher();
 
     await user.click(screen.getByRole("button", { name: "Switch workspace, current: AI Gateway" }));
-    expect(screen.queryByRole("menuitem", { name: /Moyai/ })).not.toBeInTheDocument();
-    await user.click(await screen.findByRole("menuitem", { name: "Lens Beta Agent traces and findings" }));
-    expect(pushMock).toHaveBeenCalledWith("/ui/lens");
-    expect(assignSpy).not.toHaveBeenCalled();
-  });
-
-  it("should leave a plugin mode for the gateway when opening Lens", async () => {
-    state.plugins = [{ name: "metrics", display_name: "Metrics", url: "/metrics" }];
-    localStorage.setItem("litellm_plugin_mode", "metrics");
-    const user = userEvent.setup();
-    renderSwitcher();
-
-    await user.click(await screen.findByRole("button", { name: "Switch workspace, current: Metrics" }));
-    await user.click(await screen.findByRole("menuitem", { name: "Lens Beta Agent traces and findings" }));
-    expect(localStorage.getItem("litellm_plugin_mode")).toBe("ai-gateway");
-    expect(pushMock).toHaveBeenCalledWith("/ui/lens");
-  });
-
-  it("should name Lens as the current workspace on the Lens page and return to the gateway", async () => {
-    state.pathname = "/ui/lens";
-    const user = userEvent.setup();
-    renderSwitcher();
-
-    const trigger = screen.getByRole("button", { name: "Switch workspace, current: Lens" });
-    expect(trigger).toHaveTextContent("Lens");
-    await user.click(trigger);
-    await user.click(await screen.findByRole("menuitem", { name: "AI Gateway" }));
-    expect(pushMock).toHaveBeenCalledWith("/ui/");
-    expect(assignSpy).not.toHaveBeenCalled();
-  });
-
-  it("should switch back to the gateway from the icon-only Lens workspace selector", async () => {
-    state.pathname = "/ui/lens/";
-    const user = userEvent.setup();
-    renderWithProviders(
-      <TerminologyProvider>
-        <PluginModeProvider accessToken="test-session">
-          <SidebarProvider defaultOpen={false}>
-            <ViewSwitcher collapsed />
-          </SidebarProvider>
-        </PluginModeProvider>
-      </TerminologyProvider>,
-    );
-
-    const trigger = screen.getByRole("button", { name: "Switch workspace, current: Lens" });
-    expect(trigger).not.toHaveTextContent("Lens");
-    await user.click(trigger);
-    await user.click(await screen.findByRole("menuitem", { name: "AI Gateway" }));
-    expect(pushMock).toHaveBeenCalledWith("/ui/");
+    expect(screen.queryByRole("menuitem", { name: /Lens/ })).not.toBeInTheDocument();
   });
 
   it("should navigate from Moyai back to the gateway", async () => {

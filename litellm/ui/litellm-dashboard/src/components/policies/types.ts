@@ -36,23 +36,6 @@ export interface GuardrailPipeline {
   steps: PipelineStep[];
 }
 
-export interface PolicyAttachment {
-  attachment_id: string;
-  policy_name: string;
-  scope: string | null;
-  teams: string[];
-  keys: string[];
-  models: string[];
-  tags: string[];
-  priority?: number | null;
-  default?: boolean;
-  created_at?: string;
-  updated_at?: string;
-  created_by?: string;
-  updated_by?: string;
-  definition_location?: "db" | "config";
-}
-
 export interface PolicyCreateRequest {
   policy_name: string;
   inherit?: string;
@@ -73,17 +56,6 @@ export interface PolicyUpdateRequest {
   pipeline?: GuardrailPipeline | null;
 }
 
-export interface PolicyAttachmentCreateRequest {
-  policy_name: string;
-  scope?: string;
-  teams?: string[];
-  keys?: string[];
-  models?: string[];
-  tags?: string[];
-  priority?: number;
-  default?: boolean;
-}
-
 export interface PolicyListResponse {
   policies: Policy[];
   total_count: number;
@@ -92,11 +64,6 @@ export interface PolicyListResponse {
 export interface PolicyVersionListResponse {
   policy_name: string;
   versions: Policy[];
-  total_count: number;
-}
-
-export interface PolicyAttachmentListResponse {
-  attachments: PolicyAttachment[];
   total_count: number;
 }
 

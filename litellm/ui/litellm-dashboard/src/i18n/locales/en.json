@@ -1,23 +1,4 @@
 {
-  "lensControls": {
-    "title": "Lens",
-    "tracing": "Tracing",
-    "new": "New",
-    "description": "Tracing · Alerting · Evals",
-    "on": "On",
-    "off": "Off",
-    "open": "Open Lens",
-    "teamDefault": "Default for team keys",
-    "keyInherited": "Uses team setting",
-    "keyCustom": "Custom setting",
-    "useTeam": "Use team setting",
-    "saveFailed": "Lens logging setting could not be saved",
-    "loading": "Loading…",
-    "unknown": "Unknown",
-    "teamUnavailable": "Team Lens setting is unavailable",
-    "statusUnavailable": "Lens connection status is unavailable",
-    "notConfigured": "Configure the gateway’s Lens connection to record traces"
-  },
   "apps": {
     "editSettings": "Edit {{alias}}",
     "title": "Applications",
@@ -4411,9 +4392,6 @@
       }
     }
   },
-  "docsMenu": {
-    "trigger": "Docs"
-  },
   "simpleTable": {
     "loading": "Loading...",
     "empty": "No data"
@@ -4818,90 +4796,11 @@
       }
     }
   },
-  "workflows": {
-    "page": {
-      "title": "Workflow Runs",
-      "featureName": "Workflows"
-    },
-    "header": {
-      "title": "Workflow Runs",
-      "subtitle": "Durable state tracking for agents and automated workflows"
-    },
-    "table": {
-      "columns": {
-        "run": "Run",
-        "type": "Type",
-        "status": "Status",
-        "created": "Created"
-      },
-      "loading": "Loading workflow runs…",
-      "empty": "No workflow runs yet",
-      "searchPlaceholder": "Search runs…"
-    },
-    "filters": {
-      "title": "Filters",
-      "description": "Narrow down workflow runs",
-      "status": "Status",
-      "type": "Type",
-      "allStatuses": "All statuses",
-      "typePlaceholder": "Filter by type…"
-    },
-    "status": {
-      "pending": "Pending",
-      "running": "Running",
-      "paused": "Paused",
-      "completed": "Completed",
-      "failed": "Failed"
-    },
-    "drawer": {
-      "srTitle": "Workflow run details",
-      "srDescription": "Metadata, timeline and messages for the selected workflow run",
-      "close": "close",
-      "refresh": "Refresh",
-      "timeline": "Timeline",
-      "eventCount_one": "{{count}} event",
-      "eventCount_other": "{{count}} events",
-      "messages": "Messages",
-      "noMessages": "No messages",
-      "noEvents": "No events recorded"
-    },
-    "metadata": {
-      "status": "status",
-      "created": "created",
-      "pr": "pr",
-      "state": "state",
-      "worktree": "worktree",
-      "grillSession": "grill session",
-      "session": "session"
-    },
-    "truncate": {
-      "more": "more",
-      "less": "less"
-    },
-    "tooltip": {
-      "type": "type: ",
-      "step": "step: ",
-      "seq": "seq: ",
-      "time": "time: ",
-      "data": "data: "
-    },
-    "timeAgo": {
-      "seconds": "{{count}}s ago",
-      "minutes": "{{count}}m ago",
-      "hours": "{{count}}h ago",
-      "days": "{{count}}d ago"
-    },
-    "duration": {
-      "ms": "{{count}}ms",
-      "seconds": "{{value}}s"
-    }
-  },
   "policies": {
     "panel": {
       "tabs": {
         "templates": "Templates",
         "policies": "Policies",
-        "attachments": "Attachments",
         "simulator": "Policy Simulator"
       },
       "dismissAlert": "Dismiss {{title}}",
@@ -4916,28 +4815,9 @@
         },
         "learnMore": "Learn more in the documentation ->"
       },
-      "aboutAttachments": {
-        "title": "About Policy Attachments",
-        "description": "Policy attachments control where your policies apply. Policies don't do anything until you attach them to specific teams, keys, models, tags, or globally.",
-        "scopesTitle": "Attachment Scopes:",
-        "scopes": {
-          "global": "<strong>Global (*)</strong> - Applies to all requests",
-          "teams": "<strong>Teams</strong> - Applies only to specific teams",
-          "keys": "<strong>Keys</strong> - Applies only to specific API keys (supports wildcards like dev-*)",
-          "models": "<strong>Models</strong> - Applies only when specific models are used",
-          "tags": "<strong>Tags</strong> - Matches tags from key/team <code>metadata.tags</code> or tags passed dynamically in the request body (<code>metadata.tags</code>). Use this to enforce policies across groups, e.g. \"all keys tagged <code>healthcare</code> get HIPAA guardrails.\" Supports wildcards (<code>prod-*</code>)."
-        },
-        "learnMore": "Learn more about attachments ->"
-      },
-      "enterpriseNotice": {
-        "title": "Enterprise Feature Notice",
-        "description": "Parts of policy attachments will be on Security Gateway Enterprise in subsequent releases."
-      },
       "addPolicy": "+ Add New Policy",
-      "addAttachment": "+ Add New Attachment",
       "toasts": {
         "fetchPoliciesFailed": "Failed to fetch policies",
-        "fetchAttachmentsFailed": "Failed to fetch attachments",
         "authRequired": "Authentication required",
         "loadGuardrailsFailed": "Failed to load guardrails. Please try again.",
         "configureTemplateFailed": "Failed to configure template. Please try again.",
@@ -4961,20 +4841,6 @@
       "toasts": {
         "success": "Policy \"{{name}}\" deleted successfully",
         "error": "Failed to delete policy"
-      }
-    },
-    "deleteAttachment": {
-      "title": "Delete Attachment",
-      "message": "Are you sure you want to delete this attachment? This action cannot be undone.",
-      "infoTitle": "Attachment Information",
-      "fields": {
-        "attachmentId": "Attachment ID",
-        "policy": "Policy",
-        "scope": "Scope"
-      },
-      "toasts": {
-        "success": "Attachment deleted successfully",
-        "error": "Failed to delete attachment"
       }
     },
     "policyTable": {
@@ -5004,36 +4870,6 @@
         "delete": "Delete policy"
       },
       "unnamedPolicy": "Unnamed Policy"
-    },
-    "attachmentTable": {
-      "loading": "Loading attachments…",
-      "empty": {
-        "title": "No attachments found",
-        "description": "Attach a policy to teams, keys, models, or tags to control where it applies."
-      },
-      "columns": {
-        "attachmentId": "Attachment ID",
-        "policy": "Policy",
-        "scope": "Scope",
-        "teams": "Teams",
-        "keys": "Keys",
-        "models": "Models",
-        "tags": "Tags",
-        "priority": "Priority",
-        "default": "Default",
-        "createdAt": "Created At",
-        "actions": "Actions"
-      },
-      "globalScope": "Global (*)",
-      "defaultBadge": "Default",
-      "defaultHint": "Applied only when no non-default attachment matches",
-      "configHint": "Config attachments are defined in the config file and cannot be deleted from the dashboard.",
-      "actions": {
-        "open": "Open attachment actions",
-        "copyId": "Copy attachment ID",
-        "copied": "Attachment ID copied",
-        "delete": "Delete attachment"
-      }
     },
     "policyInfo": {
       "notFound": "Policy not found",
@@ -5135,64 +4971,6 @@
       "modelScope": {
         "title": "Model Scope",
         "description": "By default, this policy will run on all models. You can optionally restrict it to specific models below."
-      }
-    },
-    "addAttachmentForm": {
-      "title": "Create Policy Attachment",
-      "errors": {
-        "policyRequired": "Please select at least one policy",
-        "priorityWhole": "Priority must be a whole number",
-        "priorityMin": "Priority must be at least {{min}}",
-        "priorityMax": "Priority must be at most {{max}}",
-        "unknownTeams": "These teams don't exist: {{teams}}. Choose an existing team, or use a wildcard like \"team-*\" to match by prefix."
-      },
-      "fields": {
-        "policies": "Policies",
-        "policiesPlaceholder": "Select policies to attach",
-        "policiesEmpty": "No matching policies",
-        "scopeSection": "Scope",
-        "scopeType": "Scope Type",
-        "teams": "Teams",
-        "teamsHint": "Select team aliases or enter custom patterns. Supports wildcards (e.g., healthcare-*)",
-        "teamsLoading": "Loading teams...",
-        "teamsPlaceholder": "Select or enter team aliases",
-        "teamsEmpty": "No matching teams",
-        "keys": "Keys",
-        "keysHint": "Select key aliases or enter custom patterns. Supports wildcards (e.g., dev-*)",
-        "keysLoading": "Loading keys...",
-        "keysPlaceholder": "Select or enter key aliases",
-        "keysEmpty": "No matching keys",
-        "models": "Models",
-        "modelsHint": "Model names this attachment applies to. Supports wildcards (e.g., gpt-4*). Leave empty to apply to all models.",
-        "modelsLoading": "Loading models...",
-        "modelsPlaceholder": "Select or enter model names (e.g., gpt-4, bedrock/*)",
-        "modelsEmpty": "No matching models",
-        "tags": "Tags",
-        "tagsHint": "Match against tags set in key or team metadata. Use exact values (e.g., healthcare) or wildcard patterns (e.g., health-*) where * matches any suffix.",
-        "tagsDescription": "Matches tags from key/team <code>metadata.tags</code> or tags passed dynamically in the request body. Use <code>*</code> as a suffix wildcard (e.g., <code>prod-*</code> matches <code>prod-us</code>, <code>prod-eu</code>).",
-        "tagsPlaceholder": "Type a tag and press Enter (e.g. healthcare, prod-*)",
-        "priority": "Priority",
-        "priorityHint": "Lower numbers run first. Attachments with a priority run before attachments without one.",
-        "priorityDescription": "Optional. Leave blank to keep the default order: global, then teams, keys, tags, models.",
-        "priorityPlaceholder": "e.g. 10",
-        "default": "Default (fallback)",
-        "defaultHint": "A default attachment is applied only when no non-default attachment matches the request.",
-        "defaultDescription": "Use this for the guardrail everyone gets unless they opt in to another attachment."
-      },
-      "scopeTypes": {
-        "specific": "Specific (teams, keys, models, or tags)",
-        "global": "Global (applies to all requests)"
-      },
-      "buttons": {
-        "cancel": "Cancel",
-        "estimate": "Estimate Impact",
-        "create": "Create Attachment"
-      },
-      "toasts": {
-        "created_one": "Attachment created successfully",
-        "created_other": "{{count}} attachments created successfully",
-        "partial": "{{created}} attachments created, {{failed}} failed",
-        "failed": "Failed to create attachment: {{error}}"
       }
     },
     "impactPopover": {
@@ -7387,7 +7165,7 @@
       }
     },
     "alertTypes": {
-      "intro": "Alerts are sent to any Slack-compatible incoming webhook URL (Slack, Rocket.Chat, Mattermost, etc.). Get Slack webhook urls from <docs>here</docs>",
+      "intro": "Alerts are sent to any Slack-compatible incoming webhook URL (Slack, Rocket.Chat, Mattermost, etc.).",
       "columns": {
         "webhookUrl": "Webhook URL (Slack-compatible)"
       },
@@ -7530,7 +7308,7 @@
     },
     "msTeams": {
       "title": "Microsoft Teams Alerting Settings",
-      "intro": "Send Security Gateway alerts to a Microsoft Teams channel via an incoming webhook. Create one from <docs>Microsoft Docs: incoming webhooks</docs>",
+      "intro": "Send Security Gateway alerts to a Microsoft Teams channel via an incoming webhook.",
       "required": " Required * ",
       "help": {
         "webhookUrl": "Incoming webhook URL for your Teams channel (Workflows or incoming webhook connector)"
@@ -9021,7 +8799,6 @@
         "modelsAndEndpoints": "Model Management",
         "agentic": "Agentic",
         "agents": "Agents",
-        "workflowRuns": "Workflow Runs",
         "memory": "Memory",
         "mcpServers": "MCP Servers",
         "skills": "Skills Hub",
@@ -9038,7 +8815,7 @@
         "guardrailsMonitor": "Guardrails Monitor",
         "teams": "Teams",
         "projects": "Projects",
-        "internalUsers": "Internal Users",
+        "internalUsers": "Users",
         "organizations": "Organizations",
         "accessGroups": "Access Groups",
         "budgets": "Budgets",
@@ -9058,7 +8835,6 @@
         "customers": "$t(customerPortal.entities.organizations)",
         "playground": "Playground",
         "modelLeaderboard": "Model Leaderboard",
-        "lens": "Lens",
         "apiReference": "API Reference",
         "learningResources": "Learning Resources",
         "apiPlayground": "API Playground",
@@ -9083,7 +8859,6 @@
       "models": "Configure and manage LLM models and endpoints",
       "agents": "Create and manage AI agents",
       "agentic": "Manage agentic resources: agents, workflow runs, and memory",
-      "workflows": "Track and inspect durable workflow run history",
       "mcpServers": "Configure Model Context Protocol servers",
       "memory": "Inspect and manage agent memory entries stored under /v1/memory",
       "guardrails": "Set up content moderation and safety guardrails",
@@ -9095,7 +8870,6 @@
       "alerts": "Review and resolve model deprecation alerts across keys and teams",
       "costOptimization": "Track and configure cost-saving features: prompt compression, caching, and auto routing",
       "logs": "Access request and response logs",
-      "lens": "Review agent activity and investigate patterns with supporting evidence",
       "guardrailsMonitor": "Monitor guardrail performance and view logs",
       "users": "Manage internal user accounts and permissions",
       "teams": "Create and manage teams for access control",
@@ -9187,7 +8961,6 @@
       "aiGateway": "AI Gateway",
       "chatDescription": "Chat UI for using LLMs, MCPs, Agents",
       "chatDisabled": "Admins can enable in Settings",
-      "lensDescription": "Agent traces and findings",
       "trigger": "Switch workspace, current: {{workspace}}",
       "moyaiDescription": "Cloud Coding Agent"
     },
@@ -9447,7 +9220,7 @@
     },
     "deprecationBanner": {
       "title": "{{featureName}} is deprecated",
-      "description": "<feature/> will be removed in the near future. See the <discussion>deprecation discussion</discussion> for details."
+      "description": "<feature/> will be removed in the near future."
     },
     "loadingScreen": {
       "loading": "Loading..."
@@ -21774,8 +21547,8 @@
   },
   "users": {
     "bulkCreate": {
-      "openButton": "+ Bulk Invite Users",
-      "title": "Bulk Invite Users",
+      "openButton": "+ Bulk Add Users",
+      "title": "Bulk Add Users",
       "steps": {
         "download": "Download and fill the template",
         "upload": "Upload your completed CSV",
@@ -21887,12 +21660,12 @@
       }
     },
     "createUser": {
-      "openButton": "+ Invite User",
-      "title": "Invite User",
+      "openButton": "+ Add User",
+      "title": "Add User",
       "subtitle": "Create a User who can own keys",
       "emailNotice": {
-        "title": "Email invitations",
-        "body": "New users receive an email invite only when an email integration (SMTP, Resend, or SendGrid) is configured.",
+        "title": "Email notifications",
+        "body": "New users receive an email notification only when an email integration (SMTP, Resend, or SendGrid) is configured.",
         "docsLink": "Learn how to set up email notifications"
       },
       "fields": {
@@ -21912,7 +21685,7 @@
         "organizationPlaceholder": "Select Organization",
         "metadata": "Metadata",
         "metadataPlaceholder": "Enter metadata as JSON",
-        "sendInviteEmail": "Send invitation email",
+        "sendInviteEmail": "Send notification email",
         "personalKeyCreation": "Personal Key Creation",
         "models": "Models",
         "modelsHint": "Models user has access to, outside of team scope.",
@@ -21922,14 +21695,14 @@
         "noDefaultModels": "No Default Models"
       },
       "createButton": "Create User",
-      "submitButton": "Invite User",
+      "submitButton": "Add User",
       "toasts": {
         "makingApiCall": "Making API Call",
         "created": "API user Created",
         "createFailed": "Error creating the user"
       },
       "guest": {
-        "title": "Invite a guest",
+        "title": "Add Guest",
         "email": "Guest email",
         "prepare": "Prepare guest",
         "status": "Check status",
@@ -21946,7 +21719,7 @@
       },
       "employeeLink": {
         "title": "Link existing employee",
-        "local": "Use existing invitation flow",
+        "local": "Use the existing add flow",
         "submit": "Confirm employee link",
         "subject": "Keycloak user ID",
         "help": "Use the employee ID from the configured realm. Assign gateway permissions after linking.",
@@ -22832,86 +22605,6 @@
       "teams": "Customer teams",
       "member": "Customer member",
       "members": "Customer members"
-    }
-  },
-  "lensPrivacy": {
-    "preference": "Opt out of Lens collection",
-    "preferenceLoadFailed": "Could not load your Lens preference.",
-    "preferenceSaveFailed": "Could not save your Lens preference.",
-    "excludedByAdmin": "Excluded by an admin",
-    "allowSelfOptOut": "Allow users to opt out of Lens collection",
-    "allowSelfOptOutDescription": "Show the Lens opt-out switch in each user's account menu. Turning this off does not clear existing opt-outs.",
-    "settingsTab": "Lens Settings",
-    "exclusionsTitle": "Lens collection exclusions",
-    "exclusionsDescription": "Stop new Lens collection through the gateway for all keys assigned to these users. Removing an exclusion leaves the user's own choice unchanged.",
-    "userId": "User ID",
-    "addExclusion": "Add exclusion",
-    "exclusionAdded": "Excluded {{userId}} from Lens collection.",
-    "loadingExclusions": "Loading exclusions…",
-    "loadExclusionsFailed": "Could not load Lens exclusions.",
-    "retry": "Retry",
-    "actions": "Actions",
-    "noExclusions": "No users excluded.",
-    "remove": "Remove",
-    "removeUser": "Remove exclusion for {{userId}}",
-    "loadMore": "Load more"
-  },
-  "lensWorkspace": {
-    "reconnecting": "The gateway couldn’t reach Lens. It will check again automatically.",
-    "stalled": "Lens hasn’t finished opening. Reload it to try again.",
-    "reload": "Reload Lens",
-    "opening": "Opening Lens…",
-    "frameTitle": "Lens",
-    "unsupported": {
-      "title": "Update Lens to use it here",
-      "body": "Lens is connected, but this version does not support opening inside the gateway. Update your Lens deployment to use the workspace here.",
-      "open": "Open Lens",
-      "noBrowserUrl": "To open Lens separately, ask your administrator to configure a Lens address that is accessible from your browser."
-    },
-    "unavailable": {
-      "title": "Could not connect to Lens",
-      "body": "The gateway couldn’t reach Lens. Check the connection again or reopen this page."
-    },
-    "signedOut": {
-      "title": "Your session has expired",
-      "body": "Sign in to the gateway again, then reopen Lens."
-    },
-    "forbidden": {
-      "title": "Lens access is restricted",
-      "body": "Your account cannot open Lens on this gateway. Ask your proxy administrator for access."
-    },
-    "retry": "Check connection",
-    "docs": "Lens documentation",
-    "introduction": {
-      "title": "The gateway that helps your agents improve",
-      "description": "Turn recorded agent runs into findings linked to the exact steps, so you know what happened and what to change.",
-      "setup": "Set up Lens",
-      "tracing": "Tracing",
-      "sampleTrace": "Sample trace · 14.2s",
-      "timeline": "Sample trace timeline",
-      "failed": "Failed",
-      "benchmarkError": "Error: benchmark runner unavailable (503)",
-      "sampleAnswer": "“The column store is 40% faster than the row store for your workload.”",
-      "findings": "Lens findings",
-      "sampleRuns": "500 sample runs reviewed",
-      "claimTitle": "Claims numbers it never measured",
-      "claimBody": "Reports a speedup even though the benchmark failed.",
-      "claimQuote": "“…40% faster than the row store for your workload.”",
-      "claimAction": "Report the failed benchmark instead of estimating.",
-      "claimPriority": "38 linked runs · High priority",
-      "followupTitle": "Promises to follow up, then stops",
-      "followupBody": "After an order lookup times out, the agent promises to check and ends the run.",
-      "followupPriority": "12 linked runs · Medium priority",
-      "nextStep": "Next step",
-      "highlight": "{{name}}, {{duration}} seconds. Highlight related finding",
-      "output": "{{name}} · output",
-      "duration": "{{duration}}s",
-      "gateway": "Security Gateway gateway",
-      "agents": "Agent swarms",
-      "agentSteps": "Every run, every recorded step",
-      "infrastructure": "One place, your infrastructure",
-      "findProblems": "Find what needs fixing",
-      "nextRun": "Insights for the next run"
     }
   },
   "apiReference": {

@@ -3,7 +3,7 @@ name: ai-tokengw
 # db/monitor 两个镜像保持不变。rust 镜像为构建期 wheel 产物，不参与运行时编排。
 services:
   core:
-    image: ${REGISTRY_HOST:?Set REGISTRY_HOST}/ai-gw/python:${IMAGE_TAG:-1}
+    image: ${REGISTRY_HOST:?Set REGISTRY_HOST}/ai-gw/python:${IMAGE_TAG:-2}
     container_name: ai-tokengw-core
     environment:
       TZ: Asia/Shanghai
@@ -80,7 +80,7 @@ services:
     - --storage.tsdb.retention.time=15d
     restart: always
   ui:
-    image: ${REGISTRY_HOST:?Set REGISTRY_HOST}/ai-gw/ui:${IMAGE_TAG:-1}
+    image: ${REGISTRY_HOST:?Set REGISTRY_HOST}/ai-gw/ui:${IMAGE_TAG:-2}
     network_mode: host
     environment:
       TZ: Asia/Shanghai
@@ -102,7 +102,7 @@ services:
       timeout: 5s
       retries: 5
   cockpit:
-    image: ${COCKPIT_IMAGE:-${REGISTRY_HOST:?Set REGISTRY_HOST}/ai-gw/cockpit:${IMAGE_TAG:-1}}
+    image: ${COCKPIT_IMAGE:-${REGISTRY_HOST:?Set REGISTRY_HOST}/ai-gw/cockpit:${IMAGE_TAG:-2}}
     container_name: ai-tokengw-cockpit
     environment:
       TZ: Asia/Shanghai

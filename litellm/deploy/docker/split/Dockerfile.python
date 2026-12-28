@@ -2,7 +2,7 @@
 # 原生扩展 wheel 从 rust 镜像取得，本镜像不再编译 Rust，因此 python/UI 改动
 # 不会触发 cargo 重编。UI 静态产物由独立的 ui 镜像提供，本镜像不含 UI。
 
-ARG NATIVE_IMAGE=ai-gw/rust:1
+ARG NATIVE_IMAGE=ai-gw/rust:2
 ARG LITELLM_BUILD_IMAGE=cgr.dev/chainguard/wolfi-base:local
 ARG LITELLM_RUNTIME_IMAGE=cgr.dev/chainguard/wolfi-base:local
 ARG UV_IMAGE=ghcr.io/astral-sh/uv:0.11.7@sha256:240fb85ab0f263ef12f492d8476aa3a2e4e1e333f7d67fbdd923d00a506a516a

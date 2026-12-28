@@ -1,6 +1,6 @@
 # cockpit 镜像：独立系统配置服务，复用 python 镜像的 .venv（FastAPI/uvicorn/httpx/PyJWT）。
 # 配置权威在 cockpit 本地，通过内部接口下发到 core；仅监听内网可配置端口。
-ARG PYTHON_IMAGE=ai-gw/python:1
+ARG PYTHON_IMAGE=ai-gw/python:2
 
 FROM $PYTHON_IMAGE AS runtime
 ENV TZ=Asia/Shanghai \

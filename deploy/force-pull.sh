@@ -7,23 +7,62 @@
 #   身份编排：/opt/deploy/identity-platform/compose.yaml     (identity / identity-db)
 #
 # 用法：
-#   bash force-pull.sh <image>...          # 强制拉取指定镜像（可多个，完整 image:tag）
-#   bash force-pull.sh --gw                # 拉取网关编排全部镜像
-#   bash force-pull.sh --identity          # 拉取身份平台全部镜像
-#   bash force-pull.sh --all               # 拉取全部 6 个镜像
-#   bash force-pull.sh --gw-deploy         # 拉取网关镜像并用 compose 重建网关服务
-#   bash force-pull.sh --identity-deploy   # 拉取身份镜像并用 compose 重建身份服务
-#   bash force-pull.sh --all-deploy        # 拉取全部并用 compose 重建两个编排
+#   bash force-pull.sh [--tag <版本>] <image>...          # 强制拉取指定镜像（可多个，完整 image:tag）
+#   bash force-pull.sh [--tag <版本>] --gw                # 拉取网关编排全部镜像
+#   bash force-pull.sh [--tag <版本>] --identity          # 拉取身份平台全部镜像
+#   bash force-pull.sh [--tag <版本>] --all               # 拉取全部镜像
+#   bash force-pull.sh [--tag <版本>] --gw-deploy         # 拉取网关镜像并用 compose 重建网关服务
+#   bash force-pull.sh [--tag <版本>] --identity-deploy   # 拉取身份镜像并用 compose 重建身份服务
+#   bash force-pull.sh [--tag <版本>] --all-deploy        # 拉取全部并用 compose 重建两个编排
+#
+# --tag 覆盖 compose 中的 IMAGE_TAG（用于拉取/部署与 .env 默认不同的版本），
+# 不影响固定版本的 postgres / prometheus / identity 镜像。
 #
 # 示例：
-#   bash force-pull.sh 192.168.22.6:5000/ai-gw/python:1
-#   bash force-pull.sh --gw
-#   bash force-pull.sh --all-deploy
+#   bash force-pull.sh --tag 2 --gw-deploy
+#   bash force-pull.sh --gw-deploy --tag 2
+#   bash force-pull.sh 192.168.22.6:5000/ai-gw/python:2
 set -euo pipefail
 
 DEPLOY_DIR=/opt/deploy
 GW_COMPOSE="$DEPLOY_DIR/docker-compose.yml"
 IDENTITY_COMPOSE="$DEPLOY_DIR/identity-platform/compose.yaml"
+
+TAG=""
+MODE=""
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --tag|--version)
+      shift
+      [[ $# -gt 0 ]] || { echo "错误: $1 需要指定版本" >&2; exit 1; }
+      TAG="$1"
+      ;;
+    --tag=*|--version=*)
+      TAG="${1#*=}"
+      [[ -n "$TAG" ]] || { echo "错误: 版本不能为空" >&2; exit 1; }
+      ;;
+    --gw|--identity|--all|--gw-deploy|--identity-deploy|--all-deploy)
+      [[ -z "$MODE" ]] || { echo "错误: 不能同时指定多个模式" >&2; exit 1; }
+      MODE="$1"
+      ;;
+    -h|--help)
+      sed -n '2,24p' "${BASH_SOURCE[0]}"
+      exit 0
+      ;;
+    -*)
+      echo "未知参数: $1" >&2
+      exit 1
+      ;;
+    *)
+      break
+      ;;
+  esac
+  shift
+done
+
+if [[ -n "$TAG" ]]; then
+  export IMAGE_TAG="$TAG"
+fi
 
 # 从 compose 文件解析解析后的镜像列表（含变量替换）
 compose_images() {
@@ -40,8 +79,8 @@ mapfile -t IDENTITY_IMAGES < <(compose_images "$IDENTITY_COMPOSE")
 # 解析失败时回退到已知默认列表（保证脚本可用）
 if [[ ${#GW_IMAGES[@]} -eq 0 ]]; then
   GW_IMAGES=(
-    "192.168.22.6:5000/ai-gw/python:1"
-    "192.168.22.6:5000/ai-gw/ui:1"
+    "192.168.22.6:5000/ai-gw/python:${IMAGE_TAG:-1}"
+    "192.168.22.6:5000/ai-gw/ui:${IMAGE_TAG:-1}"
     "192.168.22.6:5000/ai-gw/postgres:16"
     "192.168.22.6:5000/ai-gw/prometheus:1"
   )
@@ -56,15 +95,20 @@ if [[ ${#IDENTITY_IMAGES[@]} -eq 0 ]]; then
 fi
 
 DEPLOY=""
-case "${1:-}" in
+case "$MODE" in
   --gw)              IMAGES=("${GW_IMAGES[@]}") ;;
   --identity)        IMAGES=("${IDENTITY_IMAGES[@]}") ;;
   --all)             IMAGES=("${GW_IMAGES[@]}" "${IDENTITY_IMAGES[@]}") ;;
   --gw-deploy)       IMAGES=("${GW_IMAGES[@]}"); DEPLOY=gw ;;
   --identity-deploy) IMAGES=("${IDENTITY_IMAGES[@]}"); DEPLOY=identity ;;
   --all-deploy)      IMAGES=("${GW_IMAGES[@]}" "${IDENTITY_IMAGES[@]}"); DEPLOY=all ;;
-  "")                echo "用法: bash force-pull.sh <image>... | --gw | --identity | --all | --gw-deploy | --identity-deploy | --all-deploy"; exit 1 ;;
-  *)                 IMAGES=("$@") ;;
+  "")
+    if [[ $# -eq 0 ]]; then
+      echo "用法: bash force-pull.sh [--tag <版本>] <image>... | --gw | --identity | --all | --gw-deploy | --identity-deploy | --all-deploy"
+      exit 1
+    fi
+    IMAGES=("$@")
+    ;;
 esac
 
 echo "==> 将处理 ${#IMAGES[@]} 个镜像："

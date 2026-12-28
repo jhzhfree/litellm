@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # 构建并推送拆分后的镜像到 22.6 registry。
-#   ai-gw/rust:1     Rust 编译产物 wheel（artifact，非运行服务）
-#   ai-gw/python:1   完整 litellm proxy 服务（容器内 4000）
-#   ai-gw/ui:1       nginx 静态 UI（反代 API 到 python）
-#   ai-gw/cockpit:1  独立系统配置服务（内网可配置端口，默认 4002）
+#   ai-gw/rust:2     Rust 编译产物 wheel（artifact，非运行服务）
+#   ai-gw/python:2   完整 litellm proxy 服务（容器内 4000）
+#   ai-gw/ui:2       nginx 静态 UI（反代 API 到 python）
+#   ai-gw/cockpit:2  独立系统配置服务（内网可配置端口，默认 4002）
 # 其它镜像（postgres/prometheus）不在此脚本处理。
 set -euo pipefail
 
@@ -19,7 +19,7 @@ fi
 
 REGISTRY="${REGISTRY_HOST:-192.168.22.6:5000}"
 PREFIX="ai-gw"
-TAG="${SPLIT_TAG:-${IMAGE_TAG:-1}}"
+TAG="${SPLIT_TAG:-${IMAGE_TAG:-2}}"
 BUILD_IMAGE="${BUILD_IMAGE:-cgr.dev/chainguard/wolfi-base:local}"
 PROXY="${BUILD_PROXY:-http://192.168.24.200:7890}"
 NO_PROXY_VAL="localhost,127.0.0.1,db,.svc,.local,.tsinghua.edu.cn,.npmmirror.com"

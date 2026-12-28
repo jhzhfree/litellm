@@ -1,0 +1,16 @@
+# cockpit 镜像：独立系统配置服务，复用 python 镜像的 .venv（FastAPI/uvicorn/httpx/PyJWT）。
+# 配置权威在 cockpit 本地，通过内部接口下发到 core；仅监听内网可配置端口。
+ARG PYTHON_IMAGE=ai-gw/python:1
+
+FROM $PYTHON_IMAGE AS runtime
+ENV TZ=Asia/Shanghai \
+    COCKPIT_PORT=4002 \
+    COCKPIT_HOST=0.0.0.0 \
+    COCKPIT_DATA_DIR=/data/cockpit \
+    COCKPIT_CORE_URL=http://core:4000
+USER root
+COPY cockpit/ /app/cockpit/
+RUN mkdir -p /data/cockpit && chown -R 1000:1000 /data/cockpit
+EXPOSE 4002/tcp
+ENTRYPOINT []
+CMD ["sh", "-c", "exec /app/.venv/bin/uvicorn cockpit.main:app --app-dir /app --host \"$COCKPIT_HOST\" --port \"$COCKPIT_PORT\""]

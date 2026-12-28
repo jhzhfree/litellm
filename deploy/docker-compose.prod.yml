@@ -22,6 +22,7 @@ services:
       LITELLM_POLICY_TEMPLATES_PATH: ${LITELLM_POLICY_TEMPLATES_PATH:-/app/policy_templates.json}
       # 护栏拦截提示语语言：en（默认，保持原英文消息）/ zh（面向终端用户中文）
       LITELLM_GUARDRAIL_VIOLATION_MESSAGE_LOCALE: ${LITELLM_GUARDRAIL_VIOLATION_MESSAGE_LOCALE:-en}
+      COCKPIT_INTERNAL_TOKEN: ${COCKPIT_INTERNAL_TOKEN:-}
     volumes:
     - ./proxy_config.yaml:/app/proxy_config.yaml:ro
     - ./model_prices_and_context_window.json:/app/model_prices_and_context_window.json
@@ -99,8 +100,42 @@ services:
       interval: 15s
       timeout: 5s
       retries: 5
+  cockpit:
+    image: ${COCKPIT_IMAGE:-${REGISTRY_HOST:?Set REGISTRY_HOST}/ai-gw/cockpit:${IMAGE_TAG:-1}}
+    container_name: ai-tokengw-cockpit
+    environment:
+      TZ: Asia/Shanghai
+      COCKPIT_PORT: ${COCKPIT_PORT:-4002}
+      COCKPIT_HOST: 0.0.0.0
+      COCKPIT_DATA_DIR: /data/cockpit
+      COCKPIT_CORE_URL: ${COCKPIT_CORE_URL:-http://core:4000}
+      COCKPIT_INTERNAL_TOKEN: ${COCKPIT_INTERNAL_TOKEN:-}
+      COCKPIT_ADMIN_ROLE: ${COCKPIT_ADMIN_ROLE:-admin}
+      JWT_PUBLIC_KEY_URL: ${JWT_PUBLIC_KEY_URL:-}
+      JWT_ISSUER: ${JWT_ISSUER:-}
+      JWT_AUDIENCE: ${JWT_AUDIENCE:-}
+    volumes:
+    - cockpit_data:/data/cockpit
+    depends_on:
+      core:
+        condition: service_healthy
+    ports:
+    - ${COCKPIT_BIND_HOST:-127.0.0.1}:${COCKPIT_PORT:-4002}:${COCKPIT_PORT:-4002}
+    restart: unless-stopped
+    healthcheck:
+      test:
+      - CMD
+      - wget
+      - -q
+      - --spider
+      - http://127.0.0.1:${COCKPIT_PORT:-4002}/healthz
+      interval: 15s
+      timeout: 5s
+      retries: 5
 volumes:
   postgres_data:
     name: ai_tokengw_postgres_data
   prometheus_data:
     name: ai_tokengw_prometheus_data
+  cockpit_data:
+    name: ai_tokengw_cockpit_data

@@ -62,7 +62,7 @@ export function TopNav({
       {showRegionTabs && (
         <nav
           aria-label={t("shell.dashboardShell.navigation")}
-          className="hidden min-w-0 flex-nowrap items-center gap-1 overflow-x-auto md:flex"
+          className="no-scrollbar hidden min-w-0 flex-nowrap items-center gap-1 overflow-x-auto md:flex"
         >
           {NAV_REGION_KEYS.map((region) => {
             const active = region === activeRegion;

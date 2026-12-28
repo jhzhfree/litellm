@@ -37,8 +37,17 @@ vi.mock("@/components/liteadmin/LiteAdmin", () => ({
 }));
 
 vi.mock("@/components/nav/TopNav", () => ({
-  TopNav: ({ navigationTrigger }: { navigationTrigger?: React.ReactNode }) => (
-    <div data-testid="top-nav">{navigationTrigger}</div>
+  TopNav: ({
+    navigationTrigger,
+    actions,
+  }: {
+    navigationTrigger?: React.ReactNode;
+    actions?: React.ReactNode;
+  }) => (
+    <div data-testid="top-nav">
+      {navigationTrigger}
+      {actions}
+    </div>
   ),
 }));
 
@@ -460,7 +469,7 @@ describe("(dashboard) Layout", () => {
     });
   });
 
-  it("keeps all navigation groups visible and makes the Agents entry reachable alongside real route content", async () => {
+  it("shows only the active region's second-level menu and puts the account menu in the top bar", async () => {
     vi.mocked(usePathname).mockReturnValue("/ui/logs");
     render(
       <AuthProvider>
@@ -472,22 +481,29 @@ describe("(dashboard) Layout", () => {
     pendingUiConfig.resolve();
 
     expect(await screen.findByText("Gateway content")).toBeInTheDocument();
-    const nav = (await screen.findByText("OPERATIONS OVERVIEW")).closest("nav");
+    const nav = (await screen.findByText("AUDIT & OBSERVABILITY")).closest("nav");
     expect(nav).not.toBeNull();
     const sidebarNav = nav as HTMLElement;
-    for (const group of [
-      "OPERATIONS OVERVIEW",
-      "MODEL RESOURCES",
-      "ACCESS MANAGEMENT",
-      "TRAFFIC GOVERNANCE",
-      "SECURITY GOVERNANCE",
-      "COST OPERATIONS",
-      "AUDIT & OBSERVABILITY",
-      "SYSTEM MANAGEMENT",
-    ]) {
-      expect(within(sidebarNav).getByText(group)).toBeInTheDocument();
-    }
+    expect(within(sidebarNav).getByRole("link", { name: "Logs" })).toHaveAttribute("href", "/ui/logs");
+    expect(within(sidebarNav).queryByText("OPERATIONS OVERVIEW")).not.toBeInTheDocument();
+    expect(within(screen.getByTestId("top-nav")).getByRole("button", { name: /account menu/i })).toBeInTheDocument();
+  });
 
+  it("makes the nested Agents entry reachable alongside real route content", async () => {
+    vi.mocked(usePathname).mockReturnValue("/ui/api-keys");
+    render(
+      <AuthProvider>
+        <Layout>
+          <p>Gateway content</p>
+        </Layout>
+      </AuthProvider>,
+    );
+    pendingUiConfig.resolve();
+
+    expect(await screen.findByText("Gateway content")).toBeInTheDocument();
+    const nav = (await screen.findByText("ACCESS MANAGEMENT")).closest("nav");
+    expect(nav).not.toBeNull();
+    const sidebarNav = nav as HTMLElement;
     fireEvent.click(within(sidebarNav).getByText("Agentic"));
     expect(within(sidebarNav).getByRole("link", { name: "Agents" })).toHaveAttribute("href", "/ui/agents");
   });

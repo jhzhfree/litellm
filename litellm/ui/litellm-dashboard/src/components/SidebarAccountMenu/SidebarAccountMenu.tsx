@@ -82,12 +82,59 @@ const MonoValue: React.FC<{ value: string | null; copyLabel: string }> = ({ valu
   </span>
 );
 
+const triggerClassName = (collapsed: boolean, isTopbar: boolean): string => {
+  const base = "flex items-center rounded-lg border border-transparent transition-colors";
+  if (isTopbar) return `${base} gap-2 px-2 py-1 text-left hover:bg-nav-hover`;
+  if (collapsed) return `${base} w-full justify-center px-0 py-1 hover:bg-sidebar-accent`;
+  return `${base} w-full gap-2.5 px-2 py-1.5 text-left hover:bg-sidebar-accent`;
+};
+
+const AccountTrigger: React.FC<{
+  displayName: string;
+  initials: string;
+  hue: number;
+  userRole: string | null | undefined;
+  triggerLabel: string;
+  collapsed: boolean;
+  isTopbar: boolean;
+}> = ({ displayName, initials, hue, userRole, triggerLabel, collapsed, isTopbar }) => (
+  <PopoverTrigger
+    className={triggerClassName(collapsed, isTopbar)}
+    aria-label={triggerLabel}
+    title={collapsed && !isTopbar ? displayName : undefined}
+  >
+    <Avatar className={cn("shadow-inner ring-1 ring-black/5", isTopbar ? "size-7" : "size-[30px]")} aria-hidden>
+      <AvatarFallback className="font-semibold text-white" style={{ backgroundColor: `hsl(${hue} 46% 38%)` }}>
+        {initials}
+      </AvatarFallback>
+    </Avatar>
+    {(!collapsed || isTopbar) && (
+      <>
+        <span className="min-w-0 flex-1 leading-tight">
+          <span
+            className={cn(
+              "block truncate font-medium",
+              isTopbar ? "text-sm text-foreground" : "text-[13px] text-sidebar-foreground",
+            )}
+          >
+            {displayName}
+          </span>
+          {userRole && !isTopbar && <span className="block truncate text-[11px] text-muted-foreground">{userRole}</span>}
+        </span>
+        <ChevronsUpDown size={16} strokeWidth={1.75} className="shrink-0 text-muted-foreground" aria-hidden />
+      </>
+    )}
+  </PopoverTrigger>
+);
+
 interface SidebarAccountMenuProps {
   onLogout: () => void;
   collapsed?: boolean;
+  variant?: "sidebar" | "topbar";
 }
 
-const SidebarAccountMenu: React.FC<SidebarAccountMenuProps> = ({ onLogout, collapsed = false }) => {
+const SidebarAccountMenu: React.FC<SidebarAccountMenuProps> = ({ onLogout, collapsed = false, variant = "sidebar" }) => {
+  const isTopbar = variant === "topbar";
   const {
     userId,
     userEmail,
@@ -170,33 +217,19 @@ const SidebarAccountMenu: React.FC<SidebarAccountMenuProps> = ({ onLogout, colla
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
-      <PopoverTrigger
-        className={cn(
-          "flex w-full items-center rounded-lg border border-transparent transition-colors hover:bg-sidebar-accent",
-          collapsed ? "justify-center px-0 py-1" : "gap-2.5 px-2 py-1.5 text-left",
-        )}
-        aria-label={triggerLabel}
-        title={collapsed ? displayName : undefined}
-      >
-        <Avatar className="size-[30px] shadow-inner ring-1 ring-black/5" aria-hidden>
-          <AvatarFallback className="font-semibold text-white" style={{ backgroundColor: `hsl(${hue} 46% 38%)` }}>
-            {initials}
-          </AvatarFallback>
-        </Avatar>
-        {!collapsed && (
-          <>
-            <span className="min-w-0 flex-1 leading-tight">
-              <span className="block truncate text-[13px] font-medium text-sidebar-foreground">{displayName}</span>
-              {userRole && <span className="block truncate text-[11px] text-muted-foreground">{userRole}</span>}
-            </span>
-            <ChevronsUpDown size={16} strokeWidth={1.75} className="shrink-0 text-muted-foreground" aria-hidden />
-          </>
-        )}
-      </PopoverTrigger>
+      <AccountTrigger
+        displayName={displayName}
+        initials={initials}
+        hue={hue}
+        userRole={userRole}
+        triggerLabel={triggerLabel}
+        collapsed={collapsed}
+        isTopbar={isTopbar}
+      />
 
       <PopoverContent
-        side="top"
-        align="start"
+        side={isTopbar ? "bottom" : "top"}
+        align={isTopbar ? "end" : "start"}
         sideOffset={8}
         className="w-[268px] gap-0 overflow-hidden p-0"
         data-testid="sidebar-account-menu-panel"

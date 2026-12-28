@@ -8,6 +8,7 @@ import Navbar from "@/components/navbar";
 import LoadingScreen from "@/components/common_components/LoadingScreen";
 import { ThemeProvider } from "@/contexts/ThemeContext";
 import { useAuth } from "@/contexts/AuthContext";
+import { useLogout } from "@/app/(dashboard)/hooks/useLogout";
 import { useCurrentUser } from "@/app/(dashboard)/hooks/currentUser/useCurrentUser";
 import { redirectToLogin } from "@/app/(dashboard)/hooks/redirectToLogin";
 import { clearTokenCookies } from "@/utils/cookieUtils";
@@ -37,6 +38,9 @@ import { recordUiEvent } from "@/lib/telemetry/uiEvents";
 import TelemetryEnvBanner from "@/app/(dashboard)/telemetry/_components/TelemetryEnvBanner";
 import { BottomToolbar } from "@/components/shared/BottomToolbar";
 import { TopNav } from "@/components/nav/TopNav";
+import { useVisibleMenuGroups } from "@/components/nav/useVisibleMenuGroups";
+import { regionForRoute } from "@/components/nav/MenuConfig";
+import SidebarAccountMenu from "@/components/SidebarAccountMenu/SidebarAccountMenu";
 import { GatewayLensNavigationProvider } from "@/components/lens/GatewayLensNavigation";
 import { WrappedProvider } from "@/components/Wrapped/Wrapped";
 
@@ -128,6 +132,8 @@ function DashboardShell({ children }: { children: React.ReactNode }) {
   const { mode, setMode } = usePluginMode();
   const pathname = usePathname();
   const routeSegment = routeSegmentForPathname(pathname);
+  const activeRegion = regionForRoute(useVisibleMenuGroups(), routeSegment);
+  const logout = useLogout(accessToken);
   const isPortalRoute = CUSTOMER_PORTAL_SEGMENTS.has(routeSegment);
   useEffect(() => {
     if (isPortalRoute && mode !== "customer-portal") setMode("customer-portal");
@@ -169,11 +175,14 @@ function DashboardShell({ children }: { children: React.ReactNode }) {
     </SheetTrigger>
   );
   const topBarActions = (
-    <DashboardHeaderActions
-      accessToken={accessToken}
-      deploymentHealth={<DeploymentHealthIcon handle={deploymentHealthHandle} />}
-      deploymentHealthLink={<DeploymentHealthLink handle={deploymentHealthHandle} />}
-    />
+    <>
+      <DashboardHeaderActions
+        accessToken={accessToken}
+        deploymentHealth={<DeploymentHealthIcon handle={deploymentHealthHandle} />}
+        deploymentHealthLink={<DeploymentHealthLink handle={deploymentHealthHandle} />}
+      />
+      <SidebarAccountMenu onLogout={logout} variant="topbar" />
+    </>
   );
 
   // Non-gateway (agent control plane) mode keeps the original full-width Navbar,
@@ -205,13 +214,13 @@ function DashboardShell({ children }: { children: React.ReactNode }) {
     <LiteAdminFrame hideAriaLauncher={routeSegment === "aria"}>
       <CommandPaletteProvider>
         <div className="flex h-screen flex-col overflow-hidden bg-background max-md:h-dvh">
-          <TopNav navigationTrigger={mobileNavigationTrigger} actions={topBarActions} showRegionTabs={false} />
+          <TopNav navigationTrigger={mobileNavigationTrigger} actions={topBarActions} />
           <div className="flex min-h-0 min-w-0 flex-1 overflow-hidden">
             <div className="hidden h-full md:flex">
               <SidebarProvider
                 sidebarCollapsed={sidebarCollapsed}
                 onToggleCollapsed={toggleSidebar}
-                regionKey={null}
+                regionKey={activeRegion}
                 showBrand={false}
               />
             </div>
@@ -229,7 +238,11 @@ function DashboardShell({ children }: { children: React.ReactNode }) {
                 }}
               >
                 <SheetTitle className="sr-only">{t("shell.dashboardShell.navigation")}</SheetTitle>
-                <SidebarProvider sidebarCollapsed={false} onToggleCollapsed={() => setMobileNavigationKey(null)} />
+                <SidebarProvider
+                  sidebarCollapsed={false}
+                  onToggleCollapsed={() => setMobileNavigationKey(null)}
+                  regionKey={activeRegion}
+                />
               </SheetContent>
             </Sheet>
             <WrappedProvider accessToken={mode === "ai-gateway" ? accessToken : null}>

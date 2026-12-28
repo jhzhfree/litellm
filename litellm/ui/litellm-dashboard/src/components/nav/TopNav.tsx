@@ -60,7 +60,10 @@ export function TopNav({
       </Link>
       <div aria-hidden="true" className="hidden h-5 w-px flex-none bg-border md:block" />
       {showRegionTabs && (
-        <nav aria-label={t("shell.dashboardShell.navigation")} className="hidden min-w-0 items-center gap-1.5 md:flex">
+        <nav
+          aria-label={t("shell.dashboardShell.navigation")}
+          className="hidden min-w-0 flex-nowrap items-center gap-1 overflow-x-auto md:flex"
+        >
           {NAV_REGION_KEYS.map((region) => {
             const active = region === activeRegion;
             const label = regionText(region);
@@ -72,8 +75,8 @@ export function TopNav({
                 aria-current={active ? "page" : undefined}
                 title={term(label)}
                 className={cn(
-                  "relative rounded-lg px-3.5 py-1.5 text-sm font-medium whitespace-nowrap transition-colors",
-                  "after:absolute after:inset-x-3 after:-bottom-[7px] after:h-[2px] after:rounded-full after:bg-transparent",
+                  "relative shrink-0 rounded-lg px-2.5 py-1.5 text-sm font-medium whitespace-nowrap transition-colors",
+                  "after:absolute after:inset-x-2.5 after:-bottom-[7px] after:h-[2px] after:rounded-full after:bg-transparent",
                   active
                     ? "bg-nav-active-bg text-nav-active after:bg-nav-accent"
                     : "text-muted-foreground hover:bg-nav-hover hover:text-nav-active",

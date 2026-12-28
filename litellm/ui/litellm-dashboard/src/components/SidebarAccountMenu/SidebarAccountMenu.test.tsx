@@ -105,6 +105,24 @@ describe("SidebarAccountMenu", () => {
     expect(screen.getByText("TE")).toBeInTheDocument();
   });
 
+  it("shows the user name in the top bar and offers change password in the dropdown", async () => {
+    mockUseAuthorizedImpl = () => ({
+      userId: "test-user-id",
+      userEmail: "test@example.com",
+      userRoleLabel: "Admin",
+      premiumUser: false,
+      accessToken: "test-token",
+      loginMethod: "username_password",
+    });
+    const user = userEvent.setup();
+    renderWithProviders(<SidebarAccountMenu onLogout={mockOnLogout} variant="topbar" />);
+
+    expect(getAccountTrigger()).toHaveTextContent("test@example.com");
+    await openMenu(user);
+    expect(screen.getByRole("button", { name: /change password/i })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /logout/i })).toBeInTheDocument();
+  });
+
   it("should render only the avatar (no name/role) when collapsed", () => {
     renderWithProviders(<SidebarAccountMenu onLogout={mockOnLogout} collapsed />);
     expect(getAccountTrigger()).toBeInTheDocument();

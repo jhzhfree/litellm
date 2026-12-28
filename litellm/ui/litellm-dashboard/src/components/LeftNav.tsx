@@ -1,7 +1,6 @@
 "use client";
 
 import useAuthorized from "@/app/(dashboard)/hooks/useAuthorized";
-import { useLogout } from "@/app/(dashboard)/hooks/useLogout";
 import { useTerminology } from "@/contexts/TerminologyContext";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import {
@@ -22,7 +21,6 @@ import { usePathname } from "next/navigation";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { cn } from "@/lib/cva.config";
-import SidebarAccountMenu from "./SidebarAccountMenu/SidebarAccountMenu";
 import SidebarUsageCard from "./SidebarUsageCard";
 import { SidebarBrand } from "@/components/shared/SidebarBrand";
 import { uiHref } from "@/utils/uiHref";
@@ -99,7 +97,6 @@ const Sidebar_: React.FC<SidebarProps> = ({
   const { userId, accessToken, userRole } = useAuthorized();
   const term = useTerminology();
   const labelOf = (item: MenuItem) => (typeof item.label === "string" ? term(labelText(item)) : item.label);
-  const logout = useLogout(accessToken);
 
   const currentRoute = routeForPathname(usePathname());
   const selectedKey = currentRoute === "aria" ? null : findMenuItemKey(currentRoute);
@@ -269,7 +266,6 @@ const Sidebar_: React.FC<SidebarProps> = ({
             onExpandRail={() => onToggleCollapsed?.()}
           />
         )}
-        <SidebarAccountMenu onLogout={logout} collapsed={collapsed} />
       </SidebarFooter>
     </Sidebar>
   );

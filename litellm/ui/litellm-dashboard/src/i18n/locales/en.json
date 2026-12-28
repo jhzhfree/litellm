@@ -9160,7 +9160,12 @@
       },
       "changePassword": "Change Password",
       "logout": "Logout",
-      "version": "Version"
+      "version": "Version",
+      "topbarMenu": {
+        "basicInfo": "Basic Info",
+        "changePassword": "Change Password",
+        "logout": "Log Out"
+      }
     },
     "sidebarUsageCard": {
       "title": "Enterprise usage",

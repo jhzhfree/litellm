@@ -105,22 +105,42 @@ describe("SidebarAccountMenu", () => {
     expect(screen.getByText("TE")).toBeInTheDocument();
   });
 
-  it("shows the user name in the top bar and offers change password in the dropdown", async () => {
-    mockUseAuthorizedImpl = () => ({
-      userId: "test-user-id",
-      userEmail: "test@example.com",
-      userRoleLabel: "Admin",
-      premiumUser: false,
-      accessToken: "test-token",
-      loginMethod: "username_password",
-    });
+  it("shows the account name with a dropdown offering basic info, change password and logout", async () => {
     const user = userEvent.setup();
     renderWithProviders(<SidebarAccountMenu onLogout={mockOnLogout} variant="topbar" />);
 
     expect(getAccountTrigger()).toHaveTextContent("test@example.com");
     await openMenu(user);
-    expect(screen.getByRole("button", { name: /change password/i })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /logout/i })).toBeInTheDocument();
+    expect(screen.getByTestId("account-menu-basic-info")).toHaveTextContent("Basic Info");
+    expect(screen.getByTestId("account-menu-change-password")).toHaveTextContent("Change Password");
+    expect(screen.getByTestId("account-menu-logout")).toHaveTextContent("Log Out");
+    expect(screen.queryByRole("switch")).not.toBeInTheDocument();
+  });
+
+  it("shows account details when basic info is selected from the top bar menu", async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<SidebarAccountMenu onLogout={mockOnLogout} variant="topbar" />);
+
+    await openMenu(user);
+    await user.click(screen.getByTestId("account-menu-basic-info"));
+
+    expect(await screen.findByRole("dialog", { name: "Basic Info" })).toBeInTheDocument();
+    expect(screen.getByText("test-user-id")).toBeInTheDocument();
+    expect(screen.getAllByText("test@example.com").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("Admin").length).toBeGreaterThan(0);
+  });
+
+  it("navigates to change password and calls logout from the top bar menu", async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<SidebarAccountMenu onLogout={mockOnLogout} variant="topbar" />);
+
+    await openMenu(user);
+    await user.click(screen.getByTestId("account-menu-change-password"));
+    expect(mockRouterPush).toHaveBeenCalledWith(expect.stringContaining("change-password"));
+
+    await openMenu(user);
+    await user.click(screen.getByTestId("account-menu-logout"));
+    expect(mockOnLogout).toHaveBeenCalledTimes(1);
   });
 
   it("should render only the avatar (no name/role) when collapsed", () => {

@@ -9038,7 +9038,7 @@
         "guardrailsMonitor": "护栏监控",
         "teams": "团队",
         "projects": "项目",
-        "internalUsers": "内部用户",
+        "internalUsers": "用户管理",
         "organizations": "组织",
         "accessGroups": "访问组",
         "budgets": "预算",
@@ -9160,7 +9160,12 @@
       },
       "changePassword": "修改密码",
       "logout": "退出登录",
-      "version": "版本"
+      "version": "版本",
+      "topbarMenu": {
+        "basicInfo": "基本信息",
+        "changePassword": "修改口令",
+        "logout": "注销"
+      }
     },
     "sidebarUsageCard": {
       "title": "企业版用量",
@@ -21882,7 +21887,7 @@
       }
     },
     "createUser": {
-      "openButton": "+ 邀请用户",
+      "openButton": "+ 添加用户",
       "title": "邀请用户",
       "subtitle": "创建可拥有密钥的用户",
       "emailNotice": {
@@ -22056,8 +22061,8 @@
         "accessTokenMissing": "未找到访问令牌，请重新登录",
         "generatingResetLink": "正在生成密码重置链接...",
         "resetLinkFailed": "生成密码重置链接失败，请重试",
-        "deleted": "用户已删除",
-        "deleteFailed": "删除用户失败，请重试"
+        "deleted": "用户已注销",
+        "deleteFailed": "注销用户失败，请重试"
       },
       "selection": {
         "cancel": "取消选择",
@@ -22071,8 +22076,8 @@
       },
       "defaultSettingsLoading": "正在加载默认用户设置",
       "deleteModal": {
-        "title": "删除用户？",
-        "message": "确定删除此用户吗？此操作无法撤销。",
+        "title": "注销用户？",
+        "message": "确定要注销此用户吗？此操作无法撤销。",
         "informationTitle": "用户信息",
         "email": "邮箱",
         "userId": "用户 ID",
@@ -22131,12 +22136,12 @@
       "selectRow": "选择{{user}}",
       "rowActions": {
         "open": "打开用户操作菜单",
-        "edit": "编辑用户",
+        "edit": "修改用户",
         "resetPassword": "重置密码",
         "copyId": "复制用户 ID",
         "copied": "用户 ID 已复制",
         "viewUsage": "查看用量",
-        "delete": "删除用户"
+        "delete": "注销用户"
       }
     },
     "userInfo": {
@@ -22153,8 +22158,8 @@
         "accessTokenMissing": "未找到访问令牌，请重新登录",
         "generatingResetLink": "正在生成密码重置链接...",
         "resetLinkFailed": "生成密码重置链接失败，请重试",
-        "deleted": "用户已删除",
-        "deleteFailed": "删除用户失败，请重试",
+        "deleted": "用户已注销",
+        "deleteFailed": "注销用户失败，请重试",
         "updated": "用户已更新",
         "updateFailed": "更新用户信息失败，请重试"
       },
@@ -22167,11 +22172,11 @@
       "unlimited": "无限制",
       "actions": {
         "resetPassword": "重置密码",
-        "deleteUser": "删除用户"
+        "deleteUser": "注销用户"
       },
       "deleteModal": {
-        "title": "删除用户？",
-        "message": "确定删除此用户吗？此操作无法撤销。",
+        "title": "注销用户？",
+        "message": "确定要注销此用户吗？此操作无法撤销。",
         "informationTitle": "用户信息",
         "email": "邮箱",
         "userId": "用户 ID",
@@ -22200,7 +22205,7 @@
       },
       "details": {
         "title": "用户设置",
-        "editSettings": "编辑设置",
+        "editSettings": "修改用户",
         "userId": "用户 ID",
         "email": "邮箱",
         "userAlias": "用户别名",

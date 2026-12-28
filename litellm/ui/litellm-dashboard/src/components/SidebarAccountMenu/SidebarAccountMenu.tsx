@@ -12,6 +12,7 @@ import { LensPrivacyPreference } from "@/components/lens/LensPrivacyPreference";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Separator } from "@/components/ui/separator";
 import { Switch } from "@/components/ui/switch";
@@ -22,9 +23,6 @@ import { useRouter } from "next/navigation";
 import React from "react";
 import { useTranslation } from "react-i18next";
 import { productNames } from "@/i18n/untranslated/productNames";
-
-// 版本徽标不再跳转文档，链接常量保留注释以便恢复
-// const RELEASE_NOTES_URL = "/docs";
 
 function hueFromString(seed: string): number {
   let h = 0;
@@ -82,6 +80,45 @@ const MonoValue: React.FC<{ value: string | null; copyLabel: string }> = ({ valu
   </span>
 );
 
+const AccountInfoRows: React.FC<{
+  version?: string;
+  premiumUser: boolean;
+  userRole: string | null | undefined;
+  userEmail: string | null;
+  userId: string | null;
+}> = ({ version, premiumUser, userRole, userEmail, userId }) => {
+  const { t } = useTranslation();
+  return (
+    <div className="flex flex-col px-3 py-2">
+      <InfoRow icon={<Crown className="size-[17px]" />} label={t("shell.sidebarAccountMenu.version")}>
+        <span className="flex items-center gap-1.5">
+          {premiumUser ? (
+            <Badge variant="outline" className="gap-1 border-warning/30 bg-warning/10 text-warning">
+              <Crown />
+              {t("shell.sidebarAccountMenu.premium")}
+            </Badge>
+          ) : (
+            <Badge variant="secondary" className="gap-1" title={t("shell.sidebarAccountMenu.upgradeHint")}>
+              <Crown />
+              {t("shell.sidebarAccountMenu.standard")}
+            </Badge>
+          )}
+          {version && <span className="font-mono text-xs text-muted-foreground">v{version}</span>}
+        </span>
+      </InfoRow>
+      <InfoRow icon={<ShieldCheck className="size-[17px]" />} label={t("shell.sidebarAccountMenu.role")}>
+        <Badge variant="secondary">{userRole}</Badge>
+      </InfoRow>
+      <InfoRow icon={<Mail className="size-[17px]" />} label={t("shell.sidebarAccountMenu.email")}>
+        <MonoValue value={userEmail} copyLabel={t("shell.sidebarAccountMenu.copyEmail")} />
+      </InfoRow>
+      <InfoRow icon={<IdCard className="size-[17px]" />} label={t("shell.sidebarAccountMenu.userId")}>
+        <MonoValue value={userId} copyLabel={t("shell.sidebarAccountMenu.copyUserId")} />
+      </InfoRow>
+    </div>
+  );
+};
+
 const triggerClassName = (collapsed: boolean, isTopbar: boolean): string => {
   const base = "flex items-center rounded-lg border border-transparent transition-colors";
   if (isTopbar) return `${base} gap-2 px-2 py-1 text-left hover:bg-nav-hover`;
@@ -127,36 +164,117 @@ const AccountTrigger: React.FC<{
   </PopoverTrigger>
 );
 
-interface SidebarAccountMenuProps {
-  onLogout: () => void;
-  collapsed?: boolean;
-  variant?: "sidebar" | "topbar";
-}
+const useAccountIdentity = () => {
+  const { userId, userEmail, userAlias, userRoleLabel: userRole, premiumUser, accessToken } = useAuthorized();
+  const { t } = useTranslation();
+  const seed = userEmail || userId || "user";
+  const initials = initialsFromIdentity(userEmail?.trim() || userAlias, userId);
+  const hue = hueFromString(seed);
+  const displayName = navAccountDisplayName(userEmail, userId, userAlias);
+  const triggerLabel = t("shell.sidebarAccountMenu.triggerLabel", {
+    role: userRole ?? t("shell.sidebarAccountMenu.unknownRole"),
+    identity: displayName,
+  });
+  return { userId, userEmail, userAlias, userRole, premiumUser, accessToken, initials, hue, displayName, triggerLabel };
+};
 
-const SidebarAccountMenu: React.FC<SidebarAccountMenuProps> = ({ onLogout, collapsed = false, variant = "sidebar" }) => {
-  const isTopbar = variant === "topbar";
-  const {
-    userId,
-    userEmail,
-    userAlias,
-    userRole: role,
-    userRoleLabel: userRole,
-    premiumUser,
-    accessToken,
-    loginMethod,
-  } = useAuthorized();
+const TopbarAccountMenu: React.FC<{ onLogout: () => void }> = ({ onLogout }) => {
   const { t } = useTranslation();
   const router = useRouter();
+  const identity = useAccountIdentity();
   const [open, setOpen] = React.useState(false);
-  const { data: healthData } = useHealthReadinessDetails(accessToken);
-  const version = healthData?.litellm_version;
+  const [infoOpen, setInfoOpen] = React.useState(false);
+  const { data: healthData } = useHealthReadinessDetails(identity.accessToken);
+  const menuItemClass =
+    "h-9 w-full justify-start gap-2.5 rounded-md px-2.5 text-sm font-medium text-foreground";
+
+  return (
+    <>
+      <Popover open={open} onOpenChange={setOpen}>
+        <AccountTrigger
+          displayName={identity.displayName}
+          initials={identity.initials}
+          hue={identity.hue}
+          userRole={identity.userRole}
+          triggerLabel={identity.triggerLabel}
+          collapsed={false}
+          isTopbar
+        />
+        <PopoverContent
+          side="bottom"
+          align="end"
+          sideOffset={8}
+          className="w-[180px] gap-0 p-1"
+          data-testid="sidebar-account-menu-panel"
+        >
+          <Button
+            variant="ghost"
+            className={menuItemClass}
+            data-testid="account-menu-basic-info"
+            onClick={() => {
+              setOpen(false);
+              setInfoOpen(true);
+            }}
+          >
+            <IdCard className="size-4 text-muted-foreground" />
+            {t("shell.sidebarAccountMenu.topbarMenu.basicInfo")}
+          </Button>
+          <Button
+            variant="ghost"
+            className={menuItemClass}
+            data-testid="account-menu-change-password"
+            onClick={() => {
+              setOpen(false);
+              router.push(uiHref("change-password"));
+            }}
+          >
+            <KeyRound className="size-4 text-muted-foreground" />
+            {t("shell.sidebarAccountMenu.topbarMenu.changePassword")}
+          </Button>
+          <Separator className="my-1" />
+          <Button
+            variant="ghost"
+            className={menuItemClass}
+            data-testid="account-menu-logout"
+            onClick={onLogout}
+          >
+            <LogOut className="size-4 text-muted-foreground" />
+            {t("shell.sidebarAccountMenu.topbarMenu.logout")}
+          </Button>
+        </PopoverContent>
+      </Popover>
+
+      <Dialog open={infoOpen} onOpenChange={setInfoOpen}>
+        <DialogContent className="sm:max-w-[360px]">
+          <DialogHeader>
+            <DialogTitle>{t("shell.sidebarAccountMenu.topbarMenu.basicInfo")}</DialogTitle>
+          </DialogHeader>
+          <AccountInfoRows
+            version={healthData?.litellm_version}
+            premiumUser={identity.premiumUser}
+            userRole={identity.userRole}
+            userEmail={identity.userEmail}
+            userId={identity.userId}
+          />
+        </DialogContent>
+      </Dialog>
+    </>
+  );
+};
+
+const SidebarPanelMenu: React.FC<{ onLogout: () => void; collapsed: boolean }> = ({ onLogout, collapsed }) => {
+  const { t } = useTranslation();
+  const router = useRouter();
+  const identity = useAccountIdentity();
+  const [open, setOpen] = React.useState(false);
+  const { data: healthData } = useHealthReadinessDetails(identity.accessToken);
   const enterpriseEnabled = useEnterpriseFeatures();
-  // "隐藏***"四个开关属于企业版功能：总开关开启时才显示
   const disableShowPrompts = useDisableShowPrompts();
   const disableBlogPosts = useDisableBlogPosts();
   const disableBouncingIcon = useDisableBouncingIcon();
   const disableShowNewBadge = useDisableShowNewBadge();
-  const lensPrivacyUserId = open && accessToken ? userId : null;
+  const lensPrivacyUserId = open && identity.accessToken ? identity.userId : null;
+  const { loginMethod } = useAuthorized();
 
   const setFlag = (key: string, checked: boolean) => {
     if (checked) {
@@ -206,30 +324,21 @@ const SidebarAccountMenu: React.FC<SidebarAccountMenuProps> = ({ onLogout, colla
       ]
     : [];
 
-  const seed = userEmail || userId || "user";
-  const initials = initialsFromIdentity(userEmail?.trim() || userAlias, userId);
-  const hue = hueFromString(seed);
-  const displayName = navAccountDisplayName(userEmail, userId, userAlias);
-  const triggerLabel = t("shell.sidebarAccountMenu.triggerLabel", {
-    role: userRole ?? t("shell.sidebarAccountMenu.unknownRole"),
-    identity: displayName,
-  });
-
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <AccountTrigger
-        displayName={displayName}
-        initials={initials}
-        hue={hue}
-        userRole={userRole}
-        triggerLabel={triggerLabel}
+        displayName={identity.displayName}
+        initials={identity.initials}
+        hue={identity.hue}
+        userRole={identity.userRole}
+        triggerLabel={identity.triggerLabel}
         collapsed={collapsed}
-        isTopbar={isTopbar}
+        isTopbar={false}
       />
 
       <PopoverContent
-        side={isTopbar ? "bottom" : "top"}
-        align={isTopbar ? "end" : "start"}
+        side="top"
+        align="start"
         sideOffset={8}
         className="w-[268px] gap-0 overflow-hidden p-0"
         data-testid="sidebar-account-menu-panel"
@@ -238,7 +347,6 @@ const SidebarAccountMenu: React.FC<SidebarAccountMenuProps> = ({ onLogout, colla
           <span className="text-[15px] font-bold tracking-tight text-foreground">
             {productNames.aiSecurityGateway}
           </span>
-          {/* 跳动图标属于企业版功能：总开关开启时才显示 */}
           {enterpriseEnabled && !disableBouncingIcon && (
             <span
               className="animate-bounce text-lg leading-none"
@@ -252,33 +360,13 @@ const SidebarAccountMenu: React.FC<SidebarAccountMenuProps> = ({ onLogout, colla
           <span className="flex-1" />
         </div>
 
-        <div className="flex flex-col px-3 py-2">
-          <InfoRow icon={<Crown className="size-[17px]" />} label={t("shell.sidebarAccountMenu.version")}>
-            <span className="flex items-center gap-1.5">
-              {premiumUser ? (
-                <Badge variant="outline" className="gap-1 border-warning/30 bg-warning/10 text-warning">
-                  <Crown />
-                  {t("shell.sidebarAccountMenu.premium")}
-                </Badge>
-              ) : (
-                <Badge variant="secondary" className="gap-1" title={t("shell.sidebarAccountMenu.upgradeHint")}>
-                  <Crown />
-                  {t("shell.sidebarAccountMenu.standard")}
-                </Badge>
-              )}
-              {version && <span className="font-mono text-xs text-muted-foreground">v{version}</span>}
-            </span>
-          </InfoRow>
-          <InfoRow icon={<ShieldCheck className="size-[17px]" />} label={t("shell.sidebarAccountMenu.role")}>
-            <Badge variant="secondary">{userRole}</Badge>
-          </InfoRow>
-          <InfoRow icon={<Mail className="size-[17px]" />} label={t("shell.sidebarAccountMenu.email")}>
-            <MonoValue value={userEmail} copyLabel={t("shell.sidebarAccountMenu.copyEmail")} />
-          </InfoRow>
-          <InfoRow icon={<IdCard className="size-[17px]" />} label={t("shell.sidebarAccountMenu.userId")}>
-            <MonoValue value={userId} copyLabel={t("shell.sidebarAccountMenu.copyUserId")} />
-          </InfoRow>
-        </div>
+        <AccountInfoRows
+          version={healthData?.litellm_version}
+          premiumUser={identity.premiumUser}
+          userRole={identity.userRole}
+          userEmail={identity.userEmail}
+          userId={identity.userId}
+        />
 
         <Separator />
 
@@ -325,5 +413,18 @@ const SidebarAccountMenu: React.FC<SidebarAccountMenuProps> = ({ onLogout, colla
     </Popover>
   );
 };
+
+interface SidebarAccountMenuProps {
+  onLogout: () => void;
+  collapsed?: boolean;
+  variant?: "sidebar" | "topbar";
+}
+
+const SidebarAccountMenu: React.FC<SidebarAccountMenuProps> = ({ onLogout, collapsed = false, variant = "sidebar" }) =>
+  variant === "topbar" ? (
+    <TopbarAccountMenu onLogout={onLogout} />
+  ) : (
+    <SidebarPanelMenu onLogout={onLogout} collapsed={collapsed} />
+  );
 
 export default SidebarAccountMenu;

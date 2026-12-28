@@ -56,7 +56,7 @@ export const TYPE_LABEL_KEYS = {
   latency: "alerts.unified.types.latency",
   reliability: "alerts.unified.types.reliability",
 } as const;
-const dateFormat = { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" } as const;
+const dateFormat = { year: "numeric", month: "short", day: "numeric", timeZone: "Asia/Shanghai" } as const;
 export const dateLabel = (value: string) =>
   new Date(value.length === 10 ? `${value}T00:00:00Z` : value).toLocaleDateString(i18n.language, dateFormat);
 export function metricValue(value: number, unit: MetricUnit): string {

@@ -397,7 +397,7 @@ export const getKeyTableColumns = (
       <DateCell
         value={info.getValue() as string | null}
         fallback={t("apiKeys.keyTableColumns.cells.never")}
-        timeZone="UTC"
+        timeZone="Asia/Shanghai"
       />
     ),
   },

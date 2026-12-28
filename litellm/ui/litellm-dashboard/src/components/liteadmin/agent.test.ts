@@ -592,7 +592,7 @@ describe("usage charts", () => {
         success: true,
         chart: {
           total: 15,
-          period: `${dates.start_date} to ${dates.end_date} (UTC)`,
+          period: `${dates.start_date} to ${dates.end_date} (CST)`,
           scope: scope === "global" ? "Gateway usage" : "Your usage",
         },
       });
@@ -810,7 +810,9 @@ describe("SDK conversation and action lifecycle", () => {
     expect(model.requests[0].messages).toHaveLength(21);
     expect(model.requests[0].messages[0]).toMatchObject({
       role: "system",
-      content: expect.stringContaining(new Date().toISOString().slice(0, 10)),
+      content: expect.stringContaining(
+        new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Shanghai", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()),
+      ),
     });
     expect(model.requests[0].messages[1]).toEqual({ role: "user", content: "10" });
     expect(JSON.stringify(model.requests)).not.toContain("private action result");

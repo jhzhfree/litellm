@@ -1,6 +1,7 @@
 import { renderWithProviders } from "../../../tests/test-utils";
 import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import i18n from "@/i18n/i18n";
 import { KeyResponse, Team } from "../key_team_helpers/key_list";
 import KeyInfoView from "./key_info_view";
 import useAuthorized from "@/app/(dashboard)/hooks/useAuthorized";
@@ -179,6 +180,10 @@ const mockOrganizations = (organizations: Organization[]) =>
 const appliedBudgetRows = () => within(screen.getByTestId("applied-budgets")).queryAllByRole("listitem");
 
 const canStillSpend = () => screen.getByTestId("key-can-still-spend");
+
+beforeEach(async () => {
+  await i18n.changeLanguage("en");
+});
 
 describe("KeyInfoView overview budget display (LIT-2845)", () => {
   beforeEach(() => {
@@ -426,7 +431,7 @@ describe("KeyInfoView budget reset visibility", () => {
         teams={[]}
       />,
     );
-    expect(await screen.findByTestId("key-spend-reset")).toHaveTextContent("Resets Jul 22, 2026 at 12:00 PM UTC");
+    expect(await screen.findByTestId("key-spend-reset")).toHaveTextContent("Resets Jul 22, 2026 at 8:00 PM CST");
   });
 
   it("omits the reset line from the overview Spend card when budget_reset_at is null", async () => {

@@ -1,5 +1,6 @@
 import { NotificationsBellView } from "@/components/Navbar/NotificationsBell/NotificationsBell";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import i18n from "@/i18n/i18n";
 import { useState } from "react";
 import userEvent from "@testing-library/user-event";
 import type { DeploymentWarning } from "@/app/(dashboard)/hooks/deploymentWarnings/useDeploymentWarnings";
@@ -120,7 +121,8 @@ const openPanel = async (user: ReturnType<typeof userEvent.setup>) => {
 
 const EMPTY_PROXY: FakeProxy = { warnings: [], ignoreAvailable: true, gets: 0, patches: [] };
 
-beforeEach(() => {
+beforeEach(async () => {
+  await i18n.changeLanguage("en");
   vi.useFakeTimers({ toFake: ["Date"] });
   vi.setSystemTime(NOW);
   testQueryClient.clear();
@@ -257,7 +259,7 @@ describe("deployment health panel", () => {
     expect(expired).toHaveTextContent("by admin-3");
 
     await user.hover(within(debug).getByText(/^Until/));
-    expect(await screen.findByText(/October 21, 2026 at 5:04:12\sPM UTC/)).toBeVisible();
+    expect(await screen.findByText(/October 22, 2026 at 1:04:12\sAM/)).toBeVisible();
   });
 
   it.each([

@@ -3,9 +3,9 @@ import { describe, expect, it } from "vitest";
 import { formatPtuUtcDisplay, ptuPickerToUtcIso, utcIsoToPickerValue } from "./ptuDatetime";
 
 describe("ptuDatetime", () => {
-  it("stores the picked wall-clock time as UTC instead of shifting across zones", () => {
+  it("interprets the picked wall-clock time as Shanghai time", () => {
     const picked = dayjs("2024-03-10T23:00:00");
-    expect(ptuPickerToUtcIso(picked)).toBe("2024-03-10T23:00:00.000Z");
+    expect(ptuPickerToUtcIso(picked)).toBe("2024-03-10T15:00:00.000Z");
   });
 
   it("returns null for empty picker values", () => {
@@ -30,12 +30,12 @@ describe("ptuDatetime", () => {
 describe("formatPtuUtcDisplay", () => {
   it("renders the two stored serialisations identically", () => {
     // the backend writes +00:00, a just-saved form holds the picker's .000Z
-    expect(formatPtuUtcDisplay("2026-08-01T23:00:00+00:00")).toBe("2026-08-01 23:00:00 UTC");
-    expect(formatPtuUtcDisplay("2026-08-01T23:00:00.000Z")).toBe("2026-08-01 23:00:00 UTC");
+    expect(formatPtuUtcDisplay("2026-08-01T23:00:00+00:00")).toBe("2026-08-02 07:00:00 CST");
+    expect(formatPtuUtcDisplay("2026-08-01T23:00:00.000Z")).toBe("2026-08-02 07:00:00 CST");
   });
 
-  it("shows the UTC instant regardless of the offset it was written with", () => {
-    expect(formatPtuUtcDisplay("2026-08-01T16:00:00-07:00")).toBe("2026-08-01 23:00:00 UTC");
+  it("shows the Shanghai instant regardless of the offset it was written with", () => {
+    expect(formatPtuUtcDisplay("2026-08-01T16:00:00-07:00")).toBe("2026-08-02 07:00:00 CST");
   });
 
   it("returns null for empty values so the caller can fall back to Not Set", () => {
@@ -87,10 +87,9 @@ describe("sub-second precision", () => {
     expect(utcIsoToPickerValue("2026-08-01T23:00:00.500000+00:00")!.millisecond()).toBe(500);
   });
 
-  it("still reinterprets a freshly picked local-mode value as UTC", () => {
-    // a value the operator picks has no sub-second part and must not be zone-converted
+  it("interprets a freshly picked local-mode value as Shanghai time", () => {
     const localPick = dayjs("2026-08-01T23:00:00");
     expect(localPick.isUTC()).toBe(false);
-    expect(ptuPickerToUtcIso(localPick)).toBe("2026-08-01T23:00:00.000Z");
+    expect(ptuPickerToUtcIso(localPick)).toBe("2026-08-01T15:00:00.000Z");
   });
 });

@@ -1,12 +1,16 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 import i18n from "@/i18n/i18n";
 import zh from "@/i18n/locales/zh-CN.json";
 import { BudgetPeriodTooltip, budgetPeriodLines } from "./BudgetPeriodTooltip";
 
 const originalTimezone: string | undefined = process.env.TZ;
+
+beforeEach(async () => {
+  await i18n.changeLanguage("en");
+});
 
 afterEach(() => {
   if (originalTimezone === undefined) {
@@ -24,32 +28,33 @@ const noBudget = { spend: null, maxBudget: null, budgetDuration: "30d", budgetRe
 const noBudgetNoDuration = { spend: 2, maxBudget: null, budgetDuration: null, budgetResetAt: null };
 
 describe("budgetPeriodLines", () => {
-  it("shows the UTC range in Chinese date order", async () => {
+  it("shows the CST range in Chinese date order", async () => {
     i18n.addResourceBundle("zh-CN", "translation", zh);
     await i18n.changeLanguage("zh-CN");
     try {
       const lines = budgetPeriodLines(scheduled);
-      expect(lines[0]).toContain("2026年3月1日 00:00");
-      expect(lines[0]).toContain("2026年4月1日 00:00");
+      expect(lines[0]).toContain("2026年3月1日 08:00");
+      expect(lines[0]).toContain("2026年4月1日 08:00");
+      expect(lines[0]).toContain("CST");
     } finally {
       await i18n.changeLanguage("en");
     }
   });
 
-  it("describes the current period in UTC, max budget, interval and spend when a reset is scheduled", () => {
+  it("describes the current period in CST, max budget, interval and spend when a reset is scheduled", () => {
     process.env.TZ = "America/Los_Angeles";
     expect(budgetPeriodLines(scheduled)).toEqual([
-      "Budget period: Mar 1, 2026 00:00 to Apr 1, 2026 00:00 (UTC)",
+      "Budget period: Mar 1, 2026 08:00 to Apr 1, 2026 08:00 (CST)",
       "Max Budget: $100.00",
       "Reset interval: monthly",
       "Spend this period: $12.5000",
     ]);
   });
 
-  it("falls back to the next reset in UTC when the duration cannot be parsed", () => {
+  it("falls back to the next reset in CST when the duration cannot be parsed", () => {
     process.env.TZ = "Asia/Tokyo";
     expect(budgetPeriodLines(unparseableDuration)).toEqual([
-      "Next reset: Apr 1, 2026 00:00 (UTC)",
+      "Next reset: Apr 1, 2026 08:00 (CST)",
       "Max Budget: $100.00",
       "Reset interval: fortnight",
       "Spend this period: $0.0000",

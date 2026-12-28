@@ -1,32 +1,37 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { I18nextProvider } from "react-i18next";
 
 import i18n from "@/i18n/i18n";
 import zh from "@/i18n/locales/zh-CN.json";
 import { DateCell, formatCellDate, formatFullTimestamp } from "./date_cell";
 
-const localIso = new Date(2026, 6, 7, 9, 50, 13).toISOString();
+beforeEach(async () => {
+  await i18n.changeLanguage("en");
+});
+
+const fixedIso = "2026-07-07T01:50:13Z";
 
 describe("formatCellDate", () => {
-  it("formats datetime precision as 'MMM D, HH:mm:ss' without a year", () => {
-    expect(formatCellDate(new Date(2026, 6, 7, 9, 50, 13), "datetime")).toBe("Jul 7, 09:50:13");
+  it("formats datetime precision as 'MMM D, HH:mm:ss' without a year in Shanghai time", () => {
+    expect(formatCellDate(new Date("2026-07-07T01:50:13Z"), "datetime", "Asia/Shanghai", "en")).toBe("Jul 7, 09:50:13");
   });
 
   it("zero-pads hours, minutes and seconds", () => {
-    expect(formatCellDate(new Date(2026, 0, 2, 1, 2, 3), "datetime")).toBe("Jan 2, 01:02:03");
+    expect(formatCellDate(new Date("2026-01-01T17:02:03Z"), "datetime", "Asia/Shanghai", "en")).toBe("Jan 2, 01:02:03");
   });
 
   it("formats date precision as 'MMM D, YYYY' with no time", () => {
-    expect(formatCellDate(new Date(2026, 11, 31, 23, 59, 59), "date")).toBe("Dec 31, 2026");
+    expect(formatCellDate(new Date("2026-12-31T15:59:59Z"), "date", "Asia/Shanghai", "en")).toBe("Dec 31, 2026");
   });
 });
 
 describe("formatFullTimestamp", () => {
-  it("includes year, 24h time and the IANA timezone", () => {
-    const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
-    expect(formatFullTimestamp(new Date(2026, 6, 7, 9, 50, 13))).toBe(`Jul 7, 2026, 09:50:13 (${timeZone})`);
+  it("includes year, 24h time and the Shanghai timezone by default", () => {
+    expect(formatFullTimestamp(new Date("2026-07-07T01:50:13Z"), undefined, "en")).toBe(
+      "Jul 7, 2026, 09:50:13 (Asia/Shanghai)",
+    );
   });
 });
 
@@ -49,13 +54,13 @@ describe("DateCell", () => {
     expect(await screen.findByText("2026年11月27日 03:23:23 (UTC)")).toBeInTheDocument();
   });
 
-  it("renders the datetime format by default", () => {
-    render(<DateCell value={localIso} />);
+  it("renders the datetime format by default in Shanghai time", () => {
+    render(<DateCell value={fixedIso} />);
     expect(screen.getByText("Jul 7, 09:50:13")).toBeInTheDocument();
   });
 
   it("renders date-only when precision is 'date'", () => {
-    render(<DateCell value={localIso} precision="date" />);
+    render(<DateCell value={fixedIso} precision="date" />);
     expect(screen.getByText("Jul 7, 2026")).toBeInTheDocument();
   });
 
@@ -104,9 +109,9 @@ describe("DateCell with timeZone UTC", () => {
     expect(formatCellDate(new Date("2026-10-31T20:00:00Z"), "date", "UTC")).toBe("Oct 31, 2026 UTC");
   });
 
-  it("keeps the local default unlabeled for every other column", () => {
+  it("uses Shanghai time by default regardless of the browser timezone", () => {
     process.env.TZ = "America/Los_Angeles";
-    expect(formatCellDate(new Date("2026-11-01T00:00:00Z"), "datetime")).toBe("Oct 31, 17:00:00");
+    expect(formatCellDate(new Date("2026-11-01T00:00:00Z"), "datetime", undefined, "en")).toBe("Nov 1, 08:00:00");
   });
 });
 

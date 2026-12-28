@@ -11,6 +11,7 @@ dayjs.extend(utc);
 
 const MINUTE_FORMAT = "YYYY-MM-DDTHH:mm";
 const SECOND_FORMAT = "YYYY-MM-DDTHH:mm:ss";
+const SHANGHAI_OFFSET_MS = 8 * 60 * 60 * 1000;
 
 export interface UtcDateTimeInputProps
   extends Omit<React.ComponentProps<"input">, "value" | "onChange" | "type" | "step"> {
@@ -18,15 +19,14 @@ export interface UtcDateTimeInputProps
   onChange: (value: Dayjs | null) => void;
 }
 
-/**
- * The wall clock the operator sees is the wall clock that gets stored, so the value stays in UTC
- * mode end to end instead of being converted through the browser zone - see utils/ptuDatetime.
- */
 const toInputValue = (value: Dayjs | null | undefined): string => {
   if (!value || typeof value.format !== "function" || !value.isValid()) {
     return "";
   }
-  return value.second() === 0 && value.millisecond() === 0 ? value.format(MINUTE_FORMAT) : value.format(SECOND_FORMAT);
+  const shanghai = dayjs.utc(value.valueOf() + SHANGHAI_OFFSET_MS);
+  return shanghai.second() === 0 && shanghai.millisecond() === 0
+    ? shanghai.format(MINUTE_FORMAT)
+    : shanghai.format(SECOND_FORMAT);
 };
 
 const toUtcValue = (raw: string): Dayjs | null => {
@@ -34,7 +34,7 @@ const toUtcValue = (raw: string): Dayjs | null => {
     return null;
   }
   const parsed = dayjs.utc(raw);
-  return parsed.isValid() ? parsed : null;
+  return parsed.isValid() ? dayjs.utc(parsed.valueOf() - SHANGHAI_OFFSET_MS) : null;
 };
 
 export const UtcDateTimeInput = React.forwardRef<HTMLInputElement, UtcDateTimeInputProps>(

@@ -1,6 +1,7 @@
 import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import i18n from "@/i18n/i18n";
 import { renderWithProviders } from "../../../tests/test-utils";
 import { TeamData } from "./TeamInfo";
 import TeamMembersComponent, { seedMemberBudgetFields } from "./TeamMemberTab";
@@ -101,8 +102,9 @@ const createMockTeamData = (overrides: Partial<TeamData> = {}): TeamData => ({
 });
 
 describe("TeamMembersComponent", () => {
-  beforeEach(() => {
+  beforeEach(async () => {
     vi.clearAllMocks();
+    await i18n.changeLanguage("en");
     vi.mocked(useUISettings).mockReturnValue({
       data: { values: { disable_team_admin_delete_team_user: false } },
       isLoading: false,
@@ -323,7 +325,7 @@ describe("TeamMembersComponent", () => {
     expect(screen.getByText("$100.50")).toBeInTheDocument();
     expect(screen.getByText("$1,538.26")).toBeInTheDocument();
     expect(screen.getByRole("cell", { name: "$100.50" })).toHaveClass("text-right");
-    expect(screen.getByRole("columnheader", { name: /^Team Member Budget \(USD\)/ })).toHaveClass("text-right");
+    expect(screen.getByRole("columnheader", { name: /^Team Member Budget/ })).toHaveClass("text-right");
     expect(screen.getByRole("columnheader", { name: "User Email" })).not.toHaveClass("text-right");
     expect(screen.getByText(/100 RPM/)).toBeInTheDocument();
     expect(screen.getByText(/10000 TPM/)).toBeInTheDocument();
@@ -346,7 +348,7 @@ describe("TeamMembersComponent", () => {
       />,
     );
 
-    expect(screen.getByText("Jul 15, 2026 12:00 UTC")).toBeInTheDocument();
+    expect(screen.getByText("Jul 15, 2026 20:00 CST")).toBeInTheDocument();
   });
 
   it("shows the budget period date range instead of a bare reset date when the duration is known", () => {
@@ -369,9 +371,9 @@ describe("TeamMembersComponent", () => {
     );
 
     expect(screen.getByRole("columnheader", { name: /^Budget Period/ })).toBeInTheDocument();
-    expect(screen.getByRole("columnheader", { name: /^Current Period Spend \(USD\)/ })).toBeInTheDocument();
-    expect(screen.getByText("Jun 15, 2026 12:00 - Jul 15, 2026 12:00 UTC")).toBeInTheDocument();
-    expect(screen.queryByText("Jul 15, 2026 12:00 UTC")).not.toBeInTheDocument();
+    expect(screen.getByRole("columnheader", { name: /^Current Period Spend/ })).toBeInTheDocument();
+    expect(screen.getByText("Jun 15, 2026 20:00 - Jul 15, 2026 20:00 CST")).toBeInTheDocument();
+    expect(screen.queryByText("Jul 15, 2026 20:00 CST")).not.toBeInTheDocument();
     expect(screen.queryByText(/cycle/i)).not.toBeInTheDocument();
   });
 
@@ -394,7 +396,7 @@ describe("TeamMembersComponent", () => {
       />,
     );
 
-    expect(screen.queryByText("Jul 15, 2026 12:00 UTC")).not.toBeInTheDocument();
+    expect(screen.queryByText("Jul 15, 2026 20:00 CST")).not.toBeInTheDocument();
     expect(screen.getAllByText("Never resets").length).toBeGreaterThan(0);
   });
 

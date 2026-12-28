@@ -3245,7 +3245,7 @@
         "tempBudgetIncrease": "临时预算增加",
         "tempBudgetIncreaseTooltip": "在下方到期时间之前，在团队成员预算基础上额外增加的金额。永久预算保持不变，到期后增加部分不再生效。",
         "tempBudgetIncreasePlaceholder": "到期前该成员的额外预算",
-        "tempBudgetExpiry": "临时预算到期时间（UTC）",
+        "tempBudgetExpiry": "临时预算到期时间（CST）",
         "tempBudgetExpiryTooltip": "临时预算增加的失效时间。只要设置了临时预算增加，此项为必填。",
         "modelMaxBudget": "单模型预算",
         "modelMaxBudgetTooltip": "该成员在每个模型上的消费上限，各自拥有独立的重置周期。初始值来自团队的默认单模型预算；保存更改后将仅为此成员存储单模型预算。",
@@ -3274,7 +3274,7 @@
         "title": "AI 工具预算",
         "tools": "AI 工具 ID（逗号分隔）",
         "limit": "限额（美元）",
-        "duration": "预算周期（UTC）",
+        "duration": "预算周期（CST）",
         "perMember": "按团队成员",
         "create": "创建 AI 工具预算",
         "delete": "删除预算范围",
@@ -3713,7 +3713,7 @@
       "mySpend": "我的支出",
       "unlimited": "无限制",
       "meterValueText": "{{label}} {{spend}} / {{budget}}",
-      "resets": "{{date}} UTC 重置"
+      "resets": "{{date}} CST 重置"
     },
     "availableTeams": {
       "panel": {
@@ -8356,15 +8356,15 @@
         },
         "daily": {
           "label": "每天",
-          "resetHint": "每天 UTC 午夜重置"
+          "resetHint": "每天 CST 午夜重置"
         },
         "weekly": {
           "label": "每周",
-          "resetHint": "每周日 UTC 午夜重置"
+          "resetHint": "每周日 CST 午夜重置"
         },
         "monthly": {
           "label": "每月",
-          "resetHint": "每月 1 日 UTC 午夜重置"
+          "resetHint": "每月 1 日 CST 午夜重置"
         }
       },
       "maxSpend": "最大支出（$）",
@@ -9797,7 +9797,7 @@
         "otherRemainder": "最多显示前六项。\"其他\"包含其余已记录的支出。",
         "cacheSeparate": "缓存计数单独统计，请勿将其计入总 Token 数。"
       },
-      "period": "{{start}} 至 {{end}}（UTC）",
+      "period": "{{start}} 至 {{end}}（CST）",
       "units": {
         "usd": "美元",
         "requests": "请求",
@@ -9842,7 +9842,7 @@
         "model": "模型",
         "deprecation": "弃用",
         "requests": "请求数 · 30 天",
-        "lastSeen": "最近出现时间（UTC）"
+        "lastSeen": "最近出现时间（CST）"
       },
       "empty": {
         "open": "最近 30 天内没有待处理的模型弃用。",
@@ -9873,7 +9873,7 @@
     "alertItem": {
       "deprecatedTitle": "{{model}} 已弃用",
       "retiresTitle": "{{model}} 将在 {{days}} 天后退役",
-      "usage": "最近 30 天内 {{requests}} 个请求 · 最近出现于 {{date}} UTC",
+      "usage": "最近 30 天内 {{requests}} 个请求 · 最近出现于 {{date}} CST",
       "reviewMigration": "查看迁移方案"
     },
     "emailSetup": {
@@ -9931,7 +9931,7 @@
       "noTeam": "无团队",
       "notRecorded": "未记录",
       "followUpCopied": "跟进内容已复制",
-      "lastSeen": "最近出现于 {{date}} UTC · 最近 30 天内 {{requests}} 个请求",
+      "lastSeen": "最近出现于 {{date}} CST · 最近 30 天内 {{requests}} 个请求",
       "copyFollowUp": "复制跟进内容",
       "markResolved": "标记为已解决",
       "dismiss": "忽略",
@@ -9950,7 +9950,7 @@
       "title": "每日请求数",
       "subtitleTeam": "对此模型的请求，按密钥堆叠 · 所选团队",
       "subtitleAll": "对此模型的请求，按密钥堆叠 · 所有团队",
-      "footnote": "最近 30 天 · UTC · 包含零用量天数。今日数据为部分统计。"
+      "footnote": "最近 30 天 · CST · 包含零用量天数。今日数据为部分统计。"
     },
     "usageTags": {
       "loading": "正在加载标签…",
@@ -10007,10 +10007,10 @@
         "ttlMinutes_one": "{{count}} 分钟",
         "ttlMinutes_other": "{{count}} 分钟",
         "window": "未命中观测时段",
-        "windowValue": "{{start}} 至 {{end}} UTC",
+        "windowValue": "{{start}} 至 {{end}} CST",
         "scope": "仅检查带有一个五分钟缓存断点的非流式 Anthropic Chat Completions 请求，且仅在提供商确认该前缀的缓存写入之后进行检查。从未确认已缓存的前缀不会被评估。"
       },
-      "deprecationDescription": "已记录 {{requests}} 个请求。上次使用于 {{date}} UTC。",
+      "deprecationDescription": "已记录 {{requests}} 个请求。上次使用于 {{date}} CST。",
       "retired": "已停用",
       "retires": "停用日期",
       "lastUsed": "上次使用",
@@ -10031,7 +10031,7 @@
         "fell": "{{name}} 的{{label}}降至 {{value}}",
         "rose": "{{name}} 的 {{label}} 升至 {{value}}"
       },
-      "description": "{{date}} UTC 为 {{value}}，通常为 {{baseline}}。",
+      "description": "{{date}} CST 为 {{value}}，通常为 {{baseline}}。",
       "links": {
         "gateway": "查看用量",
         "model": "查看模型路由",
@@ -20019,9 +20019,9 @@
       "ptuCountHint": "此部署的预置吞吐量单位。与“每 PTU 每小时成本”以及一个团队一起设置，以归集固定每日成本。",
       "ptuRate": "计算的每 PTU 每小时成本（美元）",
       "ptuRateHint": "固定成本 = PTU 数量 × 此费率 × 活跃小时数，归集到该部署所属团队。",
-      "ptuStart": "PTU 生效开始时间（UTC）",
+      "ptuStart": "PTU 生效开始时间（CST）",
       "ptuStartHint": "PTU 窗口的开始时间，设置 PTU 数量时必填。固定成本在窗口内按小时累计；窗口从 23:00 开始时当天计为一小时。",
-      "ptuEnd": "PTU 生效结束时间（UTC）",
+      "ptuEnd": "PTU 生效结束时间（CST）",
       "ptuEndHint": "PTU 窗口的可选结束时间（不含）。留空表示不设限。",
       "pricingModel": "定价模型",
       "inputCost": "输入成本（每 100 万 Token）",
@@ -20896,10 +20896,10 @@
         "placeholder": "例如 2.00"
       },
       "ptuEffectiveFrom": {
-        "label": "PTU 生效起始时间（UTC）"
+        "label": "PTU 生效起始时间（CST）"
       },
       "ptuEffectiveTo": {
-        "label": "PTU 生效结束时间（UTC）"
+        "label": "PTU 生效结束时间（CST）"
       },
       "modelName": {
         "label": "模型名称",
@@ -22619,7 +22619,7 @@
       "editBudget": "编辑预算",
       "setBudget": "设置预算",
       "budgetPeriod": "已记录的预算费用",
-      "budgetResets": "已配置的重置时间：{{date}} UTC",
+      "budgetResets": "已配置的重置时间：{{date}} CST",
       "noBudget": "未设置预算",
       "breakDownBy": "细分维度",
       "topModels": "热门模型",

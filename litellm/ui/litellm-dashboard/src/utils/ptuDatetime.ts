@@ -4,12 +4,10 @@ import utc from "dayjs/plugin/utc";
 dayjs.extend(utc);
 
 const WALL_CLOCK_FORMAT = "YYYY-MM-DDTHH:mm:ss";
+const SHANGHAI_OFFSET_MS = 8 * 60 * 60 * 1000;
 
 /**
- * Read the wall clock the picker is showing and stamp it as UTC.
- *
- * The picker value stays in UTC mode end to end (see `utcIsoToPickerValue`), so `.format()`
- * returns the digits the operator sees and no zone conversion happens on the way out.
+ * Read the Shanghai wall clock the picker is showing and convert it to an ISO UTC instant.
  */
 export const ptuPickerToUtcIso = (value: Dayjs | null | undefined): string | null => {
   if (!value || typeof value.format !== "function") {
@@ -22,19 +20,12 @@ export const ptuPickerToUtcIso = (value: Dayjs | null | undefined): string | nul
   if (typeof value.isUTC === "function" && value.isUTC()) {
     return value.toISOString();
   }
-  // A freshly picked value is in the browser's zone; its wall clock is what the operator
-  // chose against a UTC-labelled field, so it is reinterpreted rather than converted.
-  return dayjs.utc(value.format(WALL_CLOCK_FORMAT)).toISOString();
+  return dayjs.utc(dayjs.utc(value.format(WALL_CLOCK_FORMAT)).valueOf() - SHANGHAI_OFFSET_MS).toISOString();
 };
 
 /**
- * Hand the picker a UTC-mode Dayjs so it displays the stored wall clock verbatim.
- *
- * Re-parsing the wall clock in the browser's zone looks equivalent but is not: a clock reading
- * that does not exist locally, the hour a DST spring-forward skips, gets advanced by the engine.
- * `dayjs("2027-03-14T02:30:00")` is 03:30 in America/Los_Angeles, and because the save path
- * re-stamps whatever the picker holds as UTC, that shift would be written back to the stored
- * window rather than cancelled out.
+ * Hand the picker a UTC-mode Dayjs representing the stored instant; the form input renders it
+ * as Shanghai wall clock.
  */
 export const utcIsoToPickerValue = (iso: string | null | undefined): Dayjs | null => {
   if (!iso) {
@@ -47,15 +38,18 @@ export const utcIsoToPickerValue = (iso: string | null | undefined): Dayjs | nul
 const DISPLAY_FORMAT = "YYYY-MM-DD HH:mm:ss";
 
 /**
- * Render a stored PTU timestamp for the read view. The backend serialises as `+00:00` while a
- * just-saved form holds the `.000Z` the picker produced, so the same instant would otherwise be
- * shown two different ways depending on whether the page has been reloaded since the edit. An
- * unparseable value is passed through rather than hidden.
+ * Render a stored PTU timestamp in Shanghai time for the read view. The backend serialises as
+ * `+00:00` while a just-saved form holds the `.000Z` the picker produced, so both must format
+ * identically. An unparseable value is passed through rather than hidden.
  */
 export const formatPtuUtcDisplay = (iso: string | null | undefined): string | null => {
   if (!iso) {
     return null;
   }
   const parsed = dayjs.utc(iso);
-  return parsed.isValid() ? `${parsed.format(DISPLAY_FORMAT)} UTC` : String(iso);
+  if (!parsed.isValid()) {
+    return String(iso);
+  }
+  const shanghai = dayjs.utc(parsed.valueOf() + SHANGHAI_OFFSET_MS);
+  return `${shanghai.format(DISPLAY_FORMAT)} CST`;
 };

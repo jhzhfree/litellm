@@ -23,7 +23,7 @@ export function CustomerBudgetWindow({
   const label = t(CUSTOMER_BUDGET_LABELS[period]);
   const reset = budget.reset_at
     ? t("customerPortal.analytics.budgetResets", {
-        date: new Date(budget.reset_at).toLocaleString(i18n.resolvedLanguage, { timeZone: "UTC" }),
+        date: new Date(budget.reset_at).toLocaleString(i18n.resolvedLanguage, { timeZone: "Asia/Shanghai" }),
       })
     : null;
   return (

@@ -150,6 +150,7 @@ function LogsError({ onRetry }: { onRetry: () => void }) {
   );
 }
 
+const SHANGHAI_OFFSET_MINUTES = 480;
 const logTimestampOptions: Intl.DateTimeFormatOptions = {
   month: "short",
   day: "numeric",
@@ -157,6 +158,7 @@ const logTimestampOptions: Intl.DateTimeFormatOptions = {
   minute: "2-digit",
   second: "2-digit",
   hourCycle: "h23",
+  timeZone: "Asia/Shanghai",
 };
 
 function LogsTable({ rows, onRowClick }: { rows: LogRow[]; onRowClick: (row: LogRow) => void }) {
@@ -191,9 +193,9 @@ function LogsTable({ rows, onRowClick }: { rows: LogRow[]; onRowClick: (row: Log
             <TableRow key={row.request_id} className="cursor-pointer" onClick={() => onRowClick(row)}>
               <TableCell className="whitespace-nowrap text-xs text-muted-foreground">
                 {formatDateWithEnglishPattern(
-                  moment(row.startTime).toDate(),
+                  new Date(row.startTime),
                   i18n.language,
-                  moment(row.startTime).format("MMM D, HH:mm:ss"),
+                  moment(row.startTime).utcOffset(SHANGHAI_OFFSET_MINUTES).format("MMM D, HH:mm:ss"),
                   logTimestampOptions,
                 )}
               </TableCell>

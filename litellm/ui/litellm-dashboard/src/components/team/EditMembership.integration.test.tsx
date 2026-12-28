@@ -35,7 +35,7 @@ const tempBudgetConfig = {
   additionalFields: [
     ...additionalFields,
     { name: "temp_budget_increase", label: "Temporary Budget Increase", type: "numerical" as const, step: 0.01 },
-    { name: "temp_budget_expiry", label: "Temporary Budget Expiry (UTC)", type: "utc-datetime" as const },
+    { name: "temp_budget_expiry", label: "Temporary Budget Expiry (CST)", type: "utc-datetime" as const },
   ],
 };
 
@@ -384,28 +384,28 @@ describe("EditMembership submit payload", () => {
     await waitFor(() => expect(onSubmit).not.toHaveBeenCalled());
   });
 
-  it("submits a typed temporary increase with its expiry as a UTC ISO timestamp", async () => {
+  it("submits a typed temporary increase with its expiry as a UTC ISO timestamp from Shanghai input", async () => {
     renderEdit(tempBudgetConfig, cappedMember);
 
     fireEvent.change(screen.getByLabelText("Temporary Budget Increase"), { target: { value: "25" } });
-    fireEvent.change(screen.getByLabelText("Temporary Budget Expiry (UTC)"), { target: { value: "2030-01-02T03:04" } });
+    fireEvent.change(screen.getByLabelText("Temporary Budget Expiry (CST)"), { target: { value: "2030-01-02T03:04" } });
 
     save();
 
     await waitFor(() => expect(onSubmit).toHaveBeenCalledOnce());
     expect(submitted().max_budget_in_team).toBe(10);
     expect(submitted().temp_budget_increase).toBe("25");
-    expect(submitted().temp_budget_expiry).toBe("2030-01-02T03:04:00.000Z");
+    expect(submitted().temp_budget_expiry).toBe("2030-01-01T19:04:00.000Z");
   });
 
   it("seeds a stored temporary budget into the controls and clears both to null when the operator blanks them", async () => {
     renderEdit(tempBudgetConfig, tempBudgetMember);
 
     expect(screen.getByLabelText("Temporary Budget Increase")).toHaveValue(25);
-    expect(screen.getByLabelText("Temporary Budget Expiry (UTC)")).toHaveValue("2030-01-02T03:04");
+    expect(screen.getByLabelText("Temporary Budget Expiry (CST)")).toHaveValue("2030-01-02T11:04");
 
     fireEvent.change(screen.getByLabelText("Temporary Budget Increase"), { target: { value: "" } });
-    fireEvent.change(screen.getByLabelText("Temporary Budget Expiry (UTC)"), { target: { value: "" } });
+    fireEvent.change(screen.getByLabelText("Temporary Budget Expiry (CST)"), { target: { value: "" } });
 
     save();
 
@@ -416,7 +416,7 @@ describe("EditMembership submit payload", () => {
 
   it.each([
     ["Temporary Budget Increase", "25"],
-    ["Temporary Budget Expiry (UTC)", "2030-01-02T03:04"],
+    ["Temporary Budget Expiry (CST)", "2030-01-02T03:04"],
   ])("blocks submission when only %s is set", async (label, value) => {
     renderEdit(tempBudgetConfig, { user_id: "u1", user_email: "a@b.com", role: "user" });
 

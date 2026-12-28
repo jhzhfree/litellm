@@ -1,10 +1,15 @@
-import { describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it } from "vitest";
+import i18n from "@/i18n/i18n";
 import { render, screen } from "@testing-library/react";
 import { deploymentWarningContent } from "./DeploymentWarningContent";
 
 const NOW = new Date("2026-10-14T12:00:00Z");
 
 describe("deploymentWarningContent", () => {
+  beforeEach(async () => {
+    await i18n.changeLanguage("en");
+  });
+
   it.each([
     { expiry: "2026-10-14", title: "Your Security Gateway Enterprise license expires today (Oct 14, 2026)" },
     { expiry: "2026-10-15", title: "Your Security Gateway Enterprise license expires in 1 day (Oct 15, 2026)" },

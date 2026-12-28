@@ -5,6 +5,7 @@ import { vi, it, expect, beforeEach, afterEach, describe, Mock, MockedFunction }
 import { chooseSelectOption, renderWithProviders, testQueryClient } from "../../../tests/test-utils";
 import { VirtualKeysTable } from "./VirtualKeysTable";
 import { KEY_TABLE_HIDDEN_COLUMNS, KEY_TABLE_SORT_FIELDS } from "./keyTableColumns";
+import i18n from "@/i18n/i18n";
 import { KeyResponse, Team } from "../key_team_helpers/key_list";
 import { useKeyInfo } from "@/app/(dashboard)/hooks/keys/useKeyInfo";
 import { KeysResponse, useKeys } from "@/app/(dashboard)/hooks/keys/useKeys";
@@ -615,6 +616,10 @@ it("should display 'Default Proxy Admin' for user_id when value is 'default_user
 describe("Budget Reset column", () => {
   const originalTimezone: string | undefined = process.env.TZ;
 
+  beforeEach(async () => {
+    await i18n.changeLanguage("en");
+  });
+
   afterEach(() => {
     if (originalTimezone === undefined) {
       delete process.env.TZ;
@@ -623,13 +628,13 @@ describe("Budget Reset column", () => {
     process.env.TZ = originalTimezone;
   });
 
-  it("shows the reset time in UTC with a UTC label for a viewer in another timezone", async () => {
+  it("shows the reset time in CST for a viewer in another timezone", async () => {
     process.env.TZ = "America/Los_Angeles";
     mockUseKeys.mockReturnValue(keysResult([{ ...mockKey, budget_reset_at: "2026-11-01T00:00:00Z" }]));
 
     renderWithProviders(<VirtualKeysTable />);
 
-    expect(await screen.findByText("Nov 1, 00:00:00 UTC")).toBeInTheDocument();
+    expect(await screen.findByText("Nov 1, 08:00:00")).toBeInTheDocument();
   });
 });
 

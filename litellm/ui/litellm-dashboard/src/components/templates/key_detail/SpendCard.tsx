@@ -84,7 +84,7 @@ export function SpendCard(props: SpendCardProps) {
   );
 }
 
-const PERIOD_DAY_FORMAT: Intl.DateTimeFormatOptions = { month: "short", day: "numeric", timeZone: "UTC" };
+const PERIOD_DAY_FORMAT: Intl.DateTimeFormatOptions = { month: "short", day: "numeric", timeZone: "Asia/Shanghai" };
 const RESET_DAY_FORMAT: Intl.DateTimeFormatOptions = { ...PERIOD_DAY_FORMAT, year: "numeric" };
 
 function periodHint(budgetDuration: string | null, budgetResetAt: string | null, language: string) {

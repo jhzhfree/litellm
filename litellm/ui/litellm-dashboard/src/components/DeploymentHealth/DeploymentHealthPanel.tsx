@@ -48,11 +48,15 @@ const SEVERITY_GROUPS = [
 ] as const;
 
 const formatLocalMinute = (iso: string, language: string): string =>
-  new Intl.DateTimeFormat(language, { dateStyle: "medium", timeStyle: "short" }).format(new Date(iso));
+  new Intl.DateTimeFormat(language, { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Shanghai" }).format(
+    new Date(iso),
+  );
 const formatLocalDay = (iso: string, language: string): string =>
-  new Date(iso).toLocaleDateString(language, { dateStyle: "medium" });
+  new Date(iso).toLocaleDateString(language, { dateStyle: "medium", timeZone: "Asia/Shanghai" });
 const formatFullUtc = (iso: string, language: string): string =>
-  new Intl.DateTimeFormat(language, { dateStyle: "full", timeStyle: "long", timeZone: "UTC" }).format(new Date(iso));
+  new Intl.DateTimeFormat(language, { dateStyle: "full", timeStyle: "long", timeZone: "Asia/Shanghai" }).format(
+    new Date(iso),
+  );
 
 interface ItemPermissions {
   canManage: boolean;

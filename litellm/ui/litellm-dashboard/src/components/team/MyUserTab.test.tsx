@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import i18n from "@/i18n/i18n";
 import { renderWithProviders, screen } from "../../../tests/test-utils";
 import MyUserTab from "./MyUserTab";
 import { useMyTeamMember } from "./useMyTeamMember";
@@ -8,8 +9,9 @@ vi.mock("./useMyTeamMember", () => ({
 }));
 
 describe("MyUserTab", () => {
-  beforeEach(() => {
+  beforeEach(async () => {
     vi.clearAllMocks();
+    await i18n.changeLanguage("en");
   });
 
   it("should render", () => {
@@ -69,9 +71,9 @@ describe("MyUserTab", () => {
 
     renderWithProviders(<MyUserTab teamId="team-1" />);
 
-    expect(screen.getByText("Current Period Spend (USD)")).toBeInTheDocument();
+    expect(screen.getByText("Current Period Spend")).toBeInTheDocument();
     expect(
-      screen.getByText("Jun 15, 2026 12:00 - Jul 15, 2026 12:00 UTC (resets Jul 15, 2026 12:00 UTC)"),
+      screen.getByText("Jun 15, 2026 20:00 - Jul 15, 2026 20:00 CST (resets Jul 15, 2026 20:00 CST)"),
     ).toBeInTheDocument();
     expect(screen.queryByText(/cycle/i)).not.toBeInTheDocument();
   });

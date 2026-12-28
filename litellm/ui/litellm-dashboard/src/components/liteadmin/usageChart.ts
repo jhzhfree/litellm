@@ -99,7 +99,7 @@ export function formatUsageChartToolContext({ period, scope }: UsageChartContext
         ]
           .filter(Boolean)
           .join(" · ");
-  return { scope: scopeLabel, period: `${period.start} to ${period.end} (UTC)` };
+  return { scope: scopeLabel, period: `${period.start} to ${period.end} (CST)` };
 }
 
 export function formatUsageChartContext({ period, scope }: UsageChartContext, t: TFunction) {

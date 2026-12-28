@@ -2,7 +2,7 @@ import { displayTimestamp } from "@/i18n/displayDate";
 import { useTranslation } from "react-i18next";
 import type { PromptCacheDetails } from "./alertPresentation";
 
-const timeFormat = { dateStyle: "medium", timeStyle: "medium", timeZone: "UTC" } as const;
+const timeFormat = { dateStyle: "medium", timeStyle: "medium", timeZone: "Asia/Shanghai" } as const;
 
 export default function PromptCacheEvidence({ details }: { details: PromptCacheDetails }) {
   const { t, i18n: locale } = useTranslation();

@@ -35,6 +35,10 @@ const utcIso = (year: number, monthIndex: number, day: number, hour = 12): strin
 
 const originalTimezone: string | undefined = process.env.TZ;
 
+beforeEach(async () => {
+  await i18n.changeLanguage("en");
+});
+
 afterEach(() => {
   if (originalTimezone === undefined) {
     delete process.env.TZ;
@@ -44,39 +48,39 @@ afterEach(() => {
 });
 
 describe("formatBudgetResetUtc", () => {
-  it("formats the reset date in UTC regardless of the local timezone", () => {
+  it("formats the reset date in CST regardless of the local timezone", () => {
     process.env.TZ = "America/Los_Angeles";
-    expect(formatBudgetResetUtc("2026-10-20T00:00:00Z")).toBe("Oct 20, 2026");
+    expect(formatBudgetResetUtc("2026-10-19T16:00:00Z")).toBe("Oct 20, 2026");
   });
 
-  it("adds the UTC clock time when the reset is not at midnight UTC", () => {
+  it("adds the CST clock time when the reset is not at midnight CST", () => {
     process.env.TZ = "America/Los_Angeles";
-    expect(formatBudgetResetUtc("2026-11-30T18:30:00Z")).toBe("Nov 30, 2026 18:30");
+    expect(formatBudgetResetUtc("2026-11-30T18:30:00Z")).toBe("Dec 1, 2026 02:30");
   });
 });
 
 describe("formatBudgetResetTime", () => {
-  it("keeps the UTC instant in Chinese date order and 24-hour time across budget displays", async () => {
+  it("keeps the CST instant in Chinese date order and 24-hour time across budget displays", async () => {
     const locale = i18n.cloneInstance({ forkResourceStore: true });
     locale.addResourceBundle("zh-CN", "translation", zh);
     await locale.changeLanguage("zh-CN");
     const reset = "2026-12-12T13:45:00Z";
-    expect(formatBudgetResetTime(reset, locale.t, locale.language)).toBe("2026年12月12日 13:45 UTC");
-    expect(formatBudgetResetUtc(reset, locale.language)).toBe("2026年12月12日 13:45");
-    expect(formatBudgetResetUtc("2026-12-12T00:00:00Z", locale.language)).toBe("2026年12月12日");
+    expect(formatBudgetResetTime(reset, locale.t, locale.language)).toBe("2026年12月12日 21:45 CST");
+    expect(formatBudgetResetUtc(reset, locale.language)).toBe("2026年12月12日 21:45");
+    expect(formatBudgetResetUtc("2026-12-11T16:00:00Z", locale.language)).toBe("2026年12月12日");
     const schedule = describeBudgetResetSchedule("2h", reset, locale.t, locale.language);
-    expect(schedule.label).toBe("2026年12月12日 13:45 UTC");
-    expect(schedule.period).toBe("2026年12月12日 11:45 - 13:45 UTC");
-    expect(schedule.tooltip).toContain("2026年12月12日 13:45");
+    expect(schedule.label).toBe("2026年12月12日 21:45 CST");
+    expect(schedule.period).toBe("2026年12月12日 19:45 - 21:45 CST");
+    expect(schedule.tooltip).toContain("2026年12月12日 21:45");
   });
 
   it.each(["America/Los_Angeles", "Asia/Tokyo", "UTC"])(
-    "prints the reset instant in UTC and says so for a %s viewer",
+    "prints the reset instant in CST and says so for a %s viewer",
     (timeZone) => {
       process.env.TZ = timeZone;
-      expect(formatBudgetResetTime("2026-11-01T00:00:00Z")).toBe("Nov 1, 2026 at 12:00 AM UTC");
-      expect(formatBudgetResetTime("2026-10-31T17:30:00-07:00")).toBe("Nov 1, 2026 at 12:30 AM UTC");
-      expect(formatBudgetResetTime("2026-11-01T13:05:00Z")).toBe("Nov 1, 2026 at 1:05 PM UTC");
+      expect(formatBudgetResetTime("2026-11-01T00:00:00Z")).toBe("Nov 1, 2026 at 8:00 AM CST");
+      expect(formatBudgetResetTime("2026-10-31T17:30:00-07:00")).toBe("Nov 1, 2026 at 8:30 AM CST");
+      expect(formatBudgetResetTime("2026-11-01T13:05:00Z")).toBe("Nov 1, 2026 at 9:05 PM CST");
     },
   );
 
@@ -105,67 +109,67 @@ describe("describeBudgetResetSchedule", () => {
     expect(schedule.tooltip).toContain("every 30d");
   });
 
-  it("shows the next reset in UTC with the rollover carryover note", () => {
+  it("shows the next reset in CST with the rollover carryover note", () => {
     const resetAt = utcIso(2026, 6, 15);
     const schedule = describeBudgetResetSchedule("30d", resetAt);
-    expect(schedule.label).toBe("Jul 15, 2026 12:00 UTC");
+    expect(schedule.label).toBe("Jul 15, 2026 20:00 CST");
     expect(schedule.resetAt).toBe(resetAt);
-    expect(schedule.tooltip).toContain("Next reset Jul 15, 2026 12:00 (UTC).");
+    expect(schedule.tooltip).toContain("Next reset Jul 15, 2026 20:00 (CST).");
     expect(schedule.tooltip).toContain("carries into the next period");
   });
 
   it("treats 30d as one calendar month back from the reset, like the proxy does", () => {
-    const schedule = describeBudgetResetSchedule("30d", utcIso(2026, 10, 1, 0));
-    expect(schedule.period).toBe("Oct 1 - Nov 1, 2026 UTC");
-    expect(schedule.tooltip).toContain("covers Oct 1 - Nov 1, 2026 UTC and resets every 30d");
+    const schedule = describeBudgetResetSchedule("30d", utcIso(2026, 9, 31, 16));
+    expect(schedule.period).toBe("Oct 1 - Nov 1, 2026 CST");
+    expect(schedule.tooltip).toContain("covers Oct 1 - Nov 1, 2026 CST and resets every 30d");
   });
 
   it("subtracts the exact duration for day and week windows", () => {
-    expect(describeBudgetResetSchedule("7d", utcIso(2026, 6, 15, 0)).period).toBe("Jul 8 - Jul 15, 2026 UTC");
-    expect(describeBudgetResetSchedule("2w", utcIso(2026, 6, 15, 0)).period).toBe("Jul 1 - Jul 15, 2026 UTC");
-    expect(describeBudgetResetSchedule("weekly", utcIso(2026, 6, 15, 0)).period).toBe("Jul 8 - Jul 15, 2026 UTC");
+    expect(describeBudgetResetSchedule("7d", utcIso(2026, 6, 14, 16)).period).toBe("Jul 8 - Jul 15, 2026 CST");
+    expect(describeBudgetResetSchedule("2w", utcIso(2026, 6, 14, 16)).period).toBe("Jul 1 - Jul 15, 2026 CST");
+    expect(describeBudgetResetSchedule("weekly", utcIso(2026, 6, 14, 16)).period).toBe("Jul 8 - Jul 15, 2026 CST");
   });
 
-  it("shows the proxy's UTC month window to a viewer whose local date is a day behind", () => {
+  it("shows the CST month window to a viewer in another timezone", () => {
     process.env.TZ = "America/New_York";
-    const schedule = describeBudgetResetSchedule("30d", "2026-03-01T00:00:00Z");
-    expect(schedule.period).toBe("Feb 1 - Mar 1, 2026 UTC");
-    expect(schedule.label).toBe("Mar 1, 2026 00:00 UTC");
+    const schedule = describeBudgetResetSchedule("30d", "2026-02-28T16:00:00Z");
+    expect(schedule.period).toBe("Feb 1 - Mar 1, 2026 CST");
+    expect(schedule.label).toBe("Mar 1, 2026 00:00 CST");
   });
 
   it("clamps month windows to the last day of a shorter month", () => {
-    expect(describeBudgetResetSchedule("1mo", utcIso(2026, 2, 31, 0)).period).toBe("Feb 28 - Mar 31, 2026 UTC");
+    expect(describeBudgetResetSchedule("1mo", "2026-03-30T16:00:00Z").period).toBe("Feb 28 - Mar 31, 2026 CST");
   });
 
   it("spells out both years when the period crosses a year boundary", () => {
-    expect(describeBudgetResetSchedule("30d", utcIso(2027, 0, 10, 0)).period).toBe("Dec 10, 2026 - Jan 10, 2027 UTC");
+    expect(describeBudgetResetSchedule("30d", utcIso(2027, 0, 9, 16)).period).toBe("Dec 10, 2026 - Jan 10, 2027 CST");
   });
 
-  it("keeps the clock times when the reset is not at midnight UTC", () => {
+  it("keeps the clock times when the reset is not at midnight CST", () => {
     expect(describeBudgetResetSchedule("1d", "2026-11-08T18:30:00Z").period).toBe(
-      "Nov 7, 2026 18:30 - Nov 8, 2026 18:30 UTC",
+      "Nov 8, 2026 02:30 - Nov 9, 2026 02:30 CST",
     );
     expect(describeBudgetResetSchedule("30d", "2026-12-01T09:00:00Z").period).toBe(
-      "Nov 1, 2026 09:00 - Dec 1, 2026 09:00 UTC",
+      "Nov 1, 2026 17:00 - Dec 1, 2026 17:00 CST",
     );
   });
 
   it("keeps both clock times when an hourly window crosses midnight", () => {
-    expect(describeBudgetResetSchedule("1h", utcIso(2026, 6, 16, 0)).period).toBe(
-      "Jul 15, 2026 23:00 - Jul 16, 2026 00:00 UTC",
+    expect(describeBudgetResetSchedule("1h", utcIso(2026, 6, 15, 16)).period).toBe(
+      "Jul 15, 2026 23:00 - Jul 16, 2026 00:00 CST",
     );
   });
 
   it("shows seconds for a window shorter than a minute", () => {
-    expect(describeBudgetResetSchedule("30s", utcIso(2026, 6, 15)).period).toBe("Jul 15, 2026 11:59:30 - 12:00:00 UTC");
+    expect(describeBudgetResetSchedule("30s", utcIso(2026, 6, 15)).period).toBe("Jul 15, 2026 19:59:30 - 20:00:00 CST");
   });
 
   it("shows clock times for a window that starts and ends on the same day", () => {
-    expect(describeBudgetResetSchedule("1h", utcIso(2026, 6, 15)).period).toBe("Jul 15, 2026 11:00 - 12:00 UTC");
+    expect(describeBudgetResetSchedule("1h", utcIso(2026, 6, 15)).period).toBe("Jul 15, 2026 19:00 - 20:00 CST");
   });
 
   it("falls back to a one day window for a duration the proxy would not recognise", () => {
-    expect(describeBudgetResetSchedule("fortnightly", utcIso(2026, 6, 15, 0)).period).toBe("Jul 14 - Jul 15, 2026 UTC");
+    expect(describeBudgetResetSchedule("fortnightly", utcIso(2026, 6, 14, 16)).period).toBe("Jul 14 - Jul 15, 2026 CST");
   });
 
   it("shows no period when the reset date is unparseable", () => {

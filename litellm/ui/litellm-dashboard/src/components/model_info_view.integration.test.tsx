@@ -955,8 +955,8 @@ describe("ModelInfoView", () => {
 
       expect(screen.queryByText("PTU Count")).not.toBeInTheDocument();
       expect(screen.queryByText("Cost per PTU / Hour (USD)")).not.toBeInTheDocument();
-      expect(screen.queryByText("PTU Effective From (UTC)")).not.toBeInTheDocument();
-      expect(screen.queryByText("PTU Effective To (UTC)")).not.toBeInTheDocument();
+      expect(screen.queryByText("PTU Effective From (CST)")).not.toBeInTheDocument();
+      expect(screen.queryByText("PTU Effective To (CST)")).not.toBeInTheDocument();
     });
 
     it("shows the PTU fields when enabled", async () => {
@@ -967,8 +967,8 @@ describe("ModelInfoView", () => {
         expect(screen.getByText("PTU Count")).toBeInTheDocument();
       });
       expect(screen.getByText("Cost per PTU / Hour (USD)")).toBeInTheDocument();
-      expect(screen.getByText("PTU Effective From (UTC)")).toBeInTheDocument();
-      expect(screen.getByText("PTU Effective To (UTC)")).toBeInTheDocument();
+      expect(screen.getByText("PTU Effective From (CST)")).toBeInTheDocument();
+      expect(screen.getByText("PTU Effective To (CST)")).toBeInTheDocument();
     });
 
     it("omits PTU fields from the save payload when disabled, so an unrelated edit cannot clear stored config", async () => {
@@ -1142,7 +1142,7 @@ describe("ModelInfoView", () => {
       const user = userEvent.setup();
       await enterPtuEdit(user);
 
-      fireEvent.change(screen.getByLabelText("PTU Effective To (UTC)"), {
+      fireEvent.change(screen.getByLabelText("PTU Effective To (CST)"), {
         target: { value: "2026-06-01T00:00:00" },
       });
 
@@ -1187,10 +1187,10 @@ describe("ModelInfoView", () => {
       await user.clear(screen.getByPlaceholderText("e.g. 2.00"));
       await user.type(screen.getByPlaceholderText("e.g. 2.00"), "3.5");
 
-      const from = screen.getByLabelText("PTU Effective From (UTC)");
-      const to = screen.getByLabelText("PTU Effective To (UTC)");
-      expect(from).toHaveValue("2026-07-01T00:00");
-      expect(to).toHaveValue("2026-08-01T00:00");
+      const from = screen.getByLabelText("PTU Effective From (CST)");
+      const to = screen.getByLabelText("PTU Effective To (CST)");
+      expect(from).toHaveValue("2026-07-01T08:00");
+      expect(to).toHaveValue("2026-08-01T08:00");
 
       fireEvent.change(to, { target: { value: "2026-10-03T02:00:00" } });
       fireEvent.change(from, { target: { value: "2026-09-02T01:00:00" } });
@@ -1201,8 +1201,8 @@ describe("ModelInfoView", () => {
       const modelInfo = mockModelPatchUpdateCall.mock.calls[0][1].model_info;
       expect(modelInfo.ptu_count).toBe(20);
       expect(modelInfo.cost_per_ptu_per_hour).toBe(3.5);
-      expect(modelInfo.ptu_effective_from).toBe("2026-09-02T01:00:00.000Z");
-      expect(modelInfo.ptu_effective_to).toBe("2026-10-03T02:00:00.000Z");
+      expect(modelInfo.ptu_effective_from).toBe("2026-09-01T17:00:00.000Z");
+      expect(modelInfo.ptu_effective_to).toBe("2026-10-02T18:00:00.000Z");
     });
   });
 

@@ -1,9 +1,14 @@
 import { render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it } from "vitest";
+import i18n from "@/i18n/i18n";
 
 import { TeamMemberSpendBudgetCell } from "./TeamMemberSpendBudgetCell";
 
 describe("TeamMemberSpendBudgetCell", () => {
+  beforeEach(async () => {
+    await i18n.changeLanguage("en");
+  });
+
   it("shows team and member budgets with the member reset date", () => {
     render(
       <TeamMemberSpendBudgetCell
@@ -23,7 +28,7 @@ describe("TeamMemberSpendBudgetCell", () => {
     expect(screen.getByText("My Spend")).toBeInTheDocument();
     expect(screen.getByText("$50.00")).toBeInTheDocument();
     expect(screen.getByText("/ $100.00")).toBeInTheDocument();
-    expect(screen.getByText("Resets Oct 20, 2026 12:00 UTC")).toBeInTheDocument();
+    expect(screen.getByText("Resets Oct 20, 2026 20:00 CST")).toBeInTheDocument();
     expect(screen.getAllByRole("meter")[0]).toHaveAttribute("aria-valuetext", "Team $600.00 of $1,000.00");
     expect(screen.getAllByRole("meter")[1]).toHaveAttribute("aria-valuetext", "My Spend $50.00 of $100.00");
   });

@@ -1,6 +1,7 @@
 import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, MockedFunction, vi } from "vitest";
+import i18n from "@/i18n/i18n";
 
 import { chooseSelectOption, renderWithProviders } from "../../../tests/test-utils";
 import { Team } from "../key_team_helpers/key_list";
@@ -100,8 +101,9 @@ const renderTable = (props: Partial<React.ComponentProps<typeof TeamsTable>> = {
 const openFilters = () => fireEvent.click(screen.getByRole("button", { name: "Filters" }));
 const lastOptions = () => mockUseTeamsTable.mock.calls[mockUseTeamsTable.mock.calls.length - 1][2] ?? {};
 
-beforeEach(() => {
+beforeEach(async () => {
   vi.clearAllMocks();
+  await i18n.changeLanguage("en");
   mockUseTeamsTable.mockReturnValue(teamsResult([mockTeam]));
 });
 
@@ -133,7 +135,7 @@ it("renders caller membership spend and budget in the team row", async () => {
 
   expect(await screen.findByText("My Spend")).toBeInTheDocument();
   expect(screen.getByText("$50.00")).toBeInTheDocument();
-  expect(screen.getByText("Resets Oct 20, 2026 12:00 UTC")).toBeInTheDocument();
+  expect(screen.getByText("Resets Oct 20, 2026 20:00 CST")).toBeInTheDocument();
 });
 
 it("renders the Resources cell with member, model, and key counts", () => {

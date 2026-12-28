@@ -436,6 +436,7 @@ export function AIToolBudgets({ teamId, userId }: { teamId: string; userId?: str
                   date: new Date(budget.budget_reset_at).toLocaleString(i18n.language, {
                     dateStyle: "medium",
                     timeStyle: "short",
+                    timeZone: "Asia/Shanghai",
                   }),
                 })}
               </p>

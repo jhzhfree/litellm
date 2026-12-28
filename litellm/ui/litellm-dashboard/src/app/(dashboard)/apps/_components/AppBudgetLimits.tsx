@@ -34,7 +34,7 @@ function BudgetDetails({
                   date: new Date(window.reset_at).toLocaleDateString(i18n.resolvedLanguage, {
                     month: "short",
                     day: "numeric",
-                    timeZone: "UTC",
+                    timeZone: "Asia/Shanghai",
                   }),
                 })}
               </span>

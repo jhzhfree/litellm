@@ -2,6 +2,7 @@ import Papa from "papaparse";
 
 import { downloadCsv } from "@/app/(dashboard)/usage/_components/components/EntityUsage/teamUserSpend";
 import { uiSpendLogsCall } from "../../networking";
+import { toLogWallTime } from "./RequestLogTimeZone";
 import type { LogEntry } from "../types";
 import type { PaginatedResponse } from "./useLogFilterLogic";
 
@@ -22,7 +23,7 @@ export async function exportLogsCsv(options: Parameters<typeof uiSpendLogsCall>[
   }
   const csv = Papa.unparse(
     logs.map((log) => ({
-      "Start Time": log.startTime,
+      "Start Time": toLogWallTime(log.startTime, "YYYY-MM-DD HH:mm:ss"),
       Status: log.status ?? "",
       "Request ID": log.request_id,
       Model: log.model,

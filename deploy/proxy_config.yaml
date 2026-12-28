@@ -21,4 +21,5 @@ general_settings:
   use_x_forwarded_for: true # 记录宿主机端口收到的真实客户端 IP（nginx 写入 X-Forwarded-For）
 
 litellm_settings:
+  timezone: Asia/Shanghai
   success_callback: ["prometheus"] # 挂载 /metrics 供监控服务抓取

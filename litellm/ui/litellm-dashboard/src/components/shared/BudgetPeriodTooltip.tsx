@@ -27,11 +27,11 @@ const describePeriod = (budgetDuration: string, budgetResetAt: string | null | u
     return i18n.t("shared.budgetPeriodTooltip.budgetPeriod", {
       start: formatPeriodDate(period.start),
       end: formatPeriodDate(period.end),
-      timeZone: "UTC",
+      timeZone: "CST",
     });
   }
   if (budgetResetAt && dayjs.utc(budgetResetAt).isValid()) {
-    return i18n.t("shared.budgetPeriodTooltip.nextReset", { date: formatPeriodDate(budgetResetAt), timeZone: "UTC" });
+    return i18n.t("shared.budgetPeriodTooltip.nextReset", { date: formatPeriodDate(budgetResetAt), timeZone: "CST" });
   }
   return null;
 };

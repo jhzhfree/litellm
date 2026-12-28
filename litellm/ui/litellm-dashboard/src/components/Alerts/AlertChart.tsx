@@ -25,7 +25,7 @@ export default function AlertChart({ alert, compact = false }: { alert: AlertPre
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2 className="text-sm font-semibold">{alert.chartTitle}</h2>
           <span className="text-xs text-muted-foreground">
-            {dateLabel(data[0].date)} – {dateLabel(alert.observed)} UTC
+            {dateLabel(data[0].date)} – {dateLabel(alert.observed)} CST
           </span>
         </div>
       )}
@@ -46,7 +46,7 @@ export default function AlertChart({ alert, compact = false }: { alert: AlertPre
               new Date(`${date}T00:00:00Z`).toLocaleDateString(i18n.language, {
                 month: "short",
                 day: "numeric",
-                timeZone: "UTC",
+                timeZone: "Asia/Shanghai",
               })
             }
           />

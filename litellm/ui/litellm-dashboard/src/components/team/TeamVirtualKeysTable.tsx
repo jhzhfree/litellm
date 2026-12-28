@@ -448,7 +448,7 @@ export function TeamVirtualKeysTable({
           <DateCell
             value={info.getValue() as string | null}
             fallback={t("teams.virtualKeysTable.dates.never")}
-            timeZone="UTC"
+            timeZone="Asia/Shanghai"
           />
         ),
       },

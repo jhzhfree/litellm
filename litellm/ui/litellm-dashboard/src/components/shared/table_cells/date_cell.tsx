@@ -89,10 +89,12 @@ const MONTH_DAY = { month: "short", day: "numeric" } as const;
 const DATE = { ...MONTH_DAY, year: "numeric" } as const;
 const CLOCK = { hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" } as const;
 
+const DEFAULT_TIME_ZONE: DateCellTimeZone = "Asia/Shanghai";
+
 export const formatCellDate = (
   date: Date,
   precision: DatePrecision,
-  timeZone: DateCellTimeZone = "local",
+  timeZone: DateCellTimeZone = DEFAULT_TIME_ZONE,
   language = i18n.language,
 ): string => {
   const parts = dateParts(date, timeZone);
@@ -110,7 +112,7 @@ export const formatCellDate = (
 
 export const formatFullTimestamp = (
   date: Date,
-  timeZone: DateCellTimeZone = "local",
+  timeZone: DateCellTimeZone = DEFAULT_TIME_ZONE,
   language = i18n.language,
 ): string => {
   const parts = dateParts(date, timeZone);
@@ -120,7 +122,7 @@ export const formatFullTimestamp = (
   return `${formatDateWithEnglishPattern(date, language, english, options)} (${zoneName})`;
 };
 
-export function DateCell({ value, precision = "datetime", fallback = "-", timeZone = "local" }: DateCellProps) {
+export function DateCell({ value, precision = "datetime", fallback = "-", timeZone = DEFAULT_TIME_ZONE }: DateCellProps) {
   const { i18n: locale } = useTranslation();
   const date = value ? new Date(value) : null;
   if (!date || Number.isNaN(date.getTime())) {

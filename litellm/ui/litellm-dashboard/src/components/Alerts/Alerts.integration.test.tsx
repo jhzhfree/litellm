@@ -328,7 +328,7 @@ describe("Alerts", () => {
     expect(within(evidence).getByText("claude-sonnet-5-5")).toBeInTheDocument();
     expect(within(evidence).getByText("2048 tokens")).toBeInTheDocument();
     expect(within(evidence).getByText("5 minutes")).toBeInTheDocument();
-    expect(within(evidence).getByText(/to .* UTC$/)).toBeInTheDocument();
+    expect(within(evidence).getByText(/to .* CST$/)).toBeInTheDocument();
     expect(within(evidence).getByText(/Prefixes never confirmed as cached are not assessed/)).toBeInTheDocument();
     expect(screen.queryByText(/Daily history is unavailable/)).not.toBeInTheDocument();
     expect(document.body).not.toHaveTextContent("prefix-fingerprint-1");

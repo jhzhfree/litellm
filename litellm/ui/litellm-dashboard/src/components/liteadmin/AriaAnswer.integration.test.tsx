@@ -58,12 +58,12 @@ describe("AriaAnswer", () => {
     expect(within(values).getByRole("row", { name: "Primary $3.25" })).toBeInTheDocument();
     expect(within(values).getByRole("row", { name: "Secondary $0.75" })).toBeInTheDocument();
     expect(within(figure).getByText("$4.00")).toBeInTheDocument();
-    expect(within(figure).getByText("Your usage · 2026-10-19 to 2026-10-23 (UTC)")).toBeInTheDocument();
+    expect(within(figure).getByText("Your usage · 2026-10-19 to 2026-10-23 (CST)")).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Spend overview" })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /copy/i })).not.toBeInTheDocument();
   });
 
-  it("should localize chart filters, the UTC date range and the request unit", async () => {
+  it("should localize chart filters, the CST date range and the request unit", async () => {
     const locale = i18n.cloneInstance({ forkResourceStore: true });
     locale.addResourceBundle("zh-CN", "translation", zh);
     await locale.changeLanguage("zh-CN");
@@ -86,7 +86,7 @@ describe("AriaAnswer", () => {
     );
     const figure = screen.getByRole("figure", { name: "每日请求数" });
     expect(
-      within(figure).getByText("用户 user@team · 团队 team-a · 标签 prod · db · 2026-10-19 至 2026-10-23（UTC）"),
+      within(figure).getByText("用户 user@team · 团队 team-a · 标签 prod · db · 2026-10-19 至 2026-10-23（CST）"),
     ).toBeInTheDocument();
     expect(within(figure).getByRole("columnheader", { name: "请求" })).toBeInTheDocument();
     expect(within(figure).getByText("4", { selector: "p" })).toHaveTextContent(/4\s*请求/);

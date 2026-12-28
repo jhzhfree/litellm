@@ -311,16 +311,16 @@ describe("KeyInfoView", () => {
 
       expect(await screen.findByRole("button", { name: "Open activity" })).toBeInTheDocument();
       expect(await lifecycleStep("Created")).toHaveTextContent(/Jun \d+, 2021/);
-      expect(screen.getByTestId("key-can-still-spend")).toHaveTextContent("Resets Dec 12, 2026 at 1:45 PM UTC");
-      expect(screen.getByTestId("applied-budgets")).toHaveTextContent("Resets Dec 12, 2026 at 1:45 PM UTC");
+      expect(screen.getByTestId("key-can-still-spend")).toHaveTextContent("Resets Dec 12, 2026 at 9:45 PM CST");
+      expect(screen.getByTestId("applied-budgets")).toHaveTextContent("Resets Dec 12, 2026 at 9:45 PM CST");
 
       await act(() => locale.changeLanguage("zh-CN"));
       expect(screen.getByRole("button", { name: "查看活动" })).toBeInTheDocument();
       expect(screen.getByText("剩余可用费用")).toBeInTheDocument();
       expect(await lifecycleStep("创建时间")).toHaveTextContent(/2021年6月\d+日/);
       expect(await lifecycleStep("到期时间")).toHaveTextContent(/2053年11月\d+日/);
-      expect(screen.getByTestId("key-can-still-spend")).toHaveTextContent("于 2026年12月12日 13:45 UTC 重置");
-      expect(screen.getByTestId("applied-budgets")).toHaveTextContent("于 2026年12月12日 13:45 UTC 重置");
+      expect(screen.getByTestId("key-can-still-spend")).toHaveTextContent("于 2026年12月12日 21:45 CST 重置");
+      expect(screen.getByTestId("applied-budgets")).toHaveTextContent("于 2026年12月12日 21:45 CST 重置");
 
       await act(() => locale.changeLanguage("en"));
       expect(screen.getByRole("button", { name: "Open activity" })).toBeInTheDocument();

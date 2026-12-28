@@ -11,7 +11,7 @@ vi.mock("@/app/(dashboard)/hooks/uiSettings/usePtuCostAttributionEnabled", () =>
   usePtuCostAttributionEnabled: () => mockUsePtuCostAttributionEnabled(),
 }));
 
-const PTU_LABELS = ["PTU Count", "Calculated Cost per PTU / Hour (USD)", "PTU Effective From (UTC)"];
+const PTU_LABELS = ["PTU Count", "Calculated Cost per PTU / Hour (USD)", "PTU Effective From (CST)"];
 
 const KubernetesPodDiscoveryValue = () => {
   const form = useFormContext<MountedFormValues>();
@@ -104,7 +104,7 @@ describe("AdvancedSettings", () => {
     for (const label of PTU_LABELS) {
       expect(screen.queryByText(label)).not.toBeInTheDocument();
     }
-    expect(screen.queryByText("PTU Effective To (UTC)")).not.toBeInTheDocument();
+    expect(screen.queryByText("PTU Effective To (CST)")).not.toBeInTheDocument();
   });
 
   it("shows every PTU field when PTU cost attribution is enabled", async () => {
@@ -120,6 +120,6 @@ describe("AdvancedSettings", () => {
     for (const label of PTU_LABELS) {
       expect(screen.getByText(label)).toBeInTheDocument();
     }
-    expect(screen.getByText("PTU Effective To (UTC)")).toBeInTheDocument();
+    expect(screen.getByText("PTU Effective To (CST)")).toBeInTheDocument();
   });
 });

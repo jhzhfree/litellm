@@ -59,7 +59,7 @@ export default function AlertDetail({
                 {alert.dates.map(([label, date]) => (
                   <div key={label}>
                     <dt className="text-muted-foreground">{label}</dt>
-                    <dd className="mt-1">{dateLabel(date)} UTC</dd>
+                    <dd className="mt-1">{dateLabel(date)} CST</dd>
                   </div>
                 ))}
               </dl>

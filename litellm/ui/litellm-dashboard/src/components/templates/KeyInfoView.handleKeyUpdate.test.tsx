@@ -1,6 +1,7 @@
 import { renderWithProviders as render } from "../../../tests/test-utils";
 import { fireEvent, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import i18n from "@/i18n/i18n";
 import { toast } from "@/lib/toast";
 import type { KeyResponse } from "../key_team_helpers/key_list";
 
@@ -251,8 +252,9 @@ const renderView = (premiumUser: boolean, keyData: Record<string, unknown> = bas
   );
 };
 
-beforeEach(() => {
+beforeEach(async () => {
   vi.clearAllMocks();
+  await i18n.changeLanguage("en");
   (globalThis as any).__TEST_FORM_VALUES = undefined;
   (globalThis as any).__TEST_DIRTY_FIELDS = undefined;
 });
@@ -516,7 +518,7 @@ describe("KeyInfoView handleKeyUpdate budget_duration", () => {
     );
 
     fireEvent.click(screen.getByText("Settings"));
-    expect(screen.getByTestId("budget-reset-value")).toHaveTextContent("Every 30d, next Sep 1, 2026 at 12:00 AM UTC");
+    expect(screen.getByTestId("budget-reset-value")).toHaveTextContent("Every 30d, next Sep 1, 2026 at 8:00 AM CST");
 
     fireEvent.click(screen.getByText("Edit Settings"));
     (globalThis as any).__TEST_FORM_VALUES = {

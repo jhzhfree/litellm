@@ -1,8 +1,13 @@
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import i18n from "@/i18n/i18n";
 import { fireEvent, renderWithProviders, screen } from "../../../tests/test-utils";
 import { BudgetWindowsEditor } from "./BudgetWindowsEditor";
 
 describe("BudgetWindowsEditor", () => {
+  beforeEach(async () => {
+    await i18n.changeLanguage("en");
+  });
+
   it("shows a compact budget placeholder next to the currency addon", () => {
     const onChange = vi.fn();
     renderWithProviders(
@@ -35,6 +40,6 @@ describe("BudgetWindowsEditor", () => {
   it("tells the user a weekly window resets on Monday, the day the proxy resets a 7d budget", () => {
     renderWithProviders(<BudgetWindowsEditor value={[{ budget_duration: "7d", max_budget: 5 }]} onChange={vi.fn()} />);
 
-    expect(screen.getByText(/Resets every Monday at midnight UTC/)).toBeInTheDocument();
+    expect(screen.getByText(/Resets every Monday at midnight CST/)).toBeInTheDocument();
   });
 });

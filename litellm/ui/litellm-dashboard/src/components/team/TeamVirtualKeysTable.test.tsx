@@ -6,6 +6,7 @@ import { chooseSelectOption, fireEvent, renderWithProviders, screen, waitFor, wi
 import { TeamVirtualKeysTable } from "./TeamVirtualKeysTable";
 import { KeysResponse, useKeys } from "@/app/(dashboard)/hooks/keys/useKeys";
 import { useTeamMemberBudgets } from "@/app/(dashboard)/hooks/teams/useTeamMemberBudgets";
+import i18n from "@/i18n/i18n";
 import { KeyResponse } from "../key_team_helpers/key_list";
 import { Organization } from "../networking";
 import KeyInfoView from "../templates/key_info_view";
@@ -196,8 +197,9 @@ describe("TeamVirtualKeysTable", () => {
       process.env.TZ = originalTimezone;
     });
 
-    it("shows the reset time in UTC with a UTC label for a viewer in another timezone", async () => {
+    it("shows the reset time in CST for a viewer in another timezone", async () => {
       process.env.TZ = "America/Los_Angeles";
+      await i18n.changeLanguage("en");
       const keysResponse: KeysResponse = {
         keys: [createMockKey({ budget_reset_at: "2026-11-01T00:00:00Z" })],
         total_count: 1,
@@ -208,7 +210,7 @@ describe("TeamVirtualKeysTable", () => {
 
       renderWithProviders(<TeamVirtualKeysTable {...defaultProps} />);
 
-      expect(await screen.findByText("Nov 1, 00:00:00 UTC")).toBeInTheDocument();
+      expect(await screen.findByText("Nov 1, 08:00:00")).toBeInTheDocument();
     });
   });
 

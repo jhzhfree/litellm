@@ -3431,15 +3431,15 @@
         },
         "daily": {
           "label": "Daily",
-          "resetHint": "Resets daily at midnight UTC"
+          "resetHint": "Resets daily at midnight CST"
         },
         "weekly": {
           "label": "Weekly",
-          "resetHint": "Resets every Monday at midnight UTC"
+          "resetHint": "Resets every Monday at midnight CST"
         },
         "monthly": {
           "label": "Monthly",
-          "resetHint": "Resets on the 1st of every month at midnight UTC"
+          "resetHint": "Resets on the 1st of every month at midnight CST"
         }
       },
       "maxSpend": "Max Budget",
@@ -6327,7 +6327,7 @@
     },
     "chart": {
       "valuesLabel": "{{title}} values",
-      "period": "{{start}} to {{end}} (UTC)",
+      "period": "{{start}} to {{end}} (CST)",
       "category": "Category",
       "valuesUnavailable": "Values unavailable for: {{labels}}.",
       "unavailable": "Unavailable",
@@ -6427,10 +6427,10 @@
         "ttlMinutes_one": "{{count}} minute",
         "ttlMinutes_other": "{{count}} minutes",
         "window": "Misses observed",
-        "windowValue": "{{start}} to {{end}} UTC",
+        "windowValue": "{{start}} to {{end}} CST",
         "scope": "Only non-streaming Anthropic Chat Completions requests with one five-minute cache breakpoint are checked, after the provider confirmed a cache write for that prefix. Prefixes never confirmed as cached are not assessed."
       },
-      "deprecationDescription": "{{requests}} recorded requests. Last used {{date}} UTC.",
+      "deprecationDescription": "{{requests}} recorded requests. Last used {{date}} CST.",
       "retired": "Retired",
       "retires": "Retires",
       "lastUsed": "Last used",
@@ -6451,7 +6451,7 @@
         "fell": "{{label}} on {{name}} fell to {{value}}",
         "rose": "{{label}} on {{name}} rose to {{value}}"
       },
-      "description": "{{value}} on {{date}} UTC, compared with the usual {{baseline}}.",
+      "description": "{{value}} on {{date}} CST, compared with the usual {{baseline}}.",
       "links": {
         "gateway": "View Usage",
         "model": "View model routing",
@@ -6502,7 +6502,7 @@
         "model": "Model",
         "deprecation": "Deprecation",
         "requests": "Requests · 30d",
-        "lastSeen": "Last seen (UTC)"
+        "lastSeen": "Last seen (CST)"
       },
       "empty": {
         "open": "No open model deprecations in the last 30 days.",
@@ -6533,7 +6533,7 @@
     "alertItem": {
       "deprecatedTitle": "{{model}} is deprecated",
       "retiresTitle": "{{model}} retires in {{days}} days",
-      "usage": "{{requests}} requests in the last 30 days · Last seen {{date}} UTC",
+      "usage": "{{requests}} requests in the last 30 days · Last seen {{date}} CST",
       "reviewMigration": "Review migration"
     },
     "emailSetup": {
@@ -6591,7 +6591,7 @@
       "noTeam": "No team",
       "notRecorded": "Not recorded",
       "followUpCopied": "Follow-up copied",
-      "lastSeen": "Last seen {{date}} UTC · {{requests}} requests in the last 30 days",
+      "lastSeen": "Last seen {{date}} CST · {{requests}} requests in the last 30 days",
       "copyFollowUp": "Copy follow-up",
       "markResolved": "Mark resolved",
       "dismiss": "Dismiss",
@@ -6610,7 +6610,7 @@
       "title": "Daily requests",
       "subtitleTeam": "Requests to this model, stacked by key · Selected team",
       "subtitleAll": "Requests to this model, stacked by key · All teams",
-      "footnote": "Last 30 days · UTC · Includes zero-usage days. Today is partial."
+      "footnote": "Last 30 days · CST · Includes zero-usage days. Today is partial."
     },
     "usageTags": {
       "loading": "Loading tags…",
@@ -17650,7 +17650,7 @@
         "title": "AI tool budgets",
         "tools": "AI tool IDs (comma-separated)",
         "limit": "Limit (USD)",
-        "duration": "Budget duration (UTC)",
+        "duration": "Budget duration (CST)",
         "perMember": "Per team member",
         "create": "Create AI tool budget",
         "delete": "Delete budget scope",
@@ -17920,7 +17920,7 @@
         "tempBudgetIncrease": "Temporary Budget Increase",
         "tempBudgetIncreaseTooltip": "Extra USD added on top of the team member budget until the expiry below. The permanent budget is left unchanged and the increase stops applying at expiry.",
         "tempBudgetIncreasePlaceholder": "Extra budget for this member until the expiry",
-        "tempBudgetExpiry": "Temporary Budget Expiry (UTC)",
+        "tempBudgetExpiry": "Temporary Budget Expiry (CST)",
         "tempBudgetExpiryTooltip": "When the temporary budget increase stops applying. Required whenever a temporary budget increase is set.",
         "modelMaxBudget": "Per-Model Budgets",
         "modelMaxBudgetTooltip": "Spend cap per model for this member, each with its own reset period. Starts from the team's default per-model budget; saving a change stores a per-model budget for this member only.",
@@ -18713,7 +18713,7 @@
       "mySpend": "My Spend",
       "unlimited": "Unlimited",
       "meterValueText": "{{label}} {{spend}} of {{budget}}",
-      "resets": "Resets {{date}} UTC"
+      "resets": "Resets {{date}} CST"
     },
     "availableTeams": {
       "panel": {
@@ -20004,9 +20004,9 @@
       "ptuCountHint": "Provisioned throughput units for this deployment. Set together with Cost per PTU / Hour and a Team to attribute a flat daily cost.",
       "ptuRate": "Calculated Cost per PTU / Hour (USD)",
       "ptuRateHint": "Flat cost = PTU count * this rate * active hours, attributed to the deployment's team.",
-      "ptuStart": "PTU Effective From (UTC)",
+      "ptuStart": "PTU Effective From (CST)",
       "ptuStartHint": "Start of the PTU window, required when PTU Count is set. Flat cost accrues by the hour within the window; a window opening at 23:00 charges one hour that day.",
-      "ptuEnd": "PTU Effective To (UTC)",
+      "ptuEnd": "PTU Effective To (CST)",
       "ptuEndHint": "Optional end of the PTU window (exclusive). Leave blank for open-ended.",
       "pricingModel": "Pricing Model",
       "inputCost": "Input Cost (per 1M tokens)",
@@ -21163,10 +21163,10 @@
         "placeholder": "e.g. 2.00"
       },
       "ptuEffectiveFrom": {
-        "label": "PTU Effective From (UTC)"
+        "label": "PTU Effective From (CST)"
       },
       "ptuEffectiveTo": {
-        "label": "PTU Effective To (UTC)"
+        "label": "PTU Effective To (CST)"
       },
       "modelName": {
         "label": "Model Name",
@@ -22559,7 +22559,7 @@
       "editBudget": "Edit budget",
       "setBudget": "Set budget",
       "budgetPeriod": "Recorded budget spend",
-      "budgetResets": "Configured reset: {{date}} UTC",
+      "budgetResets": "Configured reset: {{date}} CST",
       "noBudget": "No budget set",
       "breakDownBy": "Break down by",
       "topModels": "Top models",

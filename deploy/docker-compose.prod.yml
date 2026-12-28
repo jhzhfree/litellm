@@ -53,6 +53,7 @@ services:
     container_name: ai-tokengw-db
     restart: always
     environment:
+      TZ: Asia/Shanghai
       POSTGRES_DB: litellm
       POSTGRES_USER: llmproxy
       POSTGRES_PASSWORD: ${DB_PASSWORD:-dbpassword9090}
@@ -68,6 +69,8 @@ services:
   monitor:
     image: ${REGISTRY_HOST:?Set REGISTRY_HOST}/ai-gw/prometheus:1
     container_name: ai-tokengw-monitor
+    environment:
+      TZ: Asia/Shanghai
     ports:
     - ${MONITOR_PORT:-9190}:9090
     volumes:

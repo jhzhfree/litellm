@@ -431,6 +431,13 @@ export const menuGroups: MenuGroup[] = [
         icon: <BarChart3 {...ICON} />,
         roles: all_admin_roles,
       },
+      {
+        key: "model-pricing",
+        page: "model-pricing",
+        label: "shell.nav.items.modelPricing",
+        icon: <Tags {...ICON} />,
+        roles: all_admin_roles,
+      },
     ],
   },
   {

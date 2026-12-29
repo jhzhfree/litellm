@@ -8830,6 +8830,7 @@
         "loggingAndAlerts": "Logging & Alerts",
         "adminSettings": "Admin Settings",
         "costTracking": "Cost Tracking",
+        "modelPricing": "Model Pricing",
         "uiTheme": "UI Theme",
         "telemetry": "Telemetry",
         "customers": "$t(customerPortal.entities.organizations)",
@@ -8881,6 +8882,7 @@
       "caching": "Configure response caching and coordination Redis settings",
       "transformRequest": "Set up request transformation rules",
       "costTracking": "Track and analyze API costs",
+      "modelPricing": "Configure custom rates per provider and model for cost calculation",
       "uiTheme": "Customize dashboard appearance",
       "tagManagement": "Organize resources with tags",
       "prompts": "Manage and version prompt templates",
@@ -22666,5 +22668,55 @@
     "description": "The link you followed is invalid or the page has been moved. Check the URL, or go back to the home page.",
     "goBack": "Go back",
     "backHome": "Back to home"
+  },
+  "modelPricing": {
+    "page": {
+      "title": "Model Pricing",
+      "description": "Set custom input, output, and cache rates per provider and model. Overrides apply to cost calculation and survive price data reloads.",
+      "addButton": "Add Pricing Override",
+      "loading": "Loading pricing overrides..."
+    },
+    "form": {
+      "title": "Configure Model Pricing",
+      "description": "Rates are per million tokens and scoped to the selected provider and model.",
+      "provider": "Provider",
+      "providerPlaceholder": "e.g. openai",
+      "model": "Model",
+      "modelPlaceholder": "e.g. gpt-4o",
+      "inputRate": "Input price / 1M tokens",
+      "outputRate": "Output price / 1M tokens",
+      "cacheReadRate": "Cache read price / 1M tokens (optional)",
+      "cacheWriteRate": "Cache write price / 1M tokens (optional)",
+      "ratePlaceholder": "0",
+      "optionalRatePlaceholder": "Leave empty for catalog default",
+      "rateUnitHint": "Prices are stored per token and used directly by cost calculation.",
+      "save": "Save"
+    },
+    "table": {
+      "emptyTitle": "No custom pricing configured",
+      "emptyDescription": "Add an override to bill a provider and model at your own rates.",
+      "provider": "Provider",
+      "model": "Model",
+      "inputRate": "Input / 1M",
+      "outputRate": "Output / 1M",
+      "cacheReadRate": "Cache read / 1M",
+      "cacheWriteRate": "Cache write / 1M",
+      "actions": "Actions",
+      "edit": "Edit pricing override",
+      "delete": "Delete pricing override"
+    },
+    "delete": {
+      "title": "Delete pricing override",
+      "description": "Remove the custom price for {{provider}}/{{model}} and restore the catalog rate.",
+      "cancel": "Cancel",
+      "confirm": "Delete"
+    },
+    "toasts": {
+      "saved": "Pricing override saved",
+      "saveFailed": "Failed to save pricing override",
+      "deleted": "Pricing override deleted",
+      "deleteFailed": "Failed to delete pricing override",
+      "invalidInput": "Enter a valid provider, model, and non-negative prices"
+    }
   }
 }

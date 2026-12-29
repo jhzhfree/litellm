@@ -8830,6 +8830,7 @@
         "loggingAndAlerts": "日志与告警",
         "adminSettings": "管理设置",
         "costTracking": "成本追踪",
+        "modelPricing": "模型定价",
         "uiTheme": "UI 主题",
         "telemetry": "遥测",
         "customers": "$t(customerPortal.entities.organizations)",
@@ -8881,6 +8882,7 @@
       "caching": "配置响应缓存和协同 Redis",
       "transformRequest": "设置请求转换规则",
       "costTracking": "跟踪和分析 API 成本",
+      "modelPricing": "按提供商和模型配置成本计算使用的自定义费率",
       "uiTheme": "自定义管理后台外观",
       "tagManagement": "通过标签组织资源",
       "prompts": "管理提示词模板及其版本",
@@ -22666,5 +22668,55 @@
     "description": "您访问的链接无效或页面已被移动。请检查地址，或返回首页继续操作。",
     "goBack": "返回上一页",
     "backHome": "返回首页"
+  },
+  "modelPricing": {
+    "page": {
+      "title": "模型定价",
+      "description": "按提供商和模型设置输入、输出及缓存费率。覆盖项立即用于成本计算，且价格数据重载后仍保留。",
+      "addButton": "新增定价覆盖",
+      "loading": "正在加载定价配置..."
+    },
+    "form": {
+      "title": "配置模型定价",
+      "description": "费率按每百万词元填写，仅对所选提供商与模型生效。",
+      "provider": "提供商",
+      "providerPlaceholder": "例如 openai",
+      "model": "模型",
+      "modelPlaceholder": "例如 gpt-4o",
+      "inputRate": "输入价格 / 百万词元",
+      "outputRate": "输出价格 / 百万词元",
+      "cacheReadRate": "缓存读取价格 / 百万词元（可选）",
+      "cacheWriteRate": "缓存写入价格 / 百万词元（可选）",
+      "ratePlaceholder": "0",
+      "optionalRatePlaceholder": "留空则沿用价格表默认值",
+      "rateUnitHint": "系统将按每词元保存价格，直接用于成本计算。",
+      "save": "保存"
+    },
+    "table": {
+      "emptyTitle": "暂无自定义定价",
+      "emptyDescription": "新增定价覆盖后，即可按自定义费率对指定提供商与模型计费。",
+      "provider": "提供商",
+      "model": "模型",
+      "inputRate": "输入 / 百万",
+      "outputRate": "输出 / 百万",
+      "cacheReadRate": "缓存读取 / 百万",
+      "cacheWriteRate": "缓存写入 / 百万",
+      "actions": "操作",
+      "edit": "编辑定价覆盖",
+      "delete": "删除定价覆盖"
+    },
+    "delete": {
+      "title": "删除定价覆盖",
+      "description": "删除 {{provider}}/{{model}} 的自定义价格并恢复价格表默认费率。",
+      "cancel": "取消",
+      "confirm": "删除"
+    },
+    "toasts": {
+      "saved": "定价覆盖已保存",
+      "saveFailed": "保存定价覆盖失败",
+      "deleted": "定价覆盖已删除",
+      "deleteFailed": "删除定价覆盖失败",
+      "invalidInput": "请填写有效的提供商、模型及非负价格"
+    }
   }
 }

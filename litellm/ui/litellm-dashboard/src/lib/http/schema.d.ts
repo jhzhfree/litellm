@@ -41,31 +41,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/.well-known/jwks.json": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Jwks Json
-         * @description JSON Web Key Set endpoint.
-         *
-         *     Returns the RSA public key used by MCPJWTSigner to sign outbound MCP tokens.
-         *     MCP servers and gateways use this endpoint to verify liteLLM-issued JWTs.
-         *
-         *     Returns an empty key set if MCPJWTSigner is not configured.
-         */
-        get: operations["jwks_json__well_known_jwks_json_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/.well-known/ai-gateway-cli-auth": {
         parameters: {
             query?: never;
@@ -96,6 +71,31 @@ export interface paths {
         };
         /** Get Ui Config */
         get: operations["get_ui_config__well_known_litellm_ui_config_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/.well-known/jwks.json": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Jwks Json
+         * @description JSON Web Key Set endpoint.
+         *
+         *     Returns the RSA public key used by MCPJWTSigner to sign outbound MCP tokens.
+         *     MCP servers and gateways use this endpoint to verify liteLLM-issued JWTs.
+         *
+         *     Returns an empty key set if MCPJWTSigner is not configured.
+         */
+        get: operations["jwks_json__well_known_jwks_json_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -936,6 +936,23 @@ export interface paths {
         };
         /** Get Agent Daily Activity Export */
         get: operations["get_agent_daily_activity_export_agent_daily_activity_export_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/ai-gateway/.well-known/ui-config": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Ui Config */
+        get: operations["get_ui_config_litellm__well_known_litellm_ui_config_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -8604,6 +8621,30 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/internal/v1/cockpit/config": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Receive Cockpit Config
+         * @description Accept an authoritative system config snapshot pushed from cockpit.
+         *
+         *     The core stores the snapshot under a dedicated ``LiteLLM_ConfigOverrides``
+         *     key that management endpoints cannot edit, and rejects stale revisions so
+         *     out-of-order pushes never overwrite newer config.
+         */
+        post: operations["receive_cockpit_config_internal_v1_cockpit_config_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/introspect": {
         parameters: {
             query?: never;
@@ -9932,23 +9973,6 @@ export interface paths {
         put?: never;
         /** Connect Account */
         post: operations["connect_account_liteadmin_slack_connect__token__post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/ai-gateway/.well-known/ui-config": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Get Ui Config */
-        get: operations["get_ui_config_litellm__well_known_litellm_ui_config_get"];
-        put?: never;
-        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -11462,8 +11486,8 @@ export interface paths {
          *
          *     Response fields:
          *     - source: "local" (bundled backup) or "remote" (fetched from URL)
-         *     - url: the remote URL that was attempted (null when env-forced local)
-         *     - is_env_forced: true if LITELLM_LOCAL_MODEL_COST_MAP=True forced local usage
+         *     - url: the remote URL that was attempted (null when no remote was attempted)
+         *     - is_env_forced: true when a local document was served without attempting a remote one
          *     - fallback_reason: human-readable reason why remote failed (null on success)
          *     - loaded_at: when this pod last loaded the map
          *     - source_revision: git blob id of the loaded file, what git rev-parse <commit>:<path> prints for it
@@ -11681,6 +11705,50 @@ export interface paths {
          */
         post: operations["add_new_model_model_new_post"];
         delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/model/pricing": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Model Pricing
+         * @description List admin-configured per-provider model pricing overrides and apply the latest saved set.
+         */
+        get: operations["get_model_pricing_model_pricing_get"];
+        /**
+         * Put Model Pricing
+         * @description Create or replace the pricing override for one provider/model pair and apply it to live cost calculation.
+         */
+        put: operations["put_model_pricing_model_pricing_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/model/pricing/{provider}/{model}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Delete Model Pricing
+         * @description Remove one provider/model pricing override, restoring catalog pricing for that pair.
+         */
+        delete: operations["delete_model_pricing_model_pricing__provider___model__delete"];
         options?: never;
         head?: never;
         patch?: never;
@@ -15228,6 +15296,28 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/public/gateway_model_cost_map": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Litellm Model Cost Map
+         * @description Public endpoint to get the LiteLLM model cost map.
+         *     Returns pricing information for all supported models.
+         *     With catalog_only=true, returns the catalog as loaded, without entries registered at runtime for proxy deployments.
+         */
+        get: operations["get_litellm_model_cost_map_public_litellm_model_cost_map_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/public/gateway_updates": {
         parameters: {
             query?: never;
@@ -15243,28 +15333,6 @@ export interface paths {
          *     Falls back to the bundled local backup on any failure.
          */
         get: operations["get_litellm_blog_posts_public_litellm_blog_posts_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/public/gateway_model_cost_map": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Get Litellm Model Cost Map
-         * @description Public endpoint to get the LiteLLM model cost map.
-         *     Returns pricing information for all supported models.
-         *     With catalog_only=true, returns the catalog as loaded, without entries registered at runtime for proxy deployments.
-         */
-        get: operations["get_litellm_model_cost_map_public_litellm_model_cost_map_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -18181,6 +18249,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/sso/users/guest": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Manage Guest Enrollment */
+        post: operations["manage_guest_enrollment_sso_users_guest_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/sso/users/link": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Link Employee Account */
+        post: operations["link_employee_account_sso_users_link_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/subscription_accounts/delete": {
         parameters: {
             query?: never;
@@ -20631,10 +20733,10 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Available Enterprise Users
+         * Available Users
          * @description For keys with `max_users` set, return the list of users that are allowed to use the key.
          */
-        get: operations["available_enterprise_users_user_available_users_get"];
+        get: operations["available_users_user_available_users_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -28465,7 +28567,7 @@ export interface components {
              * Provider
              * @enum {string}
              */
-            provider: "microsoft_entra" | "okta";
+            provider: "microsoft_entra" | "okta" | "external_oidc";
             /**
              * Required Roles
              * @default []
@@ -33214,6 +33316,32 @@ export interface components {
              */
             timezone?: string | null;
         };
+        /** CockpitConfigPush */
+        CockpitConfigPush: {
+            /** Config */
+            config?: {
+                [key: string]: unknown;
+            };
+            /** Revision */
+            revision: number;
+            /**
+             * Updated At
+             * @default
+             */
+            updated_at: string;
+            /**
+             * Updated By
+             * @default
+             */
+            updated_by: string;
+        };
+        /** CockpitConfigPushResult */
+        CockpitConfigPushResult: {
+            /** Applied */
+            applied: boolean;
+            /** Revision */
+            revision: number;
+        };
         /**
          * CodeInterpreter
          * @description A tool that runs Python code to help generate a response to a prompt.
@@ -36290,6 +36418,11 @@ export interface components {
         } & {
             [key: string]: unknown;
         };
+        /** EmployeeEnrollment */
+        EmployeeEnrollment: {
+            /** Subject */
+            subject: string;
+        };
         /** EndpointProvider */
         EndpointProvider: {
             /** Display Name */
@@ -37578,6 +37711,16 @@ export interface components {
             supported_modes_by_provider: {
                 [key: string]: string[];
             };
+        };
+        /** GuestEnrollment */
+        GuestEnrollment: {
+            /**
+             * Action
+             * @enum {string}
+             */
+            action: "prepare" | "status" | "send";
+            /** Email */
+            email: string;
         };
         /**
          * HTTPAuthSecurityScheme
@@ -40148,6 +40291,8 @@ export interface components {
             output_vector_size?: number | null;
             /** Provider Affinity Header */
             provider_affinity_header?: string | null;
+            /** Proxy Url */
+            proxy_url?: string | null;
             /** Quality Router Config */
             quality_router_config?: {
                 [key: string]: unknown;
@@ -43513,6 +43658,28 @@ export interface components {
             model_info: components["schemas"]["litellm__proxy___types__ModelInfo"];
             /** Model Name */
             model_name: string;
+        };
+        /** ModelPricingListResponse */
+        ModelPricingListResponse: {
+            /** Overrides */
+            overrides: components["schemas"]["ModelPricingOverride"][];
+            /** Revision */
+            revision: number;
+        };
+        /** ModelPricingOverride */
+        ModelPricingOverride: {
+            /** Cache Creation Cost Per Million */
+            cache_creation_cost_per_million?: number | null;
+            /** Cache Read Cost Per Million */
+            cache_read_cost_per_million?: number | null;
+            /** Input Cost Per Million */
+            input_cost_per_million: number;
+            /** Model */
+            model: string;
+            /** Output Cost Per Million */
+            output_cost_per_million: number;
+            /** Provider */
+            provider: string;
         };
         /** ModelResponse */
         ModelResponse: {
@@ -58001,6 +58168,8 @@ export interface components {
             output_vector_size?: number | null;
             /** Provider Affinity Header */
             provider_affinity_header?: string | null;
+            /** Proxy Url */
+            proxy_url?: string | null;
             /** Quality Router Config */
             quality_router_config?: {
                 [key: string]: unknown;
@@ -58179,26 +58348,6 @@ export interface operations {
             };
         };
     };
-    jwks_json__well_known_jwks_json_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": unknown;
-                };
-            };
-        };
-    };
     native_client_auth_discovery__well_known_litellm_cli_auth_get: {
         parameters: {
             query?: never;
@@ -58235,6 +58384,26 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["UiDiscoveryEndpoints"];
+                };
+            };
+        };
+    };
+    jwks_json__well_known_jwks_json_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
                 };
             };
         };
@@ -59276,6 +59445,26 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_ui_config_litellm__well_known_litellm_ui_config_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UiDiscoveryEndpoints"];
                 };
             };
         };
@@ -70819,6 +71008,41 @@ export interface operations {
             };
         };
     };
+    receive_cockpit_config_internal_v1_cockpit_config_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-cockpit-internal-token"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CockpitConfigPush"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CockpitConfigPushResult"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     introspect_endpoint_introspect_post: {
         parameters: {
             query?: never;
@@ -72579,26 +72803,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    get_ui_config_litellm__well_known_litellm_ui_config_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["UiDiscoveryEndpoints"];
                 };
             };
         };
@@ -75967,6 +76171,91 @@ export interface operations {
                 };
                 content: {
                     "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_model_pricing_model_pricing_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ModelPricingListResponse"];
+                };
+            };
+        };
+    };
+    put_model_pricing_model_pricing_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ModelPricingOverride"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ModelPricingListResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_model_pricing_model_pricing__provider___model__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                provider: string;
+                model: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ModelPricingListResponse"];
                 };
             };
             /** @description Validation Error */
@@ -80585,26 +80874,6 @@ export interface operations {
             };
         };
     };
-    get_litellm_blog_posts_public_litellm_blog_posts_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["BlogPostsResponse"];
-                };
-            };
-        };
-    };
     get_litellm_model_cost_map_public_litellm_model_cost_map_get: {
         parameters: {
             query?: {
@@ -80632,6 +80901,26 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_litellm_blog_posts_public_litellm_blog_posts_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BlogPostsResponse"];
                 };
             };
         };
@@ -84413,6 +84702,76 @@ export interface operations {
             };
         };
     };
+    manage_guest_enrollment_sso_users_guest_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GuestEnrollment"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: string;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    link_employee_account_sso_users_link_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EmployeeEnrollment"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: string;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     delete_subscription_account_subscription_accounts_delete_post: {
         parameters: {
             query?: never;
@@ -87912,7 +88271,7 @@ export interface operations {
             };
         };
     };
-    available_enterprise_users_user_available_users_get: {
+    available_users_user_available_users_get: {
         parameters: {
             query?: never;
             header?: never;

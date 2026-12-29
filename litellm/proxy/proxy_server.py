@@ -848,6 +848,9 @@ from litellm.proxy.management_endpoints.coordination_redis_endpoints import (
 from litellm.proxy.management_endpoints.cost_tracking_settings import (
     router as cost_tracking_settings_router,
 )
+from litellm.proxy.management_endpoints.model_pricing_endpoints import (
+    router as model_pricing_router,
+)
 from litellm.proxy.management_endpoints.customer_endpoints import (
     router as customer_router,
 )
@@ -9043,9 +9046,14 @@ class ProxyConfig:
         async def _resync_config_from_db() -> None:
             await self.add_deployment(prisma_client=prisma_client, proxy_logging_obj=proxy_logging_obj)
 
+        async def _resync_model_pricing() -> None:
+            from litellm.proxy.management_endpoints.model_pricing_endpoints import sync_pricing_overrides
+
+            await sync_pricing_overrides(prisma_client)
+
         subscriber: Final = ConfigSyncSubscriber(
             redis_cache=redis_cache,
-            resync_callbacks=(_resync_config_from_db,),
+            resync_callbacks=(_resync_config_from_db, _resync_model_pricing),
             apply_model_ids=resync_model_deployments_by_ids,
         )
         self.config_sync_subscriber = subscriber
@@ -9162,6 +9170,9 @@ class ProxyConfig:
         if self._should_load_db_object(object_type="config_overrides"):
             await self._init_hashicorp_vault_config_override(prisma_client=prisma_client)
             await self._init_cyberark_config_override(prisma_client=prisma_client)
+            from litellm.proxy.management_endpoints.model_pricing_endpoints import sync_pricing_overrides
+
+            await sync_pricing_overrides(prisma_client)
 
         await self._apply_safe_litellm_settings_overrides_from_db(prisma_client=prisma_client)
 
@@ -9465,6 +9476,10 @@ class ProxyConfig:
         """
         if self._should_load_db_object(object_type="model_cost_map"):
             await self._check_and_reload_model_cost_map(prisma_client=prisma_client)
+
+        from litellm.proxy.management_endpoints.model_pricing_endpoints import sync_pricing_overrides
+
+        await sync_pricing_overrides(prisma_client)
 
     async def _check_and_reload_model_cost_map(self, prisma_client: PrismaClient):
         """
@@ -23792,6 +23807,7 @@ app.include_router(lens_router)
 app.include_router(lens_pages_router)
 app.include_router(plugin_router)
 app.include_router(cost_tracking_settings_router)
+app.include_router(model_pricing_router)
 app.include_router(subscription_accounts_router)
 app.include_router(prompt_caching_requests_router)
 app.include_router(router_settings_router)

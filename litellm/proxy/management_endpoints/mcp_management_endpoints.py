@@ -1654,7 +1654,7 @@ if MCP_AVAILABLE:
 
         payload.approval_status = MCPApprovalStatus.pending_review
         payload.submitted_by = user_api_key_dict.user_id
-        payload.submitted_at = datetime.now(timezone.utc)
+        payload.submitted_at = datetime.now().replace(tzinfo=None)
 
         try:
             new_mcp_server: Final = await create_mcp_server_if_identifier_free(

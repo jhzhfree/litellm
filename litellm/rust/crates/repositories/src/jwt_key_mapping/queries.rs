@@ -264,8 +264,8 @@ mod tests {
         let (id, created_at_drift, updated_at_drift): (String, f64, f64) = sqlx::query_as(
             r#"
             SELECT id,
-                   abs(extract(epoch FROM created_at - (now() AT TIME ZONE 'UTC')))::float8,
-                   abs(extract(epoch FROM updated_at - (now() AT TIME ZONE 'UTC')))::float8
+                   abs(extract(epoch FROM created_at - (LOCALTIMESTAMP)))::float8,
+                   abs(extract(epoch FROM updated_at - (LOCALTIMESTAMP)))::float8
             FROM "LiteLLM_JWTKeyMapping"
             WHERE jwt_claim_value = 'carol'
             "#,

@@ -52,8 +52,8 @@ VALUES (
     COALESCE($20::text[], '{}'),
     COALESCE($21::text[], '{}'),
     COALESCE($22::jsonb, '{}'),
-    NOW() AT TIME ZONE 'UTC',
-    NOW() AT TIME ZONE 'UTC'
+    LOCALTIMESTAMP,
+    LOCALTIMESTAMP
 )
 ON CONFLICT DO NOTHING
 RETURNING u.user_id,

@@ -9,7 +9,7 @@ merged when their window_start differs.
 import asyncio
 import math
 from collections.abc import Sequence
-from datetime import datetime, timezone
+from datetime import datetime
 from itertools import chain, groupby
 from typing import Final, TypedDict
 
@@ -63,11 +63,11 @@ def to_wire_payload(transaction: WindowSpendTransaction) -> WindowSpendWirePaylo
     return {**transaction, "started_at": transaction.get("started_at"), "request_ids": ()}
 
 
-def to_naive_utc(value: datetime) -> datetime:
-    """LiteLLM_BudgetWindowSpend.window_start is TIMESTAMP(3), which holds naive UTC."""
+def to_naive_local(value: datetime) -> datetime:
+    """LiteLLM_BudgetWindowSpend.window_start is TIMESTAMP(3), which holds system local wall time."""
     if value.tzinfo is None:
         return value
-    return value.astimezone(timezone.utc).replace(tzinfo=None)
+    return value.astimezone().replace(tzinfo=None)
 
 
 def window_spend_group_key(transaction: WindowSpendTransaction) -> tuple[str, str, str, str]:
@@ -94,11 +94,11 @@ def build_window_spend_transaction(
         entity_type=entity_type,
         entity_id=entity_id,
         window_duration=window_duration,
-        window_start=to_naive_utc(window_start).isoformat(timespec="microseconds"),
+        window_start=to_naive_local(window_start).isoformat(timespec="microseconds"),
         spend=spend,
         started_at=None
         if started_at is None
-        else to_naive_utc(started_at.astimezone(timezone.utc)).isoformat(timespec="microseconds"),
+        else to_naive_local(started_at).isoformat(timespec="microseconds"),
         **({"reset_at": reset_at.isoformat() if isinstance(reset_at, datetime) else reset_at} if reset_at else {}),
     )
 

@@ -155,7 +155,7 @@ impl<S: LedgerStore> SpendLogWriter<S> {
         entry: &QueuedSpendLog,
         retention: Option<&Retention>,
     ) -> Result<bool, ClaimError> {
-        let write = statement::spend_log_write(entry, retention, chrono::Utc::now().naive_utc())?;
+        let write = statement::spend_log_write(entry, retention, chrono::Local::now().naive_local())?;
         Ok(self.flusher.store().insert(&[write]).await? == 1)
     }
 

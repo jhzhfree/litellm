@@ -1,6 +1,6 @@
 UPDATE "LiteLLM_UserTable" AS u
 SET user_role = $2,
-    updated_at = NOW() AT TIME ZONE 'UTC'
+    updated_at = LOCALTIMESTAMP
 WHERE u.user_id = $1
 RETURNING u.user_id,
        u.user_alias,

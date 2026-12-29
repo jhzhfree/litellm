@@ -12,8 +12,8 @@ SELECT $1::text,
        COALESCE($3::text[], '{}'),
        $4::text,
        $5::text,
-       NOW() AT TIME ZONE 'UTC',
-       NOW() AT TIME ZONE 'UTC'
+       LOCALTIMESTAMP,
+       LOCALTIMESTAMP
 WHERE NOT EXISTS (
     SELECT 1
     FROM "LiteLLM_TeamMembership"

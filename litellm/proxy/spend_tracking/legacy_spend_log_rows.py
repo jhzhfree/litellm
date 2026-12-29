@@ -12,7 +12,7 @@ Moved out of ``spend_tracking_utils`` unchanged. The helpers both builders share
 
 import json
 from collections.abc import Mapping
-from datetime import datetime, timezone
+from datetime import datetime
 from functools import reduce
 from types import MappingProxyType
 from typing import (
@@ -257,9 +257,8 @@ def _get_request_duration_ms(start_time: datetime, end_time: datetime) -> int | 
 
 
 def _ensure_datetime_utc(timestamp: datetime) -> datetime:
-    """Helper to ensure datetime is in UTC"""
-    timestamp = timestamp.astimezone(timezone.utc)
-    return timestamp
+    """Attach the system timezone to a naive wall-clock timestamp from the database"""
+    return timestamp if timestamp.tzinfo is not None else timestamp.astimezone()
 
 
 def _get_messages_for_spend_logs_payload(

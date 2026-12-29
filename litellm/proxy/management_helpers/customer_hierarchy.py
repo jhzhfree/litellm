@@ -1,7 +1,7 @@
 from collections.abc import Awaitable, Callable, Collection, Mapping, Sequence
 from contextlib import AbstractAsyncContextManager
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import datetime
 from enum import Enum
 from itertools import chain
 from types import MappingProxyType
@@ -31,6 +31,7 @@ from litellm.proxy.common_utils.timezone_utils import (
     BudgetResetSettings,
     get_budget_reset_settings,
     get_budget_reset_time,
+    to_db_wall_time,
 )
 from litellm.proxy.common_utils.user_api_key_cache import UserApiKeyCache
 from litellm.proxy.db.db_span import db_span
@@ -263,7 +264,7 @@ def budget_window_values(
     duration: Final = budget.budget_duration
     if current is not None and current.budget_duration == duration and current.budget_reset_at is not None:
         return {}
-    return {"budget_reset_at": get_budget_reset_time(duration) if duration is not None else None}
+    return {"budget_reset_at": to_db_wall_time(get_budget_reset_time(duration)) if duration is not None else None}
 
 
 def budget_values(budget: Budget) -> Mapping[str, object]:
@@ -564,11 +565,11 @@ def override_expiry(
 
 
 def utc_now() -> datetime:
-    return datetime.now(timezone.utc)
+    return datetime.now().astimezone()
 
 
 def utc_datetime(value: datetime) -> datetime:
-    return value.replace(tzinfo=timezone.utc) if value.tzinfo is None else value.astimezone(timezone.utc)
+    return value.replace(tzinfo=None).astimezone()
 
 
 def effective_member_budget(

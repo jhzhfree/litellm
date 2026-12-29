@@ -5,7 +5,7 @@ use std::{
     time::{Duration, SystemTime},
 };
 
-use chrono::NaiveDateTime;
+use chrono::{Local, NaiveDateTime, TimeZone};
 
 /// How long a found grace-period mapping is served from memory before the database is asked again.
 const DEPRECATED_KEY_TTL: Duration = Duration::from_secs(60);
@@ -42,7 +42,11 @@ impl DeprecatedKeys {
         now: SystemTime,
         revoke_at: NaiveDateTime,
     ) {
-        let revoke_at = SystemTime::from(revoke_at.and_utc());
+        let revoke_at = Local
+            .from_local_datetime(&revoke_at)
+            .single()
+            .map(SystemTime::from)
+            .unwrap_or(now);
         let serve_until = (now + DEPRECATED_KEY_TTL).min(revoke_at);
         if self.entries.contains_key(token) {
             self.remove(token);
@@ -74,7 +78,7 @@ impl DeprecatedKeys {
 mod tests {
     use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
-    use chrono::{DateTime, NaiveDateTime, Utc};
+    use chrono::{DateTime, Local, NaiveDateTime};
     use rstest::rstest;
 
     use super::{DEPRECATED_KEY_CAPACITY, DeprecatedKeys};
@@ -84,7 +88,7 @@ mod tests {
     }
 
     fn naive(time: SystemTime) -> NaiveDateTime {
-        DateTime::<Utc>::from(time).naive_utc()
+        DateTime::<Local>::from(time).naive_local()
     }
 
     #[rstest]

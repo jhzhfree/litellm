@@ -542,7 +542,7 @@ async fn a_rotated_hash_in_its_grace_period_is_the_active_key() {
         postgres.pool(),
         r#"INSERT INTO "LiteLLM_DeprecatedVerificationToken" (id, token, active_token_id, revoke_at)
            VALUES ('rotation', 'cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc',
-                   'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', NOW() AT TIME ZONE 'UTC' + INTERVAL '1 hour')"#,
+                   'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', LOCALTIMESTAMP + INTERVAL '1 hour')"#,
     )
     .await;
 

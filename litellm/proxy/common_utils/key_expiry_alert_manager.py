@@ -14,6 +14,7 @@ from litellm.constants import (
     LITELLM_KEY_EXPIRY_ALERT_CHECK_INTERVAL_SECONDS,
 )
 from litellm.proxy.common_utils.key_expiry_alerts import key_expiry_alert_days
+from litellm.proxy.common_utils.timezone_utils import from_db_wall_time
 from litellm.proxy.db.db_transaction_queue.pod_lock_manager import POD_LOCK_TARGET, PodLockManager
 from litellm.proxy.utils import PrismaClient, query_raw_rows
 from litellm.repositories.chunked_in import find_many_in
@@ -189,7 +190,7 @@ class KeyExpiryAlertManager:
     ) -> None:
         if not key.user_id or key.expires is None:
             return
-        expires: Final = key.expires.replace(tzinfo=timezone.utc) if key.expires.tzinfo is None else key.expires
+        expires: Final = from_db_wall_time(key.expires)
         remaining: Final = expires - now
         if remaining <= timedelta(0):
             return

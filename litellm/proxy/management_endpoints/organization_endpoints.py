@@ -355,7 +355,7 @@ def build_budget_write_data(budget_updates: Mapping[str, object], updated_by: st
     recomputed_reset_at: Final[Mapping[str, object]] = (
         {
             "budget_reset_at": (
-                get_budget_reset_time(budget_duration=budget_duration) if isinstance(budget_duration, str) else None
+                to_db_wall_time(get_budget_reset_time(budget_duration=budget_duration)) if isinstance(budget_duration, str) else None
             )
         }
         if "budget_duration" in budget_updates

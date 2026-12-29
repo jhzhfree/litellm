@@ -4742,7 +4742,7 @@ def _compare(value: _Cell, op: str, arg: object) -> bool:
         case "lte":
             return cast(float, value) <= cast(float, arg)
         case "lt":
-            return cast(datetime, value) < cast(datetime, arg)
+            return cast(datetime, value).replace(tzinfo=None) < cast(datetime, arg).replace(tzinfo=None)
         case "not":
             return value != arg
         case "is":
@@ -4894,7 +4894,7 @@ class _EndUserLedger:
         return [
             types.SimpleNamespace(**vars(budget))
             for budget in self.budgets.values()
-            if budget.budget_reset_at is None or budget.budget_reset_at < reset_at
+            if budget.budget_reset_at is None or budget.budget_reset_at.replace(tzinfo=None).astimezone() < reset_at
         ]
 
     async def _find_budgets(self, where: dict[str, object]):

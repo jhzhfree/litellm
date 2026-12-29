@@ -95,7 +95,7 @@ async def screen_login_password_for_breach(
     if not _breach_recheck_due(last_breach_check_at):
         return False
     breached: Final = await is_password_breached(password, general_settings, client)
-    checked_at: Final = datetime.now(timezone.utc)
+    checked_at: Final = datetime.now().replace(tzinfo=None)
     breached_update: Final[prisma_types.LiteLLM_UserTableUpdateInput] = {
         "last_breach_check_at": checked_at,
         "password_reset_required": True,

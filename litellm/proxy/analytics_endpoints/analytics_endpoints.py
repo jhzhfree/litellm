@@ -1,5 +1,5 @@
 #### Analytics Endpoints #####
-from datetime import datetime, timezone
+from datetime import datetime
 from typing import Annotated, Final
 
 import fastapi
@@ -16,7 +16,7 @@ router: Final = APIRouter()
 
 def _parse_date(value: str, param_name: str) -> datetime:
     try:
-        return datetime.strptime(value, "%Y-%m-%d").replace(tzinfo=timezone.utc)
+        return datetime.strptime(value, "%Y-%m-%d").astimezone()
     except ValueError:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,

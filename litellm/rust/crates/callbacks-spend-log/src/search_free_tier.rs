@@ -5,7 +5,7 @@
 //! the counter key and TTL, the freed cost and the cost breakdown) is decided here from the row
 //! builder input.
 
-use chrono::{DateTime, Datelike, Duration, NaiveDate, Utc};
+use chrono::{DateTime, Datelike, Duration, Local, NaiveDate};
 use serde_json::{Map, Value as Json, json};
 
 const TTL_GRACE_SECONDS: i64 = 3600;
@@ -100,20 +100,20 @@ fn grounding_cost(queries: i64, model_info: &Json) -> f64 {
     per_query * billable as f64
 }
 
-/// The UTC instant the period after `now` starts: tomorrow's midnight, or the 1st of next month.
-fn next_reset(period: Period, now: DateTime<Utc>) -> Option<DateTime<Utc>> {
+/// The local instant the period after `now` starts: tomorrow's midnight, or the 1st of next month.
+fn next_reset(period: Period, now: DateTime<Local>) -> Option<DateTime<Local>> {
     let today = now.date_naive();
     let start = match period {
         Period::Day => today.succ_opt()?,
         Period::Month if today.month() == 12 => NaiveDate::from_ymd_opt(today.year() + 1, 1, 1)?,
         Period::Month => NaiveDate::from_ymd_opt(today.year(), today.month() + 1, 1)?,
     };
-    Some(start.and_hms_opt(0, 0, 0)?.and_utc())
+    Some(start.and_hms_opt(0, 0, 0)?.and_local_timezone(Local).single()?)
 }
 
 /// The allowance this request draws from, or `None` when it has none to draw: a model with no
 /// free allowance, a cache hit, or no grounding queries.
-pub(crate) fn draw(row: &Json, cache_hit: bool, now: DateTime<Utc>) -> Option<Draw> {
+pub(crate) fn draw(row: &Json, cache_hit: bool, now: DateTime<Local>) -> Option<Draw> {
     let payload = row.get("standard_logging_object")?;
     let model_info = payload
         .get("model_map_information")?
@@ -282,8 +282,8 @@ mod tests {
         })
     }
 
-    fn at(year: i32, month: u32, day: u32, hour: u32) -> DateTime<Utc> {
-        Utc.with_ymd_and_hms(year, month, day, hour, 0, 0).unwrap()
+    fn at(year: i32, month: u32, day: u32, hour: u32) -> DateTime<Local> {
+        Local.with_ymd_and_hms(year, month, day, hour, 0, 0).unwrap()
     }
 
     #[rstest]
@@ -291,7 +291,7 @@ mod tests {
     #[case::monthly_rolls_the_year("month", at(2026, 12, 31, 0), "litellm:search_free_tier:gemini:g3:2026-12", 24 * 3600 + 3600)]
     fn the_counter_key_and_ttl_follow_the_period(
         #[case] period: &str,
-        #[case] now: DateTime<Utc>,
+        #[case] now: DateTime<Local>,
         #[case] key: &str,
         #[case] ttl: i64,
     ) {

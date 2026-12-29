@@ -35,7 +35,7 @@ from litellm.proxy.auth.auth_utils import (
 )
 from litellm.proxy.auth.litellm_license import LicenseCheck
 from litellm.proxy.common_utils.callback_config_validation import credential_reference_rejection
-from litellm.proxy.common_utils.timezone_utils import get_budget_reset_time
+from litellm.proxy.common_utils.timezone_utils import get_budget_reset_time, to_db_wall_time
 from litellm.proxy.db.exception_handler import PrismaDBExceptionHandler
 from litellm.proxy.hooks.user_management_event_hooks import UserManagementEventHooks
 from litellm.proxy.list_api.common import PROBLEM_TYPE_BASE, ManagementProblem
@@ -424,7 +424,7 @@ def _user_create_payload(prepared: _PreparedUser) -> _UserCreateData:
         "tpm_limit": row.tpm_limit,
         "rpm_limit": row.rpm_limit,
         "budget_duration": row.budget_duration,
-        "budget_reset_at": get_budget_reset_time(row.budget_duration) if row.budget_duration else None,
+        "budget_reset_at": to_db_wall_time(get_budget_reset_time(row.budget_duration)) if row.budget_duration else None,
         "allowed_cache_controls": row.allowed_cache_controls or (),
         "sso_user_id": row.sso_user_id,
         "object_permission_id": row.object_permission_id,

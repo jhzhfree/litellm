@@ -17,7 +17,7 @@ it replaces (and every other spend column) already has.
 from collections.abc import Mapping, Sequence
 from contextlib import nullcontext
 from dataclasses import dataclass
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timedelta
 from itertools import chain, groupby
 from types import TracebackType
 from typing import TYPE_CHECKING, Final, Protocol
@@ -31,7 +31,7 @@ from litellm.proxy._types import Litellm_EntityType
 from litellm.proxy.db.db_span import db_span
 from litellm.proxy.db.db_transaction_queue.window_spend_update_queue import (
     WindowSpendTransaction,
-    to_naive_utc,
+    to_naive_local,
     window_spend_group_key,
 )
 
@@ -170,10 +170,10 @@ def _with_charged_reset(
     rows: Sequence[CommittedWindowSpend], transaction: WindowSpendTransaction
 ) -> tuple[CommittedWindowSpend, ...]:
     reset: Final = transaction.get("reset_at")
-    start: Final = to_naive_utc(datetime.fromisoformat(transaction["window_start"]))
+    start: Final = to_naive_local(datetime.fromisoformat(transaction["window_start"]))
     return tuple(
         row.model_copy(update={"reset_at": datetime.fromisoformat(reset.replace("Z", "+00:00"))})
-        if reset and to_naive_utc(row.window_start) == start
+        if reset and to_naive_local(row.window_start) == start
         else row
         for row in rows
     )
@@ -337,7 +337,7 @@ async def spend_logs_seed_totals(
 def _exclusion_upper_bound(started_at: datetime) -> datetime:
     """LiteLLM_SpendLogs.startTime is TIMESTAMP(3); floor to the second so a
     millisecond rounding of the batch's own earliest row cannot slip under it."""
-    return to_naive_utc(started_at).replace(microsecond=0)
+    return to_naive_local(started_at).replace(microsecond=0)
 
 
 def _primary_key(transaction: WindowSpendTransaction) -> tuple[str, str, str]:
@@ -379,7 +379,7 @@ async def _seed_base_for_missing_row(
     """
     if _primary_key(transaction) in existing_primary_keys:
         return 0.0
-    window_start: Final = datetime.fromisoformat(transaction["window_start"]).replace(tzinfo=timezone.utc)
+    window_start: Final = datetime.fromisoformat(transaction["window_start"])
     totals: Final = (
         await spend_logs_aggregate(
             prisma_client=prisma_client,
@@ -419,7 +419,7 @@ def _transaction_started_at(transaction: WindowSpendTransaction) -> datetime | N
     started_at: Final = transaction.get("started_at")
     if started_at is None:
         return None
-    return datetime.fromisoformat(started_at).replace(tzinfo=timezone.utc)
+    return datetime.fromisoformat(started_at)
 
 
 def _upsert_params(
@@ -503,7 +503,7 @@ async def commit_window_spend_updates(
         ]
     )
 
-    now: Final = to_naive_utc(datetime.now(timezone.utc))
+    now: Final = to_naive_local(datetime.now())
     verbose_proxy_logger.debug(
         "Spend tracking - committing %d budget window spend upserts over %d existing rows",
         len(ordered),
@@ -583,8 +583,8 @@ async def roll_window_spend_row(
             entity_type,
             entity_id,
             window_duration,
-            to_naive_utc(new_window_start),
-            to_naive_utc(datetime.now(timezone.utc)),
+            to_naive_local(new_window_start),
+            to_naive_local(datetime.now()),
         )
 
 
@@ -597,7 +597,7 @@ async def roll_window_spend_rows(
     """Roll an entity's distinct windows in one statement, within its JSON write transaction."""
     if not windows:
         return
-    normalized: Final = tuple((duration, to_naive_utc(start)) for duration, start in windows)
+    normalized: Final = tuple((duration, to_naive_local(start)) for duration, start in windows)
     unique: Final = tuple(
         (duration, max(start for _, start in entries))
         for duration, entries in groupby(sorted(normalized), key=lambda window: window[0])
@@ -608,8 +608,8 @@ async def roll_window_spend_rows(
             entity_type,
             entity_id,
             tuple(duration for duration, _ in unique),
-            tuple(start.replace(tzinfo=timezone.utc).isoformat() for _, start in unique),
-            datetime.now(timezone.utc).isoformat(),
+            tuple(start.isoformat() for _, start in unique),
+            datetime.now().replace(tzinfo=None).isoformat(),
         )
 
 
@@ -634,6 +634,6 @@ async def open_window_spend_row(
             entity_type,
             entity_id,
             window_duration,
-            to_naive_utc(window_start),
-            None if replaces_window_start is None else to_naive_utc(replaces_window_start),
+            to_naive_local(window_start),
+            None if replaces_window_start is None else to_naive_local(replaces_window_start),
         )

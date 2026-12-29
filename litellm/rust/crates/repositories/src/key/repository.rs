@@ -6,7 +6,7 @@ use std::{
     time::{SystemTime, UNIX_EPOCH},
 };
 
-use chrono::{DateTime, Utc};
+use chrono::{DateTime, Local};
 use litellm_db::Call;
 use serde::Serialize;
 
@@ -67,7 +67,7 @@ impl KeyRepository {
         let active_token = match cached {
             Some(active_token) => active_token,
             None => {
-                let at = DateTime::<Utc>::from(now).naive_utc();
+                let at = DateTime::<Local>::from(now).naive_local();
                 match queries::find_deprecated_key(session.executor(), token, at).await {
                     Ok(Some(deprecated)) => {
                         self.deprecated_keys().insert(

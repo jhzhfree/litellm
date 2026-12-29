@@ -1,6 +1,6 @@
 {
   "db_name": "PostgreSQL",
-  "query": "UPDATE \"LiteLLM_UserTable\"\nSET teams = array_remove(teams, $2),\n    updated_at = NOW() AT TIME ZONE 'UTC'\nWHERE user_id = $1\n  AND $2 = ANY (teams)\n",
+  "query": "UPDATE \"LiteLLM_UserTable\"\nSET teams = array_remove(teams, $2),\n    updated_at = LOCALTIMESTAMP\nWHERE user_id = $1\n  AND $2 = ANY (teams)\n",
   "describe": {
     "columns": [],
     "parameters": {

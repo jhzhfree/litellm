@@ -362,4 +362,4 @@ def test_new_budget_request_resets_on_the_same_schedule_as_other_budgets(budget_
     assert result is not None
     assert result.budget_duration == budget_duration
     assert result.budget_reset_at is not None
-    assert earliest <= result.budget_reset_at <= latest
+    assert earliest <= result.budget_reset_at.replace(tzinfo=None).astimezone() <= latest

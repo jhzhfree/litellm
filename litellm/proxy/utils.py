@@ -10468,7 +10468,7 @@ MIN_ELAPSED_WINDOW_FRACTION: Final = 1 / 24
 
 
 def _as_aware(moment: datetime) -> datetime:
-    return moment if moment.tzinfo is not None else moment.replace(tzinfo=timezone.utc)
+    return moment if moment.tzinfo is not None else moment.astimezone()
 
 
 def _reset_window(budget_duration: str, budget_reset_at: datetime) -> tuple[datetime, datetime] | None:

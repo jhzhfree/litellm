@@ -1,7 +1,7 @@
 from base64 import b64encode
 from collections.abc import AsyncIterator, Awaitable, Callable, Mapping
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import datetime
 from types import MappingProxyType
 from typing import Final, Protocol, TypeAlias
 
@@ -174,7 +174,7 @@ def build_kill_switch_audit_log(
     return with_audit_actor(
         LiteLLM_AuditLogs(
             id=str(uuid.uuid4()),
-            updated_at=datetime.now(timezone.utc),
+            updated_at=datetime.now().replace(tzinfo=None),
             changed_by=get_audit_log_changed_by(
                 litellm_changed_by=None,
                 user_api_key_dict=user_api_key_dict,

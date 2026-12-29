@@ -20,7 +20,7 @@ import hashlib
 import random
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import datetime
 from itertools import chain, groupby
 from types import MappingProxyType
 from typing import TYPE_CHECKING, Final, NamedTuple
@@ -218,7 +218,7 @@ def _turn_time_utc(start_time_iso: str) -> datetime | None:
         return None
     if parsed.tzinfo is None:
         return parsed
-    return parsed.astimezone(timezone.utc).replace(tzinfo=None)
+    return parsed.astimezone().replace(tzinfo=None)
 
 
 def _mapping_or_none(value: object) -> Mapping[object, object] | None:

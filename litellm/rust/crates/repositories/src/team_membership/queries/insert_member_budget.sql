@@ -14,8 +14,8 @@ SELECT $1::text,
        $4::timestamp,
        $5::text,
        $6::text,
-       NOW() AT TIME ZONE 'UTC',
-       NOW() AT TIME ZONE 'UTC'
+       LOCALTIMESTAMP,
+       LOCALTIMESTAMP
 WHERE NOT EXISTS (
     SELECT 1
     FROM "LiteLLM_TeamMembership"

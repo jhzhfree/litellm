@@ -21,7 +21,7 @@ WITH deleted AS (
            model_spend, COALESCE(models, '{}'), object_permission_id, organization_id, permissions,
            COALESCE(policies, '{}'), project_id, rotation_count, rotation_interval, router_settings, rpm_limit,
            settings_updated_at, soft_budget_cooldown, spend, team_id, token, total_spend, tpd_limit, tpm_limit,
-           updated_at, updated_by, user_id, NOW() AT TIME ZONE 'UTC'
+           updated_at, updated_by, user_id, LOCALTIMESTAMP
     FROM deleted
 )
 SELECT d.token AS "token!",

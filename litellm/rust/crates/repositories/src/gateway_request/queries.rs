@@ -91,7 +91,7 @@ mod tests {
         )]
         let row = sqlx::query_as::<_, (i64, i64, bool)>(
             r#"SELECT successful_requests, failed_requests,
-                      ABS(EXTRACT(EPOCH FROM (updated_at - (NOW() AT TIME ZONE 'UTC')))) < 3600
+                      ABS(EXTRACT(EPOCH FROM (updated_at - (LOCALTIMESTAMP)))) < 3600
                FROM "LiteLLM_DailyGatewayRequests"
                WHERE date = $1 AND category = 'llm' AND route = '/v1/messages'"#,
         )

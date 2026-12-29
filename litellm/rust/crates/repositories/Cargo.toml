@@ -9,7 +9,7 @@ include = ["Cargo.toml", "README.md", "src/**", ".sqlx/**"]
 
 [dependencies]
 litellm-call-scope.workspace = true
-chrono = { workspace = true, features = ["serde"] }
+chrono = { workspace = true, features = ["serde", "clock"] }
 jiff.workspace = true
 litellm-core-utils.workspace = true
 litellm-budget-scopes.workspace = true

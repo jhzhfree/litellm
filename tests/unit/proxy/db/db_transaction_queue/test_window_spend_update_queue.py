@@ -6,7 +6,7 @@ import pytest
 from litellm.proxy.db.db_transaction_queue.window_spend_update_queue import (
     WindowSpendUpdateQueue,
     build_window_spend_transaction,
-    to_naive_utc,
+    to_naive_local,
 )
 
 WINDOW_A = datetime(2026, 8, 1, tzinfo=timezone.utc)
@@ -31,27 +31,29 @@ def _txn(
     )
 
 
-def test_build_window_spend_transaction_stores_naive_utc_iso():
-    """window_start rides the Redis buffer as a string and lands in a naive-UTC
-    TIMESTAMP(3) column, so a non-UTC input must be converted, not truncated."""
-    non_utc = datetime(2026, 8, 1, 20, 0, tzinfo=timezone(timedelta(hours=-4)))
+def test_build_window_spend_transaction_stores_naive_local_iso():
+    """window_start rides the Redis buffer as a string and lands in a system-local
+    TIMESTAMP(3) column, so an aware input must be converted, not truncated."""
+    non_local = datetime(2026, 8, 1, 20, 0, tzinfo=timezone(timedelta(hours=-4)))
 
-    assert _txn("k1", non_utc, 1.0) == {
+    assert _txn("k1", non_local, 1.0) == {
         "entity_type": "key",
         "entity_id": "k1",
         "window_duration": "30d",
-        "window_start": "2026-08-02T00:00:00.000000",
+        "window_start": non_local.astimezone().replace(tzinfo=None).isoformat(timespec="microseconds"),
         "spend": 1.0,
         "started_at": None,
     }
 
 
-def test_build_window_spend_transaction_stores_started_at_as_naive_utc_iso():
+def test_build_window_spend_transaction_stores_started_at_as_naive_local_iso():
     """started_at is compared against LiteLLM_SpendLogs.startTime, which the
-    spend log writer stores after converting the request start to UTC."""
-    non_utc = datetime(2026, 8, 10, 8, 30, 15, 123456, tzinfo=timezone(timedelta(hours=-4)))
+    spend log writer stores as system-local wall time."""
+    non_local = datetime(2026, 8, 10, 8, 30, 15, 123456, tzinfo=timezone(timedelta(hours=-4)))
 
-    assert _txn("k1", WINDOW_A, 1.0, started_at=non_utc)["started_at"] == "2026-08-10T12:30:15.123456"
+    assert _txn("k1", WINDOW_A, 1.0, started_at=non_local)["started_at"] == (
+        non_local.astimezone().replace(tzinfo=None).isoformat(timespec="microseconds")
+    )
 
 
 @pytest.mark.asyncio
@@ -68,12 +70,12 @@ async def test_aggregation_keeps_the_earliest_started_at_of_the_batch():
     aggregated = await queue.flush_and_get_aggregated_window_spend_transactions()
 
     assert len(aggregated) == 1
-    assert aggregated[0]["started_at"] == "2026-08-10T12:00:00.000000"
+    assert aggregated[0]["started_at"] == earliest.astimezone().replace(tzinfo=None).isoformat(timespec="microseconds")
 
 
-def test_to_naive_utc_leaves_naive_values_alone():
+def test_to_naive_local_leaves_naive_values_alone():
     naive = datetime(2026, 8, 1, 12, 0)
-    assert to_naive_utc(naive) == naive
+    assert to_naive_local(naive) == naive
 
 
 @pytest.mark.asyncio

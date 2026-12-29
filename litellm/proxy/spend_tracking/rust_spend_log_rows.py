@@ -2,7 +2,7 @@ import json
 import time
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import datetime
 from functools import lru_cache
 from typing import (
     TYPE_CHECKING,
@@ -200,7 +200,9 @@ def _request_metadata(litellm_params: Mapping[str, object]) -> Mapping[str, obje
 
 
 def _timestamp(value: datetime) -> Mapping[str, object]:
-    return {"raw": value.isoformat(), "utc": value.astimezone(timezone.utc).isoformat()}
+    local: Final = value.astimezone().replace(tzinfo=None) if value.tzinfo is not None else value
+    wall_clock: Final = local.isoformat()
+    return {"raw": wall_clock, "utc": wall_clock}
 
 
 def _metadata(metadata: Mapping[str, object]) -> Mapping[str, object]:

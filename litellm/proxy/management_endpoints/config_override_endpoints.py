@@ -2,7 +2,7 @@ import asyncio
 import json
 import os
 from collections.abc import Mapping, Sequence
-from datetime import datetime, timezone
+from datetime import datetime
 from types import MappingProxyType
 from typing import TYPE_CHECKING, Final, Literal, Protocol, overload
 
@@ -121,7 +121,7 @@ async def _emit_config_override_audit_log(
             request_data=with_audit_actor(
                 LiteLLM_AuditLogs(
                     id=str(uuid.uuid4()),
-                    updated_at=datetime.now(timezone.utc),
+                    updated_at=datetime.now().replace(tzinfo=None),
                     changed_by=litellm_changed_by or user_api_key_dict.user_id or litellm_proxy_admin_name,
                     changed_by_api_key=user_api_key_dict.api_key,
                     table_name=LitellmTableNames.CONFIG_OVERRIDES_TABLE_NAME,

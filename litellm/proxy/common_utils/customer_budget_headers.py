@@ -1,6 +1,6 @@
 import re
 from collections.abc import Mapping
-from datetime import datetime, timezone
+from datetime import datetime
 from itertools import chain
 from typing import Final
 
@@ -25,10 +25,8 @@ def _budget_headers(
         **(
             {
                 f"{prefix}-budget-reset-at{suffix}": (
-                    reset_at if reset_at.tzinfo is not None else reset_at.replace(tzinfo=timezone.utc)
-                )
-                .astimezone(timezone.utc)
-                .isoformat()
+                    reset_at.replace(tzinfo=None).astimezone()
+                ).isoformat()
             }
             if reset_at is not None
             else {}

@@ -63,7 +63,7 @@ from litellm.proxy._types import (  # re-exported
     user_api_key_has_admin_view,
 )
 from litellm.proxy.auth.route_checks import is_proxy_credential_pass_through_route
-from litellm.proxy.common_utils.timezone_utils import get_budget_reset_time
+from litellm.proxy.common_utils.timezone_utils import get_budget_reset_time, to_db_wall_time
 from litellm.proxy.common_utils.user_api_key_cache import UserApiKeyCache
 from litellm.proxy.management.teams.authz import is_team_admin
 from litellm.proxy.utils import (  # noqa: F401  # legacy module exports
@@ -790,7 +790,7 @@ async def upsert_budget_and_membership(
     if "budget_duration" in write_data:
         duration: Final = write_data["budget_duration"]
         write_data["budget_reset_at"] = (
-            get_budget_reset_time(budget_duration=duration) if duration is not None else None
+            to_db_wall_time(get_budget_reset_time(budget_duration=duration)) if duration is not None else None
         )
 
     is_shared_default: Final = existing_budget_id is not None and (

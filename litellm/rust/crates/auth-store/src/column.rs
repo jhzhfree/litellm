@@ -1,6 +1,6 @@
 //! One database column read as one field of the record the auth cache holds.
 
-use chrono::{Datelike, NaiveDateTime};
+use chrono::{DateTime, Datelike, Local, NaiveDateTime, TimeZone, Utc};
 use litellm_python_compat::{Value, datetime::IsoDateTime, json};
 use litellm_redis_store::FromValue;
 use litellm_repositories::RawJson;
@@ -59,11 +59,25 @@ pub(crate) fn require_column<T>(column: &'static str, value: Option<T>) -> Resul
     value.ok_or(Error::row(column))
 }
 
-/// A timestamp column as Python's driver hands it out: an aware UTC `datetime`, or the column the
-/// model refuses for a year a `datetime` cannot hold.
+/// A wall-clock timestamp column read in the system timezone, falling back to UTC for a DST gap.
+pub(crate) fn local_at(at: &NaiveDateTime) -> DateTime<chrono::Local> {
+    Local
+        .from_local_datetime(at)
+        .single()
+        .unwrap_or_else(|| Utc.from_utc_datetime(at).into())
+}
+
+/// A timestamp column as Python's driver hands it out: an aware `datetime` in the system timezone,
+/// or the column the model refuses for a year a `datetime` cannot hold.
 pub(crate) fn instant(column: &'static str, at: NaiveDateTime) -> Result<IsoDateTime, Error> {
     match at.year() {
-        1..=9999 => Ok(IsoDateTime::utc(at.and_utc().timestamp_micros())),
+        1..=9999 => {
+            let at = local_at(&at);
+            Ok(IsoDateTime::Aware {
+                utc: at.timestamp_micros(),
+                offset: i64::from(at.offset().local_minus_utc()) * 1_000_000,
+            })
+        }
         _ => Err(Error::row(column)),
     }
 }

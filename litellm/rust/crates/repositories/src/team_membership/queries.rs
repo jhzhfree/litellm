@@ -9,7 +9,7 @@ use litellm_db::Error;
 use super::repository::{NewCappedMemberBudget, NewMemberBudget, RosterRole};
 use crate::RawJson;
 use crate::budget::Budget;
-use crate::utc_timestamp::naive_utc;
+use crate::utc_timestamp::naive_local;
 
 /// A user's membership of a team, with the per-member budget when one is assigned, as the host's
 /// `LiteLLM_TeamMembership` model reads it
@@ -114,7 +114,7 @@ pub(super) async fn insert_member_budget(
         budget.budget_id,
         &budget.allowed_models,
         budget.budget_duration,
-        budget.budget_reset_at.and_then(naive_utc),
+        budget.budget_reset_at.and_then(naive_local),
         budget.created_by,
         budget.updated_by,
         user_id,
@@ -444,9 +444,9 @@ mod tests {
                    ARRAY(SELECT budget_id FROM "LiteLLM_TeamMembership"
                          WHERE user_id = 'member-add-user' AND team_id = 'member-add-team') AS membership_budgets,
                    (SELECT count(*) FROM "LiteLLM_BudgetTable" WHERE budget_id = 'member-own-budget') AS own_budgets,
-                   (SELECT abs(extract(epoch FROM updated_at - (now() AT TIME ZONE 'UTC'))) < 1
+                   (SELECT abs(extract(epoch FROM updated_at - (LOCALTIMESTAMP))) < 1
                     FROM "LiteLLM_UserTable" WHERE user_id = 'member-add-user') AS user_stamped,
-                   (SELECT abs(extract(epoch FROM updated_at - (now() AT TIME ZONE 'UTC'))) < 1
+                   (SELECT abs(extract(epoch FROM updated_at - (LOCALTIMESTAMP))) < 1
                     FROM "LiteLLM_TeamTable" WHERE team_id = 'member-add-team') AS team_stamped,
                    (SELECT teams FROM "LiteLLM_UserTable" WHERE user_id = 'member-add-bystander') AS bystander_teams,
                    (SELECT members_with_roles FROM "LiteLLM_TeamTable"
@@ -612,8 +612,8 @@ mod tests {
                 'updated_by', updated_by,
                 'max_budget', max_budget,
                 'budget_reset_count', budget_reset_count,
-                'stamped', abs(extract(epoch FROM created_at - (now() AT TIME ZONE 'UTC'))) < 1
-                    AND abs(extract(epoch FROM updated_at - (now() AT TIME ZONE 'UTC'))) < 1
+                'stamped', abs(extract(epoch FROM created_at - (LOCALTIMESTAMP))) < 1
+                    AND abs(extract(epoch FROM updated_at - (LOCALTIMESTAMP))) < 1
             )
             FROM "LiteLLM_BudgetTable"
             WHERE budget_id = 'member-own-budget'
@@ -1042,7 +1042,7 @@ mod tests {
         assert_eq!(
             text(
                 &mut tx,
-                r#"SELECT string_agg((abs(extract(epoch FROM stamped - (now() AT TIME ZONE 'UTC'))) < 1)::text, ',')
+                r#"SELECT string_agg((abs(extract(epoch FROM stamped - (LOCALTIMESTAMP))) < 1)::text, ',')
                    FROM (SELECT updated_at AS stamped FROM "LiteLLM_UserTable" WHERE user_id = 'leaver'
                          UNION ALL SELECT updated_at FROM "LiteLLM_TeamTable" WHERE team_id = 'roster'
                          UNION ALL SELECT deleted_at FROM "LiteLLM_DeletedVerificationToken") AS stamps"#,

@@ -125,6 +125,7 @@ from litellm.proxy.common_utils.timezone_utils import (
     get_budget_reset_time,
     get_budget_window_reset_fields,
     keeps_budget_reset,
+    to_db_wall_time,
 )
 from litellm.proxy.common_utils.user_api_key_cache import AUTH_OBJECTS_TARGET, UserApiKeyCache
 from litellm.proxy.db.master_key_migration import reencrypt_auth_profile_secrets, reencrypt_stored_values
@@ -614,7 +615,7 @@ def _effective_key_for_generate(
         now + timedelta(seconds=duration_in_seconds(duration=data.duration)) if data.duration is not None else None
     )
     budget_reset_at: Final = (
-        get_budget_reset_time(budget_duration=data.budget_duration) if data.budget_duration is not None else None
+        to_db_wall_time(get_budget_reset_time(budget_duration=data.budget_duration)) if data.budget_duration is not None else None
     )
     key_rotation_at: Final = (
         now + timedelta(seconds=duration_in_seconds(duration=data.rotation_interval))
@@ -730,9 +731,9 @@ def calculate_key_rotation_time(rotation_interval: str) -> datetime:
         rotation_interval: String representing the rotation interval (e.g., '30d', '90d', '1h')
 
     Returns:
-        datetime: The calculated next rotation time in UTC
+        datetime: The calculated next rotation time in system-local wall clock
     """
-    now: Final = datetime.now(timezone.utc)
+    now: Final = datetime.now().replace(tzinfo=None)
     interval_seconds: Final = duration_in_seconds(rotation_interval)
     return now + timedelta(seconds=interval_seconds)
 
@@ -3584,7 +3585,7 @@ async def prepare_key_update_data(
         elif duration and (isinstance(duration, str)) and len(duration) > 0:
             duration_s: Final = duration_in_seconds(duration=duration)
             expires: Final = datetime.now(timezone.utc) + timedelta(seconds=duration_s)
-            non_default_values["expires"] = expires
+            non_default_values["expires"] = to_db_wall_time(expires)
 
     if "budget_duration" in non_default_values:
         budget_duration: Final = non_default_values.pop("budget_duration")
@@ -3596,7 +3597,7 @@ async def prepare_key_update_data(
             if not keeps_budget_reset(
                 budget_duration, existing_key_row.budget_duration, existing_key_row.budget_reset_at
             ):
-                non_default_values["budget_reset_at"] = get_budget_reset_time(budget_duration=budget_duration)
+                non_default_values["budget_reset_at"] = to_db_wall_time(get_budget_reset_time(budget_duration=budget_duration))
 
     if "budget_limits" in non_default_values:
         requested_windows: Final = budget_limit_windows(data.budget_limits)
@@ -4996,7 +4997,7 @@ async def _release_alias_from_inactive_keys(
             "key_alias": key_alias,
             "team_id": team_id,
             "user_id": user_id,
-            "OR": [{"blocked": True}, {"expires": {"lte": datetime.now(timezone.utc)}}],
+            "OR": [{"blocked": True}, {"expires": {"lte": datetime.now().replace(tzinfo=None)}}],
         },
         data={"key_alias": None},
     )
@@ -5180,7 +5181,7 @@ async def bulk_generate_team_keys(
     )
     non_members: Final = frozenset(requested_ids) - frozenset(member_ids)
 
-    now: Final = datetime.now(timezone.utc)
+    now: Final = datetime.now().replace(tzinfo=None)
     active_keys: Final = await find_many_in(
         _writer_verification_token_table(prisma_client),
         "user_id",
@@ -5297,7 +5298,7 @@ async def bulk_update_team_keys(
         # "all" excludes blocked/expired — bulk refresh shouldn't revive a key an admin disabled.
         # `blocked` is Boolean? with no default; `/key/generate` writes NULL. Prisma's `NOT`
         # excludes NULLs, so explicitly OR `false` with `null` to include them.
-        now: Final = datetime.now(timezone.utc)
+        now: Final = datetime.now().replace(tzinfo=None)
         existing_keys = await _prisma_table(VerificationTokenRepository(prisma_client)).find_many(
             where={
                 "team_id": data.team_id,
@@ -6059,12 +6060,12 @@ async def generate_key_helper_fn(
     if key_budget_duration is None:  # one-time budget
         key_reset_at = None
     else:
-        key_reset_at = get_budget_reset_time(budget_duration=key_budget_duration)
+        key_reset_at = to_db_wall_time(get_budget_reset_time(budget_duration=key_budget_duration))
 
     if budget_duration is None:  # one-time budget
         reset_at = None
     else:
-        reset_at = get_budget_reset_time(budget_duration=budget_duration)
+        reset_at = to_db_wall_time(get_budget_reset_time(budget_duration=budget_duration))
 
     # Initialize reset_at for each budget window
     budget_limits_json: str | None = None
@@ -6135,7 +6136,7 @@ async def generate_key_helper_fn(
         key_data: Final = {
             "token": token,
             "key_alias": key_alias,
-            "expires": expires,
+            "expires": to_db_wall_time(expires),
             "models": models,
             "aliases": aliases_json,
             "config": config_json,
@@ -6549,7 +6550,7 @@ def _transform_verification_tokens_to_deleted_records(
     if not keys:
         return []
 
-    deleted_at: Final = datetime.now(timezone.utc)
+    deleted_at: Final = datetime.now().replace(tzinfo=None)
     records: Final = []
     for key in keys:
         key_payload = key.model_dump()
@@ -6993,7 +6994,7 @@ async def _insert_deprecated_key(
         return
 
     try:
-        revoke_at: Final = datetime.now(timezone.utc) + timedelta(seconds=grace_seconds)
+        revoke_at: Final = to_db_wall_time(datetime.now(timezone.utc) + timedelta(seconds=grace_seconds))
         await _deprecated_verification_token_table(prisma_client).upsert(
             where={"token": old_token_hash},
             data={
@@ -7640,7 +7641,7 @@ def _advance_one_key_budget_window(window: Mapping[str, object], now: datetime) 
     duration: Final = window.get("budget_duration")
     if not isinstance(duration, str) or not duration:
         return window
-    start: Final = normalize_budget_window_start(now.astimezone(timezone.utc))
+    start: Final = normalize_budget_window_start(now.astimezone()).replace(tzinfo=None)
     new_reset_at: Final = start + timedelta(seconds=duration_in_seconds_from(start, duration))
     return {
         **window,
@@ -7998,7 +7999,7 @@ def _derive_key_status(row: Mapping[str, object], now: datetime) -> KeyStatus:
         return "revoked"
     if source.expires is None:
         return "active"
-    expires_utc: Final = source.expires if source.expires.tzinfo else source.expires.replace(tzinfo=timezone.utc)
+    expires_utc: Final = source.expires.replace(tzinfo=None).astimezone()
     return "expired" if expires_utc < now else "active"
 
 
@@ -8513,7 +8514,7 @@ def _build_key_filter_conditions(
 
     # Apply team_id, project_id and access_group_id as global AND filters so they
     # narrow results across all visibility conditions (own keys, team keys, etc.)
-    now: Final = datetime.now(timezone.utc)
+    now: Final = datetime.now().replace(tzinfo=None)
     status_where: Final = _build_status_where_clause(status_filter, now)
     global_filters: Final[tuple[Mapping[str, object], ...]] = (
         *(
@@ -8883,7 +8884,7 @@ async def block_key(
                 request_data=with_audit_actor(
                     LiteLLM_AuditLogs(
                         id=str(uuid.uuid4()),
-                        updated_at=datetime.now(timezone.utc),
+                        updated_at=datetime.now().replace(tzinfo=None),
                         changed_by=get_audit_log_changed_by(
                             litellm_changed_by=litellm_changed_by,
                             user_api_key_dict=user_api_key_dict,
@@ -9000,7 +9001,7 @@ async def unblock_key(
                 request_data=with_audit_actor(
                     LiteLLM_AuditLogs(
                         id=str(uuid.uuid4()),
-                        updated_at=datetime.now(timezone.utc),
+                        updated_at=datetime.now().replace(tzinfo=None),
                         changed_by=get_audit_log_changed_by(
                             litellm_changed_by=litellm_changed_by,
                             user_api_key_dict=user_api_key_dict,

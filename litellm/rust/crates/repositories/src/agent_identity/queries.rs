@@ -100,7 +100,7 @@ mod tests {
         )]
         let stamped_within_a_second: Vec<(String, Option<bool>)> = sqlx::query_as(
             r#"
-            SELECT agent_id, abs(extract(epoch FROM last_authenticated_at - (now() AT TIME ZONE 'UTC'))) < 1
+            SELECT agent_id, abs(extract(epoch FROM last_authenticated_at - (LOCALTIMESTAMP))) < 1
             FROM "LiteLLM_AgentIdentity"
             WHERE agent_id IN ('agent-identity-a', 'agent-identity-b')
             ORDER BY agent_id

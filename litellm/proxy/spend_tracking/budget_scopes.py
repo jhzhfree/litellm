@@ -3,7 +3,7 @@ windows and keys) live in the Rust ``litellm-budget-scopes`` crate. This module 
 API and the calls into those rules."""
 
 from collections.abc import Mapping, Sequence
-from datetime import date, datetime, timezone
+from datetime import date, datetime
 from typing import TYPE_CHECKING, Final
 from urllib.parse import unquote
 
@@ -34,7 +34,7 @@ def valid_scope_duration(duration: str) -> bool:
 
 
 def scope_window(duration: str, now: datetime) -> tuple[date, date]:
-    start, end = budget_scope_window(duration, now.astimezone(timezone.utc).date().isoformat())
+    start, end = budget_scope_window(duration, now.astimezone().date().isoformat())
     return date.fromisoformat(start), date.fromisoformat(end)
 
 
@@ -104,7 +104,7 @@ def scope_counters(
             org_id,
             user_id,
             tool,
-            now.astimezone(timezone.utc).date().isoformat(),
+            now.astimezone().date().isoformat(),
         )
     )
 

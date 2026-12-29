@@ -157,7 +157,7 @@ DO $$
 DECLARE
     partition_interval CONSTANT text := 'day';
     precreate_ahead CONSTANT int := 7;
-    today CONSTANT date := (now() AT TIME ZONE 'UTC')::date;
+    today CONSTANT date := LOCALTIMESTAMP::date;
     oldest_day CONSTANT date := today;
     step interval;
     lower_bound date;

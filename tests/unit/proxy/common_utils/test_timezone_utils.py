@@ -181,8 +181,8 @@ def test_new_custom_day_window_starts_at_creation_before_reset_time(duration: st
     settings: Final = BudgetResetSettings(timezone="UTC", reset_time_of_day=time(6, 0))
     now: Final = datetime(2025, 6, 10, 3, 0, tzinfo=timezone.utc)
     fields: Final = get_budget_window_reset_fields(duration, settings=settings, now=now)
-    assert datetime.fromisoformat(fields["window_start"]) == now
-    assert datetime.fromisoformat(fields["reset_at"]) == compute_budget_reset_at(duration, settings, now)
+    assert datetime.fromisoformat(fields["window_start"]) == now.astimezone().replace(tzinfo=None)
+    assert datetime.fromisoformat(fields["reset_at"]) == compute_budget_reset_at(duration, settings, now).astimezone().replace(tzinfo=None)
 
 
 @pytest.mark.parametrize("duration", ["1d", "7d", "2d"])
@@ -190,4 +190,4 @@ def test_new_window_keeps_scheduled_start_once_reset_time_passed(duration: str) 
     settings: Final = BudgetResetSettings(timezone="UTC", reset_time_of_day=time(6, 0))
     now: Final = datetime(2025, 6, 10, 7, 0, tzinfo=timezone.utc)
     fields: Final = get_budget_window_reset_fields(duration, settings=settings, now=now)
-    assert datetime.fromisoformat(fields["window_start"]) < now
+    assert datetime.fromisoformat(fields["window_start"]) < now.astimezone().replace(tzinfo=None)

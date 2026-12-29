@@ -19,6 +19,7 @@ from typing import (
     TypeAlias,
     TypeVar,
     cast,  # noqa: TID251  # custom-logger and cold-storage payloads are untyped JSON
+    runtime_checkable,
 )
 
 import fastapi
@@ -142,6 +143,7 @@ _INTERNAL_HEALTH_CHECK_API_KEYS: Final = (
 _RowT = TypeVar("_RowT")
 
 
+@runtime_checkable
 class _SupportsModelDump(Protocol):
     def model_dump(self) -> Mapping[str, object]: ...
 
@@ -3646,7 +3648,7 @@ async def view_spend_logs(
                     take=SPEND_LOGS_PAGINATION_COUNT_CAP,
                     http_response=fastapi_response,
                 )
-                return data
+                return _localize_spend_log_rows(data)
 
             # Legacy behavior: return summarized data (when summarize=true)
             summary_sql_and_params: Final = _spend_logs_daily_summary_sql(
@@ -3700,7 +3702,7 @@ async def view_spend_logs(
                 take=SPEND_LOGS_PAGINATION_COUNT_CAP,
                 http_response=fastapi_response,
             )
-            return data
+            return _localize_spend_log_rows(data)
 
         return None
 
@@ -4741,6 +4743,17 @@ def _localize_row_times(row: Mapping[str, object]) -> dict[str, object]:
         key: _as_local_wall_time(value) if key in _SPEND_LOG_WALL_TIME_FIELDS else value
         for key, value in row.items()
     }
+
+
+def _localize_spend_log_rows(data: Sequence[object]) -> list[object]:
+    return [
+        _localize_row_times(row)
+        if isinstance(row, Mapping)
+        else _localize_row_times(row.model_dump())
+        if isinstance(row, _SupportsModelDump)
+        else row
+        for row in data
+    ]
 
 
 async def _build_ui_spend_logs_response(

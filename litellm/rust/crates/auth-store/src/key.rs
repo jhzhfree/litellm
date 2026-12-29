@@ -3,6 +3,8 @@
 use std::sync::Arc;
 
 use chrono::SecondsFormat;
+
+use crate::column::local_at;
 use litellm_gateway_auth_core::KeyHash;
 use litellm_redis_store::auth_cache::{KeyEntry, ObjectPermissionEntry};
 use litellm_repositories::{KeyRepository, KeyView, ObjectPermissionRepository, Side};
@@ -158,7 +160,7 @@ fn key_entry(
         spend: *spend,
         total_spend: *total_spend,
         max_budget: *max_budget,
-        expires: expires.map(|at| at.and_utc().to_rfc3339_opts(SecondsFormat::AutoSi, false)),
+        expires: expires.map(|at| local_at(&at).to_rfc3339_opts(SecondsFormat::AutoSi, false)),
         models: models.clone(),
         aliases: column("aliases", aliases)?,
         config: column("config", config)?,

@@ -10,7 +10,7 @@ use sqlx::{
 use litellm_db::Error;
 
 use super::repository::NewAuditLog;
-use crate::utc_timestamp::naive_utc;
+use crate::utc_timestamp::naive_local;
 
 /// One row as the insert reads it out of its JSON parameter.
 #[derive(Serialize)]
@@ -35,7 +35,7 @@ pub(super) async fn insert_audit_logs(
         .iter()
         .map(|row| Row {
             id: &row.id,
-            updated_at: naive_utc(row.updated_at),
+            updated_at: naive_local(row.updated_at),
             changed_by: row.changed_by.as_deref(),
             changed_by_api_key: row.changed_by_api_key.as_deref(),
             action: &row.action,

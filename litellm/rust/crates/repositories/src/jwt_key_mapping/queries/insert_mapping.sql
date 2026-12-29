@@ -9,6 +9,6 @@ INSERT INTO "LiteLLM_JWTKeyMapping" (
     created_at,
     updated_at
 )
-VALUES ($1, $2, $3, $4, $5, $6, $6, NOW() AT TIME ZONE 'UTC', NOW() AT TIME ZONE 'UTC')
+VALUES ($1, $2, $3, $4, $5, $6, $6, LOCALTIMESTAMP, LOCALTIMESTAMP)
 ON CONFLICT (jwt_issuer, jwt_claim_name, jwt_claim_value) DO NOTHING
 RETURNING token

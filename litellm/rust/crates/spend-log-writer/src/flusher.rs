@@ -165,7 +165,7 @@ impl<S: LedgerStore> SpendLogFlusher<S> {
             self.settings.write_batch_max_bytes,
             self.settings.write_batch_max_rows,
         ) {
-            let now = chrono::Utc::now().naive_utc();
+            let now = chrono::Local::now().naive_local();
             let mut writes = Vec::with_capacity(end - start);
             let mut refused = Vec::new();
             for row in &rows[start..end] {
@@ -428,7 +428,7 @@ mod tests {
     async fn a_systemic_failure_is_not_isolated(#[case] code: &'static str) {
         let flusher = flusher(FakeStore::new(Box::new(move |_, _| Some(sqlstate(code)))));
         let writes = vec![
-            crate::statement::spend_log_write(&charged("a"), None, chrono::Utc::now().naive_utc())
+            crate::statement::spend_log_write(&charged("a"), None, chrono::Local::now().naive_local())
                 .expect("write"),
         ];
 
@@ -455,7 +455,7 @@ mod tests {
             crate::statement::spend_log_write(
                 &charged("rejected"),
                 None,
-                chrono::Utc::now().naive_utc(),
+                chrono::Local::now().naive_local(),
             )
             .expect("write"),
         ];
@@ -494,7 +494,7 @@ mod tests {
         let flusher = flusher(FakeStore::new(Box::new(|writes, _| {
             (!charges_only(writes)).then(|| sqlstate("22P02"))
         })));
-        let now = chrono::Utc::now().naive_utc();
+        let now = chrono::Local::now().naive_local();
         let writes: Vec<_> = [charged("a"), charged("b")]
             .iter()
             .map(|row| crate::statement::spend_log_write(row, None, now).expect("write"))

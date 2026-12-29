@@ -2,7 +2,7 @@
 
 import hashlib
 import json
-from datetime import date, datetime, timezone
+from datetime import date, datetime
 from typing import Annotated, Final
 
 from fastapi import APIRouter, Depends, HTTPException, Query
@@ -73,7 +73,7 @@ async def update_deprecation_alert_state(
         status=data.status,
         last_seen_date=data.last_seen_date,
         last_seen_requests=data.last_seen_requests,
-        updated_at=datetime.now(timezone.utc),
+        updated_at=datetime.now().replace(tzinfo=None),
         updated_by=user.user_id,
     )
     await repository.set_param(_state_key(data.model, data.deprecation_date), state.model_dump(mode="json"))

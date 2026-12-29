@@ -60,7 +60,7 @@ pub(crate) fn number_of(value: &Value) -> Option<f64> {
 
 /// One timestamp of the request, as the glue reads it from a Python `datetime`.
 pub(crate) struct Timestamp {
-    /// `value.astimezone(timezone.utc).isoformat()`, which the row stores.
+    /// The system-local wall clock `value.isoformat()` text that the `timestamp(3)` column stores.
     pub(crate) utc: String,
     /// `value.isoformat()` parsed back, for the request duration.
     pub(crate) raw: Option<IsoDateTime>,

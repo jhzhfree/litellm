@@ -6,7 +6,7 @@ from typing import Final, Literal, Protocol, TypeAlias
 from pydantic import TypeAdapter, ValidationError
 
 from litellm.models.team import BudgetLimitEntry
-from litellm.proxy.common_utils.timezone_utils import get_budget_reset_time
+from litellm.proxy.common_utils.timezone_utils import get_budget_reset_time, to_db_wall_time
 
 BudgetLimitsTable: TypeAlias = Literal[
     "LiteLLM_VerificationToken", "LiteLLM_TeamTable", "LiteLLM_UserTable", "LiteLLM_BudgetTable"
@@ -145,5 +145,5 @@ async def _rebase_budget_duration_update(
         return {key: value for key, value in data.items() if key != "budget_reset_at"}
     return {
         **data,
-        "budget_reset_at": get_budget_reset_time(duration) if isinstance(duration, str) else None,
+        "budget_reset_at": to_db_wall_time(get_budget_reset_time(duration)) if isinstance(duration, str) else None,
     }

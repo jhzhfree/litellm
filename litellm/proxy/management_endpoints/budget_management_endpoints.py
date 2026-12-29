@@ -46,6 +46,7 @@ from litellm.proxy.common_utils.timezone_utils import (
     get_budget_reset_settings,
     get_budget_reset_time,
     keeps_budget_reset,
+    to_db_wall_time,
 )
 from litellm.proxy.management_endpoints.common_utils import (  # noqa: F401  # legacy module exports
     ROLLOVER_BUDGET_FIELDS,
@@ -150,7 +151,7 @@ async def _write_budget_update(
                 },
             )
         reset_data: Final = (
-            {"budget_reset_at": get_budget_reset_time(budget_duration=duration)}
+            {"budget_reset_at": to_db_wall_time(get_budget_reset_time(budget_duration=duration))}
             if isinstance(duration, str)
             and "budget_reset_at" not in data
             and not keeps_budget_reset(
@@ -259,7 +260,7 @@ async def new_budget(
 
     # if no budget_reset_at date is set, but a budget_duration is given, then set budget_reset_at initially to the first completed duration interval in future
     reset: Final = (
-        {"budget_reset_at": get_budget_reset_time(budget_duration=budget_obj.budget_duration)}
+        {"budget_reset_at": to_db_wall_time(get_budget_reset_time(budget_duration=budget_obj.budget_duration))}
         if budget_obj.budget_reset_at is None and budget_obj.budget_duration is not None
         else {}
     )

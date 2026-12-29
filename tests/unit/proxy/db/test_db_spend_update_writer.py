@@ -3056,7 +3056,6 @@ async def test_commit_with_redis_requeues_all_on_db_failure():
 
     with patch.object(
         DBSpendUpdateWriter,
-    _iso_timestamp,
         "update_daily_user_spend",
         new=AsyncMock(side_effect=Exception("db down")),
     ):
@@ -3112,7 +3111,6 @@ async def test_commit_with_redis_only_requeues_failed_category():
 
     with patch.object(
         DBSpendUpdateWriter,
-    _iso_timestamp,
         "update_daily_user_spend",
         new=AsyncMock(side_effect=Exception("db down")),
     ):
@@ -3189,7 +3187,6 @@ async def test_commit_daily_tag_spend_requeues_on_db_failure():
 
     with patch.object(
         DBSpendUpdateWriter,
-    _iso_timestamp,
         "update_daily_tag_spend",
         new=AsyncMock(side_effect=Exception("db down")),
     ):
@@ -3227,7 +3224,6 @@ async def test_commit_daily_tag_spend_no_requeue_on_success():
 
     with patch.object(
         DBSpendUpdateWriter,
-    _iso_timestamp,
         "update_daily_tag_spend",
         new=AsyncMock(),
     ):
@@ -6640,4 +6636,4 @@ async def test_a_row_without_a_caller_session_or_cost_adds_nothing(litellm_param
 )
 def test_iso_timestamp_records_system_wall_clock(value: datetime | str):
     expected = datetime(2026, 12, 29, 10, 3, 19, tzinfo=timezone.utc).astimezone().replace(tzinfo=None)
-    assert _iso_timestamp(value) == expected.isoformat() + "+00:00"
+    assert _iso_timestamp(value) == expected.isoformat()

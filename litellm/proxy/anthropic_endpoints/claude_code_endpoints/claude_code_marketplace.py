@@ -23,7 +23,7 @@ import hashlib
 import json
 import re
 from collections.abc import Mapping, Sequence
-from datetime import datetime, timezone
+from datetime import datetime
 from types import MappingProxyType
 from typing import Annotated, Final, Protocol, TypedDict, get_args
 
@@ -982,7 +982,7 @@ async def enable_plugin(
 
         await ClaudeCodePluginRepository(prisma_client).table.update(
             where={"name": plugin_name},
-            data={"enabled": True, "updated_at": datetime.now(timezone.utc)},
+            data={"enabled": True, "updated_at": datetime.now().replace(tzinfo=None)},
         )
 
         verbose_proxy_logger.info("Plugin %s enabled", plugin_name)
@@ -1031,7 +1031,7 @@ async def disable_plugin(
 
         await ClaudeCodePluginRepository(prisma_client).table.update(
             where={"name": plugin_name},
-            data={"enabled": False, "updated_at": datetime.now(timezone.utc)},
+            data={"enabled": False, "updated_at": datetime.now().replace(tzinfo=None)},
         )
 
         verbose_proxy_logger.info("Plugin %s disabled", plugin_name)

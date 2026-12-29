@@ -1,7 +1,7 @@
 //! Turning a queued request into what the repository writes: the typed `LiteLLM_SpendLogs` record
 //! with its metadata cut to the retained fields, and its `LiteLLM_SpendLogDelivery` row.
 
-use chrono::{DateTime, NaiveDateTime};
+use chrono::{DateTime, Local, NaiveDateTime};
 use litellm_python_compat::Value;
 use litellm_python_compat::{
     json,
@@ -55,7 +55,7 @@ pub enum RowError {
 
 fn timestamp(column: &'static str, text: &str) -> Result<NaiveDateTime, RowError> {
     DateTime::parse_from_rfc3339(text)
-        .map(|timestamp| timestamp.naive_utc())
+        .map(|timestamp| timestamp.with_timezone(&Local).naive_local())
         .or_else(|_| NaiveDateTime::parse_from_str(text, "%Y-%m-%dT%H:%M:%S%.f"))
         .map_err(|_| RowError::InvalidTimestamp(column))
 }
@@ -207,7 +207,7 @@ pub fn spend_log_write(
 
 #[cfg(test)]
 mod tests {
-    use chrono::NaiveDateTime;
+    use chrono::{DateTime, Local, NaiveDateTime};
     use rstest::rstest;
     use serde_json::{Value, json};
 
@@ -301,16 +301,22 @@ mod tests {
         );
     }
 
-    #[rstest]
-    #[case::rfc3339_offset("2026-11-02T14:00:00+02:00", "2026-11-02T12:00:00")]
-    #[case::naive_iso("2026-11-02T12:00:00.5", "2026-11-02T12:00:00.500")]
-    fn reads_iso_timestamps(#[case] text: &str, #[case] expected: &str) {
-        let write = spend_log_write(&entry(&format!(r#", "startTime": "{text}""#)), None, now())
+    #[test]
+    fn reads_iso_timestamps_as_system_wall_clock() {
+        let offset = "2026-11-02T14:00:00+02:00";
+        let expected = DateTime::parse_from_rfc3339("2026-11-02T12:00:00+00:00")
+            .expect("valid instant")
+            .with_timezone(&Local)
+            .naive_local();
+        let write = spend_log_write(&entry(&format!(r#", "startTime": "{offset}""#)), None, now())
             .expect("writes");
+        assert_eq!(write.log.map(|log| log.start_time), Some(expected));
 
+        let write = spend_log_write(&entry(r#", "startTime": "2026-11-02T12:00:00.5""#), None, now())
+            .expect("writes");
         assert_eq!(
             write.log.map(|log| log.start_time),
-            Some(NaiveDateTime::parse_from_str(expected, "%Y-%m-%dT%H:%M:%S%.f").expect("parses"))
+            Some(NaiveDateTime::parse_from_str("2026-11-02T12:00:00.5", "%Y-%m-%dT%H:%M:%S%.f").expect("parses"))
         );
     }
 

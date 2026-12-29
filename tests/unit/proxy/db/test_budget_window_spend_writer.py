@@ -21,9 +21,9 @@ from litellm.proxy.db.db_transaction_queue.window_spend_update_queue import (
 )
 from litellm.proxy.db.log_db_metrics import record_db_io
 
-WINDOW_A = datetime(2026, 8, 1, tzinfo=timezone.utc)
-WINDOW_B = datetime(2026, 8, 31, tzinfo=timezone.utc)
-BATCH_STARTED_AT = datetime(2026, 8, 10, 12, 0, 0, 250_000, tzinfo=timezone.utc)
+WINDOW_A = datetime(2026, 8, 1)
+WINDOW_B = datetime(2026, 8, 31)
+BATCH_STARTED_AT = datetime(2026, 8, 10, 12, 0, 0, 250_000)
 BEFORE_BATCH = BATCH_STARTED_AT - timedelta(hours=1)
 
 ENTITY_TYPE, ENTITY_ID, WINDOW_DURATION, WINDOW_START, INSERT_SPEND, INCREMENT, NOW = range(7)
@@ -146,11 +146,11 @@ def _batch(spend: float, started_at: datetime | None = BATCH_STARTED_AT) -> dict
         "entity_type": "key",
         "entity_id": "k1",
         "window_duration": "30d",
-        "window_start": "2026-08-01T00:00:00.000000",
+        "window_start": WINDOW_A.isoformat(timespec="microseconds"),
         "spend": spend,
         "started_at": None
         if started_at is None
-        else started_at.replace(tzinfo=None).isoformat(timespec="microseconds"),
+        else started_at.isoformat(timespec="microseconds"),
     }
 
 
@@ -478,11 +478,11 @@ async def test_many_window_rolls_deduplicate_at_the_newest_start_in_one_guarded_
 
     await roll_window_spend_rows(
         transaction, "team", "t1",
-        (("30d", shifted), ("1d", WINDOW_A), ("30d", WINDOW_A), ("30d", WINDOW_B.replace(tzinfo=None))),
+        (("30d", shifted), ("1d", WINDOW_A), ("30d", WINDOW_A), ("30d", WINDOW_B)),
     )
 
     ((query, params),) = transaction.execute_raw_calls
-    assert params[:4] == ("team", "t1", ("1d", "30d"), ("2026-08-01T00:00:00+00:00", "2026-08-31T00:00:00+00:00"))
+    assert params[:4] == ("team", "t1", ("1d", "30d"), ("2026-08-01T00:00:00", "2026-08-31T00:00:00"))
     assert "stored.window_start < pending.window_start" in query
     assert "stored.window_duration = pending.duration" in query
     assert "stored.entity_type = $1 AND stored.entity_id = $2" in query

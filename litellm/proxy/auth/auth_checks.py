@@ -126,7 +126,7 @@ from litellm.proxy.common_utils.http_parsing_utils import (  # noqa: F401  # leg
     safe_get_request_query_params,
 )
 from litellm.proxy.common_utils.model_listing_utils import alias_map
-from litellm.proxy.common_utils.timezone_utils import get_budget_reset_time
+from litellm.proxy.common_utils.timezone_utils import get_budget_reset_time, to_db_wall_time
 from litellm.proxy.common_utils.user_api_key_cache import (
     AUTH_OBJECTS_TARGET,
     END_USER_RESTRICTED_REGISTRY_OVERFLOW_SENTINEL,
@@ -3263,7 +3263,7 @@ async def get_user_object(
                 budget_reset_at=(
                     None
                     if defaults.budget_duration is None
-                    else get_budget_reset_time(budget_duration=defaults.budget_duration)
+                    else to_db_wall_time(get_budget_reset_time(budget_duration=defaults.budget_duration))
                 ),
                 budget_limits_json=(
                     initial_budget_windows_json(default_params["budget_limits"])

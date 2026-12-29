@@ -28,6 +28,7 @@ from litellm.interactions.background_cost_polling import (
     fetch_background_interaction,
     resume_unsettled_background_interactions,
 )
+from litellm.proxy.common_utils.timezone_utils import from_db_wall_time, to_db_wall_time
 from litellm.repositories.spend_logs_repository import SpendLogsRepository
 from litellm.repositories.table_repositories import BackgroundInteractionSettlementRepository
 from litellm.types.interactions import InteractionsAPIResponse
@@ -208,7 +209,7 @@ class PrismaBackgroundSettlementStore:
             _ExpiredClaimRowKey(
                 interaction_id=interaction_id,
                 settled_at=None,
-                claimed_at=_Before(lt=datetime.now(timezone.utc) - self._lease),
+                claimed_at=_Before(lt=to_db_wall_time(datetime.now(timezone.utc) - self._lease)),
             )
         )
         if not took_over or settled_before is None:
@@ -224,14 +225,14 @@ class PrismaBackgroundSettlementStore:
 
     async def renew_claim(self, interaction_id: str) -> None:
         await self.table.update_many(
-            data=_Claim(claimed_at=datetime.now(timezone.utc), claimed_by=self.claimed_by),
+            data=_Claim(claimed_at=to_db_wall_time(datetime.now(timezone.utc)), claimed_by=self.claimed_by),
             where=_OwnClaimRowKey(interaction_id=interaction_id, claimed_by=self.claimed_by, settled_at=None),
         )
 
     async def _claim_where(self, where: _UnclaimedRowKey | _ExpiredClaimRowKey) -> bool:
         claimed_rows: Final = await _read_from_a_table_that_may_not_exist(
             self.table.update_many(
-                data=_Claim(claimed_at=datetime.now(timezone.utc), claimed_by=self.claimed_by), where=where
+                data=_Claim(claimed_at=to_db_wall_time(datetime.now(timezone.utc)), claimed_by=self.claimed_by), where=where
             ),
             when_missing=0,
         )
@@ -249,13 +250,13 @@ class PrismaBackgroundSettlementStore:
         return timedelta(seconds=self.claim_lease_seconds)
 
     def _claim_expires_at(self, row: _SettlementRow) -> datetime | None:
-        return None if row.claimed_at is None else row.claimed_at + self._lease
+        return None if row.claimed_at is None else from_db_wall_time(row.claimed_at) + self._lease
 
     def _is_owned(self, row: _SettlementRow) -> bool:
         if row.settled_at is not None:
             return True
         claim_expires_at: Final = self._claim_expires_at(row)
-        return claim_expires_at is not None and claim_expires_at > datetime.now(timezone.utc)
+        return claim_expires_at is not None and claim_expires_at > datetime.now().astimezone()
 
     async def _row(self, interaction_id: str) -> _SettlementRow | None:
         return await _read_from_a_table_that_may_not_exist(
@@ -265,7 +266,9 @@ class PrismaBackgroundSettlementStore:
     async def record_outcome(self, interaction_id: str, outcome: SettlementOutcome) -> None:
         await self.table.update_many(
             data=_Outcome(
-                settled_at=datetime.now(timezone.utc), outcome=outcome, create_context=_json(_CLEARED_CREATE_CONTEXT)
+                settled_at=to_db_wall_time(datetime.now(timezone.utc)),
+                outcome=outcome,
+                create_context=_json(_CLEARED_CREATE_CONTEXT),
             ),
             where=_RowKey(interaction_id=interaction_id),
         )

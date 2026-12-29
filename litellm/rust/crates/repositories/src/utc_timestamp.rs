@@ -1,25 +1,26 @@
-//! Serde helpers that write Prisma's `timestamp(3)` columns, which hold UTC wall time without a zone, as
-//! RFC 3339 strings ending in `+00:00`, which Python's
-//! `datetime.fromisoformat` reads on every supported version (3.10 rejects a `Z` suffix).
+//! Serde helpers that write Prisma's `timestamp(3)` columns, which hold system wall time without a
+//! zone, as RFC 3339 strings carrying the local offset, which Python's `datetime.fromisoformat`
+//! reads on every supported version (3.10 rejects a `Z` suffix).
 
-use chrono::{DateTime, NaiveDateTime, SecondsFormat};
+use chrono::{DateTime, Local, NaiveDateTime, SecondsFormat, TimeZone};
 use serde::Serializer;
 
-/// `at` as the UTC wall time a `timestamp(3)` column stores, or `None` for a time chrono cannot hold.
-pub(crate) fn naive_utc(at: jiff::Timestamp) -> Option<NaiveDateTime> {
-    DateTime::from_timestamp_micros(at.as_microsecond()).map(|at| at.naive_utc())
+/// `at` as the system wall time a `timestamp(3)` column stores, or `None` for a time chrono cannot hold.
+pub(crate) fn naive_local(at: jiff::Timestamp) -> Option<NaiveDateTime> {
+    DateTime::from_timestamp_micros(at.as_microsecond()).map(|at| at.with_timezone(&Local).naive_local())
 }
 
-/// Writes `value` as RFC 3339 in UTC with a `+00:00` offset.
+/// Writes `value` as RFC 3339 in the system timezone with an explicit offset.
 pub(crate) fn serialize<S: Serializer>(
     value: &NaiveDateTime,
     serializer: S,
 ) -> Result<S::Ok, S::Error> {
-    serializer.serialize_str(
-        &value
-            .and_utc()
-            .to_rfc3339_opts(SecondsFormat::AutoSi, false),
-    )
+    let at = Local
+        .from_local_datetime(value)
+        .single()
+        .map(|at| at.fixed_offset())
+        .unwrap_or_else(|| value.and_utc().fixed_offset());
+    serializer.serialize_str(&at.to_rfc3339_opts(SecondsFormat::AutoSi, false))
 }
 
 /// [`serialize`] for nullable columns, writing `null` for a missing value.

@@ -5,7 +5,7 @@ SET members_with_roles = COALESCE(
          WHERE entry.member ->> 'user_id' IS DISTINCT FROM $2),
         '[]'::jsonb
     ),
-    updated_at = NOW() AT TIME ZONE 'UTC'
+    updated_at = LOCALTIMESTAMP
 WHERE team_id = $1
   AND jsonb_typeof(members_with_roles) = 'array'
 RETURNING members_with_roles AS "members_with_roles!: RawJson"

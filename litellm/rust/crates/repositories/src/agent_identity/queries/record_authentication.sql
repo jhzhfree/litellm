@@ -1,5 +1,5 @@
 UPDATE "LiteLLM_AgentIdentity" AS i
-SET last_authenticated_at = NOW() AT TIME ZONE 'UTC'
+SET last_authenticated_at = LOCALTIMESTAMP
 FROM "LiteLLM_AgentsTable" AS a
 WHERE i.agent_id = $1
   AND i.revision = $2

@@ -69,6 +69,16 @@ def get_budget_reset_settings() -> BudgetResetSettings:
     )
 
 
+def to_db_wall_time(value: datetime | None) -> datetime | None:
+    """Convert an aware instant to the naive system-local wall clock that Prisma stores."""
+    return None if value is None else (value.astimezone().replace(tzinfo=None) if value.tzinfo is not None else value)
+
+
+def from_db_wall_time(value: datetime) -> datetime:
+    """Interpret a timestamp(3) value read from Prisma as a system-local instant."""
+    return value.replace(tzinfo=None).astimezone()
+
+
 def compute_budget_reset_at(
     budget_duration: str,
     settings: BudgetResetSettings,
@@ -109,8 +119,8 @@ def get_budget_window_reset_fields(
     start: Final = normalize_budget_window_start(scheduled if reset_at is not None else min(scheduled, current))
     return MappingProxyType(
         {
-            "reset_at": end.astimezone(timezone.utc).isoformat(),
-            "window_start": start.astimezone(timezone.utc).isoformat(),
+            "reset_at": end.astimezone().replace(tzinfo=None).isoformat(),
+            "window_start": start.astimezone().replace(tzinfo=None).isoformat(),
         }
     )
 

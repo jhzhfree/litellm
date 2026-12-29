@@ -1,7 +1,7 @@
 import asyncio
 import time
 from dataclasses import dataclass
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timedelta
 from typing import Optional
 
 import pytest
@@ -10,21 +10,21 @@ import litellm.interactions.background_cost_polling as bg
 from litellm import Router
 from litellm.constants import BACKGROUND_INTERACTION_SETTLEMENT_CLAIM_LEASE_SECONDS
 from litellm.interactions.background_cost_polling import (
-    _create_context,
     BackgroundInteractionPollContext,
+    PendingBackgroundInteraction,
+    PollSchedule,
+    _create_context,
     configure_background_settlement_store,
     maybe_settle_background_interaction_before_delete,
-    PendingBackgroundInteraction,
     poll_and_log_background_interaction_cost,
-    PollSchedule,
     resume_unsettled_background_interactions,
 )
 from litellm.litellm_core_utils.litellm_logging import Logging as LitellmLogging
 from litellm.proxy.spend_tracking.background_interaction_settlement import (
+    PrismaBackgroundSettlementStore,
     configure_background_interaction_settlement,
     fetch_with_deployment_credentials,
     install_background_interaction_settlement,
-    PrismaBackgroundSettlementStore,
 )
 from litellm.types.interactions import InteractionsAPIResponse
 
@@ -147,7 +147,7 @@ def _pending(interaction_id: str) -> PendingBackgroundInteraction:
         interaction_id=interaction_id,
         custom_llm_provider="gemini",
         create_context=_create_context(_logging_obj(), "gemini"),
-        created_at=datetime.now(timezone.utc),
+        created_at=datetime.now().replace(tzinfo=None),
     )
 
 
@@ -165,7 +165,7 @@ def _stored_row(
             if create_context is not None
             else _create_context(_logging_obj(), "gemini").model_dump(mode="json")
         ),
-        created_at=datetime.now(timezone.utc),
+        created_at=datetime.now().replace(tzinfo=None),
         claimed_at=claimed_at,
         claimed_by="replica-a:1" if claimed_at is not None else None,
         settled_at=claimed_at if settled else None,
@@ -174,11 +174,13 @@ def _stored_row(
 
 
 def _minutes_ago(minutes: float) -> datetime:
-    return datetime.now(timezone.utc) - timedelta(minutes=minutes)
+    return datetime.now().replace(tzinfo=None) - timedelta(minutes=minutes)
 
 
 def _past_the_default_lease() -> datetime:
-    return datetime.now(timezone.utc) - timedelta(seconds=BACKGROUND_INTERACTION_SETTLEMENT_CLAIM_LEASE_SECONDS + 60)
+    return datetime.now().replace(tzinfo=None) - timedelta(
+        seconds=BACKGROUND_INTERACTION_SETTLEMENT_CLAIM_LEASE_SECONDS + 60
+    )
 
 
 def _completed(interaction_id: str) -> InteractionsAPIResponse:
@@ -284,7 +286,7 @@ async def test_unsettled_lists_claimed_rows_with_no_outcome_and_when_their_lease
 
     assert [(row.interaction_id, row.claim_expires_at) for row in unsettled] == [
         ("interactions/bg-orphaned", None),
-        ("interactions/bg-mid-settlement", claimed_at + timedelta(seconds=300)),
+        ("interactions/bg-mid-settlement", claimed_at.astimezone() + timedelta(seconds=300)),
     ]
 
 
@@ -531,7 +533,7 @@ async def test_configure_installs_the_store_and_resumes_the_orphaned_rows():
                 "interaction_id": "interactions/bg-created-elsewhere",
                 "custom_llm_provider": "gemini",
                 "create_context": _JsonLike(_create_context(_logging_obj(), "gemini").model_dump(mode="json")),
-                "created_at": datetime.now(timezone.utc),
+                "created_at": datetime.now().replace(tzinfo=None),
             }
         )
         outcome = await maybe_settle_background_interaction_before_delete(
@@ -566,13 +568,13 @@ class _JsonLike:
 
 @pytest.mark.asyncio
 async def test_a_resumed_row_still_under_a_live_claim_waits_for_the_lease_before_settling():
-    claimed_at = datetime.now(timezone.utc)
+    claimed_at = datetime.now().replace(tzinfo=None)
     table = _FakeSettlementTable(rows=(_stored_row("interactions/bg-mid-settlement", claimed_at=claimed_at),))
     store = _store(table, claimed_by="replica-b:1", claim_lease_seconds=0.2)
     fetched_at = []
 
     async def fetch(context):
-        fetched_at.append(datetime.now(timezone.utc))
+        fetched_at.append(datetime.now().replace(tzinfo=None))
         return _completed(context.interaction_id)
 
     (resumed,) = await resume_unsettled_background_interactions(store, fetch, schedule=FAST_SCHEDULE)

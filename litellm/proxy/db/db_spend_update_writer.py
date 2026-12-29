@@ -870,8 +870,7 @@ def _billable_cost(response_cost: float | None, payload: SpendLogsPayload) -> fl
 def _iso_timestamp(value: datetime | str) -> str:
     moment: Final = datetime.fromisoformat(value) if isinstance(value, str) else value
     aware: Final = moment.replace(tzinfo=timezone.utc) if moment.tzinfo is None else moment
-    wall_clock: Final = aware.astimezone().replace(tzinfo=None).isoformat()
-    return f"{wall_clock}+00:00"
+    return aware.astimezone().replace(tzinfo=None).isoformat()
 
 
 def _ai_tool(payload: SpendLogsPayload) -> str:

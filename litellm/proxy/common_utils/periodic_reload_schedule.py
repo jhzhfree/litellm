@@ -17,7 +17,7 @@ per-pod, driven by when that pod's own copy of the data was loaded.
 
 from collections.abc import Mapping
 from dataclasses import dataclass
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timedelta
 from typing import (
     TYPE_CHECKING,
     Protocol,
@@ -88,7 +88,7 @@ class _IntervalConfig(LiteLLMBaseModel):
 
 
 def utc_now() -> datetime:
-    return datetime.now(timezone.utc)
+    return datetime.now().astimezone()
 
 
 def _parse_interval_hours(param_value: object) -> int | None:
@@ -106,7 +106,7 @@ def _parse_interval_hours(param_value: object) -> int | None:
 def _as_utc(value: datetime | None) -> datetime | None:
     if value is None:
         return None
-    return value if value.tzinfo is not None else value.replace(tzinfo=timezone.utc)
+    return value.replace(tzinfo=None).astimezone()
 
 
 def parse_reload_schedule(row: "LiteLLM_Config") -> ReloadSchedule:

@@ -10,7 +10,7 @@ INSERT INTO "LiteLLM_AuditLog" (
     updated_values
 )
 SELECT log.id,
-       COALESCE(log.updated_at, NOW() AT TIME ZONE 'UTC'),
+       COALESCE(log.updated_at, LOCALTIMESTAMP),
        COALESCE(log.changed_by, ''),
        COALESCE(log.changed_by_api_key, ''),
        log.action,

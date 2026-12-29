@@ -16,7 +16,7 @@ import asyncio
 import json
 from collections.abc import Awaitable, Callable, Iterator, Mapping
 from dataclasses import dataclass
-from datetime import date, datetime, time, timedelta, timezone
+from datetime import date, datetime, time, timedelta
 from itertools import chain, groupby
 from types import MappingProxyType, TracebackType
 from typing import TYPE_CHECKING, Final, Protocol
@@ -232,8 +232,8 @@ def _parse_ptu_models(row: object) -> tuple[PTUModel, ...]:
 
 
 def _active_hours_on_day(model: PTUModel, day: date) -> float:
-    """Hours the model's PTU window overlaps ``day`` (UTC), clamped to [0, 24]."""
-    day_start: Final = datetime.combine(day, time.min, tzinfo=timezone.utc)
+    """Hours the model's PTU window overlaps ``day`` (system local), clamped to [0, 24]."""
+    day_start: Final = datetime.combine(day, time.min).astimezone()
     day_end: Final = day_start + timedelta(days=1)
     start: Final = max(day_start, model.effective_from) if model.effective_from else day_start
     end: Final = min(day_end, model.effective_to) if model.effective_to else day_end
@@ -329,7 +329,7 @@ def _queue_deployment_day(table: _SentinelBatchTable, deployment_day: _Deploymen
     rename must not move the row. ``model_group`` carries the operator-facing name, which
     is outside the key and is what the usage views display.
     """
-    now: Final = datetime.now(timezone.utc)
+    now: Final = datetime.now()
     table.delete_many(where=_deployment_day_rows_filter(deployment_day))
     for charge in deployment_day.charges:
         table.upsert(
@@ -489,14 +489,14 @@ async def run_ptu_flat_cost_rollup(
     skipped when any charge failed to write, since a row whose replacement never landed
     would look unrefreshed.
     """
-    day: Final = target_date or (datetime.now(timezone.utc).date() - timedelta(days=1))
+    day: Final = target_date or (datetime.now().date() - timedelta(days=1))
 
     if prisma_client is None:
         verbose_proxy_logger.warning("PTU rollup: prisma_client is None, skipping")
         return RollupResult(day=day, models_processed=0, rows_written=0)
 
     date_str: Final = day.isoformat()
-    run_started: Final = datetime.now(timezone.utc)
+    run_started: Final = datetime.now()
 
     loaded: Final = await _load_ptu_models(prisma_client, router=router)
     ptu_models: Final = loaded.models
@@ -644,7 +644,7 @@ async def run_ptu_flat_cost_backfill(
     It deletes nothing. Removing a deployment stops it accruing new charges and leaves the
     days it was billed for standing, since those days were incurred.
     """
-    end: Final = (today or datetime.now(timezone.utc).date()) - timedelta(days=1)
+    end: Final = (today or datetime.now().date()) - timedelta(days=1)
 
     if not prisma_client:
         verbose_proxy_logger.warning("PTU backfill: prisma_client is None, skipping")

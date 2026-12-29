@@ -1,6 +1,6 @@
 {
   "db_name": "PostgreSQL",
-  "query": "UPDATE \"LiteLLM_TeamTable\"\nSET members_with_roles = COALESCE(\n        (SELECT jsonb_agg(entry.member ORDER BY entry.position)\n         FROM jsonb_array_elements(members_with_roles) WITH ORDINALITY AS entry(member, position)\n         WHERE entry.member ->> 'user_id' IS DISTINCT FROM $2),\n        '[]'::jsonb\n    ),\n    updated_at = NOW() AT TIME ZONE 'UTC'\nWHERE team_id = $1\n  AND jsonb_typeof(members_with_roles) = 'array'\nRETURNING members_with_roles AS \"members_with_roles!: RawJson\"\n",
+  "query": "UPDATE \"LiteLLM_TeamTable\"\nSET members_with_roles = COALESCE(\n        (SELECT jsonb_agg(entry.member ORDER BY entry.position)\n         FROM jsonb_array_elements(members_with_roles) WITH ORDINALITY AS entry(member, position)\n         WHERE entry.member ->> 'user_id' IS DISTINCT FROM $2),\n        '[]'::jsonb\n    ),\n    updated_at = LOCALTIMESTAMP\nWHERE team_id = $1\n  AND jsonb_typeof(members_with_roles) = 'array'\nRETURNING members_with_roles AS \"members_with_roles!: RawJson\"\n",
   "describe": {
     "columns": [
       {

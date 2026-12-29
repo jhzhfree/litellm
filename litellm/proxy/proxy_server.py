@@ -689,6 +689,7 @@ from litellm.proxy.common_utils.swagger_utils import ERROR_RESPONSES
 from litellm.proxy.common_utils.timezone_utils import (
     get_budget_reset_settings,
     get_budget_reset_time,
+    to_db_wall_time,
 )
 from litellm.proxy.common_utils.token_count_log import (
     answered_with_litellm_call_id,
@@ -826,13 +827,13 @@ from litellm.proxy.management_endpoints.budget_management_endpoints import (
     router as budget_management_router,
 )
 from litellm.proxy.management_endpoints.budget_scope_endpoints import router as budget_scope_router
-from litellm.proxy.management_endpoints.cockpit_internal_endpoints import router as cockpit_internal_router
 from litellm.proxy.management_endpoints.cache_settings_endpoints import (
     router as cache_settings_router,
 )
 from litellm.proxy.management_endpoints.callback_management_endpoints import (
     router as callback_management_endpoints_router,
 )
+from litellm.proxy.management_endpoints.cockpit_internal_endpoints import router as cockpit_internal_router
 from litellm.proxy.management_endpoints.common_utils import (  # noqa: F401, RUF100  # legacy module exports
     _user_has_admin_privileges,  # pyright: ignore[reportPrivateUsage,reportUnusedImport]  # backwards-compatible package export
     _user_has_admin_view,  # pyright: ignore[reportPrivateUsage,reportUnusedImport]  # backwards-compatible package export
@@ -848,9 +849,6 @@ from litellm.proxy.management_endpoints.coordination_redis_endpoints import (
 )
 from litellm.proxy.management_endpoints.cost_tracking_settings import (
     router as cost_tracking_settings_router,
-)
-from litellm.proxy.management_endpoints.model_pricing_endpoints import (
-    router as model_pricing_router,
 )
 from litellm.proxy.management_endpoints.customer_endpoints import (
     router as customer_router,
@@ -898,6 +896,9 @@ from litellm.proxy.management_endpoints.model_management_endpoints import (  # n
 )
 from litellm.proxy.management_endpoints.model_management_endpoints import (
     router as model_management_router,
+)
+from litellm.proxy.management_endpoints.model_pricing_endpoints import (
+    router as model_pricing_router,
 )
 from litellm.proxy.management_endpoints.organization_endpoints import (
     router as organization_router,
@@ -11589,7 +11590,7 @@ class ProxyStartupEvent:
                         "budget_reset_at": None,
                     },
                     data={
-                        "budget_reset_at": get_budget_reset_time(budget_duration=litellm.budget_duration),
+                        "budget_reset_at": to_db_wall_time(get_budget_reset_time(budget_duration=litellm.budget_duration)),
                         "spend": 0,
                     },
                 )

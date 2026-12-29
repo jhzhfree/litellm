@@ -43,7 +43,7 @@ pub enum SpendLogStatus {
 /// One `LiteLLM_SpendLogs` row, as `get_logging_payload` returns it in Python.
 ///
 /// The JSON columns (`metadata`, `request_tags`, `messages`, `response`, `proxy_server_request`)
-/// hold the JSON text the row stores. Timestamps are the UTC `isoformat()` text Python writes.
+/// hold the JSON text the row stores. Timestamps are the system-local wall clock text Python writes.
 /// Serialized with serde, the field names and order are those of Python's `SpendLogsPayload`.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct SpendLogRow {

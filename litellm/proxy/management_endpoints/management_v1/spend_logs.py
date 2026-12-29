@@ -1,6 +1,6 @@
 """`/management/v1/spend_logs` facets."""
 
-from datetime import datetime, timezone
+from datetime import datetime
 from functools import partial
 from typing import Annotated, Final, Literal
 
@@ -38,7 +38,7 @@ _FACET_VALUES: Final = TypeAdapter(list[str])
 
 
 def _as_utc(value: datetime) -> datetime:
-    return value.replace(tzinfo=timezone.utc) if value.tzinfo is None else value.astimezone(timezone.utc)
+    return value if value.tzinfo is not None else value.astimezone()
 
 
 async def _spend_log_scope_clause(

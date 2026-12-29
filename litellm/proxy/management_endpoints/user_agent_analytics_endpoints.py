@@ -255,9 +255,8 @@ async def get_daily_active_users(
 
     try:
         # Calculate end_date as UTC today + 1 day
-        from datetime import timezone
 
-        end_dt = datetime.now(timezone.utc).replace(hour=0, minute=0, second=0, microsecond=0) + timedelta(days=1)
+        end_dt = datetime.now().replace(hour=0, minute=0, second=0, microsecond=0) + timedelta(days=1)
         end_date: Final = end_dt.strftime("%Y-%m-%d")
 
         # Calculate date range (last MAX_DAYS days)
@@ -351,9 +350,8 @@ async def get_weekly_active_users(
 
     try:
         # Calculate end_date as UTC today + 1 day
-        from datetime import timezone
 
-        end_dt = datetime.now(timezone.utc).replace(hour=0, minute=0, second=0, microsecond=0) + timedelta(days=1)
+        end_dt = datetime.now().replace(hour=0, minute=0, second=0, microsecond=0) + timedelta(days=1)
         end_date: Final = end_dt.strftime("%Y-%m-%d")
 
         # Calculate date range for all weeks (49 days total)
@@ -472,9 +470,8 @@ async def get_monthly_active_users(
 
     try:
         # Calculate end_date as UTC today + 1 day
-        from datetime import timezone
 
-        end_dt = datetime.now(timezone.utc).replace(hour=0, minute=0, second=0, microsecond=0) + timedelta(days=1)
+        end_dt = datetime.now().replace(hour=0, minute=0, second=0, microsecond=0) + timedelta(days=1)
         end_date: Final = end_dt.strftime("%Y-%m-%d")
 
         # Calculate date range for all months (210 days total)
@@ -728,9 +725,8 @@ async def get_per_user_analytics(
 
     try:
         # Calculate end_date as UTC today + 1 day
-        from datetime import timezone
 
-        end_dt = datetime.now(timezone.utc).replace(hour=0, minute=0, second=0, microsecond=0) + timedelta(days=1)
+        end_dt = datetime.now().replace(hour=0, minute=0, second=0, microsecond=0) + timedelta(days=1)
         end_date: Final = end_dt.strftime("%Y-%m-%d")
 
         # Calculate date range (last 30 days)

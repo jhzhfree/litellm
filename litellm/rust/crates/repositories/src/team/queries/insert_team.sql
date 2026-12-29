@@ -37,8 +37,8 @@ VALUES (
     $7,
     COALESCE($8::text[], '{}'),
     COALESCE($9::text[], '{}'),
-    NOW() AT TIME ZONE 'UTC',
-    NOW() AT TIME ZONE 'UTC'
+    LOCALTIMESTAMP,
+    LOCALTIMESTAMP
 )
 ON CONFLICT DO NOTHING
 RETURNING team_id

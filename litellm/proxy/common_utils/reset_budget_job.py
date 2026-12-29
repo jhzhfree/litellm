@@ -623,7 +623,7 @@ _NO_PROGRESS: Final = _ChunkOutcome(fetched=0, advanced=0)
 
 
 def _as_utc(moment: datetime) -> datetime:
-    return moment if moment.tzinfo is not None else moment.replace(tzinfo=timezone.utc)
+    return moment if moment.tzinfo is not None else moment.astimezone()
 
 
 def _count_advanced(reset_ats: Iterable[object], cutoff: datetime) -> int:
@@ -633,8 +633,12 @@ def _count_advanced(reset_ats: Iterable[object], cutoff: datetime) -> int:
     current time, so the row is written and stays due. Counting it as progress
     would re-read the same chunk until the per-run cap on every tick.
     """
-    utc_cutoff: Final = _as_utc(cutoff)
-    return sum(1 for reset_at in reset_ats if isinstance(reset_at, datetime) and _as_utc(reset_at) > utc_cutoff)
+    local_cutoff: Final = cutoff.astimezone()
+    return sum(
+        1
+        for reset_at in reset_ats
+        if isinstance(reset_at, datetime) and reset_at.replace(tzinfo=None).astimezone() > local_cutoff
+    )
 
 
 def _phase_is_drained(outcome: _ChunkOutcome) -> bool:

@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import json
 from collections.abc import Iterable, Mapping, Sequence
-from datetime import datetime, timezone
+from datetime import datetime
 from types import MappingProxyType
 from typing import TYPE_CHECKING, Final
 
@@ -71,7 +71,7 @@ class LatestHealthCheckRow(LiteLLMBaseModel):
     @field_validator("checked_at", "created_at", "updated_at")
     @classmethod
     def _assume_utc(cls, value: datetime) -> datetime:
-        return value.replace(tzinfo=timezone.utc) if value.tzinfo is None else value
+        return value if value.tzinfo is not None else value.astimezone()
 
 
 _ROWS_ADAPTER: Final = TypeAdapter(tuple[LatestHealthCheckRow, ...])

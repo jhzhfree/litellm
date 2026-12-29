@@ -1,5 +1,5 @@
 from collections.abc import Callable, Mapping
-from datetime import datetime, timezone
+from datetime import datetime
 from types import MappingProxyType
 from typing import TYPE_CHECKING, Annotated, Final
 
@@ -104,7 +104,7 @@ _REQUEST_ROWS: Final = TypeAdapter(tuple[_PromptCachingRow, ...])
 def _request_result(row: _PromptCachingRow, llm_router: "Callable[[], Router | None]") -> PromptCachingRequest:
     return PromptCachingRequest(
         request_id=row.request_id,
-        start_time=row.start_time.replace(tzinfo=timezone.utc) if row.start_time.tzinfo is None else row.start_time,
+        start_time=row.start_time.replace(tzinfo=None).astimezone(),
         model=row.model,
         gateway_injected=marks_gateway_injection(
             MappingProxyType({GATEWAY_INJECTED_CACHE_METADATA_KEY: row.gateway_marker}), row.model_id
@@ -146,14 +146,13 @@ async def get_prompt_caching_requests(
         raise HTTPException(status_code=400, detail="cursor_start_time and cursor_request_id must be provided together")
     if prisma_client is None:
         raise HTTPException(status_code=500, detail=CommonProxyErrors.db_not_connected_error.value)
-    start: Final = start_date.replace(tzinfo=timezone.utc) if start_date.tzinfo is None else start_date
-    end: Final = end_date.replace(tzinfo=timezone.utc) if end_date.tzinfo is None else end_date
+    start: Final = start_date if start_date.tzinfo is not None else start_date.astimezone()
+    end: Final = end_date if end_date.tzinfo is not None else end_date.astimezone()
     if end < start:
         raise HTTPException(status_code=400, detail="end_date must not be earlier than start_date")
     cursor_time: Final = (
-        cursor_start_time.replace(tzinfo=timezone.utc)
-        if cursor_start_time is not None and cursor_start_time.tzinfo is None
-        else cursor_start_time
+        cursor_start_time if cursor_start_time is not None and cursor_start_time.tzinfo is not None
+        else cursor_start_time.astimezone() if cursor_start_time is not None else None
     )
     rows: Final = _REQUEST_ROWS.validate_python(
         await query_raw_within_statement_timeout(

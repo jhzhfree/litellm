@@ -771,7 +771,7 @@ async def maybe_schedule_background_interaction_cost_polling(
         interaction_id=response.id,
         custom_llm_provider=custom_llm_provider,
         create_context=_create_context(logging_obj, custom_llm_provider),
-        created_at=datetime.now(timezone.utc),
+        created_at=datetime.now().replace(tzinfo=None),
     )
     context: Final = BackgroundInteractionPollContext(
         interaction_id=response.id,

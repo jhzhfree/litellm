@@ -29,7 +29,7 @@ import litellm
 from litellm._logging import verbose_proxy_logger
 from litellm.proxy._types import *
 from litellm.proxy.auth.user_api_key_auth import user_api_key_auth
-from litellm.proxy.common_utils.timezone_utils import get_budget_reset_time
+from litellm.proxy.common_utils.timezone_utils import get_budget_reset_time, to_db_wall_time
 from litellm.proxy.management_endpoints.common_daily_activity import get_daily_activity, unless_database_fails
 from litellm.proxy.management_endpoints.common_utils import validate_budget_duration
 from litellm.proxy.management_endpoints.key_management_endpoints import require_model_max_budget_license
@@ -285,7 +285,7 @@ def new_budget_request(data: NewCustomerRequest) -> BudgetNewRequest | None:
         budget_request: Final = BudgetNewRequest.model_validate(budget_kv_pairs)
         validate_budget_duration(budget_request.budget_duration)
         if budget_request.budget_reset_at is None and budget_request.budget_duration is not None:
-            budget_request.budget_reset_at = get_budget_reset_time(budget_duration=budget_request.budget_duration)
+            budget_request.budget_reset_at = to_db_wall_time(get_budget_reset_time(budget_duration=budget_request.budget_duration))
         return budget_request
     return None
 

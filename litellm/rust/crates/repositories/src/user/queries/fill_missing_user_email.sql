@@ -8,7 +8,7 @@ WITH free AS (
 ), filled AS (
     UPDATE "LiteLLM_UserTable"
     SET user_email = $2,
-        updated_at = NOW() AT TIME ZONE 'UTC'
+        updated_at = LOCALTIMESTAMP
     WHERE user_id = $1
       AND user_email IS NULL
       AND (SELECT free FROM free)

@@ -1,7 +1,7 @@
 import asyncio
 import json
 from collections.abc import Mapping, Sequence
-from datetime import datetime, timezone
+from datetime import datetime
 from typing import TYPE_CHECKING, Final, Protocol
 
 from pydantic import TypeAdapter
@@ -72,7 +72,7 @@ class KeyManagementEventHooks:
                     request_data=with_audit_actor(
                         LiteLLM_AuditLogs(
                             id=str(uuid.uuid4()),
-                            updated_at=datetime.now(timezone.utc),
+                            updated_at=datetime.now().replace(tzinfo=None),
                             changed_by=get_audit_log_changed_by(
                                 litellm_changed_by=litellm_changed_by,
                                 user_api_key_dict=user_api_key_dict,
@@ -137,7 +137,7 @@ class KeyManagementEventHooks:
             audit_log: Final = with_audit_actor(
                 LiteLLM_AuditLogs(
                     id=str(uuid.uuid4()),
-                    updated_at=datetime.now(timezone.utc),
+                    updated_at=datetime.now().replace(tzinfo=None),
                     changed_by=get_audit_log_changed_by(
                         litellm_changed_by=litellm_changed_by,
                         user_api_key_dict=user_api_key_dict,
@@ -192,7 +192,7 @@ class KeyManagementEventHooks:
                     request_data=with_audit_actor(
                         LiteLLM_AuditLogs(
                             id=str(uuid.uuid4()),
-                            updated_at=datetime.now(timezone.utc),
+                            updated_at=datetime.now().replace(tzinfo=None),
                             changed_by=get_audit_log_changed_by(
                                 litellm_changed_by=litellm_changed_by,
                                 user_api_key_dict=user_api_key_dict,
@@ -292,7 +292,7 @@ class KeyManagementEventHooks:
             with_audit_actor(
                 LiteLLM_AuditLogs(
                     id=str(uuid.uuid4()),
-                    updated_at=datetime.now(timezone.utc),
+                    updated_at=datetime.now().replace(tzinfo=None),
                     changed_by=changed_by,
                     changed_by_api_key=user_api_key_dict.token,
                     table_name=LitellmTableNames.KEY_TABLE_NAME,

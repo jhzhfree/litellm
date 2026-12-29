@@ -17,7 +17,7 @@ import contextlib
 import json
 import traceback
 from collections.abc import Awaitable, Mapping, Sequence
-from datetime import datetime, timezone
+from datetime import datetime
 from types import MappingProxyType
 from typing import Final, Literal, Protocol, cast, overload
 
@@ -1581,7 +1581,7 @@ def _update_internal_user_params(
     if "budget_duration" in non_default_values:
         validate_budget_duration(non_default_values["budget_duration"])
         non_default_values["budget_reset_at"] = (
-            get_budget_reset_time(budget_duration=non_default_values["budget_duration"])
+            to_db_wall_time(get_budget_reset_time(budget_duration=non_default_values["budget_duration"]))
             if non_default_values["budget_duration"] is not None
             else None
         )
@@ -1607,7 +1607,7 @@ def _internal_user_role_defaults(
             **(
                 {
                     "budget_duration": budget_duration,
-                    "budget_reset_at": get_budget_reset_time(budget_duration=budget_duration),
+                    "budget_reset_at": to_db_wall_time(get_budget_reset_time(budget_duration=budget_duration)),
                 }
                 if "budget_duration" not in requested and budget_duration is not None
                 else {}
@@ -2992,7 +2992,7 @@ async def delete_user(
                     request_data=with_audit_actor(
                         LiteLLM_AuditLogs(
                             id=str(uuid.uuid4()),
-                            updated_at=datetime.now(timezone.utc),
+                            updated_at=datetime.now().replace(tzinfo=None),
                             changed_by=get_audit_log_changed_by(
                                 litellm_changed_by=litellm_changed_by,
                                 user_api_key_dict=user_api_key_dict,

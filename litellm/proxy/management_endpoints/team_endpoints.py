@@ -151,6 +151,7 @@ from litellm.proxy.common_utils.timezone_utils import (
     get_budget_reset_time,
     get_budget_window_reset_fields,
     keeps_budget_reset,
+    to_db_wall_time,
 )
 from litellm.proxy.common_utils.user_api_key_cache import UserApiKeyCache
 from litellm.proxy.db.db_span import db_span
@@ -1058,7 +1059,7 @@ class TeamMemberBudgetHandler:
             budget_ids,
             data={
                 "budget_duration": budget_duration,
-                "budget_reset_at": get_budget_reset_time(budget_duration) if budget_duration else None,
+                "budget_reset_at": to_db_wall_time(get_budget_reset_time(budget_duration)) if budget_duration else None,
             },
             atomicity="per_chunk_ok",
         )
@@ -2219,9 +2220,9 @@ async def new_team(
             if complete_team_data.budget_duration is not None:
                 from litellm.proxy.common_utils.timezone_utils import get_budget_reset_time
 
-                complete_team_data.budget_reset_at = get_budget_reset_time(
+                complete_team_data.budget_reset_at = to_db_wall_time(get_budget_reset_time(
                     budget_duration=complete_team_data.budget_duration,
-                )
+                ))
 
             # If budget_limits is set, initialize reset_at for each window
             if complete_team_data.budget_limits:
@@ -2296,7 +2297,7 @@ async def new_team(
                     request_data=with_audit_actor(
                         LiteLLM_AuditLogs(
                             id=str(uuid.uuid4()),
-                            updated_at=datetime.now(timezone.utc),
+                            updated_at=datetime.now().replace(tzinfo=None),
                             changed_by=get_audit_log_changed_by(
                                 litellm_changed_by=litellm_changed_by,
                                 user_api_key_dict=user_api_key_dict,
@@ -2355,7 +2356,7 @@ async def _create_team_update_audit_log(
             request_data=with_audit_actor(
                 LiteLLM_AuditLogs(
                     id=str(uuid.uuid4()),
-                    updated_at=datetime.now(timezone.utc),
+                    updated_at=datetime.now().replace(tzinfo=None),
                     changed_by=get_audit_log_changed_by(
                         litellm_changed_by=litellm_changed_by,
                         user_api_key_dict=user_api_key_dict,
@@ -3327,7 +3328,7 @@ def _set_budget_reset_at(
     if data.budget_duration is not None and not keeps_budget_reset(
         data.budget_duration, existing_team.budget_duration, existing_team.budget_reset_at
     ):
-        updated_kv["budget_reset_at"] = get_budget_reset_time(budget_duration=data.budget_duration)
+        updated_kv["budget_reset_at"] = to_db_wall_time(get_budget_reset_time(budget_duration=data.budget_duration))
     elif "budget_duration" in updated_kv and updated_kv["budget_duration"] is None:
         updated_kv["budget_reset_at"] = None
 
@@ -5379,7 +5380,7 @@ def _schedule_deleted_team_audit_rows(
                 request_data=with_audit_actor(
                     LiteLLM_AuditLogs(
                         id=str(uuid.uuid4()),
-                        updated_at=datetime.now(timezone.utc),
+                        updated_at=datetime.now().replace(tzinfo=None),
                         changed_by=get_audit_log_changed_by(
                             litellm_changed_by=litellm_changed_by,
                             user_api_key_dict=user_api_key_dict,
@@ -5524,7 +5525,7 @@ def _transform_teams_to_deleted_records(
     if not teams:
         return []
 
-    deleted_at: Final = datetime.now(timezone.utc)
+    deleted_at: Final = datetime.now().replace(tzinfo=None)
     records: Final[list[dict[str, object]]] = []
     for team in teams:
         team_payload = team.model_dump()
@@ -7272,7 +7273,7 @@ async def append_team_models(
     # team object so that `_refresh_cached_team` doesn't null them out.
     updated_team: Final = await _team_db(prisma_client).update(
         where={"team_id": data.team_id},
-        data={"updated_at": datetime.now(timezone.utc)},
+        data={"updated_at": datetime.now().replace(tzinfo=None)},
         include={"litellm_model_table": True, "object_permission": True},
     )
     if updated_team is None:

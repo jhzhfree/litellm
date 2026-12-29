@@ -9,7 +9,7 @@ use litellm_db::Error;
 
 use super::repository::NewTeam;
 use crate::RawJson;
-use crate::utc_timestamp::naive_utc;
+use crate::utc_timestamp::naive_local;
 
 /// One `LiteLLM_TeamTable` row as auth reads it, with its JSON columns kept opaque for the host's codec.
 #[macro_rules_attribute::apply(crate::db_row)]
@@ -97,7 +97,7 @@ pub(super) async fn insert_team(
         team.organization_id.as_deref(),
         team.max_budget,
         team.budget_duration.as_deref(),
-        team.budget_reset_at.and_then(naive_utc),
+        team.budget_reset_at.and_then(naive_local),
         team.tpm_limit,
         team.rpm_limit,
         team.team_member_permissions.as_deref(),
@@ -370,8 +370,8 @@ mod tests {
         )]
         let (row, stamped_now): (serde_json::Value, bool) = sqlx::query_as(
             r#"SELECT to_jsonb(t) - 'created_at' - 'updated_at',
-                      abs(extract(epoch FROM t.created_at - (now() AT TIME ZONE 'UTC'))) < 1
-                      AND abs(extract(epoch FROM t.updated_at - (now() AT TIME ZONE 'UTC'))) < 1
+                      abs(extract(epoch FROM t.created_at - (LOCALTIMESTAMP))) < 1
+                      AND abs(extract(epoch FROM t.updated_at - (LOCALTIMESTAMP))) < 1
                FROM "LiteLLM_TeamTable" AS t WHERE t.team_id = $1"#,
         )
         .bind(team_id)

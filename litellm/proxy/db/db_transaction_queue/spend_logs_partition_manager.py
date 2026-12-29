@@ -15,7 +15,7 @@ keeps the batched-DELETE path, so existing deployments are untouched.
 
 import re
 from collections.abc import AsyncIterator, Awaitable, Callable, Sequence
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, datetime, timedelta
 from typing import (
     TYPE_CHECKING,
     Final,
@@ -219,7 +219,7 @@ class SpendLogsPartitionManager:
         """
         ensured: Final[list[str]] = []
         for name, lower, upper in upcoming_partitions(
-            datetime.now(timezone.utc).date(), self.interval, self.precreate_ahead
+            datetime.now().date(), self.interval, self.precreate_ahead
         ):
             budget_ms = remaining_timeout_ms()
             if budget_ms is None:
@@ -315,7 +315,7 @@ class SpendLogsPartitionManager:
         list_budget_ms: Final = remaining_timeout_ms()
         if list_budget_ms is None:
             return ()
-        now_naive: Final = now.astimezone(timezone.utc).replace(tzinfo=None)
+        now_naive: Final = now.astimezone().replace(tzinfo=None)
         partitions: Final = await self._list_partitions(prisma_client, list_budget_ms)
         elapsed: Final = sorted(
             ((upper, name) for name, upper in partitions if upper is not None and upper <= now_naive),
@@ -351,7 +351,7 @@ class SpendLogsPartitionManager:
         list_budget_ms: Final = remaining_timeout_ms()
         if list_budget_ms is None:
             return []
-        cutoff_naive: Final = cutoff.astimezone(timezone.utc).replace(tzinfo=None)
+        cutoff_naive: Final = cutoff.astimezone().replace(tzinfo=None)
         partitions: Final = await self._list_partitions(prisma_client, list_budget_ms)
         to_drop: Final = select_partitions_to_drop(partitions, cutoff_naive)
         dropped: Final[list[str]] = []

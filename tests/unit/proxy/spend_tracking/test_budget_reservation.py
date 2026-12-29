@@ -2977,7 +2977,7 @@ def test_created_customer_and_inline_windows_keep_the_same_schedule(duration: st
     first: Final = datetime.fromisoformat(expected)
     interval: Final = timedelta(seconds=duration_in_seconds(duration))
 
-    assert limits[0].reset_at == first
+    assert limits[0].reset_at.replace(tzinfo=None).astimezone() == first
     for period in range(3):
         current: Final = first + period * interval
         counter: Final = customer_window_counters(
@@ -2992,7 +2992,7 @@ def test_created_customer_and_inline_windows_keep_the_same_schedule(duration: st
         assert counter.window_start == current
         assert counter.reset_at == current + interval
         assert get_budget_window_start(inline, settings) == current
-        assert datetime.fromisoformat(inline["reset_at"]) == counter.reset_at
+        assert datetime.fromisoformat(inline["reset_at"]).astimezone() == counter.reset_at
 
 
 @pytest.mark.parametrize(
@@ -3016,7 +3016,7 @@ def test_created_customer_windows_keep_local_alignment_and_full_intervals(
     first: Final = datetime.fromisoformat(expected)
     interval: Final = timedelta(seconds=duration_in_seconds(duration))
 
-    assert limits[0].reset_at == first
+    assert limits[0].reset_at.replace(tzinfo=None).astimezone() == first
     for period in range(3):
         current: Final = first + period * interval
         counter: Final = customer_window_counters(

@@ -4,7 +4,7 @@ import asyncio
 import random
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import datetime
 from itertools import groupby
 from types import TracebackType
 from typing import TYPE_CHECKING, Final, Protocol
@@ -104,8 +104,8 @@ def utc_date_from_start_time(start_time: datetime | str) -> str | None:
         )
     except ValueError:
         return None
-    aware: Final = parsed.replace(tzinfo=timezone.utc) if parsed.tzinfo is None else parsed
-    return aware.astimezone(timezone.utc).date().isoformat()
+    aware: Final = parsed if parsed.tzinfo is not None else parsed.astimezone()
+    return aware.date().isoformat()
 
 
 def date_from_start_time(start_time: datetime | str) -> str | None:

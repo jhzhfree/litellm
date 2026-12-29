@@ -51,7 +51,11 @@ from litellm.proxy.common_utils.http_parsing_utils import (  # noqa: F401  # leg
     _read_request_body,  # pyright: ignore[reportPrivateUsage,reportUnusedImport]  # backwards-compatible package export
     read_request_body,
 )
-from litellm.proxy.common_utils.timezone_utils import get_budget_reset_time, get_budget_window_reset_fields
+from litellm.proxy.common_utils.timezone_utils import (
+    get_budget_reset_time,
+    get_budget_window_reset_fields,
+    to_db_wall_time,
+)
 from litellm.proxy.common_utils.user_api_key_cache import AUTH_OBJECTS_TARGET
 from litellm.proxy.utils import PrismaClient, jsonify_object
 from litellm.repositories.budget_repository import BudgetRepository
@@ -480,7 +484,7 @@ async def _clone_team_default_budget_for_member(
     # Start the member's budget window at clone time, not the pool's reset
     # timestamp — otherwise a member joining mid-cycle inherits a stale reset.
     if cloned_data.get("budget_duration"):
-        cloned_data["budget_reset_at"] = get_budget_reset_time(cloned_data["budget_duration"])
+        cloned_data["budget_reset_at"] = to_db_wall_time(get_budget_reset_time(cloned_data["budget_duration"]))
 
     new_budget: Final[_PrismaBudgetRecord] = await budget_table.create(data=cloned_data)
     return new_budget.budget_id
@@ -546,7 +550,7 @@ async def resolve_member_budget_id(
     )
     if member_budget_duration is not None:
         budget_data["budget_duration"] = member_budget_duration
-        budget_data["budget_reset_at"] = get_budget_reset_time(budget_duration=member_budget_duration)
+        budget_data["budget_reset_at"] = to_db_wall_time(get_budget_reset_time(budget_duration=member_budget_duration))
     budget_table: Final[_PrismaBudgetTable] = _budget_table(prisma_client, tx)
     response: Final = await budget_table.create(data=budget_data)
     return response.budget_id

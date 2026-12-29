@@ -248,7 +248,7 @@ pub(super) async fn insert_user(
         defaults.user_role.as_deref(),
         defaults.max_budget,
         defaults.budget_duration.as_deref(),
-        defaults.budget_reset_at.and_then(utc_timestamp::naive_utc),
+        defaults.budget_reset_at.and_then(utc_timestamp::naive_local),
         defaults.models.as_deref(),
         defaults.budget_limits.as_ref(),
         defaults.tpm_limit,
@@ -959,8 +959,8 @@ mod tests {
         )]
         sqlx::query_as(
             r#"
-            SELECT abs(extract(epoch FROM created_at - (now() AT TIME ZONE 'UTC')))::float8,
-                   abs(extract(epoch FROM updated_at - (now() AT TIME ZONE 'UTC')))::float8
+            SELECT abs(extract(epoch FROM created_at - (LOCALTIMESTAMP)))::float8,
+                   abs(extract(epoch FROM updated_at - (LOCALTIMESTAMP)))::float8
             FROM "LiteLLM_UserTable"
             WHERE user_id = $1
             "#,

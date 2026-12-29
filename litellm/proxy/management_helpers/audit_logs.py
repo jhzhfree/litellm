@@ -8,7 +8,7 @@ import functools
 import json
 from collections.abc import Awaitable, Callable, Mapping, Sequence
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import datetime
 from typing import TYPE_CHECKING, Final, TypeVar
 from weakref import WeakKeyDictionary
 
@@ -329,7 +329,7 @@ async def create_object_audit_log(
         request_data=with_audit_actor(
             LiteLLM_AuditLogs(
                 id=str(uuid.uuid4()),
-                updated_at=datetime.now(timezone.utc),
+                updated_at=datetime.now().replace(tzinfo=None),
                 changed_by=_changed_by,
                 changed_by_api_key=user_api_key_dict.api_key,
                 table_name=table_name,

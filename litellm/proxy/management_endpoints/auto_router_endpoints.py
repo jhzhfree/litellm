@@ -8,7 +8,7 @@ POST /auto_router/validate_complexity_router_config - Dry-run the complexity-rou
 import asyncio
 import math
 from collections.abc import Mapping, Sequence
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timedelta
 from itertools import chain, groupby
 from types import MappingProxyType
 from typing import TYPE_CHECKING, Annotated, Final, Protocol
@@ -715,7 +715,7 @@ _SESSION_AGG_ROWS: Final = TypeAdapter(list[_SessionAggRow])
 
 def _parse_benchmark_day(value: str) -> datetime:
     try:
-        parsed: Final = datetime.strptime(value, "%Y-%m-%d").replace(tzinfo=timezone.utc)
+        parsed: Final = datetime.strptime(value, "%Y-%m-%d").astimezone()
     except ValueError:
         raise HTTPException(status_code=400, detail=f"Invalid date format: {value}. Expected: 'YYYY-MM-DD'")
     return parsed.replace(tzinfo=None)
@@ -1001,7 +1001,7 @@ async def get_auto_router_benchmarks(
     end_day: Final = (
         _parse_benchmark_day(end_date)
         if end_date
-        else datetime.now(timezone.utc).replace(hour=0, minute=0, second=0, microsecond=0, tzinfo=None)
+        else datetime.now().replace(hour=0, minute=0, second=0, microsecond=0)
     )
     start_day: Final = _parse_benchmark_day(start_date) if start_date else end_day - timedelta(days=30)
     if end_day < start_day:
@@ -1579,12 +1579,10 @@ class _LegRow(LiteLLMBaseModel):
     @field_validator("created_at", "ends_at", "stopped_at")
     @classmethod
     def _as_aware_utc(cls, value: datetime | None) -> datetime | None:
-        """The columns store naive UTC wall time (prisma's convention); prisma reads hand
-        back aware datetimes while raw SQL reads hand back naive ones, so this boundary
-        makes every read aware UTC before anything compares or serializes them."""
-        if value is None or value.tzinfo is not None:
-            return value
-        return value.replace(tzinfo=timezone.utc)
+        """The columns store system-local wall time; prisma reads hand back aware
+        datetimes labelled +00:00 while raw SQL reads hand back naive ones, so this
+        boundary makes every read aware local before comparing or serializing."""
+        return None if value is None else value.replace(tzinfo=None).astimezone()
 
 
 _LEG_ROWS: Final = TypeAdapter(list[_LegRow])
@@ -1922,7 +1920,7 @@ async def _create_shadow_eval_job(
                 + ". Stop it first."
             ),
         )
-    now: Final = datetime.now(timezone.utc)
+    now: Final = datetime.now().replace(tzinfo=None)
     group_id: Final = str(uuid4())
     ends_at: Final = now + timedelta(days=data.duration_days)
     shared_config: Final = {
@@ -2216,7 +2214,7 @@ async def stop_shadow_eval_job(
     _require_admin_writer(user_api_key_dict, "stop a shadow eval")
     if prisma_client is None:
         raise HTTPException(status_code=500, detail=CommonProxyErrors.db_not_connected_error.value)
-    stamp: Final = datetime.now(timezone.utc)
+    stamp: Final = datetime.now().replace(tzinfo=None)
     operator: Final = user_api_key_dict.user_id or "operator"
     claimed: Final = await _execute_raw(
         prisma_client, _STOP_JOB_SQL, job_id, operator, stamp.replace(tzinfo=None).isoformat()

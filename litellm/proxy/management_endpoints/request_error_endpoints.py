@@ -12,7 +12,7 @@ Deployment-wide, so admin-only.
 """
 
 from collections.abc import Mapping, Sequence
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timedelta
 from typing import Annotated, Final, Literal, TypeAlias
 
 from fastapi import APIRouter, Depends, HTTPException, Query
@@ -156,7 +156,7 @@ _ENTITY_STATUS_ROWS: Final = TypeAdapter(tuple[_EntityStatusRow, ...])
 
 
 def _default_range() -> tuple[str, str]:
-    end: Final = datetime.now(timezone.utc)
+    end: Final = datetime.now()
     start: Final = end - timedelta(days=_DEFAULT_LOOKBACK_DAYS)
     return start.strftime("%Y-%m-%d"), end.strftime("%Y-%m-%d")
 

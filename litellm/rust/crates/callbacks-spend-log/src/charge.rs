@@ -376,7 +376,7 @@ impl<S: LedgerStore + 'static> SpendLogCallback<S> {
         cost: f64,
         host: &Host,
     ) -> (f64, Option<f64>) {
-        let now = chrono::Utc::now();
+        let now = chrono::Local::now();
         let Some(draw) = search_free_tier::draw(&success.row.row, success.cache_hit, now) else {
             return (cost, None);
         };

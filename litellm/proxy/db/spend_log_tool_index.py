@@ -17,7 +17,7 @@ import asyncio
 import random
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import datetime
 from itertools import chain, groupby
 from types import MappingProxyType, TracebackType
 from typing import TYPE_CHECKING, Final, Literal, Protocol
@@ -201,7 +201,7 @@ def build_tool_usage_transaction(
     return ToolUsageTransaction(
         request_id=request_id,
         date=start_time_iso.split("T")[0],
-        start_time=start_time if start_time.tzinfo else start_time.replace(tzinfo=timezone.utc),
+        start_time=start_time if start_time.tzinfo else start_time.astimezone(),
         tool_names=tool_names,
         spend=spend,
         total_tokens=total_tokens,

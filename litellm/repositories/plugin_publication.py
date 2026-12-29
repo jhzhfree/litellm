@@ -2,7 +2,7 @@ import hashlib
 import json
 from collections.abc import Mapping
 from dataclasses import asdict
-from datetime import datetime, timezone
+from datetime import datetime
 from typing import TYPE_CHECKING, Final, Protocol
 
 from pydantic import TypeAdapter, ValidationError
@@ -159,7 +159,7 @@ async def publish_plugin(
     )
     if publication.content is not None and verified_archive(publication.content, manifest_json) is None:
         return PluginPublicationError("conflict", "Uploaded archive does not match its published source digest")
-    timestamp: Final = datetime.now(timezone.utc)
+    timestamp: Final = datetime.now().replace(tzinfo=None)
     data: Final = {
         "version": version,
         "description": publication.description,

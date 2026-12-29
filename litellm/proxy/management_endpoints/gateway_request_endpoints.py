@@ -12,7 +12,7 @@ and the endpoint is restricted to proxy admin roles.
 """
 
 from collections.abc import Sequence
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timedelta
 from typing import Annotated, Final
 
 from fastapi import APIRouter, Depends, HTTPException, Query
@@ -35,7 +35,7 @@ _DEFAULT_LOOKBACK_DAYS: Final = 30
 
 
 def _default_range() -> tuple[str, str]:
-    end: Final = datetime.now(timezone.utc)
+    end: Final = datetime.now()
     start: Final = end - timedelta(days=_DEFAULT_LOOKBACK_DAYS)
     return start.strftime("%Y-%m-%d"), end.strftime("%Y-%m-%d")
 

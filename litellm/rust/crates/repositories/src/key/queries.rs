@@ -136,7 +136,7 @@ mod tests {
 
     use super::{KeyView, find_deprecated_key, find_key_view};
     use crate::test_support::database_pool;
-    use chrono::{Duration, NaiveDateTime, Utc};
+    use chrono::{Duration, Local, NaiveDateTime};
     use rstest::rstest;
     use sqlx::{PgPool, Postgres, Transaction};
 
@@ -543,7 +543,7 @@ mod tests {
     ) -> Result<(), Box<dyn StdError>> {
         let pool = database_pool?;
         let mut tx = pool.begin().await?;
-        let now = Utc::now().naive_utc();
+        let now = Local::now().naive_local();
         #[expect(
             clippy::disallowed_methods,
             reason = "Fixture inserts are outside the compile-checked query set"

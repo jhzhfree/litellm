@@ -1,6 +1,6 @@
 import math
 from collections.abc import Iterable, Mapping
-from datetime import datetime, timezone
+from datetime import datetime
 from itertools import chain
 from typing import Annotated, Final, Literal, TypeAlias
 from uuid import uuid4
@@ -128,7 +128,7 @@ async def _get(scope_id: str) -> ScopePolicy:
 
 
 async def _view(policy: ScopePolicy) -> ScopeView:
-    start, end = scope_window(policy.budget_duration, datetime.now(timezone.utc))
+    start, end = scope_window(policy.budget_duration, datetime.now())
     rows: Final = await BudgetScopeRepository().scope_spend(policy, start=start, end=end)
     users: Final = frozenset(row.user_id for row in rows if row.user_id)
     return ScopeView(

@@ -5,7 +5,7 @@ import time
 from collections.abc import Awaitable, Callable, Mapping
 from contextvars import ContextVar
 from dataclasses import dataclass
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timedelta
 from typing import Final, Literal, TypeAlias
 
 from pydantic import ConfigDict, TypeAdapter
@@ -730,9 +730,9 @@ class SpendLogCleanup:
                 )
             )
         if not found:
-            return datetime.now(timezone.utc)
+            return datetime.now().replace(tzinfo=None)
         start_time: Final = found[0].startTime
-        return start_time if start_time.tzinfo is not None else start_time.replace(tzinfo=timezone.utc)
+        return start_time.replace(tzinfo=None)
 
     def _timeout_ms(self, deadline: float) -> int:
         """
@@ -1113,7 +1113,7 @@ class SpendLogCleanup:
         the DEFAULT partition (backfill, coverage gaps) or in a partition that spans
         the cutoff, so retention still deletes those stragglers row-wise.
         """
-        cutoff_date: Final = datetime.now(timezone.utc) - timedelta(seconds=float(self.retention_seconds or 0))
+        cutoff_date: Final = datetime.now().replace(tzinfo=None) - timedelta(seconds=float(self.retention_seconds or 0))
         verbose_proxy_logger.info("Removing logs older than %s", cutoff_date.isoformat())
 
         # Partition maintenance is DDL taking an ACCESS EXCLUSIVE lock, so it is
@@ -1273,7 +1273,7 @@ class SpendLogCleanup:
             return ()
         await self.partition_manager.ensure_partitions(prisma_client, remaining_timeout_ms)
         dropped: Final = await self.partition_manager.drop_oldest_partitions_while(
-            prisma_client, datetime.now(timezone.utc), remaining_timeout_ms, still_over_target
+            prisma_client, datetime.now().replace(tzinfo=None), remaining_timeout_ms, still_over_target
         )
         verbose_proxy_logger.info("Dropped %d oldest spend-log partitions for the size rule: %s", len(dropped), dropped)
         return tuple(dropped)
@@ -1362,7 +1362,7 @@ class SpendLogCleanup:
         """
         Prune auto-router session rollup rows, which carry their own retention horizon.
         """
-        session_cutoff: Final = datetime.now(timezone.utc) - timedelta(seconds=float(retention_seconds))
+        session_cutoff: Final = datetime.now().replace(tzinfo=None) - timedelta(seconds=float(retention_seconds))
         from litellm.proxy.db.baseline_accounting import BaselineAccountingStore
 
         if remaining_ms := self._remaining_timeout_ms(deadline)():
@@ -1393,7 +1393,7 @@ class SpendLogCleanup:
     async def _clean_health_checks(
         self, prisma_client: PrismaClient, retention_seconds: int, deadline: float
     ) -> tuple[TableCleanupResult, ...]:
-        health_check_cutoff: Final = datetime.now(timezone.utc) - timedelta(seconds=float(retention_seconds))
+        health_check_cutoff: Final = datetime.now().replace(tzinfo=None) - timedelta(seconds=float(retention_seconds))
         health_checks_result: Final = await self._delete_old_health_check_rows(
             prisma_client, health_check_cutoff, deadline
         )
@@ -1409,7 +1409,7 @@ class SpendLogCleanup:
         """
         Prune per-day tag spend rows whose ISO day sorts before the horizon day; the horizon day itself is kept.
         """
-        horizon: Final = datetime.now(timezone.utc) - timedelta(seconds=float(retention_seconds))
+        horizon: Final = datetime.now().replace(tzinfo=None) - timedelta(seconds=float(retention_seconds))
         cutoff_day: Final = horizon.date().isoformat()
         result: Final = await self._delete_old_daily_tag_spend_rows(prisma_client, cutoff_day, deadline)
         verbose_proxy_logger.info("Deleted %s expired daily tag spend rows", result.rows_deleted)

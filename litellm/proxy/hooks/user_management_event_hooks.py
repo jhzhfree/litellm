@@ -3,7 +3,7 @@ Hooks that are triggered when a litellm user event occurs
 """
 
 import asyncio
-from datetime import datetime, timezone
+from datetime import datetime
 from typing import Final
 
 import litellm
@@ -233,7 +233,7 @@ class UserManagementEventHooks:
             request_data=with_audit_actor(
                 LiteLLM_AuditLogs(
                     id=str(uuid.uuid4()),
-                    updated_at=datetime.now(timezone.utc),
+                    updated_at=datetime.now().replace(tzinfo=None),
                     changed_by=get_audit_log_changed_by(
                         litellm_changed_by=litellm_changed_by,
                         user_api_key_dict=user_api_key_dict,

@@ -12,7 +12,7 @@
 
 use std::{collections::BTreeMap, time::Duration};
 
-use chrono::{DateTime, Utc};
+use chrono::{DateTime, Local, Utc};
 use litellm_db::Call;
 use litellm_db::{Error, Statements};
 use serde::Serialize;
@@ -63,7 +63,7 @@ impl SpendLogRepository {
         owner_id: &str,
         since: DateTime<Utc>,
     ) -> Result<f64, litellm_db::Error> {
-        let since = since.naive_utc();
+        let since = DateTime::<Local>::from(since).naive_local();
         self.database
             .run(WINDOW_SPEND, || async {
                 let mut session = self.database.open_session(Side::Read).await?;

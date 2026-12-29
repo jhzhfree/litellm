@@ -126,14 +126,10 @@ class TestKeyRotationManager:
 
         mock_prisma_client.db.litellm_verificationtoken.find_many.return_value = mock_keys
 
-        # Mock datetime.now to return our fixed timestamp
+        # Use a fixed wall clock so the query filter is deterministic
         from unittest.mock import patch
 
-        with patch("litellm.proxy.common_utils.key_rotation_manager.datetime") as mock_datetime:
-            mock_datetime.now.return_value = now
-            mock_datetime.side_effect = lambda *args, **kwargs: datetime(*args, **kwargs)
-
-            # Execute
+        with patch("litellm.proxy.common_utils.key_rotation_manager.local_db_now", return_value=now):
             keys_needing_rotation = await manager._find_keys_needing_rotation()
 
         # Verify database query - should use OR condition for key_rotation_at

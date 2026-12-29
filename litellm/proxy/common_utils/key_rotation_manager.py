@@ -5,7 +5,7 @@ Handles finding keys that need rotation based on their individual schedules.
 """
 
 from collections.abc import Sequence
-from datetime import datetime, timezone
+from datetime import datetime
 from typing import TYPE_CHECKING, Final
 
 from litellm._logging import verbose_proxy_logger
@@ -19,7 +19,7 @@ from litellm.proxy._types import (
     LiteLLM_VerificationToken,
     RegenerateKeyRequest,
 )
-from litellm.proxy.common_utils.timezone_utils import from_db_wall_time, to_db_wall_time
+from litellm.proxy.common_utils.timezone_utils import from_db_wall_time, local_db_now
 from litellm.proxy.hooks.key_management_event_hooks import KeyManagementEventHooks
 from litellm.proxy.management_endpoints.key_management_endpoints import (  # noqa: F401  # legacy module exports
     _calculate_key_rotation_time,  # pyright: ignore[reportPrivateUsage,reportUnusedImport]  # backwards-compatible package export
@@ -122,7 +122,7 @@ class KeyRotationManager:
         - Key has auto_rotate = true
         - key_rotation_at is null (needs initial setup) OR key_rotation_at <= now
         """
-        now: Final = to_db_wall_time(datetime.now(timezone.utc))
+        now: Final = local_db_now()
 
         keys_with_rotation: Final = await VerificationTokenRepository(self.prisma_client).table.find_many(
             where={
@@ -141,7 +141,7 @@ class KeyRotationManager:
         Remove deprecated key entries whose revoke_at has passed.
         """
         try:
-            now: Final = to_db_wall_time(datetime.now(timezone.utc))
+            now: Final = local_db_now()
             result: Final = await DeprecatedVerificationTokenRepository(self.prisma_client).table.delete_many(
                 where={"revoke_at": {"lt": now}}
             )
@@ -190,7 +190,7 @@ class KeyRotationManager:
         # Update the NEW key with rotation info (regenerate_key_fn creates a new token)
         if isinstance(response, GenerateKeyResponse) and response.token_id and key.rotation_interval:
             # Calculate next rotation time using helper function
-            now: Final = to_db_wall_time(datetime.now(timezone.utc))
+            now: Final = local_db_now()
             next_rotation_time: Final = calculate_key_rotation_time(key.rotation_interval)
             await VerificationTokenRepository(self.prisma_client).table.update(
                 where={"token": response.token_id},

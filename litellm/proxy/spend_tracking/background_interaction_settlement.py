@@ -3,7 +3,7 @@ import os
 import socket
 from collections.abc import Awaitable, Callable, Mapping, Sequence
 from dataclasses import dataclass, replace
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timedelta
 from itertools import chain
 from types import MappingProxyType
 from typing import TYPE_CHECKING, Final, Literal, Protocol, TypeVar
@@ -28,7 +28,7 @@ from litellm.interactions.background_cost_polling import (
     fetch_background_interaction,
     resume_unsettled_background_interactions,
 )
-from litellm.proxy.common_utils.timezone_utils import from_db_wall_time, to_db_wall_time
+from litellm.proxy.common_utils.timezone_utils import from_db_wall_time, local_db_now
 from litellm.repositories.spend_logs_repository import SpendLogsRepository
 from litellm.repositories.table_repositories import BackgroundInteractionSettlementRepository
 from litellm.types.interactions import InteractionsAPIResponse
@@ -209,7 +209,7 @@ class PrismaBackgroundSettlementStore:
             _ExpiredClaimRowKey(
                 interaction_id=interaction_id,
                 settled_at=None,
-                claimed_at=_Before(lt=to_db_wall_time(datetime.now(timezone.utc) - self._lease)),
+                claimed_at=_Before(lt=local_db_now() - self._lease),
             )
         )
         if not took_over or settled_before is None:
@@ -225,14 +225,14 @@ class PrismaBackgroundSettlementStore:
 
     async def renew_claim(self, interaction_id: str) -> None:
         await self.table.update_many(
-            data=_Claim(claimed_at=to_db_wall_time(datetime.now(timezone.utc)), claimed_by=self.claimed_by),
+            data=_Claim(claimed_at=local_db_now(), claimed_by=self.claimed_by),
             where=_OwnClaimRowKey(interaction_id=interaction_id, claimed_by=self.claimed_by, settled_at=None),
         )
 
     async def _claim_where(self, where: _UnclaimedRowKey | _ExpiredClaimRowKey) -> bool:
         claimed_rows: Final = await _read_from_a_table_that_may_not_exist(
             self.table.update_many(
-                data=_Claim(claimed_at=to_db_wall_time(datetime.now(timezone.utc)), claimed_by=self.claimed_by), where=where
+                data=_Claim(claimed_at=local_db_now(), claimed_by=self.claimed_by), where=where
             ),
             when_missing=0,
         )
@@ -266,7 +266,7 @@ class PrismaBackgroundSettlementStore:
     async def record_outcome(self, interaction_id: str, outcome: SettlementOutcome) -> None:
         await self.table.update_many(
             data=_Outcome(
-                settled_at=to_db_wall_time(datetime.now(timezone.utc)),
+                settled_at=local_db_now(),
                 outcome=outcome,
                 create_context=_json(_CLEARED_CREATE_CONTEXT),
             ),

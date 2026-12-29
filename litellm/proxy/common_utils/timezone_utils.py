@@ -79,6 +79,11 @@ def from_db_wall_time(value: datetime) -> datetime:
     return value.replace(tzinfo=None).astimezone()
 
 
+def local_db_now() -> datetime:
+    """Current system-local wall clock for timestamp(3) columns."""
+    return datetime.now().replace(tzinfo=None)
+
+
 def compute_budget_reset_at(
     budget_duration: str,
     settings: BudgetResetSettings,

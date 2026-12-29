@@ -4,7 +4,7 @@ import json
 import os
 from collections.abc import Callable, Iterable, Mapping, Sequence
 from dataclasses import dataclass
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, datetime, timedelta
 from functools import partial, reduce
 from itertools import groupby
 from types import MappingProxyType
@@ -297,7 +297,7 @@ def _spend_log_id_filter(
                 if bound is not None
             )
             bound_sql: Final = "".join(
-                f""" AND "startTime" {operator} (${index}::timestamptz AT TIME ZONE 'UTC')"""
+                f""" AND "startTime" {operator} (${index}::timestamptz AT TIME ZONE 'Asia/Shanghai')"""
                 for index, (operator, _) in enumerate(bounds, start=2)
             )
             return f"litellm_call_id = $1{bound_sql}", (lookup_id, *(bound for _, bound in bounds))
@@ -413,7 +413,7 @@ SELECT
     model,
     SUM(spend) AS spend
 FROM "LiteLLM_SpendLogs"
-WHERE "startTime" >= ($1::timestamptz AT TIME ZONE 'UTC') AND "startTime" <= ($2::timestamptz AT TIME ZONE 'UTC')
+WHERE "startTime" >= ($1::timestamptz AT TIME ZONE 'Asia/Shanghai') AND "startTime" <= ($2::timestamptz AT TIME ZONE 'Asia/Shanghai')
 {filter_sql}
 {organization_clause}
 GROUP BY 1, 2, 3, 4
@@ -647,13 +647,12 @@ async def spend_user_fn(
         )
 
 
-def _parse_utc_day(value: str | None, param_name: str) -> datetime | None:
-    """Parse an optional YYYY-MM-DD query param to a UTC datetime, so the SQL
-    day window never depends on the database session timezone."""
+def _parse_local_day(value: str | None, param_name: str) -> datetime | None:
+    """Parse an optional YYYY-MM-DD query param as a local system-timezone day."""
     if value is None:
         return None
     try:
-        return datetime.strptime(value, "%Y-%m-%d").replace(tzinfo=timezone.utc)
+        return datetime.strptime(value, "%Y-%m-%d").astimezone()
     except ValueError:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
@@ -720,8 +719,8 @@ async def view_spend_tags(
         response: Final = await get_spend_by_tags(
             prisma_client=prisma_client,
             read_scope=read_scope,
-            start_date=_parse_utc_day(start_date, "start_date"),
-            end_date=_parse_utc_day(end_date, "end_date"),
+            start_date=_parse_local_day(start_date, "start_date"),
+            end_date=_parse_local_day(end_date, "end_date"),
         )
 
         return response
@@ -761,8 +760,8 @@ async def get_global_activity_internal_user(
         COUNT(*) AS api_requests,
         SUM(total_tokens) AS total_tokens
     FROM "LiteLLM_SpendLogs"
-    WHERE "startTime" >= ($1::timestamptz AT TIME ZONE 'UTC')
-      AND "startTime" <  (($2::timestamptz + INTERVAL '1 day') AT TIME ZONE 'UTC')
+    WHERE "startTime" >= ($1::timestamptz AT TIME ZONE 'Asia/Shanghai')
+      AND "startTime" <  (($2::timestamptz + INTERVAL '1 day') AT TIME ZONE 'Asia/Shanghai')
     AND "user" = $3
     GROUP BY date_trunc('day', "startTime")
     """
@@ -821,8 +820,8 @@ async def get_global_activity(
             detail={"error": "Please provide start_date and end_date"},
         )
 
-    start_date_obj: Final = datetime.strptime(start_date, "%Y-%m-%d").replace(tzinfo=timezone.utc)
-    end_date_obj: Final = datetime.strptime(end_date, "%Y-%m-%d").replace(tzinfo=timezone.utc)
+    start_date_obj: Final = datetime.strptime(start_date, "%Y-%m-%d").astimezone()
+    end_date_obj: Final = datetime.strptime(end_date, "%Y-%m-%d").astimezone()
 
     from litellm.proxy.proxy_server import prisma_client
 
@@ -845,8 +844,8 @@ async def get_global_activity(
                 COUNT(*) AS api_requests,
                 SUM(total_tokens) AS total_tokens
             FROM "LiteLLM_SpendLogs"
-            WHERE "startTime" >= ($1::timestamptz AT TIME ZONE 'UTC')
-              AND "startTime" <  (($2::timestamptz + INTERVAL '1 day') AT TIME ZONE 'UTC')
+            WHERE "startTime" >= ($1::timestamptz AT TIME ZONE 'Asia/Shanghai')
+              AND "startTime" <  (($2::timestamptz + INTERVAL '1 day') AT TIME ZONE 'Asia/Shanghai')
             GROUP BY date_trunc('day', "startTime")
             """
             db_response = await _query_raw_or_none(prisma_client, sql_query, start_date_obj, end_date_obj)
@@ -888,8 +887,8 @@ async def get_global_activity_model_internal_user(
         COUNT(*) AS api_requests,
         SUM(total_tokens) AS total_tokens
     FROM "LiteLLM_SpendLogs"
-    WHERE "startTime" >= ($1::timestamptz AT TIME ZONE 'UTC')
-      AND "startTime" <  (($2::timestamptz + INTERVAL '1 day') AT TIME ZONE 'UTC')
+    WHERE "startTime" >= ($1::timestamptz AT TIME ZONE 'Asia/Shanghai')
+      AND "startTime" <  (($2::timestamptz + INTERVAL '1 day') AT TIME ZONE 'Asia/Shanghai')
     AND "user" = $3
     GROUP BY model_group, date_trunc('day', "startTime")
     """
@@ -971,8 +970,8 @@ async def get_global_activity_model(
             detail={"error": "Please provide start_date and end_date"},
         )
 
-    start_date_obj: Final = datetime.strptime(start_date, "%Y-%m-%d").replace(tzinfo=timezone.utc)
-    end_date_obj: Final = datetime.strptime(end_date, "%Y-%m-%d").replace(tzinfo=timezone.utc)
+    start_date_obj: Final = datetime.strptime(start_date, "%Y-%m-%d").astimezone()
+    end_date_obj: Final = datetime.strptime(end_date, "%Y-%m-%d").astimezone()
 
     from litellm.proxy.proxy_server import prisma_client
 
@@ -996,8 +995,8 @@ async def get_global_activity_model(
                 COUNT(*) AS api_requests,
                 SUM(total_tokens) AS total_tokens
             FROM "LiteLLM_SpendLogs"
-            WHERE "startTime" >= ($1::timestamptz AT TIME ZONE 'UTC')
-              AND "startTime" <  (($2::timestamptz + INTERVAL '1 day') AT TIME ZONE 'UTC')
+            WHERE "startTime" >= ($1::timestamptz AT TIME ZONE 'Asia/Shanghai')
+              AND "startTime" <  (($2::timestamptz + INTERVAL '1 day') AT TIME ZONE 'Asia/Shanghai')
             GROUP BY model_group, date_trunc('day', "startTime")
             """
             db_response = await _query_raw_or_none(prisma_client, sql_query, start_date_obj, end_date_obj)
@@ -1116,8 +1115,8 @@ async def get_global_activity_exceptions_per_deployment(
             detail={"error": "Please provide start_date and end_date"},
         )
 
-    start_date_obj: Final = datetime.strptime(start_date, "%Y-%m-%d").replace(tzinfo=timezone.utc)
-    end_date_obj: Final = datetime.strptime(end_date, "%Y-%m-%d").replace(tzinfo=timezone.utc)
+    start_date_obj: Final = datetime.strptime(start_date, "%Y-%m-%d").astimezone()
+    end_date_obj: Final = datetime.strptime(end_date, "%Y-%m-%d").astimezone()
 
     from litellm.proxy.proxy_server import prisma_client
 
@@ -1135,8 +1134,8 @@ async def get_global_activity_exceptions_per_deployment(
         FROM
             "LiteLLM_ErrorLogs"
         WHERE
-            "startTime" >= ($1::timestamptz AT TIME ZONE 'UTC')
-            AND "startTime" <  (($2::timestamptz + INTERVAL '1 day') AT TIME ZONE 'UTC')
+            "startTime" >= ($1::timestamptz AT TIME ZONE 'Asia/Shanghai')
+            AND "startTime" <  (($2::timestamptz + INTERVAL '1 day') AT TIME ZONE 'Asia/Shanghai')
             AND model_group = $3
             AND status_code = '429'
         GROUP BY
@@ -1240,8 +1239,8 @@ async def get_global_activity_exceptions(
             detail={"error": "Please provide start_date and end_date"},
         )
 
-    start_date_obj: Final = datetime.strptime(start_date, "%Y-%m-%d").replace(tzinfo=timezone.utc)
-    end_date_obj: Final = datetime.strptime(end_date, "%Y-%m-%d").replace(tzinfo=timezone.utc)
+    start_date_obj: Final = datetime.strptime(start_date, "%Y-%m-%d").astimezone()
+    end_date_obj: Final = datetime.strptime(end_date, "%Y-%m-%d").astimezone()
 
     from litellm.proxy.proxy_server import prisma_client
 
@@ -1258,8 +1257,8 @@ async def get_global_activity_exceptions(
         FROM
             "LiteLLM_ErrorLogs"
         WHERE
-            "startTime" >= ($1::timestamptz AT TIME ZONE 'UTC')
-            AND "startTime" <  (($2::timestamptz + INTERVAL '1 day') AT TIME ZONE 'UTC')
+            "startTime" >= ($1::timestamptz AT TIME ZONE 'Asia/Shanghai')
+            AND "startTime" <  (($2::timestamptz + INTERVAL '1 day') AT TIME ZONE 'Asia/Shanghai')
             AND model_group = $3
             AND status_code = '429'
         GROUP BY
@@ -1436,8 +1435,8 @@ async def get_global_spend_provider(
             detail={"error": "Please provide start_date and end_date"},
         )
 
-    start_date_obj: Final = datetime.strptime(start_date, "%Y-%m-%d").replace(tzinfo=timezone.utc)
-    end_date_obj: Final = datetime.strptime(end_date, "%Y-%m-%d").replace(tzinfo=timezone.utc)
+    start_date_obj: Final = datetime.strptime(start_date, "%Y-%m-%d").astimezone()
+    end_date_obj: Final = datetime.strptime(end_date, "%Y-%m-%d").astimezone()
 
     from litellm.proxy.proxy_server import llm_router, prisma_client
 
@@ -1461,8 +1460,8 @@ async def get_global_spend_provider(
             model_id,
             SUM(spend) AS spend
             FROM "LiteLLM_SpendLogs"
-            WHERE "startTime" >= ($1::timestamptz AT TIME ZONE 'UTC')
-              AND "startTime" <  (($2::timestamptz + INTERVAL '1 day') AT TIME ZONE 'UTC')
+            WHERE "startTime" >= ($1::timestamptz AT TIME ZONE 'Asia/Shanghai')
+              AND "startTime" <  (($2::timestamptz + INTERVAL '1 day') AT TIME ZONE 'Asia/Shanghai')
             AND length(model_id) > 0
             AND "user" = $3
             GROUP BY model_id
@@ -1474,8 +1473,8 @@ async def get_global_spend_provider(
             model_id,
             SUM(spend) AS spend
             FROM "LiteLLM_SpendLogs"
-            WHERE "startTime" >= ($1::timestamptz AT TIME ZONE 'UTC')
-              AND "startTime" <  (($2::timestamptz + INTERVAL '1 day') AT TIME ZONE 'UTC')
+            WHERE "startTime" >= ($1::timestamptz AT TIME ZONE 'Asia/Shanghai')
+              AND "startTime" <  (($2::timestamptz + INTERVAL '1 day') AT TIME ZONE 'Asia/Shanghai')
               AND length(model_id) > 0
             GROUP BY model_id
             """
@@ -1596,8 +1595,8 @@ async def get_global_spend_report(
             detail={"error": "Please provide start_date and end_date"},
         )
 
-    start_date_obj: Final = datetime.strptime(start_date, "%Y-%m-%d").replace(tzinfo=timezone.utc)
-    end_date_obj: Final = datetime.strptime(end_date, "%Y-%m-%d").replace(tzinfo=timezone.utc)
+    start_date_obj: Final = datetime.strptime(start_date, "%Y-%m-%d").astimezone()
+    end_date_obj: Final = datetime.strptime(end_date, "%Y-%m-%d").astimezone()
 
     from litellm.proxy.proxy_server import premium_user, prisma_client
 
@@ -1626,8 +1625,8 @@ async def get_global_spend_report(
                     FROM
                         "LiteLLM_SpendLogs" sl
                     WHERE
-                        sl."startTime" >= ($1::timestamptz AT TIME ZONE 'UTC')
-                        AND sl."startTime" <  (($2::timestamptz + INTERVAL '1 day') AT TIME ZONE 'UTC')
+                        sl."startTime" >= ($1::timestamptz AT TIME ZONE 'Asia/Shanghai')
+                        AND sl."startTime" <  (($2::timestamptz + INTERVAL '1 day') AT TIME ZONE 'Asia/Shanghai')
                         AND sl.api_key = $3
                     GROUP BY
                         sl.api_key,
@@ -1666,8 +1665,8 @@ async def get_global_spend_report(
                     FROM
                         "LiteLLM_SpendLogs" sl
                     WHERE
-                        sl."startTime" >= ($1::timestamptz AT TIME ZONE 'UTC')
-                        AND sl."startTime" <  (($2::timestamptz + INTERVAL '1 day') AT TIME ZONE 'UTC')
+                        sl."startTime" >= ($1::timestamptz AT TIME ZONE 'Asia/Shanghai')
+                        AND sl."startTime" <  (($2::timestamptz + INTERVAL '1 day') AT TIME ZONE 'Asia/Shanghai')
                         AND sl.user = $3
                     GROUP BY
                         sl.api_key,
@@ -1716,8 +1715,8 @@ async def get_global_spend_report(
                 FROM
                     "LiteLLM_SpendLogs" sl
                 WHERE
-                    sl."startTime" >= ($1::timestamptz AT TIME ZONE 'UTC')
-                    AND sl."startTime" <  (($2::timestamptz + INTERVAL '1 day') AT TIME ZONE 'UTC')
+                    sl."startTime" >= ($1::timestamptz AT TIME ZONE 'Asia/Shanghai')
+                    AND sl."startTime" <  (($2::timestamptz + INTERVAL '1 day') AT TIME ZONE 'Asia/Shanghai')
                 GROUP BY
                     date_trunc('day', sl."startTime"),
                     customer,
@@ -1769,8 +1768,8 @@ async def get_global_spend_report(
                     FROM
                         "LiteLLM_SpendLogs" sl
                     WHERE
-                        sl."startTime" >= ($1::timestamptz AT TIME ZONE 'UTC')
-                        AND sl."startTime" <  (($2::timestamptz + INTERVAL '1 day') AT TIME ZONE 'UTC')
+                        sl."startTime" >= ($1::timestamptz AT TIME ZONE 'Asia/Shanghai')
+                        AND sl."startTime" <  (($2::timestamptz + INTERVAL '1 day') AT TIME ZONE 'Asia/Shanghai')
                     GROUP BY
                         sl.api_key,
                         sl.model
@@ -1830,8 +1829,8 @@ def _scoped_spend_report_sql(scope_column: str) -> str:
             FROM
                 "LiteLLM_SpendLogs" sl
             WHERE
-                sl."startTime" >= ($1::timestamptz AT TIME ZONE 'UTC')
-                AND sl."startTime" <  (($2::timestamptz + INTERVAL '1 day') AT TIME ZONE 'UTC')
+                sl."startTime" >= ($1::timestamptz AT TIME ZONE 'Asia/Shanghai')
+                AND sl."startTime" <  (($2::timestamptz + INTERVAL '1 day') AT TIME ZONE 'Asia/Shanghai')
                 AND sl.{scope_column} = $3
             GROUP BY
                 sl.api_key,
@@ -1869,8 +1868,8 @@ _ORG_SPEND_REPORT_SQL = """
         FROM
             "LiteLLM_SpendLogs" sl
         WHERE
-            sl."startTime" >= ($1::timestamptz AT TIME ZONE 'UTC')
-            AND sl."startTime" <  (($2::timestamptz + INTERVAL '1 day') AT TIME ZONE 'UTC')
+            sl."startTime" >= ($1::timestamptz AT TIME ZONE 'Asia/Shanghai')
+            AND sl."startTime" <  (($2::timestamptz + INTERVAL '1 day') AT TIME ZONE 'Asia/Shanghai')
             AND (
                 sl.organization_id = $3
                 OR (
@@ -1928,8 +1927,8 @@ def _parse_spend_report_date_range(start_date: str | None, end_date: str | None)
         )
     try:
         parsed = (
-            datetime.strptime(start_date, "%Y-%m-%d").replace(tzinfo=timezone.utc),
-            datetime.strptime(end_date, "%Y-%m-%d").replace(tzinfo=timezone.utc),
+            datetime.strptime(start_date, "%Y-%m-%d").astimezone(),
+            datetime.strptime(end_date, "%Y-%m-%d").astimezone(),
         )
     except ValueError:
         raise HTTPException(
@@ -2324,13 +2323,10 @@ async def get_spend_report_for_time_range(
         )
         return None
 
-    # Normalize string inputs to tz-aware UTC datetimes so Prisma serializes
-    # them with an explicit +00:00 suffix. Raw strings get bound as untyped
-    # text, which forces Postgres to parse `::timestamptz` using the DB
-    # session timezone and drifts the window by the offset even with the
-    # AT TIME ZONE 'UTC' wrap below.
-    start_date_obj: Final = datetime.strptime(start_date, "%Y-%m-%d").replace(tzinfo=timezone.utc)
-    end_date_obj: Final = datetime.strptime(end_date, "%Y-%m-%d").replace(tzinfo=timezone.utc)
+    # Bind aware datetimes so Prisma serializes an explicit offset instead of
+    # untyped text, which Postgres parses using the DB session timezone.
+    start_date_obj: Final = datetime.strptime(start_date, "%Y-%m-%d").astimezone()
+    end_date_obj: Final = datetime.strptime(end_date, "%Y-%m-%d").astimezone()
 
     try:
         sql_query = """
@@ -2342,8 +2338,8 @@ async def get_spend_report_for_time_range(
         LEFT JOIN
             "LiteLLM_TeamTable" t ON s.team_id = t.team_id
         WHERE
-            s."startTime" >= ($1::timestamptz AT TIME ZONE 'UTC')
-            AND s."startTime" <  (($2::timestamptz + INTERVAL '1 day') AT TIME ZONE 'UTC')
+            s."startTime" >= ($1::timestamptz AT TIME ZONE 'Asia/Shanghai')
+            AND s."startTime" <  (($2::timestamptz + INTERVAL '1 day') AT TIME ZONE 'Asia/Shanghai')
         GROUP BY
             t.team_alias
         ORDER BY
@@ -2359,8 +2355,8 @@ async def get_spend_report_for_time_range(
         jsonb_array_elements_text(request_tags) AS individual_request_tag,
         SUM(spend) AS total_spend
         FROM "LiteLLM_SpendLogs"
-        WHERE "startTime" >= ($1::timestamptz AT TIME ZONE 'UTC')
-          AND "startTime" <  (($2::timestamptz + INTERVAL '1 day') AT TIME ZONE 'UTC')
+        WHERE "startTime" >= ($1::timestamptz AT TIME ZONE 'Asia/Shanghai')
+          AND "startTime" <  (($2::timestamptz + INTERVAL '1 day') AT TIME ZONE 'Asia/Shanghai')
         GROUP BY individual_request_tag
         ORDER BY total_spend DESC;
         """
@@ -2545,8 +2541,8 @@ def _build_spend_log_search_condition(
     window_end: Final = f"${next_param_index + 2}"
     sql: Final = (
         f"(request_id = {raw} OR ("
-        f"\"startTime\" >= ({window_start}::timestamptz AT TIME ZONE 'UTC') "
-        f"AND \"startTime\" <= ({window_end}::timestamptz AT TIME ZONE 'UTC') "
+        f"\"startTime\" >= ({window_start}::timestamptz AT TIME ZONE 'Asia/Shanghai') "
+        f"AND \"startTime\" <= ({window_end}::timestamptz AT TIME ZONE 'Asia/Shanghai') "
         f'AND (litellm_call_id = {raw} OR api_key = {raw} OR team_id = {raw} OR "user" = {raw} OR end_user = {raw} '
         f"OR session_id = {raw} OR model_id = {raw})))"
     )
@@ -2775,7 +2771,7 @@ async def ui_view_spend_logs(
                 date_str = date_str.strip()
                 for fmt in formats:
                     try:
-                        return datetime.strptime(date_str, fmt).replace(tzinfo=timezone.utc)
+                        return datetime.strptime(date_str, fmt).astimezone()
                     except ValueError:
                         continue
                 expected: Final = "'YYYY-MM-DD' or 'YYYY-MM-DD HH:MM:SS'" if is_v2 else "'YYYY-MM-DD HH:MM:SS'"
@@ -2917,14 +2913,13 @@ async def ui_view_spend_logs(
         sql_params: Final[list[object]] = [organization_ids] if organization_ids is not None else []
         p = len(sql_params) + 1
 
-        # Date range. Wrap the param side with `AT TIME ZONE 'UTC'` so comparison
-        # against the plain `timestamp` column does not depend on the DB session
-        # timezone (see #22529). Absent for a request_id-only lookup (see above).
+        # Date range projected onto the same wall clock as the plain `timestamp`
+        # column. Absent for a request_id-only lookup (see above).
         if start_date_obj is not None and end_date_obj is not None and not search_owns_window:
-            sql_conditions.append(f"\"startTime\" >= (${p}::timestamptz AT TIME ZONE 'UTC')")
+            sql_conditions.append(f"\"startTime\" >= (${p}::timestamptz AT TIME ZONE 'Asia/Shanghai')")
             sql_params.append(start_date_obj)
             p += 1
-            sql_conditions.append(f"\"startTime\" <= (${p}::timestamptz AT TIME ZONE 'UTC')")
+            sql_conditions.append(f"\"startTime\" <= (${p}::timestamptz AT TIME ZONE 'Asia/Shanghai')")
             sql_params.append(end_date_obj)
             p += 1
 
@@ -3409,7 +3404,7 @@ def _parse_spend_log_ui_date(value: str | None) -> datetime | None:
     if value is None:
         return None
     try:
-        return datetime.strptime(value, "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc)
+        return datetime.strptime(value, "%Y-%m-%d %H:%M:%S").astimezone()
     except ValueError as error:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
@@ -3614,8 +3609,8 @@ async def view_spend_logs(
             and isinstance(end_date, str)
         ):
             # Convert the date strings to datetime objects
-            start_date_obj: Final = datetime.strptime(start_date, "%Y-%m-%d").replace(tzinfo=timezone.utc)
-            end_date_obj: Final = datetime.strptime(end_date, "%Y-%m-%d").replace(tzinfo=timezone.utc)
+            start_date_obj: Final = datetime.strptime(start_date, "%Y-%m-%d").astimezone()
+            end_date_obj: Final = datetime.strptime(end_date, "%Y-%m-%d").astimezone()
 
             # Convert to ISO format strings for Prisma
             start_date_iso: Final = start_date_obj.isoformat()
@@ -4314,8 +4309,8 @@ async def global_spend_end_users(data: GlobalEndUsersSpend | None = None):
     sql_query: Final = """
 SELECT end_user, COUNT(*) AS total_count, SUM(spend) AS total_spend
 FROM "LiteLLM_SpendLogs"
-WHERE "startTime" >= ($1::timestamptz AT TIME ZONE 'UTC')
-  AND "startTime" <  ($2::timestamptz AT TIME ZONE 'UTC')
+WHERE "startTime" >= ($1::timestamptz AT TIME ZONE 'Asia/Shanghai')
+  AND "startTime" <  ($2::timestamptz AT TIME ZONE 'Asia/Shanghai')
   AND (
     CASE
       WHEN $3::TEXT IS NULL THEN TRUE
@@ -4495,11 +4490,11 @@ async def get_spend_by_tags(
 ):
     scope_clause, scope_params = read_scope_sql(read_scope, 1)
     start_clause: Final = (
-        (f"\"startTime\" >= (${len(scope_params) + 1}::timestamptz AT TIME ZONE 'UTC')",) if start_date else ()
+        (f"\"startTime\" >= (${len(scope_params) + 1}::timestamptz AT TIME ZONE 'Asia/Shanghai')",) if start_date else ()
     )
     end_clause: Final = (
         (
-            f"\"startTime\" < ((${len(scope_params) + len(start_clause) + 1}::timestamptz + INTERVAL '1 day') AT TIME ZONE 'UTC')",
+            f"\"startTime\" < ((${len(scope_params) + len(start_clause) + 1}::timestamptz + INTERVAL '1 day') AT TIME ZONE 'Asia/Shanghai')",
         )
         if end_date
         else ()
@@ -4723,6 +4718,31 @@ async def ui_view_session_spend_logs(
             )
 
 
+_SPEND_LOG_WALL_TIME_FIELDS: Final = frozenset(
+    {"startTime", "endTime", "completionStartTime", "created_at", "updated_at"}
+)
+
+
+def _as_local_wall_time(value: object) -> object:
+    if isinstance(value, datetime):
+        moment: Final = value.replace(tzinfo=None) if value.tzinfo is not None else value
+        return moment.astimezone()
+    if isinstance(value, str) and (value.endswith("+00:00") or value.endswith("Z")):
+        try:
+            parsed: Final = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        except ValueError:
+            return value
+        return parsed.replace(tzinfo=None).astimezone()
+    return value
+
+
+def _localize_row_times(row: Mapping[str, object]) -> dict[str, object]:
+    return {
+        key: _as_local_wall_time(value) if key in _SPEND_LOG_WALL_TIME_FIELDS else value
+        for key, value in row.items()
+    }
+
+
 async def _build_ui_spend_logs_response(
     prisma_client: "PrismaClient",
     data: list,
@@ -4902,7 +4922,7 @@ async def _build_ui_spend_logs_response(
         response_data = data
 
     return {
-        "data": response_data,
+        "data": [_localize_row_times(row) if isinstance(row, dict) else row for row in response_data],
         "total": total_records,
         "page": page,
         "page_size": page_size,

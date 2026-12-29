@@ -57,7 +57,7 @@ _EMPTY: Final = GatewayRequestCounts(successful_requests=0, failed_requests=0)
 _TABLE: Final = '"LiteLLM_DailyGatewayRequests"'
 _FAILURE_TABLE: Final = '"LiteLLM_DailyGatewayFailedRequests"'
 _COLUMNS_PER_ROW: Final = 5
-_UTC_NOW: Final = "(NOW() AT TIME ZONE 'UTC')"
+_LOCAL_NOW: Final = "(NOW() AT TIME ZONE 'Asia/Shanghai')"
 GATEWAY_REQUESTS_JOB_NAME: Final = "update_gateway_requests_job"
 
 _BufferedRow: TypeAlias = tuple[str, str, str, int | None, int, int]
@@ -167,7 +167,7 @@ def build_gateway_requests_upsert(snapshot: GatewayRequestSnapshot) -> tuple[str
     failed_rows: Final = ", ".join(
         f"(${base + 1}::text, ${base + 2}::text, "
         f"${base + 3}::text, ${base + 4}::integer, "
-        f"${base + 5}::bigint, {_UTC_NOW})"
+        f"${base + 5}::bigint, {_LOCAL_NOW})"
         for base in range(0, len(failed_ordered) * _COLUMNS_PER_ROW, _COLUMNS_PER_ROW)
     )
     rows: Final = ", ".join(
@@ -175,7 +175,7 @@ def build_gateway_requests_upsert(snapshot: GatewayRequestSnapshot) -> tuple[str
         f"${base + len(failed_ordered) * _COLUMNS_PER_ROW + 2}::text, "
         f"${base + len(failed_ordered) * _COLUMNS_PER_ROW + 3}::text, "
         f"${base + len(failed_ordered) * _COLUMNS_PER_ROW + 4}::bigint, "
-        f"${base + len(failed_ordered) * _COLUMNS_PER_ROW + 5}::bigint, {_UTC_NOW})"
+        f"${base + len(failed_ordered) * _COLUMNS_PER_ROW + 5}::bigint, {_LOCAL_NOW})"
         for base in range(0, len(ordered) * _COLUMNS_PER_ROW, _COLUMNS_PER_ROW)
     )
     main_sql: Final = (
@@ -184,7 +184,7 @@ def build_gateway_requests_upsert(snapshot: GatewayRequestSnapshot) -> tuple[str
         'ON CONFLICT ("date", "category", "route") DO UPDATE SET\n'
         f'  "successful_requests" = {_TABLE}."successful_requests" + EXCLUDED."successful_requests",\n'
         f'  "failed_requests" = {_TABLE}."failed_requests" + EXCLUDED."failed_requests",\n'
-        f'  "updated_at" = {_UTC_NOW}'
+        f'  "updated_at" = {_LOCAL_NOW}'
     )
     failed_params: Final[tuple[str | int, ...]] = tuple(chain.from_iterable(failed_ordered))
     main_params: Final[tuple[str | int, ...]] = tuple(
@@ -201,7 +201,7 @@ def build_gateway_requests_upsert(snapshot: GatewayRequestSnapshot) -> tuple[str
         f"VALUES {failed_rows}\n"
         'ON CONFLICT ("date", "category", "route", "status_code") DO UPDATE SET\n'
         f'  "failed_requests" = {_FAILURE_TABLE}."failed_requests" + EXCLUDED."failed_requests",\n'
-        f'  "updated_at" = {_UTC_NOW}\n'
+        f'  "updated_at" = {_LOCAL_NOW}\n'
         'RETURNING "status_code")\n'
     )
     return f"{failure_cte}{main_sql}", failed_params + main_params

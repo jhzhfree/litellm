@@ -84,13 +84,13 @@ _SETTLEMENT_QUERY: Final = (
 )
 _ABANDONED_CLAIM: Final = (
     'UPDATE "LiteLLM_BackgroundInteractionSettlement" SET claimed_by = %s, '
-    "claimed_at = (now() AT TIME ZONE 'UTC') - interval '10 minutes', settled_at = NULL, outcome = NULL, "
+    "claimed_at = (now() AT TIME ZONE 'Asia/Shanghai') - interval '10 minutes', settled_at = NULL, outcome = NULL, "
     "create_context = %s::jsonb WHERE interaction_id = %s"
 )
 _DEAD_SETTLER: Final = "dead-settler:1"
 _CREATED_AN_HOUR_AGO: Final = (
     'UPDATE "LiteLLM_BackgroundInteractionSettlement" '
-    "SET created_at = (now() AT TIME ZONE 'UTC') - interval '1 hour' WHERE interaction_id = %s"
+    "SET created_at = (now() AT TIME ZONE 'Asia/Shanghai') - interval '1 hour' WHERE interaction_id = %s"
 )
 _SETTLEMENT_TABLE_PRESENT_QUERY: Final = "SELECT to_regclass(%s) IS NOT NULL AS present"
 _SETTLEMENT_TABLE: Final = '"LiteLLM_BackgroundInteractionSettlement"'

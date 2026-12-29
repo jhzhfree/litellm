@@ -4,7 +4,7 @@ import moment from "moment";
 import i18n from "@/i18n/i18n";
 import { formatDateWithEnglishPattern } from "@/i18n/formats";
 
-import { LOG_TIME_ZONE, LOG_TIME_ZONE_WALL_FORMAT, toLogWallTime } from "./RequestLogTimeZone";
+import { LOG_TIME_ZONE, toLogWallTime } from "./RequestLogTimeZone";
 
 // Add this function to format the time range display
 export const getTimeRangeDisplay = (
@@ -16,7 +16,7 @@ export const getTimeRangeDisplay = (
   if (isCustomDate) {
     const format = (value: string) => {
       const wall = toLogWallTime(value);
-      const instant = moment.utc(wall, LOG_TIME_ZONE_WALL_FORMAT, true).toDate();
+      const instant = moment(wall).toDate();
       const rangeDateOptions: Intl.DateTimeFormatOptions = {
         month: "short",
         day: "numeric",

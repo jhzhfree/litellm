@@ -201,7 +201,7 @@ def test_commit_increments_with_a_single_statement_for_the_whole_snapshot():
     assert len(client.db.statements) == 1
     sql, params = client.db.statements[0]
     assert sql.count("ON CONFLICT") == 1
-    assert sql.count("(NOW() AT TIME ZONE 'UTC'))") == 5
+    assert sql.count("(NOW() AT TIME ZONE 'Asia/Shanghai'))") == 5
     assert len(params) == 25
 
 

@@ -106,11 +106,11 @@ _TRY_DRAIN_SLOT: Final = """SELECT 1 AS acquired WHERE CASE
 END"""
 _CLAIM: Final = """SELECT delivery_id, attempts, accounting_payload::text AS accounting_payload
 FROM "LiteLLM_SpendLogDelivery"
-WHERE state = 'pending' AND next_attempt_at <= (NOW() AT TIME ZONE 'UTC')
+WHERE state = 'pending' AND next_attempt_at <= (NOW() AT TIME ZONE 'Asia/Shanghai')
   AND (attempts > 0) = $2::boolean
 ORDER BY next_attempt_at, delivery_id LIMIT $1::integer FOR UPDATE SKIP LOCKED"""
 _APPLIED: Final = """UPDATE "LiteLLM_SpendLogDelivery"
-SET state = 'applied', applied_at = (NOW() AT TIME ZONE 'UTC'), last_error = NULL
+SET state = 'applied', applied_at = (NOW() AT TIME ZONE 'Asia/Shanghai'), last_error = NULL
 WHERE delivery_id = ANY($1::text[]) AND state = 'pending' """
 _FAILED: Final = """WITH failed AS (
     SELECT delivery.delivery_id
@@ -123,14 +123,14 @@ _FAILED: Final = """WITH failed AS (
 )
 UPDATE "LiteLLM_SpendLogDelivery" AS delivery
 SET attempts = attempts + 1, last_error = $2,
-    next_attempt_at = (NOW() AT TIME ZONE 'UTC') + make_interval(secs => LEAST(300, power(2, LEAST(attempts, 8)) * (0.5 + random()))),
+    next_attempt_at = (NOW() AT TIME ZONE 'Asia/Shanghai') + make_interval(secs => LEAST(300, power(2, LEAST(attempts, 8)) * (0.5 + random()))),
     state = $3::"AccountingDeliveryState"
 FROM failed
 WHERE delivery.delivery_id = failed.delivery_id
 RETURNING delivery.delivery_id, delivery.attempts"""
 _BACKLOG: Final = """SELECT COUNT(*) FILTER (WHERE state = 'pending') AS pending_count,
     COUNT(*) FILTER (WHERE state = 'parked') AS parked_count,
-    COALESCE(EXTRACT(EPOCH FROM (NOW() AT TIME ZONE 'UTC') - MIN(created_at) FILTER (WHERE state = 'pending')), 0)
+    COALESCE(EXTRACT(EPOCH FROM (NOW() AT TIME ZONE 'Asia/Shanghai') - MIN(created_at) FILTER (WHERE state = 'pending')), 0)
         AS oldest_pending_seconds
 FROM "LiteLLM_SpendLogDelivery"
 WHERE state IN ('pending', 'parked')"""
@@ -143,24 +143,24 @@ _RECLAIM: Final = """SELECT delivery.delivery_id, delivery.attempts
 FROM "LiteLLM_SpendLogDelivery" AS delivery
 JOIN jsonb_to_recordset($1::jsonb) AS claimed(delivery_id text, attempts integer)
   ON claimed.delivery_id = delivery.delivery_id AND claimed.attempts = delivery.attempts
-WHERE delivery.state = 'pending' AND delivery.next_attempt_at <= (NOW() AT TIME ZONE 'UTC')
+WHERE delivery.state = 'pending' AND delivery.next_attempt_at <= (NOW() AT TIME ZONE 'Asia/Shanghai')
 ORDER BY delivery.delivery_id FOR UPDATE OF delivery SKIP LOCKED"""
 _DEFERRED: Final = """WITH deferred AS (
     SELECT delivery.delivery_id
     FROM "LiteLLM_SpendLogDelivery" AS delivery
     JOIN jsonb_to_recordset($1::jsonb) AS claimed(delivery_id text, attempts integer)
       ON claimed.delivery_id = delivery.delivery_id AND claimed.attempts = delivery.attempts
-    WHERE delivery.state = 'pending' AND delivery.next_attempt_at <= (NOW() AT TIME ZONE 'UTC')
+    WHERE delivery.state = 'pending' AND delivery.next_attempt_at <= (NOW() AT TIME ZONE 'Asia/Shanghai')
     ORDER BY delivery.delivery_id
     FOR UPDATE OF delivery SKIP LOCKED
 )
 UPDATE "LiteLLM_SpendLogDelivery" AS delivery
-SET next_attempt_at = (NOW() AT TIME ZONE 'UTC') + make_interval(secs => 10 * (0.5 + random())), last_error = $2
+SET next_attempt_at = (NOW() AT TIME ZONE 'Asia/Shanghai') + make_interval(secs => 10 * (0.5 + random())), last_error = $2
 FROM deferred
 WHERE delivery.delivery_id = deferred.delivery_id"""
 _RETAKE: Final = """SELECT delivery_id, attempts FROM "LiteLLM_SpendLogDelivery"
 WHERE delivery_id = $1 AND attempts = $2::integer AND state = 'pending'
-  AND next_attempt_at <= (NOW() AT TIME ZONE 'UTC')
+  AND next_attempt_at <= (NOW() AT TIME ZONE 'Asia/Shanghai')
 FOR UPDATE SKIP LOCKED"""
 _CONTENDED_GROUP_LIMIT: Final = 2
 _SPLIT_SECONDS: Final = 5.0
@@ -288,7 +288,7 @@ class AccountingDeliveryRepository:
             return await transaction.execute_raw(
                 'DELETE FROM "LiteLLM_SpendLogDelivery" WHERE delivery_id IN ('
                 'SELECT delivery_id FROM "LiteLLM_SpendLogDelivery" '
-                "WHERE state = 'applied' AND NOT is_batch AND applied_at < (NOW() AT TIME ZONE 'UTC') - make_interval(days => $1::integer) "
+                "WHERE state = 'applied' AND NOT is_batch AND applied_at < (NOW() AT TIME ZONE 'Asia/Shanghai') - make_interval(days => $1::integer) "
                 "ORDER BY applied_at, delivery_id LIMIT $2::integer FOR UPDATE SKIP LOCKED)",
                 retention_days,
                 batch_size,

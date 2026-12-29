@@ -193,7 +193,7 @@ def unconfirmed(replicas: tuple[Replica, ...], database: Database) -> None:
     failed(replicas, "Migration completion could not be verified")
     started: Final = str(
         database.query(
-            "SELECT to_char(started_at AT TIME ZONE 'UTC', 'YYYY-MM-DD HH24:MI:SS') FROM "
+            "SELECT to_char(started_at AT TIME ZONE 'Asia/Shanghai', 'YYYY-MM-DD HH24:MI:SS') FROM "
             '_prisma_migrations WHERE migration_name = %s',
             (COMPLETE.name,),
         )[0][0]

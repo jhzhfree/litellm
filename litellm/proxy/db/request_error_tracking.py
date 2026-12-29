@@ -43,7 +43,7 @@ if TYPE_CHECKING:
 _REQUEST_ERROR_QUEUE_TARGET: Final = "request_error_queue"
 _TABLE: Final = '"LiteLLM_DailyRequestErrors"'
 _COLUMNS_PER_ROW: Final = 7
-_UTC_NOW: Final = "(NOW() AT TIME ZONE 'UTC')"
+_LOCAL_NOW: Final = "(NOW() AT TIME ZONE 'Asia/Shanghai')"
 REQUEST_ERRORS_JOB_NAME: Final = "update_request_errors_job"
 
 _BufferedRow: TypeAlias = tuple[str, str, str, str, str, int, int]
@@ -161,7 +161,7 @@ def build_request_errors_upsert(snapshot: RequestErrorSnapshot) -> tuple[str, tu
     )
     rows: Final = ", ".join(
         f"(${base + 1}::text, ${base + 2}::text, ${base + 3}::text, ${base + 4}::text, "
-        f"${base + 5}::text, ${base + 6}::integer, ${base + 7}::bigint, {_UTC_NOW})"
+        f"${base + 5}::text, ${base + 6}::integer, ${base + 7}::bigint, {_LOCAL_NOW})"
         for base in range(0, len(ordered) * _COLUMNS_PER_ROW, _COLUMNS_PER_ROW)
     )
     sql: Final = (
@@ -170,7 +170,7 @@ def build_request_errors_upsert(snapshot: RequestErrorSnapshot) -> tuple[str, tu
         f"VALUES {rows}\n"
         'ON CONFLICT ("date", "api_key", "team_id", "user_id", "model_group", "status_code") DO UPDATE SET\n'
         f'  "failed_requests" = {_TABLE}."failed_requests" + EXCLUDED."failed_requests",\n'
-        f'  "updated_at" = {_UTC_NOW}'
+        f'  "updated_at" = {_LOCAL_NOW}'
     )
     params: Final[tuple[str | int, ...]] = tuple(
         chain.from_iterable(

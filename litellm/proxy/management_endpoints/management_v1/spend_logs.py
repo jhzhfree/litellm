@@ -99,8 +99,8 @@ async def _list_spend_log_facet(
 
         where_parts: Final = (
             (
-                "\"startTime\" >= ($1::timestamptz AT TIME ZONE 'UTC')",
-                "\"startTime\" <= ($2::timestamptz AT TIME ZONE 'UTC')",
+                "\"startTime\" >= ($1::timestamptz AT TIME ZONE 'Asia/Shanghai')",
+                "\"startTime\" <= ($2::timestamptz AT TIME ZONE 'Asia/Shanghai')",
                 f"{column_sql} IS NOT NULL",
                 f"{column_sql} != ''",
             )

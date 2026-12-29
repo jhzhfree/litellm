@@ -63,7 +63,7 @@ def build_tool_bulk_upsert(items: Sequence[ToolDiscoveryQueueItem]) -> tuple[str
             f"${row_index * width + offset + 1}::{_CASTS.get(column, 'text')}"
             for offset, column in enumerate(_TOOL_ROW_COLUMNS)
         )
-        + ", (NOW() AT TIME ZONE 'UTC'), (NOW() AT TIME ZONE 'UTC'))"
+        + ", (NOW() AT TIME ZONE 'Asia/Shanghai'), (NOW() AT TIME ZONE 'Asia/Shanghai'))"
         for row_index in range(len(items))
     )
     columns: Final = ", ".join(f'"{column}"' for column in _TOOL_ROW_COLUMNS)

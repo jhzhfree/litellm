@@ -69,8 +69,8 @@ GROUPS_SQL: Final = """
     FROM "LiteLLM_SpendLogs" sl
     LEFT JOIN "LiteLLM_VerificationToken" vt ON sl."api_key" = vt."token"
     WHERE
-        sl."startTime" >= ($1::timestamptz AT TIME ZONE 'UTC')
-        AND sl."startTime" <  (($2::timestamptz + INTERVAL '1 day') AT TIME ZONE 'UTC')
+        sl."startTime" >= ($1::timestamptz AT TIME ZONE 'Asia/Shanghai')
+        AND sl."startTime" <  (($2::timestamptz + INTERVAL '1 day') AT TIME ZONE 'Asia/Shanghai')
         AND ($3::jsonb = '[]'::jsonb
             OR COALESCE(vt."key_alias", 'Unnamed Key') IN (SELECT jsonb_array_elements_text($3::jsonb)))
         AND ($4::jsonb = '[]'::jsonb
@@ -93,8 +93,8 @@ ERROR_BREAKDOWN_SQL: Final = """
     LEFT JOIN "LiteLLM_VerificationToken" vt ON sl."api_key" = vt."token"
     WHERE
         sl."status" = 'failure'
-        AND sl."startTime" >= ($1::timestamptz AT TIME ZONE 'UTC')
-        AND sl."startTime" <  (($2::timestamptz + INTERVAL '1 day') AT TIME ZONE 'UTC')
+        AND sl."startTime" >= ($1::timestamptz AT TIME ZONE 'Asia/Shanghai')
+        AND sl."startTime" <  (($2::timestamptz + INTERVAL '1 day') AT TIME ZONE 'Asia/Shanghai')
         AND ($3::jsonb = '[]'::jsonb
             OR COALESCE(vt."key_alias", 'Unnamed Key') IN (SELECT jsonb_array_elements_text($3::jsonb)))
         AND ($4::jsonb = '[]'::jsonb
@@ -112,8 +112,8 @@ KEY_ALIAS_OPTIONS_SQL: Final = """
     FROM "LiteLLM_SpendLogs" sl
     LEFT JOIN "LiteLLM_VerificationToken" vt ON sl."api_key" = vt."token"
     WHERE
-        sl."startTime" >= ($1::timestamptz AT TIME ZONE 'UTC')
-        AND sl."startTime" <  (($2::timestamptz + INTERVAL '1 day') AT TIME ZONE 'UTC')
+        sl."startTime" >= ($1::timestamptz AT TIME ZONE 'Asia/Shanghai')
+        AND sl."startTime" <  (($2::timestamptz + INTERVAL '1 day') AT TIME ZONE 'Asia/Shanghai')
         AND sl."call_type" NOT IN (SELECT jsonb_array_elements_text($3::jsonb))
         AND ($4::boolean
             OR sl."user" = $5
@@ -125,8 +125,8 @@ MODEL_OPTIONS_SQL: Final = """
     SELECT DISTINCT sl."model" AS model
     FROM "LiteLLM_SpendLogs" sl
     WHERE
-        sl."startTime" >= ($1::timestamptz AT TIME ZONE 'UTC')
-        AND sl."startTime" <  (($2::timestamptz + INTERVAL '1 day') AT TIME ZONE 'UTC')
+        sl."startTime" >= ($1::timestamptz AT TIME ZONE 'Asia/Shanghai')
+        AND sl."startTime" <  (($2::timestamptz + INTERVAL '1 day') AT TIME ZONE 'Asia/Shanghai')
         AND sl."model" != ''
         AND sl."call_type" NOT IN (SELECT jsonb_array_elements_text($3::jsonb))
         AND ($4::boolean

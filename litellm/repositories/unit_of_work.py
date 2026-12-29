@@ -33,7 +33,7 @@ def _spend_reset_data(budget_reset_at: datetime | None, spend_decrement: float) 
 _SPEND_RESET_SET: Final = (
     " SET spend = CASE WHEN ABS(spend - $3::text::double precision) <= $5::text::double precision"
     " THEN 0 ELSE GREATEST(spend - $3::text::double precision, 0) END, budget_reset_at = $2::timestamp,"
-    " updated_at = (NOW() AT TIME ZONE 'UTC')"
+    " updated_at = (NOW() AT TIME ZONE 'Asia/Shanghai')"
 )
 _SPEND_RESET_WHERE: Final = (
     " AND budget_reset_at IS NOT DISTINCT FROM $4::timestamp"
@@ -61,7 +61,7 @@ _MEMBER_CREDIT_WINDOW_RESET_SQL: Final = """
 WITH budget AS (
     UPDATE "LiteLLM_BudgetTable"
     SET budget_reset_at = $3::timestamp, budget_reset_count = budget_reset_count + 1,
-        updated_at = (NOW() AT TIME ZONE 'UTC')
+        updated_at = (NOW() AT TIME ZONE 'Asia/Shanghai')
     WHERE budget_id = $1 AND budget_reset_at IS NOT DISTINCT FROM $4::timestamp AND budget_duration = $5::text
     RETURNING budget_id, max_budget,
         CASE WHEN max_budget > 0 AND rollover_max_budget > max_budget

@@ -185,8 +185,8 @@ def test_bounds_the_window_on_the_indexed_start_time(mock_prisma_client, as_prox
     _get()
 
     sql = query_raw.call_args.args[0]
-    assert "\"startTime\" >= ($1::timestamptz AT TIME ZONE 'UTC')" in sql
-    assert "\"startTime\" <= ($2::timestamptz AT TIME ZONE 'UTC')" in sql
+    assert "\"startTime\" >= ($1::timestamptz AT TIME ZONE 'Asia/Shanghai')" in sql
+    assert "\"startTime\" <= ($2::timestamptz AT TIME ZONE 'Asia/Shanghai')" in sql
     assert query_raw.call_args.args[1] == datetime(2026, 7, 23, tzinfo=timezone.utc)
     assert query_raw.call_args.args[2] == datetime(2026, 7, 24, tzinfo=timezone.utc)
 

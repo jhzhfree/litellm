@@ -38,7 +38,7 @@ USER_ROWS_LOCK_SQL: Final = (
 )
 
 DETACH_TEAM_FROM_USERS_SQL: Final = (
-    "UPDATE \"LiteLLM_UserTable\" SET teams = array_remove(teams, $1), updated_at = (NOW() AT TIME ZONE 'UTC')"
+    "UPDATE \"LiteLLM_UserTable\" SET teams = array_remove(teams, $1), updated_at = (NOW() AT TIME ZONE 'Asia/Shanghai')"
     " WHERE user_id = ANY($2::text[])"
 )
 

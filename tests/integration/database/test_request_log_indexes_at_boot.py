@@ -91,7 +91,7 @@ POPULATED_PARTITIONS: Final = MappingProxyType(
 )
 DEFAULT_PARTITION: Final = "LiteLLM_SpendLogs_pdefault"
 RUNBOOK_DAY: Final = date(2026, 1, 15)
-RUNBOOK_TODAY: Final = "today CONSTANT date := (now() AT TIME ZONE 'UTC')::date;"
+RUNBOOK_TODAY: Final = "today CONSTANT date := (now() AT TIME ZONE 'Asia/Shanghai')::date;"
 ROWS_PER_PARTITION: Final = 500
 PARTITIONED_PARENT_ERROR: Final = 'cannot create index on partitioned table "LiteLLM_SpendLogs" concurrently'
 

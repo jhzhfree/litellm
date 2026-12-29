@@ -135,8 +135,8 @@ describe("useLogFilterLogic", () => {
 
       await waitFor(() => expect(uiSpendLogsCall).toHaveBeenCalled());
       const call = lastCallParams();
-      expect(call?.start_date).toBe(moment(defaultProps.startTime).utc().format("YYYY-MM-DD HH:mm:ss"));
-      expect(call?.end_date).toBe(moment(defaultProps.endTime).utc().format("YYYY-MM-DD HH:mm:ss"));
+      expect(call?.start_date).toBe(moment(defaultProps.startTime).format("YYYY-MM-DD HH:mm:ss"));
+      expect(call?.end_date).toBe(moment(defaultProps.endTime).format("YYYY-MM-DD HH:mm:ss"));
       expect(call?.params).toMatchObject({ sort_by: "spend", sort_order: "asc" });
     });
 
@@ -329,8 +329,8 @@ describe("formatLogsWindow", () => {
   it("pins the end bound for a custom range", () => {
     const w = formatLogsWindow("2026-07-23T00:00", "2026-07-24T06:00", true);
 
-    expect(w.start_date).toBe(moment("2026-07-23T00:00").utc().format("YYYY-MM-DD HH:mm:ss"));
-    expect(w.end_date).toBe(moment("2026-07-24T06:00").utc().format("YYYY-MM-DD HH:mm:ss"));
+    expect(w.start_date).toBe(moment("2026-07-23T00:00").format("YYYY-MM-DD HH:mm:ss"));
+    expect(w.end_date).toBe(moment("2026-07-24T06:00").format("YYYY-MM-DD HH:mm:ss"));
   });
 
   it("ends a preset range at now, not at the stored end time", () => {
@@ -370,7 +370,7 @@ describe("formatLogsWindow preset end bound", () => {
     const bound = Date.UTC(2026, 6, 24, 12, 0, 0);
 
     expect(formatLogsWindow("2026-07-23T00:00", "1999-01-01T00:00", false, bound).end_date).toBe(
-      moment(bound).utc().format("YYYY-MM-DD HH:mm:ss"),
+      moment(bound).format("YYYY-MM-DD HH:mm:ss"),
     );
   });
 
@@ -378,7 +378,7 @@ describe("formatLogsWindow preset end bound", () => {
     const bound = Date.UTC(2026, 6, 24, 12, 0, 0);
 
     expect(formatLogsWindow("2026-07-23T00:00", "2026-07-24T06:00", true, bound).end_date).toBe(
-      moment("2026-07-24T06:00").utc().format("YYYY-MM-DD HH:mm:ss"),
+      moment("2026-07-24T06:00").format("YYYY-MM-DD HH:mm:ss"),
     );
   });
 });

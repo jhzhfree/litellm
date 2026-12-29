@@ -74,12 +74,12 @@ def prompt_caching_requests_sql(filter: PromptCachingRequestFilter) -> str:
                CASE WHEN jsonb_typeof(metadata->'{GATEWAY_INJECTED_CACHE_METADATA_KEY}') = 'string'
                     THEN metadata->>'{GATEWAY_INJECTED_CACHE_METADATA_KEY}' END AS gateway_marker
         FROM "LiteLLM_SpendLogs"
-        WHERE "startTime" >= ($1::text::timestamptz AT TIME ZONE 'UTC')
-          AND "startTime" <= ($2::text::timestamptz AT TIME ZONE 'UTC')
+        WHERE "startTime" >= ($1::text::timestamptz AT TIME ZONE 'Asia/Shanghai')
+          AND "startTime" <= ($2::text::timestamptz AT TIME ZONE 'Asia/Shanghai')
           AND COALESCE(LOWER(cache_hit), 'false') != 'true'
           AND {_FILTER_SQL[filter]}
           AND ($4::text::timestamptz IS NULL OR
-               ("startTime", request_id) < (($4::text::timestamptz AT TIME ZONE 'UTC'), $5::text))
+               ("startTime", request_id) < (($4::text::timestamptz AT TIME ZONE 'Asia/Shanghai'), $5::text))
         ORDER BY "startTime" DESC, request_id DESC
         LIMIT $3::integer
     """

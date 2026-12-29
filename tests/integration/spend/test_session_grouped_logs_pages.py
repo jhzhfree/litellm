@@ -240,7 +240,7 @@ def test_cost_sort_ranks_each_session_by_the_total_its_row_shows(
 _COPIED_ROWS: Final = 20_000
 _COPY_START: Final = datetime(2000, 1, 1, tzinfo=UTC)
 _COPY_WINDOW: Final = (
-    "\"startTime\" >= ($1::timestamptz AT TIME ZONE 'UTC') AND \"startTime\" <= ($2::timestamptz AT TIME ZONE 'UTC')"
+    "\"startTime\" >= ($1::timestamptz AT TIME ZONE 'Asia/Shanghai') AND \"startTime\" <= ($2::timestamptz AT TIME ZONE 'Asia/Shanghai')"
 )
 _COPY_WINDOW_PARAMS: Final = (_COPY_START, _COPY_START + timedelta(days=1))
 

@@ -1369,10 +1369,10 @@ GROUP BY 1
 # reads the live counter, so admission can stop before a row-based guard would fire (safe
 # direction, and mid-deploy rows from old pods price as judge-only until the deploy ends).
 _SWEEP_FINISHED_JOBS_SQL: Final = """
-UPDATE "LiteLLM_ShadowEvalJob" j SET stopped_at = (NOW() AT TIME ZONE 'utc')
+UPDATE "LiteLLM_ShadowEvalJob" j SET stopped_at = (NOW() AT TIME ZONE 'Asia/Shanghai')
 WHERE j.target_type = $2 AND j.target_id = ANY($1::text[]) AND j.stopped_at IS NULL
   AND (
-    j.ends_at <= (NOW() AT TIME ZONE 'utc')
+    j.ends_at <= (NOW() AT TIME ZONE 'Asia/Shanghai')
     OR (SELECT COUNT(*) FROM "LiteLLM_ShadowEvalAttempt" a WHERE a.job_id = j.id) >= j.max_turns
     OR (
       j.max_budget IS NOT NULL
@@ -1414,7 +1414,7 @@ _STOP_JOB_SQL: Final = """
 UPDATE "LiteLLM_ShadowEvalJob"
 SET stopped_by = $2, stopped_at = COALESCE(stopped_at, $3::timestamp)
 WHERE group_id = $1 AND stopped_by IS NULL
-  AND ends_at > (NOW() AT TIME ZONE 'utc')
+  AND ends_at > (NOW() AT TIME ZONE 'Asia/Shanghai')
   AND EXISTS (
     SELECT 1 FROM "LiteLLM_ShadowEvalJob" k
     WHERE k.group_id = $1 AND k.stopped_at IS NULL

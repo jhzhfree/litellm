@@ -48,8 +48,8 @@ _SELECT_EXISTING_ROWS_SQL: Final = (
 _UPSERT_WINDOW_SPEND_SQL: Final = (
     'INSERT INTO "LiteLLM_BudgetWindowSpend" '
     "(entity_type, entity_id, window_duration, window_start, spend, created_at, updated_at) "
-    "VALUES ($1, $2, $3, ($4::timestamptz AT TIME ZONE 'UTC'), $5, "
-    "($7::timestamptz AT TIME ZONE 'UTC'), ($7::timestamptz AT TIME ZONE 'UTC')) "
+    "VALUES ($1, $2, $3, ($4::timestamptz AT TIME ZONE 'Asia/Shanghai'), $5, "
+    "($7::timestamptz AT TIME ZONE 'Asia/Shanghai'), ($7::timestamptz AT TIME ZONE 'Asia/Shanghai')) "
     "ON CONFLICT (entity_type, entity_id, window_duration) DO UPDATE SET "
     "spend = CASE "
     'WHEN "LiteLLM_BudgetWindowSpend".window_start >= EXCLUDED.window_start '
@@ -57,23 +57,23 @@ _UPSERT_WINDOW_SPEND_SQL: Final = (
     "ELSE EXCLUDED.spend "
     "END, "
     'window_start = GREATEST("LiteLLM_BudgetWindowSpend".window_start, EXCLUDED.window_start), '
-    "updated_at = ($7::timestamptz AT TIME ZONE 'UTC')"
+    "updated_at = ($7::timestamptz AT TIME ZONE 'Asia/Shanghai')"
 )
 
 _ROLL_WINDOW_SPEND_SQL: Final = (
     'UPDATE "LiteLLM_BudgetWindowSpend" SET '
-    "window_start = ($4::timestamptz AT TIME ZONE 'UTC'), "
+    "window_start = ($4::timestamptz AT TIME ZONE 'Asia/Shanghai'), "
     "spend = 0, "
-    "updated_at = ($5::timestamptz AT TIME ZONE 'UTC') "
+    "updated_at = ($5::timestamptz AT TIME ZONE 'Asia/Shanghai') "
     "WHERE entity_type = $1 AND entity_id = $2 AND window_duration = $3 "
-    "AND window_start < ($4::timestamptz AT TIME ZONE 'UTC')"
+    "AND window_start < ($4::timestamptz AT TIME ZONE 'Asia/Shanghai')"
 )
 
 _ROLL_WINDOW_SPEND_ROWS_SQL: Final = (
     'UPDATE "LiteLLM_BudgetWindowSpend" AS stored SET '
     "window_start = pending.window_start, spend = 0, "
-    "updated_at = ($5::text::timestamptz AT TIME ZONE 'UTC') "
-    "FROM (SELECT duration, starts::timestamptz AT TIME ZONE 'UTC' AS window_start "
+    "updated_at = ($5::text::timestamptz AT TIME ZONE 'Asia/Shanghai') "
+    "FROM (SELECT duration, starts::timestamptz AT TIME ZONE 'Asia/Shanghai' AS window_start "
     "FROM unnest($3::text[], $4::text[]) AS windows(duration, starts)) AS pending "
     "WHERE stored.entity_type = $1 AND stored.entity_id = $2 "
     "AND stored.window_duration = pending.duration AND stored.window_start < pending.window_start"
@@ -82,11 +82,11 @@ _ROLL_WINDOW_SPEND_ROWS_SQL: Final = (
 _OPEN_WINDOW_SPEND_SQL: Final = (
     'INSERT INTO "LiteLLM_BudgetWindowSpend" '
     "(entity_type, entity_id, window_duration, window_start, spend, created_at, updated_at) "
-    "VALUES ($1, $2, $3, ($4::timestamptz AT TIME ZONE 'UTC'), 0, "
-    "($4::timestamptz AT TIME ZONE 'UTC'), ($4::timestamptz AT TIME ZONE 'UTC')) "
+    "VALUES ($1, $2, $3, ($4::timestamptz AT TIME ZONE 'Asia/Shanghai'), 0, "
+    "($4::timestamptz AT TIME ZONE 'Asia/Shanghai'), ($4::timestamptz AT TIME ZONE 'Asia/Shanghai')) "
     "ON CONFLICT (entity_type, entity_id, window_duration) DO UPDATE SET "
     "window_start = EXCLUDED.window_start, spend = 0, updated_at = EXCLUDED.updated_at "
-    "WHERE \"LiteLLM_BudgetWindowSpend\".window_start <= ($5::timestamptz AT TIME ZONE 'UTC')"
+    "WHERE \"LiteLLM_BudgetWindowSpend\".window_start <= ($5::timestamptz AT TIME ZONE 'Asia/Shanghai')"
 )
 
 _HAS_DELIVERY: Final = 'EXISTS (SELECT 1 FROM "LiteLLM_SpendLogDelivery" delivery WHERE delivery.request_id = "LiteLLM_SpendLogs".request_id)'
@@ -101,32 +101,32 @@ _SEED_FROM_SPEND_LOGS_KEY_SQL: Final = (
     "SELECT COALESCE(SUM(spend), 0.0) AS total, "
     "COALESCE(SUM(spend) FILTER (WHERE "
     + _HAS_DELIVERY
-    + " OR \"startTime\" < ($3::timestamptz AT TIME ZONE 'UTC')), 0.0) "
+    + " OR \"startTime\" < ($3::timestamptz AT TIME ZONE 'Asia/Shanghai')), 0.0) "
     "AS before_batch "
     'FROM "LiteLLM_SpendLogs" '
-    "WHERE api_key = $1 AND \"startTime\" >= ($2::timestamptz AT TIME ZONE 'UTC')" + _SETTLED_SPEND_LOG_FILTER
+    "WHERE api_key = $1 AND \"startTime\" >= ($2::timestamptz AT TIME ZONE 'Asia/Shanghai')" + _SETTLED_SPEND_LOG_FILTER
 )
 
 _SEED_FROM_SPEND_LOGS_TEAM_SQL: Final = (
     "SELECT COALESCE(SUM(spend), 0.0) AS total, "
     "COALESCE(SUM(spend) FILTER (WHERE "
     + _HAS_DELIVERY
-    + " OR \"startTime\" < ($3::timestamptz AT TIME ZONE 'UTC')), 0.0) "
+    + " OR \"startTime\" < ($3::timestamptz AT TIME ZONE 'Asia/Shanghai')), 0.0) "
     "AS before_batch "
     'FROM "LiteLLM_SpendLogs" '
-    "WHERE team_id = $1 AND \"startTime\" >= ($2::timestamptz AT TIME ZONE 'UTC')" + _SETTLED_SPEND_LOG_FILTER
+    "WHERE team_id = $1 AND \"startTime\" >= ($2::timestamptz AT TIME ZONE 'Asia/Shanghai')" + _SETTLED_SPEND_LOG_FILTER
 )
 
 _SEED_FROM_SPEND_LOGS_KEY_UNBOUNDED_SQL: Final = (
     "SELECT COALESCE(SUM(spend), 0.0) AS total, COALESCE(SUM(spend), 0.0) AS before_batch "
     'FROM "LiteLLM_SpendLogs" '
-    "WHERE api_key = $1 AND \"startTime\" >= ($2::timestamptz AT TIME ZONE 'UTC')" + _SETTLED_SPEND_LOG_FILTER
+    "WHERE api_key = $1 AND \"startTime\" >= ($2::timestamptz AT TIME ZONE 'Asia/Shanghai')" + _SETTLED_SPEND_LOG_FILTER
 )
 
 _SEED_FROM_SPEND_LOGS_TEAM_UNBOUNDED_SQL: Final = (
     "SELECT COALESCE(SUM(spend), 0.0) AS total, COALESCE(SUM(spend), 0.0) AS before_batch "
     'FROM "LiteLLM_SpendLogs" '
-    "WHERE team_id = $1 AND \"startTime\" >= ($2::timestamptz AT TIME ZONE 'UTC')" + _SETTLED_SPEND_LOG_FILTER
+    "WHERE team_id = $1 AND \"startTime\" >= ($2::timestamptz AT TIME ZONE 'Asia/Shanghai')" + _SETTLED_SPEND_LOG_FILTER
 )
 
 _SEED_FROM_SPEND_LOGS_USER_SQL: Final = _SEED_FROM_SPEND_LOGS_TEAM_SQL.replace("team_id =", '"user" =')

@@ -24,8 +24,8 @@ import litellm
 from litellm._logging import verbose_proxy_logger
 from litellm._service_logger import ServiceTypes
 from litellm.constants import SPEND_ROLLUP_LOCK_TIMEOUT_MS
-from litellm.integrations.customer_budget_webhook import CustomerBudgetWebhook
 from litellm.integrations.custom_logger import CustomLogger
+from litellm.integrations.customer_budget_webhook import CustomerBudgetWebhook
 from litellm.litellm_core_utils.tool_fields import truncate_tool_name
 from litellm.llms.custom_httpx.http_handler import AsyncHTTPHandler
 from litellm.proxy._types import DailyTagSpendTransaction, Litellm_EntityType, SpendUpdateQueueItem
@@ -35,6 +35,7 @@ from litellm.proxy.db.db_spend_update_writer import (
     _TEAM_ADVISORY_LOCK_SQL,
     _TEAM_MEMBER_SPEND_SQL,
     DBSpendUpdateWriter,
+    _iso_timestamp,
     _spend_tables_left_to_send,
     _SpendTableName,
 )
@@ -3055,6 +3056,7 @@ async def test_commit_with_redis_requeues_all_on_db_failure():
 
     with patch.object(
         DBSpendUpdateWriter,
+    _iso_timestamp,
         "update_daily_user_spend",
         new=AsyncMock(side_effect=Exception("db down")),
     ):
@@ -3110,6 +3112,7 @@ async def test_commit_with_redis_only_requeues_failed_category():
 
     with patch.object(
         DBSpendUpdateWriter,
+    _iso_timestamp,
         "update_daily_user_spend",
         new=AsyncMock(side_effect=Exception("db down")),
     ):
@@ -3186,6 +3189,7 @@ async def test_commit_daily_tag_spend_requeues_on_db_failure():
 
     with patch.object(
         DBSpendUpdateWriter,
+    _iso_timestamp,
         "update_daily_tag_spend",
         new=AsyncMock(side_effect=Exception("db down")),
     ):
@@ -3223,6 +3227,7 @@ async def test_commit_daily_tag_spend_no_requeue_on_success():
 
     with patch.object(
         DBSpendUpdateWriter,
+    _iso_timestamp,
         "update_daily_tag_spend",
         new=AsyncMock(),
     ):
@@ -6622,3 +6627,15 @@ async def test_a_row_without_a_caller_session_or_cost_adds_nothing(litellm_param
 
     assert await totals.read("hashed-key", "cc-session-1") is None
     assert await totals.read("hashed-key", "minted-1") is None
+
+
+@pytest.mark.parametrize(
+    "value",
+    [
+        pytest.param(datetime(2026, 12, 29, 10, 3, 19, tzinfo=timezone.utc), id="aware-utc"),
+        pytest.param("2026-12-29T10:03:19+00:00", id="iso-string"),
+    ],
+)
+def test_iso_timestamp_records_system_wall_clock(value: datetime | str):
+    expected = datetime(2026, 12, 29, 10, 3, 19, tzinfo=timezone.utc).astimezone().replace(tzinfo=None)
+    assert _iso_timestamp(value) == expected.isoformat()

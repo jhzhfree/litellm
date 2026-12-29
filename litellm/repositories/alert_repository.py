@@ -141,7 +141,7 @@ async def record_alerts(
         """INSERT INTO "LiteLLM_Alert"
             (detection_key, type, resource_type, resource_id, window_start, window_end, evidence, created_at, updated_at)
         SELECT detection_key, type, resource_type, resource_id, window_start, window_end, evidence,
-            now() AT TIME ZONE 'UTC', now() AT TIME ZONE 'UTC'
+            now() AT TIME ZONE 'Asia/Shanghai', now() AT TIME ZONE 'Asia/Shanghai'
         FROM jsonb_to_recordset($1::jsonb) AS rows(detection_key text, type text, resource_type text,
             resource_id text, window_start timestamp, window_end timestamp, evidence jsonb)
         WHERE NOT EXISTS (SELECT 1 FROM "LiteLLM_Alert" a WHERE a.detection_key = rows.detection_key)
@@ -197,7 +197,7 @@ class AlertRepository:
         async with self._database.tx(timeout=timedelta(seconds=5)) as transaction:
             await transaction.query_raw("SELECT set_config('statement_timeout', '2s', true)")
             rows: Final = await transaction.query_raw(
-                """SELECT a.id::text, a.type, a.resource_type, a.created_at AT TIME ZONE 'UTC' AS created_at,
+                """SELECT a.id::text, a.type, a.resource_type, a.created_at AT TIME ZONE 'Asia/Shanghai' AS created_at,
                     LEFT(COALESCE(k.key_alias, t.team_alias, u.user_alias,
                         CASE WHEN a.resource_type = 'model' THEN a.resource_id ELSE a.resource_type END), 120) AS resource_name,
                     jsonb_build_object('value', a.evidence->'value', 'baseline', a.evidence->'baseline',
@@ -267,7 +267,7 @@ class AlertRepository:
             await transaction.query_raw("SELECT set_config('statement_timeout', '6s', true)")
             return await transaction.execute_raw(
                 """UPDATE "LiteLLM_Alert" SET status = $1, updated_by = $2,
-                    updated_at = now() AT TIME ZONE 'UTC'
+                    updated_at = now() AT TIME ZONE 'Asia/Shanghai'
                 WHERE status = 'open' AND
                     ($3::text IS NULL OR type = $3 OR ($3 = 'performance' AND type = ANY($4::text[])))""",
                 data.status,

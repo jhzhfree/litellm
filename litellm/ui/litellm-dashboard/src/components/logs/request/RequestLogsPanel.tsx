@@ -25,7 +25,7 @@ import {
   useLogFilterLogic,
 } from "./useLogFilterLogic";
 import { useLogDetailRouting } from "./logDetailRouting";
-import { toUtcQueryDate } from "./RequestLogTimeZone";
+import { toLogQueryDate } from "./RequestLogTimeZone";
 import { LogDetailsDrawer } from "../detail";
 import {
   defaultLogsTimeRange,
@@ -386,7 +386,7 @@ export default function RequestLogsPanel({ accessToken, token, userRole, userID,
           accessToken={accessToken}
           allLogs={rows}
           onSelectLog={handleSelectLog}
-          startTime={toUtcQueryDate(startTime)}
+          startTime={toLogQueryDate(startTime)}
         />
     </AutoRouterModelGroupsProvider>
   );

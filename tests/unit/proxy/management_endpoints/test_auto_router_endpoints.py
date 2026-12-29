@@ -1789,8 +1789,8 @@ async def test_start_shadow_eval_writes_one_leg_per_key_in_one_statement(monkeyp
 
     sweep_sql, sweep_ids, sweep_type = prisma.db.execute_raw.call_args.args
     assert "stopped_at IS NULL" in sweep_sql
-    assert "j.ends_at <= (NOW() AT TIME ZONE 'utc')" in sweep_sql
-    assert "SET stopped_at = (NOW() AT TIME ZONE 'utc')" in sweep_sql
+    assert "j.ends_at <= (NOW() AT TIME ZONE 'Asia/Shanghai')" in sweep_sql
+    assert "SET stopped_at = (NOW() AT TIME ZONE 'Asia/Shanghai')" in sweep_sql
     assert ">= j.max_turns" in sweep_sql
     assert "j.max_budget IS NOT NULL" in sweep_sql
     assert ">= j.max_budget" in sweep_sql
@@ -2427,7 +2427,7 @@ async def test_start_shadow_eval_mixed_targets_create_both_legs_and_sweep_once_p
     sweeps = [
         call.args
         for call in prisma.db.execute_raw.await_args_list
-        if "SET stopped_at = (NOW() AT TIME ZONE 'utc')" in call.args[0]
+        if "SET stopped_at = (NOW() AT TIME ZONE 'Asia/Shanghai')" in call.args[0]
     ]
     assert [(ids, target_type) for _, ids, target_type in sweeps] == [(["key-hash"], "key"), (["team-eng"], "team")]
     assert [(t.target_type, t.target_id, t.target_alias) for t in response.targets] == [
@@ -3273,7 +3273,7 @@ async def test_stop_shadow_eval_stops_every_unstopped_leg_and_rejects_non_runnin
     stop_sql, stop_group, stop_operator, stop_stamp = prisma.db.execute_raw.call_args.args
     assert "SET stopped_by = $2, stopped_at = COALESCE(stopped_at, $3::timestamp)" in stop_sql
     assert "WHERE group_id = $1 AND stopped_by IS NULL" in stop_sql
-    assert "ends_at > (NOW() AT TIME ZONE 'utc')" in stop_sql
+    assert "ends_at > (NOW() AT TIME ZONE 'Asia/Shanghai')" in stop_sql
     assert ") < k.max_turns" in stop_sql
     assert "k.max_budget IS NULL" in stop_sql
     assert ") < k.max_budget" in stop_sql
@@ -3617,7 +3617,7 @@ async def test_member_billable_preview_checks_and_charges_destination_team(
 
 def test_every_shadow_eval_sql_constant_speaks_naive_utc():
     """The tables store naive UTC wall time (prisma's convention), so SQL-side time must be
-    NOW() AT TIME ZONE 'utc' and python-side params must cast ::timestamp; a bare NOW() or a
+    NOW() AT TIME ZONE 'Asia/Shanghai' and python-side params must cast ::timestamp; a bare NOW() or a
     timestamptz cast writes session-local wall time into the naive column and skews every
     comparison against prisma-written stamps."""
     import litellm.proxy.management_endpoints.auto_router_endpoints as module
@@ -3627,7 +3627,7 @@ def test_every_shadow_eval_sql_constant_speaks_naive_utc():
     for name, sql in sql_constants.items():
         assert "::timestamptz" not in sql, name
         for occurrence in sql.split("NOW()")[1:]:
-            assert occurrence.startswith(" AT TIME ZONE 'utc'"), name
+            assert occurrence.startswith(" AT TIME ZONE 'Asia/Shanghai'"), name
 
 
 @pytest.mark.asyncio

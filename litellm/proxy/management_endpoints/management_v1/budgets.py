@@ -89,11 +89,11 @@ _ASCII_DIGITS: Final = "0123456789" * len(_DECIMAL_ZEROES)
 
 _BUDGET_DURATION_SECONDS: Final = f"""(
     SELECT EXTRACT(EPOCH FROM (
-        (CURRENT_TIMESTAMP AT TIME ZONE 'UTC') +
+        (CURRENT_TIMESTAMP AT TIME ZONE 'Asia/Shanghai') +
         (parts[1] || ' ' || CASE parts[2]
             WHEN 's' THEN 'seconds' WHEN 'm' THEN 'minutes' WHEN 'h' THEN 'hours'
             WHEN 'd' THEN 'days' WHEN 'w' THEN 'weeks' WHEN 'mo' THEN 'months' END)::interval
-        - (CURRENT_TIMESTAMP AT TIME ZONE 'UTC')
+        - (CURRENT_TIMESTAMP AT TIME ZONE 'Asia/Shanghai')
     )) FROM regexp_match(
         CASE lower(trim(budget_duration))
             WHEN 'hourly' THEN '1h' WHEN 'daily' THEN '24h'

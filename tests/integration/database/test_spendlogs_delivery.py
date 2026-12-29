@@ -260,7 +260,7 @@ async def test_a_locked_database_defers_new_and_retried_deliveries_for_seconds_w
                 "LockTimeout",
             )
             assert delivery_database.execute(
-                """SELECT bool_and(next_attempt_at <= (NOW() AT TIME ZONE 'UTC') + interval '15 seconds')
+                """SELECT bool_and(next_attempt_at <= (NOW() AT TIME ZONE 'Asia/Shanghai') + interval '15 seconds')
                 FROM "LiteLLM_SpendLogDelivery" """
             ).fetchone() == (True,), "a lock timeout waits seconds however many attempts the delivery already spent"
             delivery_database.execute('UPDATE "LiteLLM_SpendLogDelivery" SET next_attempt_at = CURRENT_TIMESTAMP')
@@ -307,7 +307,7 @@ def _teams_locked_elsewhere(connection: psycopg.Connection[tuple[object, ...]], 
 
 
 def _utc_now(connection: psycopg.Connection[tuple[object, ...]]) -> object:
-    return connection.execute("SELECT NOW() AT TIME ZONE 'UTC'").fetchall()[0][0]
+    return connection.execute("SELECT NOW() AT TIME ZONE 'Asia/Shanghai'").fetchall()[0][0]
 
 
 def _deliveries(connection: psycopg.Connection[tuple[object, ...]], since: object) -> list[tuple[object, ...]]:
@@ -371,7 +371,7 @@ async def test_a_lock_held_on_one_team_leaves_only_that_teams_retries_waiting_se
     assert batches.empty(), "the held team's retries back off without waiting on its lock again"
     assert delivery_database.execute(
         """SELECT delivery_id, state::text, attempts, last_error,
-            next_attempt_at BETWEEN %s AND (NOW() AT TIME ZONE 'UTC') + interval '15 seconds'
+            next_attempt_at BETWEEN %s AND (NOW() AT TIME ZONE 'Asia/Shanghai') + interval '15 seconds'
         FROM "LiteLLM_SpendLogDelivery" ORDER BY delivery_id""",
         (before,),
     ).fetchall() == [
@@ -702,7 +702,7 @@ async def test_slots_taken_after_rollback_defer_all_known_rows_without_more_tran
     assert (first.applied, first.failed, first.deferred, first.error) == (0, 0, 4, "LockTimeout")
     assert next(transactions) == 4, "the batch, the timed-out team's backoff, and one slot probe after rollback"
     assert delivery_database.execute(
-        """SELECT delivery_id, state::text, attempts, last_error, next_attempt_at > (NOW() AT TIME ZONE 'UTC')
+        """SELECT delivery_id, state::text, attempts, last_error, next_attempt_at > (NOW() AT TIME ZONE 'Asia/Shanghai')
         FROM "LiteLLM_SpendLogDelivery" ORDER BY delivery_id"""
     ).fetchall() == [
         ("a-1", "pending", attempts, "LockTimeout", True),
@@ -711,7 +711,7 @@ async def test_slots_taken_after_rollback_defer_all_known_rows_without_more_tran
         ("c-1", "pending", attempts, None, False),
     ], "the timed-out team backs off and the teams the busy slots stopped stay due and untouched"
     delivery_database.execute(
-        """UPDATE "LiteLLM_SpendLogDelivery" SET next_attempt_at = (NOW() AT TIME ZONE 'UTC') - interval '1 minute'"""
+        """UPDATE "LiteLLM_SpendLogDelivery" SET next_attempt_at = (NOW() AT TIME ZONE 'Asia/Shanghai') - interval '1 minute'"""
     )
     assert (
         await AccountingDeliveryRepository(delivery_client).apply_pending(_charge_teams, retry_batch_size=4)
@@ -726,7 +726,7 @@ async def test_a_deferred_batch_steps_aside_so_newer_deliveries_apply_on_the_nex
     _team_totals(delivery_database, ("free", "held"))
     _insert(delivery_database, tuple(_row(name) for name in ("held-1", "held-2", "free-1")))
     delivery_database.execute(
-        """UPDATE "LiteLLM_SpendLogDelivery" SET next_attempt_at = (NOW() AT TIME ZONE 'UTC') - interval '1 minute'
+        """UPDATE "LiteLLM_SpendLogDelivery" SET next_attempt_at = (NOW() AT TIME ZONE 'Asia/Shanghai') - interval '1 minute'
         WHERE delivery_id LIKE 'held-%'"""
     )
     repository: Final = AccountingDeliveryRepository(delivery_client)
@@ -831,7 +831,7 @@ async def test_a_failed_full_batch_is_scheduled_for_retry_within_one_short_trans
             timedelta(seconds=2),
         )
     )
-    before_failure: Final = delivery_database.execute("SELECT NOW() AT TIME ZONE 'UTC'").fetchall()[0][0]
+    before_failure: Final = delivery_database.execute("SELECT NOW() AT TIME ZONE 'Asia/Shanghai'").fetchall()[0][0]
     result: Final = await repository.apply_pending(apply, batch_size=batch, retry_only=False)
 
     assert (result.failed, result.parked, result.error) == (batch - 1, (), "ConnectionError")

@@ -57,6 +57,11 @@ services:
       POSTGRES_DB: litellm
       POSTGRES_USER: llmproxy
       POSTGRES_PASSWORD: ${DB_PASSWORD:-dbpassword9090}
+    command:
+    - -c
+    - timezone=Asia/Shanghai
+    - -c
+    - log_timezone=Asia/Shanghai
     volumes:
     - postgres_data:/var/lib/postgresql/data
     healthcheck:
@@ -70,7 +75,7 @@ services:
     image: ${REGISTRY_HOST:?Set REGISTRY_HOST}/ai-gw/prometheus:1
     container_name: ai-securitygw-monitor
     environment:
-      TZ: Asia/Shanghai
+      TZ: CST-8
     ports:
     - ${MONITOR_PORT:-9190}:9090
     volumes:

@@ -12,7 +12,6 @@ import { Switch } from "@/components/ui/switch";
 import { cn } from "@/lib/cva.config";
 
 import {
-  LOG_TIME_ZONE_OFFSET_MINUTES,
   LOG_TIME_ZONE_WALL_FORMAT,
   toLogWallTime,
 } from "./RequestLogTimeZone";
@@ -30,10 +29,9 @@ export interface LogsTimeRange {
 
 const relativeTimeRange = (interval: LogsTimeRange["interval"]): LogsTimeRange => ({
   startTime: moment()
-    .utcOffset(LOG_TIME_ZONE_OFFSET_MINUTES)
     .subtract(interval.value, interval.unit as moment.unitOfTime.DurationConstructor)
     .format(DATETIME_LOCAL_FORMAT),
-  endTime: moment().utcOffset(LOG_TIME_ZONE_OFFSET_MINUTES).format(DATETIME_LOCAL_FORMAT),
+  endTime: moment().format(DATETIME_LOCAL_FORMAT),
   isCustomDate: false,
   interval,
 });

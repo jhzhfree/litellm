@@ -215,7 +215,7 @@ def refreshing_updated_at(database_url: str, service: str) -> Iterator[None]:
         with psycopg.connect(database_url, autocommit=True) as connection:
             while not stop.wait(0.2):
                 connection.execute(
-                    """UPDATE "LiteLLM_DailyUserSpend" SET updated_at = (now() AT TIME ZONE 'UTC') WHERE model_group = %s""",
+                    """UPDATE "LiteLLM_DailyUserSpend" SET updated_at = (now() AT TIME ZONE 'Asia/Shanghai') WHERE model_group = %s""",
                     (service,),
                 )
 

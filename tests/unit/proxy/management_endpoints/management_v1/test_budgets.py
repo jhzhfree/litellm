@@ -372,7 +372,7 @@ def test_created_at_range_is_bound_as_a_timestamp(query_raw, as_proxy_admin):
     _get("filter[created_at][gte]=2026-07-01T00:00:00Z")
 
     sql, *params = _select_call(query_raw)
-    assert "\"created_at\" >= $1::timestamptz AT TIME ZONE 'UTC'" in sql
+    assert "\"created_at\" >= $1::timestamptz AT TIME ZONE 'Asia/Shanghai'" in sql
     assert params[0] == datetime(2026, 7, 1, tzinfo=timezone.utc)
 
 

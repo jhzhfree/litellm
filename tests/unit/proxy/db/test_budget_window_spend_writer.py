@@ -465,9 +465,9 @@ async def test_roll_window_spend_row_is_conditional_on_the_stored_window_being_o
 
     ((query, params),) = db.execute_raw_calls
     normalized = " ".join(query.split())
-    assert "SET window_start = ($4::timestamptz AT TIME ZONE 'UTC'), spend = 0" in normalized
+    assert "SET window_start = ($4::timestamptz AT TIME ZONE 'Asia/Shanghai'), spend = 0" in normalized
     assert "WHERE entity_type = $1 AND entity_id = $2 AND window_duration = $3" in normalized
-    assert "AND window_start < ($4::timestamptz AT TIME ZONE 'UTC')" in normalized
+    assert "AND window_start < ($4::timestamptz AT TIME ZONE 'Asia/Shanghai')" in normalized
     assert params[:4] == ("team", "t1", "30d", datetime(2026, 8, 31))
 
 
@@ -508,7 +508,7 @@ async def test_open_window_spend_row_moves_only_the_window_the_caller_saw_end(re
     normalized = " ".join(query.split())
     assert "ON CONFLICT (entity_type, entity_id, window_duration) DO UPDATE" in normalized
     assert normalized.endswith(
-        "WHERE \"LiteLLM_BudgetWindowSpend\".window_start <= ($5::timestamptz AT TIME ZONE 'UTC')"
+        "WHERE \"LiteLLM_BudgetWindowSpend\".window_start <= ($5::timestamptz AT TIME ZONE 'Asia/Shanghai')"
     )
     assert params == ("model_max_budget", "k1", "1d", datetime(2026, 8, 31), replaced_param)
 
@@ -648,7 +648,7 @@ async def test_seed_aggregate_sql_splits_the_window_at_the_batch_start(entity_ty
     assert (
         'FILTER (WHERE EXISTS (SELECT 1 FROM "LiteLLM_SpendLogDelivery" delivery '
         'WHERE delivery.request_id = "LiteLLM_SpendLogs".request_id) '
-        "OR \"startTime\" < ($3::timestamptz AT TIME ZONE 'UTC'))" in normalized
+        "OR \"startTime\" < ($3::timestamptz AT TIME ZONE 'Asia/Shanghai'))" in normalized
     )
     assert 'FROM "LiteLLM_SpendLogs"' in normalized
     # startTime is TIMESTAMP(3): the bound is floored to the second so the

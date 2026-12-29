@@ -112,7 +112,7 @@ def _updated_at(user_id: str) -> str:
 
 
 def _database_utc_now() -> str:
-    rows: Final = read_rows(f"SELECT to_char(NOW() AT TIME ZONE 'UTC', '{_UTC_MICROSECONDS}') AS utc_now", ())
+    rows: Final = read_rows(f"SELECT to_char(NOW() AT TIME ZONE 'Asia/Shanghai', '{_UTC_MICROSECONDS}') AS utc_now", ())
     return string_value(rows[0]["utc_now"])
 
 

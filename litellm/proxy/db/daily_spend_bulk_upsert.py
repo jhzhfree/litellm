@@ -270,7 +270,7 @@ def build_bulk_upsert(
             f"${row_index * len(columns) + offset + 1}::{_CASTS.get(column, 'text')}"
             for offset, column in enumerate(columns)
         )
-        + ", (NOW() AT TIME ZONE 'UTC'))"
+        + ", (NOW() AT TIME ZONE 'Asia/Shanghai'))"
         for row_index in range(len(batch))
     )
     increments: Final = ", ".join(
@@ -288,6 +288,6 @@ def build_bulk_upsert(
         f"VALUES {rows}\n"
         f"ON CONFLICT ({_quoted(('id',) if table.hashed_identity else _identity_columns(table))}) DO UPDATE SET\n"
         f"  {increments}{request_id_update},\n"
-        f"  \"updated_at\" = (NOW() AT TIME ZONE 'UTC')"
+        f"  \"updated_at\" = (NOW() AT TIME ZONE 'Asia/Shanghai')"
     )
     return sql, tuple(value for key, transaction in batch for value in _row_params(table, key, transaction))

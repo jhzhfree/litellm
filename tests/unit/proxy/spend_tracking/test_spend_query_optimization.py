@@ -77,7 +77,7 @@ async def test_spend_query_uses_timestamp_filtering():
 @pytest.mark.asyncio
 async def test_global_activity_wraps_params_in_at_time_zone_utc(monkeypatch):
     """
-    /global/activity must emit `AT TIME ZONE 'UTC'` around its date params
+    /global/activity must emit `AT TIME ZONE 'Asia/Shanghai'` around its date params
     so the date window and `date_trunc` bucketing do not depend on the DB
     session timezone. Regression guard for Issue 1.
     """
@@ -105,9 +105,9 @@ async def test_global_activity_wraps_params_in_at_time_zone_utc(monkeypatch):
     sql = call_args[0]
     params = call_args[1:]
 
-    # 1) SQL must wrap both bounds in `AT TIME ZONE 'UTC'`.
-    assert sql.count("AT TIME ZONE 'UTC'") >= 2, (
-        "Both date bounds must be wrapped with `AT TIME ZONE 'UTC'` so that "
+    # 1) SQL must wrap both bounds in `AT TIME ZONE 'Asia/Shanghai'`.
+    assert sql.count("AT TIME ZONE 'Asia/Shanghai'") >= 2, (
+        "Both date bounds must be wrapped with `AT TIME ZONE 'Asia/Shanghai'` so that "
         "comparison against the plain-timestamp column is session-TZ-independent. "
         f"SQL was:\n{sql}"
     )
@@ -149,8 +149,8 @@ async def test_global_activity_internal_user_wraps_params_in_at_time_zone_utc(
 
     assert mock_prisma.db.query_raw.called
     sql = mock_prisma.db.query_raw.call_args[0][0]
-    assert sql.count("AT TIME ZONE 'UTC'") >= 2, (
-        f"Internal-user branch must also wrap date bounds with `AT TIME ZONE 'UTC'`. SQL was:\n{sql}"
+    assert sql.count("AT TIME ZONE 'Asia/Shanghai'") >= 2, (
+        f"Internal-user branch must also wrap date bounds with `AT TIME ZONE 'Asia/Shanghai'`. SQL was:\n{sql}"
     )
 
 
@@ -158,7 +158,7 @@ async def test_global_activity_internal_user_wraps_params_in_at_time_zone_utc(
 async def test_spend_logs_ui_wraps_params_in_at_time_zone_utc(monkeypatch):
     """
     /spend/logs/ui builds its WHERE clause dynamically. The date-range
-    conditions must wrap the param side with `AT TIME ZONE 'UTC'` so the
+    conditions must wrap the param side with `AT TIME ZONE 'Asia/Shanghai'` so the
     log filter window doesn't drift with the DB session TZ. Regression
     guard for GH #22529.
     """
@@ -198,8 +198,8 @@ async def test_spend_logs_ui_wraps_params_in_at_time_zone_utc(monkeypatch):
 
     assert _spend_log_reads(mock_prisma).called, "query_raw should have been called"
     sql = _spend_log_reads(mock_prisma).call_args[0][0]
-    assert sql.count("AT TIME ZONE 'UTC'") >= 2, (
-        f"/spend/logs/ui must wrap both `startTime` bounds with `AT TIME ZONE 'UTC'`. SQL was:\n{sql}"
+    assert sql.count("AT TIME ZONE 'Asia/Shanghai'") >= 2, (
+        f"/spend/logs/ui must wrap both `startTime` bounds with `AT TIME ZONE 'Asia/Shanghai'`. SQL was:\n{sql}"
     )
 
 

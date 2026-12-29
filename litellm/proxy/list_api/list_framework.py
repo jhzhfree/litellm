@@ -233,10 +233,10 @@ def _placeholder(index: int, value: FilterValue) -> str:
 
     Binds cross into the query engine as JSON, so a datetime arrives as text and
     Postgres refuses `timestamp >= text` outright. Prisma stores DateTime as a naive
-    `TIMESTAMP(3)` holding UTC, so the bind is read as an instant and then dropped to
-    naive UTC to match the column, the same cast `/spend/logs/ui` applies.
+    `TIMESTAMP(3)` holding the system wall clock, so the bind is read as an instant
+    and projected back onto that clock, the same cast `/spend/logs/ui` applies.
     """
-    return f"${index}::timestamptz AT TIME ZONE 'UTC'" if isinstance(value, datetime) else f"${index}"
+    return f"${index}::timestamptz AT TIME ZONE 'Asia/Shanghai'" if isinstance(value, datetime) else f"${index}"
 
 
 def _render(predicate: Predicate, index: int) -> tuple[str, tuple[object, ...]]:

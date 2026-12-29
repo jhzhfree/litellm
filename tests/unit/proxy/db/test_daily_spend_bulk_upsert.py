@@ -98,7 +98,7 @@ def test_one_statement_carries_every_row_in_the_batch():
     # separates one multi-row statement from a hundred single-row ones.
     assert len(params) == 100 * 27
     assert "$2600::text" in sql
-    assert sql.count("(NOW() AT TIME ZONE 'UTC')") == 100 + 1
+    assert sql.count("(NOW() AT TIME ZONE 'Asia/Shanghai')") == 100 + 1
 
 
 def test_conflict_target_is_the_full_unique_constraint():

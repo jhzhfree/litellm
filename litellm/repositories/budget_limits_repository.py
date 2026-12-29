@@ -39,7 +39,7 @@ async def compare_and_swap_budget_limits(
     updated_json: str,
 ) -> bool:
     query: Final = (
-        f"UPDATE \"{table}\" SET budget_limits = $3::text::jsonb, updated_at = (NOW() AT TIME ZONE 'UTC')"
+        f"UPDATE \"{table}\" SET budget_limits = $3::text::jsonb, updated_at = (NOW() AT TIME ZONE 'Asia/Shanghai')"
         f' WHERE "{_ID_COLUMNS[table]}" = $1::text'
         " AND COALESCE(budget_limits::jsonb, 'null'::jsonb) = $2::text::jsonb"
     )

@@ -868,7 +868,9 @@ def _billable_cost(response_cost: float | None, payload: SpendLogsPayload) -> fl
 
 
 def _iso_timestamp(value: datetime | str) -> str:
-    return value.isoformat() if isinstance(value, datetime) else value
+    moment: Final = datetime.fromisoformat(value) if isinstance(value, str) else value
+    local: Final = moment.astimezone().replace(tzinfo=None) if moment.tzinfo is not None else moment
+    return local.isoformat()
 
 
 def _ai_tool(payload: SpendLogsPayload) -> str:

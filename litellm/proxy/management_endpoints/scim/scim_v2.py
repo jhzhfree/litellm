@@ -121,7 +121,7 @@ if TYPE_CHECKING:
 
 
 _SET_USER_ROLE_SQL: Final = (
-    "UPDATE \"LiteLLM_UserTable\" SET user_role = $1, updated_at = (NOW() AT TIME ZONE 'UTC') "
+    "UPDATE \"LiteLLM_UserTable\" SET user_role = $1, updated_at = (NOW() AT TIME ZONE 'Asia/Shanghai') "
     "WHERE user_id = ANY($2::text[])"
 )
 

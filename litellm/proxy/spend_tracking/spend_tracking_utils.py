@@ -805,8 +805,8 @@ async def get_spend_by_team(
         ON
             sl.team_id = tt.team_id
         WHERE
-            sl."startTime" >= ($1::timestamptz AT TIME ZONE 'UTC')
-            AND sl."startTime" <  (($2::timestamptz + INTERVAL '1 day') AT TIME ZONE 'UTC')
+            sl."startTime" >= ($1::timestamptz AT TIME ZONE 'Asia/Shanghai')
+            AND sl."startTime" <  (($2::timestamptz + INTERVAL '1 day') AT TIME ZONE 'Asia/Shanghai')
             AND ($3::text IS NULL OR sl.team_id = $3)
         GROUP BY
             date_trunc('day', sl."startTime"),
@@ -875,8 +875,8 @@ async def get_spend_by_team_and_customer(
         ON 
             sl.team_id = tt.team_id
         WHERE
-            sl."startTime" >= ($1::timestamptz AT TIME ZONE 'UTC')
-            AND sl."startTime" <  (($2::timestamptz + INTERVAL '1 day') AT TIME ZONE 'UTC')
+            sl."startTime" >= ($1::timestamptz AT TIME ZONE 'Asia/Shanghai')
+            AND sl."startTime" <  (($2::timestamptz + INTERVAL '1 day') AT TIME ZONE 'Asia/Shanghai')
             AND sl.team_id = $3
             AND sl.end_user = $4
         GROUP BY

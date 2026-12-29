@@ -26,7 +26,7 @@ from litellm.integrations.prometheus import PrometheusLogger
 from litellm.proxy.auth.authorization import OwnedRows
 from litellm.proxy.auth.authorization_dependencies import get_log_team_lookup, load_permitted_log_team_ids
 from litellm.proxy.auth.route_checks import RouteChecks
-from litellm.proxy.spend_tracking.spend_management_endpoints import global_spend_reset
+from litellm.proxy.spend_tracking.spend_management_endpoints import _localize_row_times, global_spend_reset
 from litellm.proxy.utils import hash_token_if_needed
 from tests.unit.proxy.db.fake_prisma_engine import (
     ReadTargetOf,
@@ -77,8 +77,8 @@ def _filter_logs_by_date_range(logs, where):
 
 
 _SEARCH_CLAUSE_RE = re.compile(
-    r'\(request_id = \$(\d+) OR \("startTime" >= \(\$(\d+)::timestamptz AT TIME ZONE \'UTC\'\) '
-    r'AND "startTime" <= \(\$(\d+)::timestamptz AT TIME ZONE \'UTC\'\) '
+    r'\(request_id = \$(\d+) OR \("startTime" >= \(\$(\d+)::timestamptz AT TIME ZONE \'Asia/Shanghai\'\) '
+    r'AND "startTime" <= \(\$(\d+)::timestamptz AT TIME ZONE \'Asia/Shanghai\'\) '
     r'AND \(litellm_call_id = \$\1 OR api_key = \$\1 OR team_id = \$\1 OR "user" = \$\1 OR end_user = \$\1 '
     r"OR session_id = \$\1 OR model_id = \$\1\)\)\)"
 )
@@ -3333,8 +3333,8 @@ def test_build_spend_log_search_condition_windows_every_branch_except_request_id
     )
 
     assert condition.sql == (
-        "(request_id = $3 OR (\"startTime\" >= ($4::timestamptz AT TIME ZONE 'UTC') "
-        "AND \"startTime\" <= ($5::timestamptz AT TIME ZONE 'UTC') "
+        "(request_id = $3 OR (\"startTime\" >= ($4::timestamptz AT TIME ZONE 'Asia/Shanghai') "
+        "AND \"startTime\" <= ($5::timestamptz AT TIME ZONE 'Asia/Shanghai') "
         'AND (litellm_call_id = $3 OR api_key = $3 OR team_id = $3 OR "user" = $3 OR end_user = $3 OR session_id = $3 OR model_id = $3)))'
     )
     assert condition.params == ("key-hash-7", start, end)
@@ -9528,3 +9528,15 @@ async def test_global_activity_routes_return_display_dated_daily_rows_and_totals
     monkeypatch.setattr("litellm.proxy.proxy_server.prisma_client", _activity_prisma(rows))
 
     assert await route(start_date="2024-01-22", end_date="2024-01-23") == expected
+
+
+@pytest.mark.parametrize("as_text", [False, True])
+def test_localize_row_times_labels_wall_clock_with_system_timezone(as_text: bool):
+    wall = datetime.datetime(2026, 12, 29, 18, 3, 19)
+    value = wall.replace(tzinfo=timezone.utc).isoformat() if as_text else wall.replace(tzinfo=timezone.utc)
+    row = _localize_row_times({"startTime": value, "request_id": "r"})
+    start = row["startTime"]
+    assert isinstance(start, datetime.datetime)
+    assert start.replace(tzinfo=None) == wall
+    assert start.utcoffset() == wall.astimezone().utcoffset()
+    assert row["request_id"] == "r"

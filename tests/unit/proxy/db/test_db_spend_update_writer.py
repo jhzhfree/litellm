@@ -6640,4 +6640,4 @@ async def test_a_row_without_a_caller_session_or_cost_adds_nothing(litellm_param
 )
 def test_iso_timestamp_records_system_wall_clock(value: datetime | str):
     expected = datetime(2026, 12, 29, 10, 3, 19, tzinfo=timezone.utc).astimezone().replace(tzinfo=None)
-    assert _iso_timestamp(value) == expected.isoformat()
+    assert _iso_timestamp(value) == expected.isoformat() + "+00:00"

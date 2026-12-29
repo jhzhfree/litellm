@@ -6634,6 +6634,8 @@ async def test_a_row_without_a_caller_session_or_cost_adds_nothing(litellm_param
     [
         pytest.param(datetime(2026, 12, 29, 10, 3, 19, tzinfo=timezone.utc), id="aware-utc"),
         pytest.param("2026-12-29T10:03:19+00:00", id="iso-string"),
+        pytest.param("2026-12-29T10:03:19", id="naive-utc-wall-clock"),
+        pytest.param(datetime(2026, 12, 29, 10, 3, 19), id="naive-datetime"),
     ],
 )
 def test_iso_timestamp_records_system_wall_clock(value: datetime | str):

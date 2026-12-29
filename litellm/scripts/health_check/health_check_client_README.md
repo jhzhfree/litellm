@@ -17,24 +17,24 @@ A health check tool for testing all configured models on a LiteLLM proxy. Tests 
 
 **Option 1: Fetch models from proxy API**
 ```bash
-export LITELLM_BASE_URL="https://litellm.example.com"
-export LITELLM_API_KEY="your-api-key"
+export AI_SECURITYGW_BASE_URL="https://litellm.example.com"
+export AI_SECURITYGW_API_KEY="your-api-key"
 python litellm/scripts/health_check/health_check_client.py
 ```
 
 **Option 2: Use YAML config file**
 ```bash
-export LITELLM_BASE_URL="https://litellm.example.com"
-export LITELLM_API_KEY="your-api-key"
-export LITELLM_MODELS_YAML="/path/to/config.yaml"
+export AI_SECURITYGW_BASE_URL="https://litellm.example.com"
+export AI_SECURITYGW_API_KEY="your-api-key"
+export AI_SECURITYGW_MODELS_YAML="/path/to/config.yaml"
 python litellm/scripts/health_check/health_check_client.py
 ```
 
 **Option 3: Use custom authentication header**
 ```bash
-export LITELLM_BASE_URL="https://litellm.example.com"
-export LITELLM_API_KEY="your-api-key"
-export LITELLM_CUSTOM_AUTH_HEADER="x-custom-auth-header"
+export AI_SECURITYGW_BASE_URL="https://litellm.example.com"
+export AI_SECURITYGW_API_KEY="your-api-key"
+export AI_SECURITYGW_CUSTOM_AUTH_HEADER="x-custom-auth-header"
 python litellm/scripts/health_check/health_check_client.py
 ```
 
@@ -50,8 +50,8 @@ docker build -f docker/Dockerfile.health_check -t litellm/litellm-health-check:l
 
 ```bash
 docker run --rm \
-  -e LITELLM_BASE_URL="https://litellm.example.com" \
-  -e LITELLM_API_KEY="your-api-key" \
+  -e AI_SECURITYGW_BASE_URL="https://litellm.example.com" \
+  -e AI_SECURITYGW_API_KEY="your-api-key" \
   litellm/litellm-health-check:latest
 ```
 
@@ -59,9 +59,9 @@ docker run --rm \
 
 ```bash
 docker run --rm \
-  -e LITELLM_BASE_URL="https://litellm.example.com" \
-  -e LITELLM_API_KEY="your-api-key" \
-  -e LITELLM_CUSTOM_AUTH_HEADER="x-custom-auth-header" \
+  -e AI_SECURITYGW_BASE_URL="https://litellm.example.com" \
+  -e AI_SECURITYGW_API_KEY="your-api-key" \
+  -e AI_SECURITYGW_CUSTOM_AUTH_HEADER="x-custom-auth-header" \
   litellm/litellm-health-check:latest
 ```
 
@@ -71,39 +71,39 @@ Run multiple health check containers in parallel:
 
 **PowerShell:**
 ```powershell
-$env:LITELLM_BASE_URL="https://litellm.example.com"
-$env:LITELLM_API_KEY="your-api-key"
+$env:AI_SECURITYGW_BASE_URL="https://litellm.example.com"
+$env:AI_SECURITYGW_API_KEY="your-api-key"
 .\litellm\scripts\health_check\run_parallel_health_checks.ps1 16
 ```
 
 **Bash/Shell:**
 ```bash
-export LITELLM_BASE_URL="https://litellm.example.com"
-export LITELLM_API_KEY="your-api-key"
+export AI_SECURITYGW_BASE_URL="https://litellm.example.com"
+export AI_SECURITYGW_API_KEY="your-api-key"
 ./litellm/scripts/health_check/run_parallel_health_checks.sh 16
 ```
 
 **With Custom Auth Header:**
 ```powershell
-$env:LITELLM_BASE_URL="https://litellm.example.com"
-$env:LITELLM_API_KEY="your-api-key"
-$env:LITELLM_CUSTOM_AUTH_HEADER="x-custom-auth-header"
+$env:AI_SECURITYGW_BASE_URL="https://litellm.example.com"
+$env:AI_SECURITYGW_API_KEY="your-api-key"
+$env:AI_SECURITYGW_CUSTOM_AUTH_HEADER="x-custom-auth-header"
 .\litellm\scripts\health_check\run_parallel_health_checks.ps1 16
 ```
 
 **With Custom Docker Image:**
 ```powershell
-$env:LITELLM_BASE_URL="https://litellm.example.com"
-$env:LITELLM_API_KEY="your-api-key"
-$env:LITELLM_CUSTOM_AUTH_HEADER="x-custom-auth-header"
+$env:AI_SECURITYGW_BASE_URL="https://litellm.example.com"
+$env:AI_SECURITYGW_API_KEY="your-api-key"
+$env:AI_SECURITYGW_CUSTOM_AUTH_HEADER="x-custom-auth-header"
 .\litellm\scripts\health_check\run_parallel_health_checks.ps1 -NumParallelJobs 16 -ImageName "your-registry/your-image:tag"
 ```
 
 **Bash with Custom Image:**
 ```bash
-export LITELLM_BASE_URL="https://litellm.example.com"
-export LITELLM_API_KEY="your-api-key"
-export LITELLM_CUSTOM_AUTH_HEADER="x-custom-auth-header"
+export AI_SECURITYGW_BASE_URL="https://litellm.example.com"
+export AI_SECURITYGW_API_KEY="your-api-key"
+export AI_SECURITYGW_CUSTOM_AUTH_HEADER="x-custom-auth-header"
 ./litellm/scripts/health_check/run_parallel_health_checks.sh 16 "your-registry/your-image:tag"
 ```
 
@@ -112,19 +112,19 @@ export LITELLM_CUSTOM_AUTH_HEADER="x-custom-auth-header"
 
 ### Environment Variables
 
-- `LITELLM_BASE_URL` (required): Base URL of the LiteLLM proxy
+- `AI_SECURITYGW_BASE_URL` (required): Base URL of the LiteLLM proxy
   - Example: `https://litellm.example.com`
-- `LITELLM_API_KEY` (required): API key for authentication
-- `LITELLM_CUSTOM_AUTH_HEADER` (optional): Custom header name for authentication
+- `AI_SECURITYGW_API_KEY` (required): API key for authentication
+- `AI_SECURITYGW_CUSTOM_AUTH_HEADER` (optional): Custom header name for authentication
   - Use this when your LiteLLM proxy uses a custom authentication header instead of the standard `Authorization` header
   - Example: `x-custom-auth-header` (the API key will be sent as `Bearer <api_key>` in this header)
-- `LITELLM_MODELS_YAML` (optional): Path to YAML config file with model_list
+- `AI_SECURITYGW_MODELS_YAML` (optional): Path to YAML config file with model_list
   - If provided, reads models from YAML instead of fetching from API
   - Example: `/path/to/config.yaml`
-- `LITELLM_TIMEOUT` (optional): Request timeout in seconds (default: 120)
-- `LITELLM_COMPLETION_PROMPT` (optional): Test prompt for chat/completion models (default: ~100k characters)
-- `LITELLM_EMBEDDING_TEXT` (optional): Test text for embedding models (default: ~100k characters)
-- `LITELLM_JSON_OUTPUT` (optional): Output results as JSON (default: false)
+- `AI_SECURITYGW_TIMEOUT` (optional): Request timeout in seconds (default: 120)
+- `AI_SECURITYGW_COMPLETION_PROMPT` (optional): Test prompt for chat/completion models (default: ~100k characters)
+- `AI_SECURITYGW_EMBEDDING_TEXT` (optional): Test text for embedding models (default: ~100k characters)
+- `AI_SECURITYGW_JSON_OUTPUT` (optional): Output results as JSON (default: false)
 
 ### Parallel Script Parameters
 
@@ -171,7 +171,7 @@ Exit code: `0` if all models are healthy, `1` if any models are unhealthy.
 
 ### JSON Output
 
-When `LITELLM_JSON_OUTPUT=true`, outputs JSON:
+When `AI_SECURITYGW_JSON_OUTPUT=true`, outputs JSON:
 
 ```json
 {
@@ -197,7 +197,7 @@ When `LITELLM_JSON_OUTPUT=true`, outputs JSON:
 ## How It Works
 
 1. **Model Discovery**: 
-   - If `LITELLM_MODELS_YAML` is set: Reads models from YAML config file
+   - If `AI_SECURITYGW_MODELS_YAML` is set: Reads models from YAML config file
    - Otherwise: Queries `/v1/models` (OpenAI-compatible) or `/model/info` to get all configured models
 2. **Mode Detection**: 
    - Checks `mode` field from YAML config, or falls back to model name patterns (embedding, embed, text-embedding)
@@ -248,8 +248,8 @@ Add to your deployment pipeline:
 - name: Health Check
   run: |
     docker run --rm \
-      -e LITELLM_BASE_URL="${{ secrets.LITELLM_BASE_URL }}" \
-      -e LITELLM_API_KEY="${{ secrets.LITELLM_API_KEY }}" \
+      -e AI_SECURITYGW_BASE_URL="${{ secrets.AI_SECURITYGW_BASE_URL }}" \
+      -e AI_SECURITYGW_API_KEY="${{ secrets.AI_SECURITYGW_API_KEY }}" \
       litellm/litellm-health-check:latest
 ```
 
@@ -272,9 +272,9 @@ spec:
           - name: health-check
             image: litellm/litellm-health-check:latest
             env:
-            - name: LITELLM_BASE_URL
+            - name: AI_SECURITYGW_BASE_URL
               value: "https://litellm.example.com"
-            - name: LITELLM_API_KEY
+            - name: AI_SECURITYGW_API_KEY
               valueFrom:
                 secretKeyRef:
                   name: litellm-secrets
@@ -286,20 +286,20 @@ spec:
 
 ### No Models Found
 
-- Verify `LITELLM_BASE_URL` is correct
+- Verify `AI_SECURITYGW_BASE_URL` is correct
 - Check that the API key has permissions to list models
 - Ensure the proxy is running and accessible
-- If using YAML, verify `LITELLM_MODELS_YAML` path is correct
+- If using YAML, verify `AI_SECURITYGW_MODELS_YAML` path is correct
 
 ### Timeout Errors
 
-- Increase `LITELLM_TIMEOUT` for slower models (default is 120s)
+- Increase `AI_SECURITYGW_TIMEOUT` for slower models (default is 120s)
 - Check network connectivity to the proxy
 - Verify proxy isn't overloaded
 
 ### Authentication Errors
 
-- Verify `LITELLM_API_KEY` is correct
+- Verify `AI_SECURITYGW_API_KEY` is correct
 - Check API key has not expired
 - Ensure the key has necessary permissions
 

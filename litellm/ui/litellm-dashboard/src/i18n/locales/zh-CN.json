@@ -10484,7 +10484,7 @@
         },
         "code": {
           "copyLabel": "代码",
-          "description": "从您自己的应用发送此请求。请将 YOUR_LITELLM_API_KEY 替换为虚拟密钥",
+          "description": "从您自己的应用发送此请求。请将 YOUR_AI_SECURITYGW_API_KEY 替换为虚拟密钥",
           "sdk": "SDK",
           "openai": "OpenAI SDK",
           "azure": "Azure SDK"
@@ -11327,7 +11327,7 @@
         "title": "cURL 请求",
         "fixIssues_one": "复制前请先修复表单标签页上的 {{count}} 个问题",
         "fixIssues_other": "复制前请先修复表单标签页上的 {{count}} 个问题",
-        "replaceKey": "请将 $LITELLM_API_KEY 替换为虚拟密钥",
+        "replaceKey": "请将 $AI_SECURITYGW_API_KEY 替换为虚拟密钥",
         "copy": "复制 cURL"
       },
       "decisionFormControls": {

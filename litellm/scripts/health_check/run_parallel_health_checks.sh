@@ -4,8 +4,8 @@
 # This script runs multiple health check containers in parallel.
 #
 # Usage:
-#   export LITELLM_BASE_URL="https://litellm.example.com"
-#   export LITELLM_API_KEY="<your-virtual-key>"
+#   export AI_SECURITYGW_BASE_URL="https://litellm.example.com"
+#   export AI_SECURITYGW_API_KEY="<your-virtual-key>"
 #   ./run_parallel_health_checks.sh [num_parallel_jobs] [image_name] [container_runtime]
 #
 # Defaults:
@@ -21,12 +21,12 @@ IMAGE_NAME="${2:-litellm/litellm-health-check:latest}"
 CONTAINER_RUNTIME="${3:-docker}"
 
 # Require credentials for the target proxy
-if [ -z "$LITELLM_BASE_URL" ]; then
-    export LITELLM_BASE_URL="https://litellm-perf-cache-and-router.onrender.com"
-    echo "Warning: LITELLM_BASE_URL not set, using default: $LITELLM_BASE_URL" >&2
+if [ -z "$AI_SECURITYGW_BASE_URL" ]; then
+    export AI_SECURITYGW_BASE_URL="https://litellm-perf-cache-and-router.onrender.com"
+    echo "Warning: AI_SECURITYGW_BASE_URL not set, using default: $AI_SECURITYGW_BASE_URL" >&2
 fi
 
-: "${LITELLM_API_KEY:?set LITELLM_API_KEY}"
+: "${AI_SECURITYGW_API_KEY:?set AI_SECURITYGW_API_KEY}"
 
 # Check if container runtime is available
 if ! command -v "$CONTAINER_RUNTIME" &> /dev/null; then
@@ -38,28 +38,28 @@ fi
 echo "Running $NUM_PARALLEL_JOBS parallel health check containers..."
 echo "Using image: $IMAGE_NAME"
 echo "Container runtime: $CONTAINER_RUNTIME"
-echo "LiteLLM Base URL: $LITELLM_BASE_URL"
+echo "AI-SecurityGw Base URL: $AI_SECURITYGW_BASE_URL"
 echo ""
 echo "NOTE: This will run continuously. Press Ctrl+C to stop."
 echo ""
 echo "Troubleshooting:"
 echo "  - If you see 'All connection attempts failed', check:"
-echo "    1. Is the LiteLLM proxy running on the expected port?"
-echo "    2. Set LITELLM_BASE_URL to the correct URL (e.g., http://host.docker.internal:PORT)"
+echo "    1. Is the AI-SecurityGw proxy running on the expected port?"
+echo "    2. Set AI_SECURITYGW_BASE_URL to the correct URL (e.g., http://host.docker.internal:PORT)"
 echo "    3. On Linux, you may need to use the host IP instead of host.docker.internal"
 echo ""
 
 # Function to run a single health check container
 run_health_check() {
     local env_vars=(
-        -e "LITELLM_BASE_URL=$LITELLM_BASE_URL"
-        -e "LITELLM_API_KEY=$LITELLM_API_KEY"
-        -e "LITELLM_JSON_OUTPUT=true"
+        -e "AI_SECURITYGW_BASE_URL=$AI_SECURITYGW_BASE_URL"
+        -e "AI_SECURITYGW_API_KEY=$AI_SECURITYGW_API_KEY"
+        -e "AI_SECURITYGW_JSON_OUTPUT=true"
     )
     
     # Pass through custom auth header if set
-    if [ -n "$LITELLM_CUSTOM_AUTH_HEADER" ]; then
-        env_vars+=(-e "LITELLM_CUSTOM_AUTH_HEADER=$LITELLM_CUSTOM_AUTH_HEADER")
+    if [ -n "$AI_SECURITYGW_CUSTOM_AUTH_HEADER" ]; then
+        env_vars+=(-e "AI_SECURITYGW_CUSTOM_AUTH_HEADER=$AI_SECURITYGW_CUSTOM_AUTH_HEADER")
     fi
     
     "$CONTAINER_RUNTIME" run --rm "${env_vars[@]}" "$IMAGE_NAME"

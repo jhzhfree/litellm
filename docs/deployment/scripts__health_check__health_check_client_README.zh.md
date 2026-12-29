@@ -17,24 +17,24 @@
 
 **方案 1：从代理 API 获取模型**
 ```bash
-export LITELLM_BASE_URL="https://litellm.example.com"
-export LITELLM_API_KEY="your-api-key"
+export AI_SECURITYGW_BASE_URL="https://litellm.example.com"
+export AI_SECURITYGW_API_KEY="your-api-key"
 python scripts/health_check/health_check_client.py
 ```
 
 **方案 2：使用 YAML 配置文件**
 ```bash
-export LITELLM_BASE_URL="https://litellm.example.com"
-export LITELLM_API_KEY="your-api-key"
-export LITELLM_MODELS_YAML="/path/to/config.yaml"
+export AI_SECURITYGW_BASE_URL="https://litellm.example.com"
+export AI_SECURITYGW_API_KEY="your-api-key"
+export AI_SECURITYGW_MODELS_YAML="/path/to/config.yaml"
 python scripts/health_check/health_check_client.py
 ```
 
 **方案 3：使用自定义认证头**
 ```bash
-export LITELLM_BASE_URL="https://litellm.example.com"
-export LITELLM_API_KEY="your-api-key"
-export LITELLM_CUSTOM_AUTH_HEADER="x-custom-auth-header"
+export AI_SECURITYGW_BASE_URL="https://litellm.example.com"
+export AI_SECURITYGW_API_KEY="your-api-key"
+export AI_SECURITYGW_CUSTOM_AUTH_HEADER="x-custom-auth-header"
 python scripts/health_check/health_check_client.py
 ```
 
@@ -50,8 +50,8 @@ docker build -f docker/Dockerfile.health_check -t litellm/litellm-health-check:l
 
 ```bash
 docker run --rm \
-  -e LITELLM_BASE_URL="https://litellm.example.com" \
-  -e LITELLM_API_KEY="your-api-key" \
+  -e AI_SECURITYGW_BASE_URL="https://litellm.example.com" \
+  -e AI_SECURITYGW_API_KEY="your-api-key" \
   litellm/litellm-health-check:latest
 ```
 
@@ -59,9 +59,9 @@ docker run --rm \
 
 ```bash
 docker run --rm \
-  -e LITELLM_BASE_URL="https://litellm.example.com" \
-  -e LITELLM_API_KEY="your-api-key" \
-  -e LITELLM_CUSTOM_AUTH_HEADER="x-custom-auth-header" \
+  -e AI_SECURITYGW_BASE_URL="https://litellm.example.com" \
+  -e AI_SECURITYGW_API_KEY="your-api-key" \
+  -e AI_SECURITYGW_CUSTOM_AUTH_HEADER="x-custom-auth-header" \
   litellm/litellm-health-check:latest
 ```
 
@@ -71,39 +71,39 @@ docker run --rm \
 
 **PowerShell：**
 ```powershell
-$env:LITELLM_BASE_URL="https://litellm.example.com"
-$env:LITELLM_API_KEY="your-api-key"
+$env:AI_SECURITYGW_BASE_URL="https://litellm.example.com"
+$env:AI_SECURITYGW_API_KEY="your-api-key"
 .\scripts\health_check\run_parallel_health_checks.ps1 16
 ```
 
 **Bash/Shell：**
 ```bash
-export LITELLM_BASE_URL="https://litellm.example.com"
-export LITELLM_API_KEY="your-api-key"
+export AI_SECURITYGW_BASE_URL="https://litellm.example.com"
+export AI_SECURITYGW_API_KEY="your-api-key"
 ./scripts/health_check/run_parallel_health_checks.sh 16
 ```
 
 **使用自定义认证头：**
 ```powershell
-$env:LITELLM_BASE_URL="https://litellm.example.com"
-$env:LITELLM_API_KEY="your-api-key"
-$env:LITELLM_CUSTOM_AUTH_HEADER="x-custom-auth-header"
+$env:AI_SECURITYGW_BASE_URL="https://litellm.example.com"
+$env:AI_SECURITYGW_API_KEY="your-api-key"
+$env:AI_SECURITYGW_CUSTOM_AUTH_HEADER="x-custom-auth-header"
 .\scripts\health_check\run_parallel_health_checks.ps1 16
 ```
 
 **使用自定义 Docker 镜像：**
 ```powershell
-$env:LITELLM_BASE_URL="https://litellm.example.com"
-$env:LITELLM_API_KEY="your-api-key"
-$env:LITELLM_CUSTOM_AUTH_HEADER="x-custom-auth-header"
+$env:AI_SECURITYGW_BASE_URL="https://litellm.example.com"
+$env:AI_SECURITYGW_API_KEY="your-api-key"
+$env:AI_SECURITYGW_CUSTOM_AUTH_HEADER="x-custom-auth-header"
 .\scripts\health_check\run_parallel_health_checks.ps1 -NumParallelJobs 16 -ImageName "your-registry/your-image:tag"
 ```
 
 **使用自定义镜像的 Bash：**
 ```bash
-export LITELLM_BASE_URL="https://litellm.example.com"
-export LITELLM_API_KEY="your-api-key"
-export LITELLM_CUSTOM_AUTH_HEADER="x-custom-auth-header"
+export AI_SECURITYGW_BASE_URL="https://litellm.example.com"
+export AI_SECURITYGW_API_KEY="your-api-key"
+export AI_SECURITYGW_CUSTOM_AUTH_HEADER="x-custom-auth-header"
 ./scripts/health_check/run_parallel_health_checks.sh 16 "your-registry/your-image:tag"
 ```
 
@@ -112,19 +112,19 @@ export LITELLM_CUSTOM_AUTH_HEADER="x-custom-auth-header"
 
 ### 环境变量
 
-- `LITELLM_BASE_URL`（必需）：AI-SecurityGw 代理的基础 URL
+- `AI_SECURITYGW_BASE_URL`（必需）：AI-SecurityGw 代理的基础 URL
   - 示例：`https://litellm.example.com`
-- `LITELLM_API_KEY`（必需）：用于认证的 API 密钥
-- `LITELLM_CUSTOM_AUTH_HEADER`（可选）：用于认证的自定义请求头名称
+- `AI_SECURITYGW_API_KEY`（必需）：用于认证的 API 密钥
+- `AI_SECURITYGW_CUSTOM_AUTH_HEADER`（可选）：用于认证的自定义请求头名称
   - 当您的 AI-SecurityGw 代理使用自定义认证头而非标准的 `Authorization` 请求头时，使用此项
   - 示例：`x-custom-auth-header`（API 密钥将以 `Bearer <api_key>` 的形式在该请求头中发送）
-- `LITELLM_MODELS_YAML`（可选）：包含 model_list 的 YAML 配置文件路径
+- `AI_SECURITYGW_MODELS_YAML`（可选）：包含 model_list 的 YAML 配置文件路径
   - 如果提供，则从 YAML 读取模型，而非从 API 获取
   - 示例：`/path/to/config.yaml`
-- `LITELLM_TIMEOUT`（可选）：请求超时时间，单位为秒（默认：120）
-- `LITELLM_COMPLETION_PROMPT`（可选）：chat/completion 模型的测试提示词（默认：约 100k 字符）
-- `LITELLM_EMBEDDING_TEXT`（可选）：embedding 模型的测试文本（默认：约 100k 字符）
-- `LITELLM_JSON_OUTPUT`（可选）：以 JSON 格式输出结果（默认：false）
+- `AI_SECURITYGW_TIMEOUT`（可选）：请求超时时间，单位为秒（默认：120）
+- `AI_SECURITYGW_COMPLETION_PROMPT`（可选）：chat/completion 模型的测试提示词（默认：约 100k 字符）
+- `AI_SECURITYGW_EMBEDDING_TEXT`（可选）：embedding 模型的测试文本（默认：约 100k 字符）
+- `AI_SECURITYGW_JSON_OUTPUT`（可选）：以 JSON 格式输出结果（默认：false）
 
 ### 并行脚本参数
 
@@ -171,7 +171,7 @@ Unhealthy: 2
 
 ### JSON 输出
 
-当 `LITELLM_JSON_OUTPUT=true` 时，输出 JSON：
+当 `AI_SECURITYGW_JSON_OUTPUT=true` 时，输出 JSON：
 
 ```json
 {
@@ -197,7 +197,7 @@ Unhealthy: 2
 ## 工作原理
 
 1. **模型发现**：
-   - 如果设置了 `LITELLM_MODELS_YAML`：从 YAML 配置文件读取模型
+   - 如果设置了 `AI_SECURITYGW_MODELS_YAML`：从 YAML 配置文件读取模型
    - 否则：查询 `/v1/models`（OpenAI 兼容）或 `/model/info` 以获取所有已配置的模型
 2. **模式检测**：
    - 检查 YAML 配置中的 `mode` 字段，或回退到模型名称模式（embedding、embed、text-embedding）
@@ -248,8 +248,8 @@ Unhealthy: 2
 - name: Health Check
   run: |
     docker run --rm \
-      -e LITELLM_BASE_URL="${{ secrets.LITELLM_BASE_URL }}" \
-      -e LITELLM_API_KEY="${{ secrets.LITELLM_API_KEY }}" \
+      -e AI_SECURITYGW_BASE_URL="${{ secrets.AI_SECURITYGW_BASE_URL }}" \
+      -e AI_SECURITYGW_API_KEY="${{ secrets.AI_SECURITYGW_API_KEY }}" \
       litellm/litellm-health-check:latest
 ```
 
@@ -272,9 +272,9 @@ spec:
           - name: health-check
             image: litellm/litellm-health-check:latest
             env:
-            - name: LITELLM_BASE_URL
+            - name: AI_SECURITYGW_BASE_URL
               value: "https://litellm.example.com"
-            - name: LITELLM_API_KEY
+            - name: AI_SECURITYGW_API_KEY
               valueFrom:
                 secretKeyRef:
                   name: litellm-secrets
@@ -286,20 +286,20 @@ spec:
 
 ### 未找到模型
 
-- 验证 `LITELLM_BASE_URL` 是否正确
+- 验证 `AI_SECURITYGW_BASE_URL` 是否正确
 - 检查 API 密钥是否具有列出模型的权限
 - 确保代理正在运行且可访问
-- 如果使用 YAML，请验证 `LITELLM_MODELS_YAML` 路径是否正确
+- 如果使用 YAML，请验证 `AI_SECURITYGW_MODELS_YAML` 路径是否正确
 
 ### 超时错误
 
-- 对于较慢的模型，增加 `LITELLM_TIMEOUT`（默认值为 120 秒）
+- 对于较慢的模型，增加 `AI_SECURITYGW_TIMEOUT`（默认值为 120 秒）
 - 检查到代理的网络连接
 - 验证代理未过载
 
 ### 认证错误
 
-- 验证 `LITELLM_API_KEY` 是否正确
+- 验证 `AI_SECURITYGW_API_KEY` 是否正确
 - 检查 API 密钥是否已过期
 - 确保密钥具有必要的权限
 

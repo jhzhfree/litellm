@@ -10484,7 +10484,7 @@
         },
         "code": {
           "copyLabel": "code",
-          "description": "Send this request from your own app. Replace YOUR_AI_GATEWAY_API_KEY with a virtual key",
+          "description": "Send this request from your own app. Replace YOUR_AI_SECURITYGW_API_KEY with a virtual key",
           "sdk": "SDK",
           "openai": "OpenAI SDK",
           "azure": "Azure SDK"
@@ -11327,7 +11327,7 @@
         "title": "cURL request",
         "fixIssues_one": "Fix {{count}} issue on the Form tab before copying",
         "fixIssues_other": "Fix {{count}} issues on the Form tab before copying",
-        "replaceKey": "Replace $AI_GATEWAY_API_KEY with a virtual key",
+        "replaceKey": "Replace $AI_SECURITYGW_API_KEY with a virtual key",
         "copy": "Copy cURL"
       },
       "decisionFormControls": {

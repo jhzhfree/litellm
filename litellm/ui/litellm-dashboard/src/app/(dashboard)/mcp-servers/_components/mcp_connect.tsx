@@ -59,7 +59,7 @@ const FeatureCard: React.FC<FeatureCardProps> = ({
 
   const getHeadersConfig = () => {
     const headers: Record<string, any> = {
-      "x-ai-gateway-api-key": "Bearer YOUR_AI_GATEWAY_API_KEY",
+      "x-ai-gateway-api-key": "Bearer YOUR_AI_SECURITYGW_API_KEY",
     };
     if (useServerHeader && serverName) {
       const formattedServerName = serverName.replace(/\s+/g, "_");
@@ -241,7 +241,7 @@ const MCPConnect: React.FC<MCPConnectProps> = ({ currentServerAccessGroups = [] 
             </div>
             <CodeBlock
               title={t("mcpServers.connect.codeBlocks.environmentVariable")}
-              code='export LITELLM_API_KEY="sk-..."'
+              code='export AI_SECURITYGW_API_KEY="sk-..."'
               copyKey="litellm-env"
             />
           </div>
@@ -370,7 +370,7 @@ const MCPConnect: React.FC<MCPConnectProps> = ({ currentServerAccessGroups = [] 
             "server_url": "${proxyBaseUrl}/mcp",
             "require_approval": "never",
             "headers": {
-                "x-ai-gateway-api-key": "Bearer YOUR_AI_GATEWAY_API_KEY",
+                "x-ai-gateway-api-key": "Bearer YOUR_AI_SECURITYGW_API_KEY",
                 "x-mcp-servers": "Zapier_MCP,dev-group"
             }
         }
@@ -436,7 +436,7 @@ const MCPConnect: React.FC<MCPConnectProps> = ({ currentServerAccessGroups = [] 
       "Zapier_MCP": {
         "url": "${proxyBaseUrl}/mcp",
         "headers": {
-          "x-ai-gateway-api-key": "Bearer YOUR_AI_GATEWAY_API_KEY",
+          "x-ai-gateway-api-key": "Bearer YOUR_AI_SECURITYGW_API_KEY",
           "x-mcp-servers": "Zapier_MCP,dev-group"
         }
       }
@@ -481,7 +481,7 @@ const MCPConnect: React.FC<MCPConnectProps> = ({ currentServerAccessGroups = [] 
             title={t("mcpServers.connect.codeBlocks.headersConfiguration")}
             code={JSON.stringify(
               {
-                "x-ai-gateway-api-key": "Bearer YOUR_AI_GATEWAY_API_KEY",
+                "x-ai-gateway-api-key": "Bearer YOUR_AI_SECURITYGW_API_KEY",
               },
               null,
               2,

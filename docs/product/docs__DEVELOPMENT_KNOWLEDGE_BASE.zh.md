@@ -79,7 +79,7 @@
 
 1. `litellm/chat_completions/dispatch.py` 的 `completion()` 判断是否需要转异步，然后交给 `PublicDispatch.run()`。
 2. `litellm/rust_bridge/dispatch.py` 用 `_guarded_context()` 提取路由上下文，探测器异常一律回退 Python，再由 `runtime.run()` 按 `catalog.RULES` 决定走 Python 还是 Rust。
-3. 当前 `litellm/rust_bridge/catalog.py` 的规则表显示，chat completions 和 embeddings 仍是 `PYTHON_ONLY`，OCR、部分 Messages 和 Bedrock transcription 是 `RUST_REQUIRED`。开关是环境变量 `LITELLM_RUST` 和 `litellm.rust(enabled)`。
+3. 当前 `litellm/rust_bridge/catalog.py` 的规则表显示，chat completions 和 embeddings 仍是 `PYTHON_ONLY`，OCR、部分 Messages 和 Bedrock transcription 是 `RUST_REQUIRED`。开关是环境变量 `AI_SECURITYGW_RUST` 和 `litellm.rust(enabled)`。
 4. `litellm/main.py` 做请求校验和 provider 解析，最终大多收敛到全局单例 `base_llm_http_handler`，流式则构造 `CustomStreamWrapper`。
 5. `litellm/llms/custom_httpx/llm_http_handler.py` 的 `BaseLLMHTTPHandler` 统一错误处理、422 变形重试、发出 HTTP 和调用 transform。
 6. 每个 provider 实现 `Config(BaseConfig)`，基类在 `litellm/llms/base_llm/chat/transformation.py`，核心是 `transform_request` 和 `transform_response`。`litellm/llms/` 下有 160 多个 provider 目录，这套"每 provider 一个文件、可脱离网络单测"的约定是可扩展性的基石。
@@ -129,7 +129,7 @@ Rust 侧还有 `litellm/rust/` 这个 workspace，`Cargo.toml` 用 `members = ["
 1. 两层产品形态，单一内核。网关是 SDK 的消费者而不是重写者，认证限流计费在网关，provider 变换与 HTTP 在 SDK，避免能力重复实现。
 2. 适配器隔离。每个 provider 一个 `Config` 实现 `transform_request` 和 `transform_response`，彼此隔离，可无网络单测，新增能力只改对应转换文件。
 3. 门面加窄接口加依赖注入。Router 是门面，RouterCore 是协议，PythonHost 是唯一外部触点，用 entry point 替代继承。
-4. 渐进式 Rust 迁移有显式策略。`catalog.RULES` 是 rollout policy，配 `LITELLM_RUST` 开关和三态决策，探测器异常一律回退 Python，可用性优先于新引擎。
+4. 渐进式 Rust 迁移有显式策略。`catalog.RULES` 是 rollout policy，配 `AI_SECURITYGW_RUST` 开关和三态决策，探测器异常一律回退 Python，可用性优先于新引擎。
 5. 类型只在 Rust 内部推断。Python 边界传原始对象，不做浅层类型伪装，这是 Rust ADR 001 的直接落地。
 6. 不可变配置与无突变。`RouterConfig` frozen 加 MappingProxyType，`detached()` 深拷贝普通容器，符合 LIT010 和 LIT011 约定。
 7. 计费单一真相源。provider usage 专有字段作为 pydantic extras 保留，成本直接读它，禁止 `_hidden_params` 旁路，避免同一个数字两个真相源。
@@ -162,7 +162,7 @@ Rust 侧还有 `litellm/rust/` 这个 workspace，`Cargo.toml` 用 `members = ["
 | Policy | `/policy/*`、`/policies/*` | `management_endpoints/policy_endpoints/`、`policy_engine/` |
 | Pass-through | 大量 provider 前缀 | `pass_through_endpoints/` |
 
-`litellm/proxy/_lazy_features.py` 定义 40 个 lazy feature，首次匹配请求时才 import 并挂载 router，用 `LITELLM_DISABLE_LAZY_ROUTES=1` 可关闭。`proxy_server.py` 最终挂载 74 个 eager router，再加上 `attach_lazy_features(app)`。注意 `litellm/endpoints/` 下只有 `speech/`，端点主体都在 `litellm/proxy/`。
+`litellm/proxy/_lazy_features.py` 定义 40 个 lazy feature，首次匹配请求时才 import 并挂载 router，用 `AI_SECURITYGW_DISABLE_LAZY_ROUTES=1` 可关闭。`proxy_server.py` 最终挂载 74 个 eager router，再加上 `attach_lazy_features(app)`。注意 `litellm/endpoints/` 下只有 `speech/`，端点主体都在 `litellm/proxy/`。
 
 ### 4.2 Provider 组织规律
 
@@ -212,7 +212,7 @@ Rust 侧还有 `litellm/rust/` 这个 workspace，`Cargo.toml` 用 `members = ["
 | Token counting | `token_counter`、`create_pretrained_tokenizer` |
 | 能力探测 | `supports_vision`、`supports_reasoning`、`supports_web_search`、`get_max_tokens`、`get_model_info` |
 | Agent Harness | `Harness.CLAUDE_CODE`、`CODEX`、`OPENCODE`、`PI`、`DEEPAGENTS`，见 `litellm/harness/` |
-| 懒加载 | `__getattr__` 委托 `_lazy_imports.resolve_lazy_attribute`，可用 `LITELLM_DISABLE_LAZY_LOADING` 关闭 |
+| 懒加载 | `__getattr__` 委托 `_lazy_imports.resolve_lazy_attribute`，可用 `AI_SECURITYGW_DISABLE_LAZY_LOADING` 关闭 |
 
 ### 4.5 三个 JSON 数据文件
 

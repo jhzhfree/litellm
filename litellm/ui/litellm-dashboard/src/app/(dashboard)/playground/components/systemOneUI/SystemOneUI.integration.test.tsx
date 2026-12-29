@@ -575,7 +575,7 @@ describe("SystemOneUI integration", () => {
 
     const command = screen.getByLabelText("cURL request");
     expect(command).toHaveTextContent("curl -X POST 'https://proxy.example/v1/systemone'");
-    expect(command).toHaveTextContent("Authorization: Bearer $AI_GATEWAY_API_KEY");
+    expect(command).toHaveTextContent("Authorization: Bearer $AI_SECURITYGW_API_KEY");
     expect(command).not.toHaveTextContent("session-key");
     expect(JSON.parse(curlPayload(command.textContent ?? "") ?? "")).toMatchObject({
       questions: { has_repro_steps: { type: "noul" } },

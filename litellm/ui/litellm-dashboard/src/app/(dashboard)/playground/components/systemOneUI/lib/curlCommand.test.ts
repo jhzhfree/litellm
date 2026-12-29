@@ -13,7 +13,7 @@ describe("buildCurlCommand", () => {
     const command = buildCurlCommand(input);
 
     expect(command).toContain("curl -X POST 'http://localhost:4000/v1/systemone'");
-    expect(command).toContain('-H "Authorization: Bearer $AI_GATEWAY_API_KEY"');
+    expect(command).toContain('-H "Authorization: Bearer $AI_SECURITYGW_API_KEY"');
     expect(command).not.toContain("sk-");
     expect(command).toContain('  "state": "it\'\\\'\'s broken"');
     expect(JSON.parse(curlPayload(command) ?? "")).toEqual({ model: "jev-latest", state: "it's broken" });
@@ -38,7 +38,7 @@ describe("buildCurlCommand", () => {
       authHeaderName: "X-Litellm-Key",
     };
     const command = buildCurlCommand(input);
-    expect(command).toContain('-H "X-Litellm-Key: Bearer $AI_GATEWAY_API_KEY"');
+    expect(command).toContain('-H "X-Litellm-Key: Bearer $AI_SECURITYGW_API_KEY"');
     expect(command).not.toContain("Authorization");
   });
 
@@ -52,10 +52,10 @@ describe("buildCurlCommand", () => {
     const command = buildCurlCommand(input);
     const args = execFileSync("bash", ["-c", command.replace(/^curl /, "printf '%s\\n' ")], {
       encoding: "utf8",
-      env: { ...process.env, LITELLM_API_KEY: "sk-test-key" },
+      env: { ...process.env, AI_SECURITYGW_API_KEY: "sk-test-key" },
     });
     expect(args).toContain('X-"$(touch pwned)`id`\\Key: Bearer sk-test-key\n');
-    expect(args).not.toContain("$AI_GATEWAY_API_KEY");
+    expect(args).not.toContain("$AI_SECURITYGW_API_KEY");
   });
 
   it("passes a payload that is not JSON through untouched", () => {

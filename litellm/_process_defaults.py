@@ -3,6 +3,8 @@ import warnings
 
 import dotenv
 
+from litellm._product_env import apply_product_env_defaults
+
 
 def apply_product_environment() -> None:
     os.environ.update(
@@ -12,6 +14,7 @@ def apply_product_environment() -> None:
             if key.startswith("AI_GATEWAY_")
         }
     )
+    apply_product_env_defaults()
 
 
 def _dev_env_hot_reload_enabled() -> bool:

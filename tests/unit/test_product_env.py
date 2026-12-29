@@ -2,7 +2,12 @@ import os
 
 import pytest
 
-from litellm._product_env import PRODUCT_ENV_ALIASES, get_product_env, product_env_defaults
+from litellm._product_env import (
+    PRODUCT_ENV_ALIASES,
+    apply_product_env_defaults,
+    get_product_env,
+    product_env_defaults,
+)
 
 
 @pytest.mark.parametrize(
@@ -36,3 +41,19 @@ def test_default_is_returned_when_neither_name_is_set(monkeypatch: pytest.Monkey
 def test_every_alias_maps_to_a_distinct_product_env_name() -> None:
     assert len(set(PRODUCT_ENV_ALIASES.values())) == len(PRODUCT_ENV_ALIASES)
     assert all(name.startswith("AI_SECURITYGW_") for name in PRODUCT_ENV_ALIASES)
+
+
+def test_any_canonical_env_name_falls_back_to_legacy_alias(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv("AI_SECURITYGW_UI_SESSION_DURATION", raising=False)
+    monkeypatch.setenv("LITELLM_UI_SESSION_DURATION", "3600")
+    assert get_product_env("AI_SECURITYGW_UI_SESSION_DURATION") == "3600"
+    monkeypatch.setenv("AI_SECURITYGW_UI_SESSION_DURATION", "7200")
+    assert get_product_env("AI_SECURITYGW_UI_SESSION_DURATION") == "7200"
+    assert product_env_defaults(os.environ)["LITELLM_UI_SESSION_DURATION"] == "7200"
+
+
+def test_apply_product_env_defaults_covers_arbitrary_canonical_names(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("AI_SECURITYGW_CUSTOM_PRODUCT_FLAG", "enabled")
+    monkeypatch.setenv("LITELLM_CUSTOM_PRODUCT_FLAG", "old")
+    apply_product_env_defaults()
+    assert os.environ["LITELLM_CUSTOM_PRODUCT_FLAG"] == "enabled"

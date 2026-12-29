@@ -60,7 +60,7 @@ export const curlSnippet = (model: ModelGroupInfo): string | null => {
   if (model.pass_through_path) return passThroughSnippet(model);
   if (model.mode && model.mode !== "chat") return null;
   return `curl ${gatewayUrl()}/v1/chat/completions \\
-  -H "Authorization: Bearer $AI_GATEWAY_API_KEY" \\
+  -H "Authorization: Bearer $AI_SECURITYGW_API_KEY" \\
   -H "Content-Type: application/json" \\
   -d '{
     "model": "${wildcardExample(model.model_group)}",

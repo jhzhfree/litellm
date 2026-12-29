@@ -171,11 +171,11 @@ print(response.model, response.choices[0].message.content)
 
 ### AI 网关（Proxy Server）
 
-[**创建自动路由器**](https://docs.litellm.ai/docs/auto_router/setup)，然后调用其模型名称。将 `auto` 和下面的 URL 替换为你自己的值，并将 `LITELLM_API_KEY` 设为你的虚拟密钥。
+[**创建自动路由器**](https://docs.litellm.ai/docs/auto_router/setup)，然后调用其模型名称。将 `auto` 和下面的 URL 替换为你自己的值，并将 `AI_SECURITYGW_API_KEY` 设为你的虚拟密钥。
 
 ```shell
 curl http://localhost:4000/v1/chat/completions \
-  -H "Authorization: Bearer $LITELLM_API_KEY" \
+  -H "Authorization: Bearer $AI_SECURITYGW_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{"model":"auto","messages":[{"role":"user","content":"What is 2+2?"}]}'
 ```
@@ -342,7 +342,7 @@ result = litellm.agent(
 print(result.text, result.cost, [f.path for f in result.files])
 ```
 
-设置 `LITELLM_PROXY_API_BASE` 和 `LITELLM_PROXY_API_KEY` 后，Agent 发出的每一次模型调用都会经过你的 AI 网关，并打上 `harness,claude_code` 标签。去掉 `litellm_proxy/` 前缀即可直接调用提供商。安装 `starlette uvicorn` 以及 Agent 对应的 CLI（`claude`、`codex`、`opencode` 或 `pi`），Deep Agents 则需安装 `deepagents langchain-litellm`。
+设置 `AI_SECURITYGW_PROXY_API_BASE` 和 `AI_SECURITYGW_PROXY_API_KEY` 后，Agent 发出的每一次模型调用都会经过你的 AI 网关，并打上 `harness,claude_code` 标签。去掉 `litellm_proxy/` 前缀即可直接调用提供商。安装 `starlette uvicorn` 以及 Agent 对应的 CLI（`claude`、`codex`、`opencode` 或 `pi`），Deep Agents 则需安装 `deepagents langchain-litellm`。
 
 [**文档：Agent Harnesses**](https://docs.litellm.ai/docs/harness)
 

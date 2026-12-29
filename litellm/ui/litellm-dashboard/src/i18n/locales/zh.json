@@ -1618,7 +1618,7 @@
           "openai": "OpenAI SDK",
           "azure": "Azure SDK",
           "copyLabel": "代码",
-          "description": "从您自己的应用发送此请求。将 YOUR_AI_GATEWAY_API_KEY 替换为虚拟密钥"
+          "description": "从您自己的应用发送此请求。将 YOUR_AI_SECURITYGW_API_KEY 替换为虚拟密钥"
         },
         "tabs": {
           "trace": "追踪",
@@ -2458,7 +2458,7 @@
         "title": "cURL 请求",
         "fixIssues_one": "复制前请先在“表单”标签页修复 {{count}} 个问题",
         "fixIssues_other": "复制前请先在“表单”标签页修复 {{count}} 个问题",
-        "replaceKey": "将 $AI_GATEWAY_API_KEY 替换为虚拟密钥",
+        "replaceKey": "将 $AI_SECURITYGW_API_KEY 替换为虚拟密钥",
         "copy": "复制 cURL"
       },
       "decisionFormControls": {

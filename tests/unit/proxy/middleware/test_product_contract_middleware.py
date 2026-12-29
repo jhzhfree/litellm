@@ -206,3 +206,15 @@ def test_product_environment_takes_precedence(monkeypatch):
     monkeypatch.setenv("AI_GATEWAY_OFFLINE_MODE", "true")
     apply_product_environment()
     assert os.environ["LITELLM_OFFLINE_MODE"] == "true"
+
+
+def test_securitygw_product_environment_overrides_gateway_and_legacy(monkeypatch):
+    import os
+
+    from litellm._process_defaults import apply_product_environment
+
+    monkeypatch.setenv("LITELLM_OFFLINE_MODE", "legacy")
+    monkeypatch.setenv("AI_GATEWAY_OFFLINE_MODE", "gateway")
+    monkeypatch.setenv("AI_SECURITYGW_OFFLINE_MODE", "securitygw")
+    apply_product_environment()
+    assert os.environ["LITELLM_OFFLINE_MODE"] == "securitygw"

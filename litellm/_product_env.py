@@ -3,6 +3,9 @@ from os import environ, getenv
 from types import MappingProxyType
 from typing import Final
 
+CANONICAL_ENV_PREFIX: Final = "AI_SECURITYGW_"
+LEGACY_ENV_PREFIX: Final = "LITELLM_"
+
 PRODUCT_ENV_ALIASES: Final[Mapping[str, str]] = MappingProxyType(
     {
         "AI_SECURITYGW_MASTER_KEY": "LITELLM_MASTER_KEY",
@@ -38,12 +41,21 @@ PRODUCT_ENV_ALIASES: Final[Mapping[str, str]] = MappingProxyType(
 )
 
 
+def _legacy_env_name(canonical_name: str) -> str | None:
+    explicit: Final = PRODUCT_ENV_ALIASES.get(canonical_name)
+    if explicit is not None:
+        return explicit
+    if canonical_name.startswith(CANONICAL_ENV_PREFIX) and len(canonical_name) > len(CANONICAL_ENV_PREFIX):
+        return LEGACY_ENV_PREFIX + canonical_name.removeprefix(CANONICAL_ENV_PREFIX)
+    return None
+
+
 def get_product_env(canonical_name: str, default: str | None = None) -> str | None:
     """Read the canonical AI_SECURITYGW_* name, falling back to its legacy LITELLM_* alias."""
     canonical_value: Final = getenv(canonical_name)
     if canonical_value is not None and canonical_value != "":
         return canonical_value
-    legacy_name: Final = PRODUCT_ENV_ALIASES.get(canonical_name)
+    legacy_name: Final = _legacy_env_name(canonical_name)
     if legacy_name is not None:
         legacy_value: Final = getenv(legacy_name)
         if legacy_value is not None and legacy_value != "":
@@ -53,11 +65,15 @@ def get_product_env(canonical_name: str, default: str | None = None) -> str | No
 
 def product_env_defaults(current_env: Mapping[str, str]) -> Mapping[str, str]:
     """Legacy aliases to populate so every existing LITELLM_* reader honors the canonical name."""
-    return {
-        legacy_name: current_env[canonical_name]
-        for canonical_name, legacy_name in PRODUCT_ENV_ALIASES.items()
-        if current_env.get(canonical_name)
-    }
+    return MappingProxyType(
+        {
+            LEGACY_ENV_PREFIX + canonical_name.removeprefix(CANONICAL_ENV_PREFIX): value
+            for canonical_name, value in current_env.items()
+            if value
+            and canonical_name.startswith(CANONICAL_ENV_PREFIX)
+            and len(canonical_name) > len(CANONICAL_ENV_PREFIX)
+        }
+    )
 
 
 def apply_product_env_defaults() -> None:

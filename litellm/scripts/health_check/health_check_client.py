@@ -399,11 +399,11 @@ class LiteLLMHealthCheckClient:
 
 async def main():
     """Main entry point."""
-    base_url = os.environ.get("LITELLM_BASE_URL", "http://localhost:4000")
-    api_key = os.environ["LITELLM_API_KEY"]
-    yaml_path = os.environ.get("LITELLM_MODELS_YAML")
+    base_url = os.environ.get("AI_SECURITYGW_BASE_URL", "http://localhost:4000")
+    api_key = os.environ.get("AI_SECURITYGW_API_KEY", "")
+    yaml_path = os.environ.get("AI_SECURITYGW_MODELS_YAML")
     custom_auth_header = os.environ.get(
-        "LITELLM_CUSTOM_AUTH_HEADER"
+        "AI_SECURITYGW_CUSTOM_AUTH_HEADER"
     )  # e.g., "x-requester-service"
 
     # Debug: Print custom auth header value if set
@@ -411,22 +411,22 @@ async def main():
         print(f"Custom auth header from env: '{custom_auth_header}'", file=sys.stderr)
 
     if not base_url:
-        print("Error: LITELLM_BASE_URL environment variable not set", file=sys.stderr)
+        print("Error: AI_SECURITYGW_BASE_URL environment variable not set", file=sys.stderr)
         sys.exit(1)
 
     if not api_key:
-        print("Error: LITELLM_API_KEY environment variable not set", file=sys.stderr)
+        print("Error: AI_SECURITYGW_API_KEY environment variable not set", file=sys.stderr)
         sys.exit(1)
 
-    timeout = int(os.environ.get("LITELLM_TIMEOUT", "120"))  # Match Go's 120s default
+    timeout = int(os.environ.get("AI_SECURITYGW_TIMEOUT", "120"))  # Match Go's 120s default
     completion_prompt = os.environ.get(
-        "LITELLM_COMPLETION_PROMPT", _DEFAULT_COMPLETION_PROMPT
+        "AI_SECURITYGW_COMPLETION_PROMPT", _DEFAULT_COMPLETION_PROMPT
     )
-    embedding_text = os.environ.get("LITELLM_EMBEDDING_TEXT", _DEFAULT_EMBEDDING_TEXT)
-    json_output = os.environ.get("LITELLM_JSON_OUTPUT", "").lower() == "true"
+    embedding_text = os.environ.get("AI_SECURITYGW_EMBEDDING_TEXT", _DEFAULT_EMBEDDING_TEXT)
+    json_output = os.environ.get("AI_SECURITYGW_JSON_OUTPUT", "").lower() == "true"
     # Optional: only health-check these model IDs (comma-separated). E.g.:
-    # LITELLM_MODELS_ONLY=claude-3.7-sonnet,claude-3.5-sonnet,claude-4.5-haiku
-    models_only_raw = os.environ.get("LITELLM_MODELS_ONLY", "")
+    # AI_SECURITYGW_MODELS_ONLY=claude-3.7-sonnet,claude-3.5-sonnet,claude-4.5-haiku
+    models_only_raw = os.environ.get("AI_SECURITYGW_MODELS_ONLY", "")
     models_only = [m.strip() for m in models_only_raw.split(",") if m.strip()] or None
 
     client = LiteLLMHealthCheckClient(

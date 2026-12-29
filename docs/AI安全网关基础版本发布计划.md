@@ -6,7 +6,7 @@
 
 产品名称必须全局统一。中文名称为 `AI安全网关`，英文名称为 `AI-SecurityGw`。界面、帮助文档、错误提示、OpenAPI 描述、安装包与发布文档均使用该名称，不再使用 `AI-GovernanceGw`、`AI治理网关`、`Security Gateway`、`LiteLLM` 作为产品外观名称。代码仓库中的 `LICENSE`、`NOTICE` 与第三方依赖声明保留以满足开源合规要求。
 
-当前代码命名现状已核对。`zh.json` 中 `AI安全网关` 出现 239 处，`shell.brand.name` 为 `AI安全网关`，符合口径。`en.json` 中 `Security Gateway` 出现 239 处，`shell.brand.name` 为 `Security Gateway`；`zh-CN.json` 残留 37 处 `LiteLLM`。另有 28 个非测试源码文件和 58 个测试文件仍含 `Security Gateway`。这部分替换安排在任务一中完成。
+当前代码命名现状已核对。`zh.json` 中 `AI安全网关` 出现 239 处，`shell.brand.name` 为 `AI安全网关`，符合口径。`en.json` 中 `Security Gateway` 出现 239 处，`shell.brand.name` 为 `Security Gateway`；`zh-CN.json` 残留 37 处 `LiteLLM`。另有 34 个非测试源码文件和 58 个测试文件仍含 `Security Gateway`。这部分替换安排在任务一中完成。
 
 ## 2. 总体安排（以任务为索引）
 

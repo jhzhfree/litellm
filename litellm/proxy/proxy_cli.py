@@ -25,6 +25,7 @@ from typing_extensions import NotRequired, ReadOnly, TypedDict
 
 import litellm
 from litellm._logging import StartupOutputSettings, print_startup_message, print_startup_warning, terminal_text
+from litellm._product_env import apply_product_env_defaults
 from litellm.constants import (
     DEFAULT_MAX_REQUEST_HEADER_SIZE,
     DEFAULT_NUM_WORKERS_LITELLM_PROXY,
@@ -74,6 +75,7 @@ config_filename: Final = "litellm.secrets"
 litellm_mode: Final = os.getenv("LITELLM_MODE", "DEV")  # "PRODUCTION", "DEV"
 if litellm_mode == "DEV":
     load_dotenv()
+apply_product_env_defaults()
 from enum import Enum
 
 
@@ -223,7 +225,7 @@ def deprecated_v2_flag_passed_on_cli() -> bool:
 
 def _print_enforce_prisma_migration_check_notice() -> None:
     print_startup_warning(
-        "\033[1;33mLiteLLM Proxy: --enforce_prisma_migration_check is "
+        "\033[1;33mAI-SecurityGw: --enforce_prisma_migration_check is "
         "deprecated and has no effect, because the proxy always exits "
         "when database setup fails at startup. You can safely remove it.\033[0m",
     )
@@ -259,6 +261,7 @@ def _apply_config_suppress_startup_output(litellm_settings: StartupOutputSetting
     if litellm_settings is None or litellm_settings.get("suppress_startup_output") is not True:
         return
     litellm.suppress_startup_output = True
+    os.environ["AI_SECURITYGW_SUPPRESS_STARTUP_OUTPUT"] = "true"
     os.environ["LITELLM_SUPPRESS_STARTUP_OUTPUT"] = "true"
 
 
@@ -294,7 +297,7 @@ class _ModelList(TypedDict):
 _MODEL_LIST: Final = TypeAdapter(_ModelList)
 
 
-_PROXY_KEY_HINT: Final = "--test and --health send LITELLM_MASTER_KEY as the key, and only to a local --host"
+_PROXY_KEY_HINT: Final = "--test and --health send AI_SECURITYGW_MASTER_KEY as the key, and only to a local --host"
 
 
 @dataclass(frozen=True, slots=True)
@@ -314,7 +317,7 @@ def _proxy_target(host: str, port: int) -> _ProxyTarget:
     api_key: Final = master_key if master_key and is_local else "My API Key"
     if not _fits_in_header(api_key):
         raise click.ClickException(
-            "LITELLM_MASTER_KEY has a newline, a trailing space, or another character an HTTP header can't carry. "
+            "AI_SECURITYGW_MASTER_KEY has a newline, a trailing space, or another character an HTTP header can't carry. "
             "Fix the value and run again"
         )
     return _ProxyTarget(
@@ -373,9 +376,9 @@ def _send_test_requests(client: "OpenAI", request_model: str) -> None:
             }
         ],
     )
-    click.echo(f"\nLiteLLM: response from proxy {response}")
+    click.echo(f"\nAI-SecurityGw: response from proxy {response}")
 
-    print(f"\n LiteLLM: Making a test ChatCompletions + streaming r equest to proxy. Model={request_model}")
+    print(f"\n AI-SecurityGw: Making a test ChatCompletions + streaming r equest to proxy. Model={request_model}")
 
     stream_response: Final = client.chat.completions.create(
         model=request_model,
@@ -388,7 +391,7 @@ def _send_test_requests(client: "OpenAI", request_model: str) -> None:
         stream=True,
     )
     for chunk in stream_response:
-        click.echo(f"LiteLLM: streaming response from proxy {chunk}")
+        click.echo(f"AI-SecurityGw: streaming response from proxy {chunk}")
     print("\n making completion request to proxy")
     completion_response: Final = client.completions.create(
         model=request_model, prompt="this is a test request, write a short poem"
@@ -410,7 +413,7 @@ class ProxyInitializationHelpers:
     @staticmethod
     def echo_litellm_version():
         pkg_version: Final = importlib.metadata.version("litellm")
-        click.echo(f"\nLiteLLM: Current Version = {pkg_version}\n")
+        click.echo(f"\nAI-SecurityGw: Current Version = {pkg_version}\n")
 
     _echo_litellm_version = echo_litellm_version
 
@@ -418,7 +421,7 @@ class ProxyInitializationHelpers:
     def run_health_check(host: str, port: int):
         from openai import DEFAULT_TIMEOUT
 
-        print("\nLiteLLM: Health Testing models in config")
+        print("\nAI-SecurityGw: Health Testing models in config")
         target: Final = _proxy_target(host, port)
         response: Final = httpx.get(
             url=f"{target.base_url}/health",
@@ -442,10 +445,10 @@ class ProxyInitializationHelpers:
 
         ok, summary = PrismaManager.migration_dry_run_summary(use_migrate=use_migrate)
         if ok:
-            print(f"LiteLLM Proxy: {summary}")
+            print(f"AI-SecurityGw: {summary}")
             return 0
         print(
-            f"\033[1;31mLiteLLM Proxy: Database migration cannot proceed. {summary}\033[0m", file=sys.stderr, flush=True
+            f"\033[1;31mAI-SecurityGw: Database migration cannot proceed. {summary}\033[0m", file=sys.stderr, flush=True
         )
         return 2
 
@@ -464,9 +467,9 @@ class ProxyInitializationHelpers:
         try:
             model_count: Final = asyncio.run(_load())
         except Exception as error:
-            click.echo(f"LiteLLM: config validation failed: {error}", err=True)
+            click.echo(f"AI-SecurityGw: config validation failed: {error}", err=True)
             raise click.exceptions.Exit(1) from error
-        click.echo(f"LiteLLM: config OK ({model_count} models)")
+        click.echo(f"AI-SecurityGw: config OK ({model_count} models)")
 
     _run_config_validation = run_config_validation
 
@@ -476,7 +479,7 @@ class ProxyInitializationHelpers:
 
         target: Final = _proxy_target(host, port)
         request_model: Final = model or _pick_test_model(target)
-        click.echo(f"\nLiteLLM: Making a test ChatCompletions request to your proxy. Model={request_model}")
+        click.echo(f"\nAI-SecurityGw: Making a test ChatCompletions request to your proxy. Model={request_model}")
         client: Final = openai.OpenAI(
             api_key=target.api_key,
             base_url=target.base_url,
@@ -564,7 +567,7 @@ class ProxyInitializationHelpers:
                 uvicorn_args["timeout_worker_healthcheck"] = timeout_worker_healthcheck
             else:
                 print_startup_warning(
-                    f"\033[1;33mLiteLLM Proxy: --timeout_worker_healthcheck "
+                    f"\033[1;33mAI-SecurityGw: --timeout_worker_healthcheck "
                     f"requires uvicorn>=0.37.0, but installed uvicorn=={uvicorn.__version__}. "
                     f"Ignoring the flag.\033[0m",
                 )
@@ -587,7 +590,7 @@ class ProxyInitializationHelpers:
 
         if max_requests_before_restart is None:
             print_startup_warning(
-                "\033[1;33mLiteLLM Proxy: --max_requests_before_restart_jitter "
+                "\033[1;33mAI-SecurityGw: --max_requests_before_restart_jitter "
                 "has no effect without --max_requests_before_restart\033[0m\n",
             )
             return
@@ -595,7 +598,7 @@ class ProxyInitializationHelpers:
             uvicorn_args["limit_max_requests_jitter"] = jitter
         else:
             print_startup_warning(
-                f"\033[1;33mLiteLLM Proxy: --max_requests_before_restart_jitter "
+                f"\033[1;33mAI-SecurityGw: --max_requests_before_restart_jitter "
                 f"requires uvicorn>=0.41.0, but installed uvicorn=={uvicorn.__version__}. "
                 f"Ignoring the flag.\033[0m",
             )
@@ -616,7 +619,7 @@ class ProxyInitializationHelpers:
             else "uvicorn exits the process, so the container restarts"
         )
         return (
-            f"LiteLLM Proxy: --max_requests_before_restart {max_requests_before_restart} with --num_workers "
+            f"AI-SecurityGw: --max_requests_before_restart {max_requests_before_restart} with --num_workers "
             f"{num_workers} does not recycle a worker. After {max_requests_before_restart} requests, health "
             f"probes included, {outage}. Use --num_workers 2 or more with --max_requests_before_restart_jitter, "
             "or rely on pod replacement instead."
@@ -697,7 +700,7 @@ class ProxyInitializationHelpers:
         env_path: Final = os.path.join(os.getcwd(), ".env")
         ProxyInitializationHelpers._patch_statreload_extra_paths([config_path, env_path])
         verbose_proxy_logger.warning(
-            "LiteLLM --reload: worker processes re-read .env with override, so .env "
+            "AI-SecurityGw --reload: worker processes re-read .env with override, so .env "
             "values win over shell-exported environment variables. Unset a key in .env "
             "to let a shell-exported value take precedence."
         )
@@ -721,13 +724,13 @@ class ProxyInitializationHelpers:
         from hypercorn.asyncio import serve
         from hypercorn.config import Config
 
-        print_startup_message(f"\033[1;32mLiteLLM Proxy: Starting server on {host}:{port} using Hypercorn\033[0m\n")
+        print_startup_message(f"\033[1;32mAI-SecurityGw: Starting server on {host}:{port} using Hypercorn\033[0m\n")
         config: Final = Config()
         config.bind = [f"{host}:{port}"]
 
         if ssl_certfile_path is not None and ssl_keyfile_path is not None:
             print_startup_message(
-                f"\033[1;32mLiteLLM Proxy: Using SSL with certfile: {ssl_certfile_path} and keyfile: {ssl_keyfile_path}\033[0m\n"
+                f"\033[1;32mAI-SecurityGw: Using SSL with certfile: {ssl_certfile_path} and keyfile: {ssl_keyfile_path}\033[0m\n"
             )
             config.certfile = ssl_certfile_path
             config.keyfile = ssl_keyfile_path
@@ -759,14 +762,14 @@ class ProxyInitializationHelpers:
         from granian import Granian
         from granian.constants import Interfaces
 
-        print_startup_message(f"\033[1;32mLiteLLM Proxy: Starting server on {host}:{port} using Granian\033[0m\n")
+        print_startup_message(f"\033[1;32mAI-SecurityGw: Starting server on {host}:{port} using Granian\033[0m\n")
         if max_requests_before_restart is not None:
             print_startup_warning(
-                "\033[1;33mLiteLLM: --max_requests_before_restart is not supported by Granian "
+                "\033[1;33mAI-SecurityGw: --max_requests_before_restart is not supported by Granian "
                 "(Granian uses workers_lifetime in seconds, not a per-request limit).\033[0m\n",
             )
         if ciphers is not None:
-            print_startup_warning("\033[1;33mLiteLLM: --ciphers is not applied when using --run_granian.\033[0m\n")
+            print_startup_warning("\033[1;33mAI-SecurityGw: --ciphers is not applied when using --run_granian.\033[0m\n")
 
         kwargs: Final[dict[str, object]] = {
             "target": "litellm.proxy.proxy_server:app",
@@ -780,7 +783,7 @@ class ProxyInitializationHelpers:
             kwargs["runtime_threads"] = granian_runtime_threads
         if ssl_certfile_path is not None and ssl_keyfile_path is not None:
             print_startup_message(
-                f"\033[1;32mLiteLLM Proxy: Using SSL with certfile: {ssl_certfile_path} and keyfile: {ssl_keyfile_path}\033[0m\n"
+                f"\033[1;32mAI-SecurityGw: Using SSL with certfile: {ssl_certfile_path} and keyfile: {ssl_keyfile_path}\033[0m\n"
             )
             kwargs["ssl_cert"] = Path(ssl_certfile_path)
             kwargs["ssl_key"] = Path(ssl_keyfile_path)
@@ -832,7 +835,7 @@ class ProxyInitializationHelpers:
                     _endpoint_str
                     + """
                 --header 'Content-Type: application/json' \\
-                --header "Authorization: Bearer $LITELLM_MASTER_KEY" \\
+                --header "Authorization: Bearer $AI_SECURITYGW_MASTER_KEY" \\
                 --data ' {
                 "model": "<your-model-name>",
                 "messages": [
@@ -847,16 +850,15 @@ class ProxyInitializationHelpers:
                 )
                 print_startup_message("")
                 print_startup_message(
-                    '\033[1;34mLiteLLM: Test your local proxy with: "litellm --test" This runs an openai.ChatCompletion request to your proxy [In a new terminal tab, with LITELLM_MASTER_KEY exported there if the proxy has a master key]\033[0m\n'
+                    '\033[1;34mAI-SecurityGw: Test your local proxy with: "litellm --test" This runs an openai.ChatCompletion request to your proxy [In a new terminal tab, with AI_SECURITYGW_MASTER_KEY exported there if the proxy has a master key]\033[0m\n'
                 )
                 print_startup_message(
-                    f"\033[1;34mLiteLLM: Curl Command Test for your local proxy\n {curl_command} \033[0m\n"
+                    f"\033[1;34mAI-SecurityGw: Curl Command Test for your local proxy\n {curl_command} \033[0m\n"
                 )
-                print_startup_message("\033[1;34mDocs: https://docs.litellm.ai/docs/simple_proxy\033[0m\n")
                 print_startup_message(f"\033[1;34mSee all Router/Swagger docs on http://0.0.0.0:{port} \033[0m\n")
 
             def load_config(self):
-                # note: This Loads the gunicorn config - has nothing to do with LiteLLM Proxy config
+                # note: This Loads the gunicorn config - has nothing to do with AI-SecurityGw config
                 if self.cfg is not None:
                     config = {
                         key: value
@@ -874,7 +876,7 @@ class ProxyInitializationHelpers:
                 return self.application
 
         print_startup_message(
-            f"\033[1;32mLiteLLM Proxy: Starting server on {host}:{port} with {num_workers} workers\033[0m\n"
+            f"\033[1;32mAI-SecurityGw: Starting server on {host}:{port} with {num_workers} workers\033[0m\n"
         )
         graceful_shutdown_timeout: Final = GracefulShutdownManager.get_timeout()
         gunicorn_options: Final = {
@@ -901,7 +903,7 @@ class ProxyInitializationHelpers:
         if max_requests_before_restart_jitter is not None:
             if max_requests_before_restart is None:
                 print_startup_warning(
-                    "\033[1;33mLiteLLM Proxy: --max_requests_before_restart_jitter "
+                    "\033[1;33mAI-SecurityGw: --max_requests_before_restart_jitter "
                     "has no effect without --max_requests_before_restart\033[0m\n",
                 )
             else:
@@ -918,7 +920,7 @@ class ProxyInitializationHelpers:
 
         if ssl_certfile_path is not None and ssl_keyfile_path is not None:
             print_startup_message(
-                f"\033[1;32mLiteLLM Proxy: Using SSL with certfile: {ssl_certfile_path} and keyfile: {ssl_keyfile_path}\033[0m\n"
+                f"\033[1;32mAI-SecurityGw: Using SSL with certfile: {ssl_certfile_path} and keyfile: {ssl_keyfile_path}\033[0m\n"
             )
             gunicorn_options["certfile"] = ssl_certfile_path
             gunicorn_options["keyfile"] = ssl_keyfile_path
@@ -942,7 +944,7 @@ class ProxyInitializationHelpers:
                 subprocess.Popen(command, stdout=devnull, stderr=devnull)
         except Exception as e:
             print_startup_warning(f"""
-                LiteLLM Warning: proxy started with `ollama` model\n`ollama serve` failed with Exception{e}. \nEnsure you run `ollama serve`
+                AI-SecurityGw Warning: proxy started with `ollama` model\n`ollama serve` failed with Exception{e}. \nEnsure you run `ollama serve`
             """)
 
     _run_ollama_serve = run_ollama_serve
@@ -1073,7 +1075,7 @@ class ProxyInitializationHelpers:
                 "host has no usable temp directory. Set PROMETHEUS_MULTIPROC_DIR to a writable directory."
             )
         print_startup_warning(
-            "\033[1;33mLiteLLM: No usable temp directory for PROMETHEUS_MULTIPROC_DIR, so each worker reports only "
+            "\033[1;33mAI-SecurityGw: No usable temp directory for PROMETHEUS_MULTIPROC_DIR, so each worker reports only "
             "its own Prometheus metrics. Set PROMETHEUS_MULTIPROC_DIR to a writable directory to aggregate them "
             "across workers.\033[0m"
         )
@@ -1247,18 +1249,18 @@ def control_plane_tls(ssl_keyfile_path: str | None, ssl_certfile_path: str | Non
     default=False,
     is_flag=True,
     type=bool,
-    help="Print LiteLLM version",
+    help="Print AI-SecurityGw version",
 )
 @click.option(
     "--health",
     flag_value=True,
-    help="Health check every model of the proxy at --host and --port, with LITELLM_MASTER_KEY when --host is local",
+    help="Health check every model of the proxy at --host and --port, with AI_SECURITYGW_MASTER_KEY when --host is local",
 )
 @click.option(
     "--test",
     flag_value=True,
     help="Send test chat, streaming and text completion requests to the proxy at --host and --port, "
-    "with LITELLM_MASTER_KEY when --host is local",
+    "with AI_SECURITYGW_MASTER_KEY when --host is local",
 )
 @click.option(
     "--test_async",
@@ -1474,7 +1476,7 @@ def control_plane_tls(ssl_keyfile_path: str | None, ssl_certfile_path: str | Non
     envvar="LITELLM_CONTROL_PLANE",
     help=(
         "Serve the global control plane API instead of the proxy, on the same image. Enterprise only, "
-        "refuses to start without LITELLM_LICENSE. Configure with CONTROL_PLANE_* env vars."
+        "refuses to start without AI_SECURITYGW_LICENSE. Configure with CONTROL_PLANE_* env vars."
     ),
 )
 @click.option(
@@ -1485,7 +1487,7 @@ def control_plane_tls(ssl_keyfile_path: str | None, ssl_certfile_path: str | Non
         "Fall back to the legacy v1 migration resolver. By default the proxy "
         "uses the v2 resolver, which avoids the diff-and-force recovery path "
         "that can cause schema thrashing during rolling deploys where two "
-        "LiteLLM versions contend for the same DB."
+        "AI-SecurityGw versions contend for the same DB."
     ),
 )
 @click.option(
@@ -1903,7 +1905,7 @@ def run_server(
                 if _bad_scheme is not None:
                     print(
                         terminal_text(
-                            f"\033[1;31mLiteLLM Proxy: {unsupported_db_scheme_message(_db_env, _bad_scheme)}\033[0m"
+                            f"\033[1;31mAI-SecurityGw: {unsupported_db_scheme_message(_db_env, _bad_scheme)}\033[0m"
                         ),
                         file=sys.stderr,
                         flush=True,
@@ -1948,7 +1950,7 @@ def run_server(
                 )
             except UnsplittableConnectionLimit as unsplittable:
                 print(
-                    terminal_text(f"\033[1;31mLiteLLM Proxy: {unsplittable}\033[0m"),
+                    terminal_text(f"\033[1;31mAI-SecurityGw: {unsplittable}\033[0m"),
                     file=sys.stderr,
                     flush=True,
                 )
@@ -2044,7 +2046,7 @@ def run_server(
                     )
                     if deprecated_v2_flag_passed_on_cli() and use_v2_resolver:
                         print_startup_warning(
-                            "\033[1;33mLiteLLM Proxy: --use_v2_migration_resolver is "
+                            "\033[1;33mAI-SecurityGw: --use_v2_migration_resolver is "
                             "deprecated and has no effect, because the v2 migration "
                             "resolver is now the default. You can safely remove it. To "
                             "opt back into the legacy v1 resolver, pass "
@@ -2052,10 +2054,10 @@ def run_server(
                         )
                     if not use_v2_resolver:
                         print_startup_warning(
-                            "\033[1;33mLiteLLM Proxy: Using the legacy (v1) migration "
+                            "\033[1;33mAI-SecurityGw: Using the legacy (v1) migration "
                             "resolver. It performs the diff-and-force recovery that can "
                             "cause schema thrashing during rolling deploys where two "
-                            "LiteLLM versions contend for the same DB.\033[0m",
+                            "AI-SecurityGw versions contend for the same DB.\033[0m",
                         )
                     try:
                         migrated: Final = PrismaManager.setup_database(
@@ -2073,7 +2075,7 @@ def run_server(
                         # issues, and any `prisma db push` against a
                         # partitioned LiteLLM_SpendLogs.
                         print(
-                            terminal_text(f"\033[1;31mLiteLLM Proxy: Database migration cannot proceed. {e}\033[0m"),
+                            terminal_text(f"\033[1;31mAI-SecurityGw: Database migration cannot proceed. {e}\033[0m"),
                             file=sys.stderr,
                             flush=True,
                         )
@@ -2081,7 +2083,7 @@ def run_server(
                     if not setup_ok:
                         print(
                             terminal_text(
-                                "\033[1;31mLiteLLM Proxy: Database setup failed after multiple retries. "
+                                "\033[1;31mAI-SecurityGw: Database setup failed after multiple retries. "
                                 "The proxy cannot start safely. Please check your database connection and migration status.\033[0m"
                             )
                         )
@@ -2089,9 +2091,9 @@ def run_server(
             else:
                 print(
                     terminal_text(
-                        "\033[1;31mLiteLLM Proxy: a database URL is set but the prisma CLI is neither on PATH nor importable "
+                        "\033[1;31mAI-SecurityGw: a database URL is set but the prisma CLI is neither on PATH nor importable "
                         "as a package, so the database cannot be set up. Install it with `pip install 'litellm[extra_proxy]'` "
-                        "or run a shipped LiteLLM image.\033[0m"
+                        "or run a shipped AI-SecurityGw image.\033[0m"
                     )
                 )
                 sys.exit(1)
@@ -2104,7 +2106,7 @@ def run_server(
             if isinstance(pooled_database_url, PgBouncerError):
                 print(
                     terminal_text(
-                        f"\033[1;31mLiteLLM Proxy: LITELLM_PGBOUNCER_ENABLED is set but the in-container pgbouncer "
+                        f"\033[1;31mAI-SecurityGw: AI_SECURITYGW_PGBOUNCER_ENABLED is set but the in-container pgbouncer "
                         f"could not start: {pooled_database_url.reason}\033[0m"
                     ),
                     file=sys.stderr,
@@ -2128,7 +2130,7 @@ def run_server(
 
         # Skip server startup if requested (after all setup is done)
         if skip_server_startup:
-            print_startup_message("LiteLLM: Setup complete. Skipping server startup as requested.")
+            print_startup_message("AI-SecurityGw: Setup complete. Skipping server startup as requested.")
             return
 
         # Auto-create PROMETHEUS_MULTIPROC_DIR for multi-worker setups
@@ -2150,7 +2152,7 @@ def run_server(
             except MetricsServerStartupError as error:
                 raise click.ClickException(str(error)) from error
             print_startup_message(
-                f"\033[1;32mLiteLLM: Serving Prometheus metrics on {host}:{prometheus_metrics_port}/metrics "
+                f"\033[1;32mAI-SecurityGw: Serving Prometheus metrics on {host}:{prometheus_metrics_port}/metrics "
                 f"(pid {metrics_process.pid})\033[0m"
             )
 
@@ -2204,7 +2206,7 @@ def run_server(
                 )
             if ssl_certfile_path is not None and ssl_keyfile_path is not None:
                 print_startup_message(
-                    f"\033[1;32mLiteLLM Proxy: Using SSL with certfile: {ssl_certfile_path} and keyfile: {ssl_keyfile_path}\033[0m\n"
+                    f"\033[1;32mAI-SecurityGw: Using SSL with certfile: {ssl_certfile_path} and keyfile: {ssl_keyfile_path}\033[0m\n"
                 )
                 uvicorn_args["ssl_keyfile"] = ssl_keyfile_path
                 uvicorn_args["ssl_certfile"] = ssl_certfile_path
@@ -2237,7 +2239,7 @@ def run_server(
                         )
                         return
                     print(
-                        "\033[1;33mLiteLLM Proxy: --reload with --num_workers>1 requires uvicorn>=0.50.0 "
+                        "\033[1;33mAI-SecurityGw: --reload with --num_workers>1 requires uvicorn>=0.50.0 "
                         "and an OS other than Windows, so only a single worker reloads.\033[0m"
                     )
                 uvicorn_args.update(worker_overrides)

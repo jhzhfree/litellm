@@ -1,6 +1,6 @@
 # 财务数据防外泄护栏配置说明
 
-> 产品：AI安全网关（Security Gateway）
+> 产品：AI安全网关（AI-SecurityGw）
 > 功能：用户使用大模型时，禁止将财务数据发送给外部模型。
 > 实现方式：AI安全网关 自定义护栏（Custom Guardrail），`pre_call` 阶段拦截。
 
@@ -95,11 +95,11 @@ guardrails:
 | `detect_financial_keywords_with_numbers` | `true` | 财务关键词+数字检测 |
 | `block_message` | 见代码 | 拦截时返回给用户的提示语 |
 
-**灰度上线建议**：先 `action: monitor` 观察几天日志（`docker logs ai-tokengw-core | grep financial-data-guard`），确认无误报后切换 `action: block` 并重启。
+**灰度上线建议**：先 `action: monitor` 观察几天日志（`docker logs ai-securitygw-core | grep financial-data-guard`），确认无误报后切换 `action: block` 并重启。
 
 ### 2.3 生效方式
 
-- 修改 `proxy_config.yaml` 后重启网关容器：`docker compose restart ai-tokengw-core`
+- 修改 `proxy_config.yaml` 后重启网关容器：`docker compose restart ai-securitygw-core`
   （本地开发环境 `--reload` 自动生效）。
 - 护栏对**所有调用方**生效（虚拟密钥、UI Playground、直连 API），无需逐 Key 配置。
 

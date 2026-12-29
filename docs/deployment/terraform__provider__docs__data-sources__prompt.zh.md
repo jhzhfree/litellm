@@ -1,6 +1,6 @@
 # litellm_prompt Data Source
 
-按 ID 检索现有 LiteLLM 提示词的信息。provider API 密钥不会暴露。
+按 ID 检索现有 AI-SecurityGw 提示词的信息。provider API 密钥不会暴露。
 
 ## Example Usage
 

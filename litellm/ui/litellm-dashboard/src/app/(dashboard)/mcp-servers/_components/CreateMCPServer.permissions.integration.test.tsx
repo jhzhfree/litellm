@@ -124,7 +124,7 @@ describe("CreateMCPServer permission toggles reaching the payload", () => {
     render(<CreateMCPServer {...defaultProps} />);
     await fillMinimalHttpServer("Perm_Server");
 
-    const allowAllKeys = await switchFor("Allow All Security Gateway Keys");
+    const allowAllKeys = await switchFor("Allow All AI-SecurityGw Keys");
     await act(async () => {
       fireEvent.click(allowAllKeys);
     });
@@ -155,7 +155,7 @@ describe("CreateMCPServer permission toggles reaching the payload", () => {
     render(<CreateMCPServer {...defaultProps} />);
     await fillMinimalHttpServer("Perm_Server");
 
-    expect(screen.getByText("Allow All Security Gateway Keys")).toBeInTheDocument();
+    expect(screen.getByText("Allow All AI-SecurityGw Keys")).toBeInTheDocument();
     expect(screen.queryByText("Delegate auth to upstream (PKCE Pass-Through)")).not.toBeInTheDocument();
 
     const payload = await submitAndReadPayload();

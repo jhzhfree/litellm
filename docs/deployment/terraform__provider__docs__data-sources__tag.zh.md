@@ -1,6 +1,6 @@
 # litellm_tag（数据源）
 
-检索有关现有 LiteLLM 标签的信息，包括其预算设置
+检索有关现有 AI-SecurityGw 标签的信息，包括其预算设置
 
 ## 用法示例
 

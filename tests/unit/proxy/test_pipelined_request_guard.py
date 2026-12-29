@@ -130,7 +130,7 @@ def test_warns_only_when_the_guard_is_on_with_a_server_that_cannot_apply_it(
     warning: Final = guard.unsupported_server_warning(**flags, **servers)
     if warned_flag is not None and warned_server is not None:
         assert warning is not None
-        assert warning.startswith(f"LiteLLM Proxy: {warned_flag} is not applied when using {warned_server},")
+        assert warning.startswith(f"AI-SecurityGw: {warned_flag} is not applied when using {warned_server},")
     else:
         assert warning is None
 

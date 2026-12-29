@@ -7,7 +7,7 @@
   - 只接受部分参数，这会在 `supported_openai_param_mappings` 中按提供商记录，而不是通过裁剪类型来体现
   - 添加顶层请求或响应字段，这些字段通过现有的额外字段 map 保留，而不是新增类型化字段
   - 返回略有差异的用量或结束原因，在提供商转换中予以规范化
-- `ChatCompletionsResponse` 是 LiteLLM 对主机的响应契约，是类型化投影，而不是完整的上游 schema
+- `ChatCompletionsResponse` 是 AI-SecurityGw 对主机的响应契约，是类型化投影，而不是完整的上游 schema
 
 # 参考资料
 

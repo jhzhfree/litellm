@@ -2,7 +2,7 @@
 
 ## 与 Python 使用方的边界
 
-本 crate 拥有通用 `litellm-host` 机器和钩子的 CPython 执行机制。使用方提供领域绑定、宿主操作、公共结果构造和回调策略。Rust 依赖和 Python 导入都不得依赖 LiteLLM 路由模块或旧版 `Logging`
+本 crate 拥有通用 `litellm-host` 机器和钩子的 CPython 执行机制。使用方提供领域绑定、宿主操作、公共结果构造和回调策略。Rust 依赖和 Python 导入都不得依赖 AI-SecurityGw 路由模块或旧版 `Logging`
 
 `src/native.rs` 属于此处：它通过 Python 运行时运行通用机器，并拥有其待执行任务和中止句柄。不要将提供商选择、请求投影和公共异常策略放在其中。重命名为 `machine_runner.rs` 是可选的，且不得改变行为
 
@@ -12,7 +12,7 @@
 
 驱动器负责顺序：启动、参数准备、已准备参数钩子、绑定解码和机器启动。使用方提供的每次调用可能失败的资源设置，在所有参数钩子之后、使用已准备的参数视图、且在提供商工作之前运行。设置失败遵循现有的终止失败路径。创建或丢弃一个未启动的协程不得初始化客户端、获取凭据或捕获执行上下文
 
-边界测试使用所提供的生命周期绑定来验证行为，而不导入 LiteLLM Python 包。应固定内联等待、可等待的最终值、异常身份、取消、重入以及保留对象的释放，而不是固定模块名或源码布局
+边界测试使用所提供的生命周期绑定来验证行为，而不导入 AI-SecurityGw Python 包。应固定内联等待、可等待的最终值、异常身份、取消、重入以及保留对象的释放，而不是固定模块名或源码布局
 
 `HookChain` 按顺序组合 Python 运行时钩子。每个参数、线上请求和响应转换都将其结果传给下一个钩子。在所有参数转换之后，驱动器依次对每个钩子调用 `arguments_prepared`。保留的回调视图必须在后续策略钩子可以修改或拒绝该字典之前接纳它。SDK 策略由桥接组合作为一个钩子提供，绝不是单独的驱动器阶段或参数。钩子只实现它们需要的阶段。默认阶段保留所提供的值
 
@@ -21,7 +21,7 @@
 ## 现有的运行时不变量
 
 - 让本 crate 仅作为 CPython 运行时适配器：Serde 编组、解释器分离、tokio/asyncio 胶水、`Execution` 句柄、调用驱动器，以及 `PythonBinding`、`PythonHostCalls` 和 `PythonOwned` trait，还有 `host::hooks::CallHooks` 的 `PythonRuntime` 特化
-  - 除 `litellm-host` 外不依赖 LiteLLM 领域内容：无路由类型、无 `Logging` 策略、无公共 API 注册、无 cdylib 构建特性
+  - 除 `litellm-host` 外不依赖 AI-SecurityGw 领域内容：无路由类型、无 `Logging` 策略、无公共 API 注册、无 cdylib 构建特性
   - `PythonCallHooks` 仅将共享的调用阶段接口约束到 `PythonRuntime` 和 Python 所有权。它不得重新声明这些阶段
   - `PythonCallEvent` 是共享 `CallEvent` 的特化，绝不是单独定义的生命周期。驱动器只发出一次 `Succeeded` 或 `Failed`，并且在取消后绝不分派回调。哪些 Python 对象消费这些事件是旧版适配器的事
   - `CallOptions` 可以独立于回调递送来发布快照。终止快照遵循已完成的钩子分派，取消绝不调用 Python 回调。对于 Python 驱动的调用，不要设置机器的观察发布器，使驱动器成为拦截到的提供商响应快照的唯一发布者

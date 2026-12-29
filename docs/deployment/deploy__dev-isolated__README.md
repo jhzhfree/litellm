@@ -1,6 +1,6 @@
 # AI-TAgent 隔离联调网关（非生产）
 
-本目录独立于 `deploy/docker-compose.prod.yml`、`proxy_config.yaml` 与 `prepare.sh`，不要合并 Compose 文件或复用生产 `.env`、数据库卷、管理密钥及模型密钥。JSON 是 YAML 的子集，Compose 和 LiteLLM 的 YAML 加载器可读取这两个 JSON 配置文件；同时标准库即可离线检查。
+本目录独立于 `deploy/docker-compose.prod.yml`、`proxy_config.yaml` 与 `prepare.sh`，不要合并 Compose 文件或复用生产 `.env`、数据库卷、管理密钥及模型密钥。JSON 是 YAML 的子集，Compose 和 AI安全网关 的 YAML 加载器可读取这两个 JSON 配置文件；同时标准库即可离线检查。
 
 ## 本轮边界
 
@@ -24,7 +24,7 @@ python -m unittest discover -s deploy/dev-isolated -p 'test_*.py' -v
 
 ## 待操作者显式执行的设置
 
-1. 审查镜像及入口：从当前代码构建/选择经过审查且已存在于本机的 LiteLLM 网关镜像和 PostgreSQL 16 镜像，记录 commit 与镜像 digest。配置 `pull_policy: never`，不会自动拉取镜像。不要使用未审查镜像，不要关闭 TLS/启用 insecure registry。镜像必须支持 `--config`、`--host`、`--port` 并包含本次核对过的配置能力。
+1. 审查镜像及入口：从当前代码构建/选择经过审查且已存在于本机的 AI安全网关 网关镜像和 PostgreSQL 16 镜像，记录 commit 与镜像 digest。配置 `pull_policy: never`，不会自动拉取镜像。不要使用未审查镜像，不要关闭 TLS/启用 insecure registry。镜像必须支持 `--config`、`--host`、`--port` 并包含本次核对过的配置能力。
 2. 自行运行 `python deploy/dev-isolated/init_env.py`。它只创建本目录 `.env`，为开发 master key、UI 密码、数据库密码分别生成随机值，权限 0600，已存在即拒绝，不输出秘密。它不启动服务。不得上传/提交该文件；不要更改权限或使用 `source` 执行来源不明 `.env`。
 3. 用安全编辑器填入 `.env` 中空白的 `DEV_GATEWAY_IMAGE`、`DEV_POSTGRES_IMAGE`，使用经过审查的镜像 digest。不要填写真实模型/生产凭据。不要在共享终端输出 `docker compose config` 的完整结果，其中会展开秘密。
 4. 仅在目标开发主机获得服务启动许可后，使用本目录作为项目目录、只使用 `compose.json` 和本目录 `.env` 启动。示例命令（本轮未执行）：
@@ -50,7 +50,7 @@ Docker `internal` 是防御措施，不替代目标宿主机网络安全验证�
 
 - `litellm/proxy/proxy_server.py` 读取 `general_settings.disable_spend_logs`、`store_prompts_in_spend_logs`，加载 `litellm_settings` 属性。
 - `litellm/__init__.py` 定义 `turn_off_message_logging`；`litellm/main.py` 处理 `mock_response`。
-- `litellm/proxy/telemetry/settings.py` 中 `LITELLM_TELEMETRY_DISABLED` 进入 `EnvPolicy` veto。旧 `--telemetry` 参数在此版本为 no-op，因此本方案不使用它。
+- `litellm/proxy/telemetry/settings.py` 中 `AI_SECURITYGW_TELEMETRY_DISABLED` 进入 `EnvPolicy` veto。旧 `--telemetry` 参数在此版本为 no-op，因此本方案不使用它。
 - `litellm/litellm_core_utils/offline_mode.py` 与 `get_model_cost_map.py` 分别支持离线及本地价格表变量；离线模式**不等于**全面出站沙箱。
 - `litellm/types/proxy/management_endpoints/key_requests.py` 定义 `llm_api`，`key_management_endpoints.py` 将其限制到 `llm_api_routes`。
 

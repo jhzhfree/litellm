@@ -1,10 +1,10 @@
-# LiteLLM 组件化 chart
+# AI-SecurityGw 组件化 chart
 
 此 chart 部署独立的网关、后端和 UI 服务
 
 此 chart 不部署 Lens。请通过 [its own chart](https://github.com/BerriAI/lens/tree/main/helm/lens) 部署 Lens，然后设置 `lens.enabled: true`、`lens.url`、`lens.publicUrl`、`lens.gatewaySecret.name` 和 `lens.serviceTokenSecret.name`。密钥键名默认为 `gateway-secret` 和 `service-token`。当该 Lens 运行在此 release 的命名空间中且 chart ingress 应将 `/lens-ingest` 路由到它时，设置 `lens.service.name`。旧的 `lensWorker` 值不再读取，启用它们会导致渲染失败
 
-对于使用各组件独立主机名的 ingress，请设置全部三个 `ingress.componentHosts` 值，将 `ingress.host` 和 `ingress.extraPaths` 留空，将 `ui.backendUrl` 配置为后端的公共来源，将 `backend.gatewayUrl` 配置为网关的公共来源，并将 `ui.publicUrl` 设置为面向浏览器的 UI 来源。只有当配置了 `ingress.componentHosts` 时，UI Deployment 才会从 `ui.backendUrl` 接收 `LITELLM_BACKEND_URL`。
+对于使用各组件独立主机名的 ingress，请设置全部三个 `ingress.componentHosts` 值，将 `ingress.host` 和 `ingress.extraPaths` 留空，将 `ui.backendUrl` 配置为后端的公共来源，将 `backend.gatewayUrl` 配置为网关的公共来源，并将 `ui.publicUrl` 设置为面向浏览器的 UI 来源。只有当配置了 `ingress.componentHosts` 时，UI Deployment 才会从 `ui.backendUrl` 接收 `AI_SECURITYGW_BACKEND_URL`。
 
 ```yaml
 ingress:
@@ -55,4 +55,4 @@ ingress:
 
 该 Service 和应用程序必须已经支持该路径前缀。chart 会将路径添加到现有 Ingress，并保留其内置路由。它不会创建目标 Service 或重写请求
 
-对于 AWS ALB，当应用程序需要与 LiteLLM 不同的健康检查时，请配置目标 Service 的 `alb.ingress.kubernetes.io/healthcheck-path` 注解。现有的 `service` 别名（`gateway`、`backend`、`ui`）仍然受支持
+对于 AWS ALB，当应用程序需要与 AI-SecurityGw 不同的健康检查时，请配置目标 Service 的 `alb.ingress.kubernetes.io/healthcheck-path` 注解。现有的 `service` 别名（`gateway`、`backend`、`ui`）仍然受支持

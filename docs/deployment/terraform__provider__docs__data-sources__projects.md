@@ -1,6 +1,6 @@
 # litellm_projects (Data Source)
 
-Retrieves the list of all LiteLLM projects visible to the caller
+Retrieves the list of all AI-SecurityGw projects visible to the caller
 
 ## Example Usage
 

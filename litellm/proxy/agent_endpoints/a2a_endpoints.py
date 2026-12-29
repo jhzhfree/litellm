@@ -4,7 +4,7 @@
 # values flow in as Unknown. The rule is off file-wide rather than scattering per-line
 # ignores across every SDK and JSON-RPC call.
 """
-A2A Protocol endpoints for LiteLLM Proxy.
+A2A Protocol endpoints for AI-SecurityGw.
 
 Allows clients to invoke agents through LiteLLM using the A2A protocol.
 The A2A SDK can point to LiteLLM's URL and invoke agents registered with LiteLLM.

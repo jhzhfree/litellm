@@ -5924,7 +5924,7 @@ def _check_model_access_group(models: list[str] | None, llm_router: Router | Non
                 raise HTTPException(
                     status_code=status.HTTP_403_FORBIDDEN,
                     detail={
-                        "error": f"Setting a model access group on a wildcard model is only available for LiteLLM Enterprise users.{CommonProxyErrors.not_premium_user.value}"
+                        "error": f"Setting a model access group on a wildcard model is only available for AI-SecurityGw Enterprise users.{CommonProxyErrors.not_premium_user.value}"
                     },
                 )
 
@@ -9369,5 +9369,5 @@ def validate_model_max_budget(model_max_budget: dict | None) -> None:
                 BudgetConfig(**_info)
     except Exception as e:
         raise ValueError(
-            f"Invalid model_max_budget: {e}. Example of valid model_max_budget: https://docs.litellm.ai/docs/proxy/users"
+            f"Invalid model_max_budget: {e}."
         )

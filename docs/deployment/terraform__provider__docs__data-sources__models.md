@@ -3,7 +3,7 @@
 page_title: "litellm_models Data Source - terraform-provider-litellm"
 subcategory: ""
 description: |-
-  Lists model deployments on the LiteLLM proxy.
+  Lists model deployments on the AI-SecurityGw proxy.
 ---
 
 # litellm_models (Data Source)
@@ -30,9 +30,9 @@ The following arguments are supported:
 
 In addition to all arguments above, the following attributes are exported:
 
-* `ids` - LiteLLM model IDs of the returned models.
+* `ids` - AI-SecurityGw model IDs of the returned models.
 * `models` - List of model objects. Each entry exports:
-  * `id` - LiteLLM model ID.
+  * `id` - AI-SecurityGw model ID.
   * `model_name` - Public model name used for routing.
   * `model` - The underlying `litellm_params` model.
   * `custom_llm_provider` - Provider for the model.

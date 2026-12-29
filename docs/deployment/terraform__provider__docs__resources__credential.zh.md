@@ -3,12 +3,12 @@
 page_title: "litellm_credential Resource - terraform-provider-litellm"
 subcategory: ""
 description: |-
-  Manages a LiteLLM credential for storing sensitive authentication information.
+  Manages an AI-SecurityGw credential for storing sensitive authentication information.
 ---
 
 # litellm_credential（资源）
 
-管理 LiteLLM 凭据，用于存储敏感的认证信息。凭据可用于安全存放 API 密钥、词元以及其他可被模型和向量存储引用的敏感数据。
+管理 AI-SecurityGw 凭据，用于存储敏感的认证信息。凭据可用于安全存放 API 密钥、词元以及其他可被模型和向量存储引用的敏感数据。
 
 ## 使用示例
 

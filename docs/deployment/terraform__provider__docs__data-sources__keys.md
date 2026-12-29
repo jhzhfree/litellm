@@ -3,12 +3,12 @@
 page_title: "litellm_keys Data Source - terraform-provider-litellm"
 subcategory: ""
 description: |-
-  Lists LiteLLM API keys with optional server-side filters.
+  Lists AI-SecurityGw API keys with optional server-side filters.
 ---
 
 # litellm_keys (Data Source)
 
-Lists LiteLLM API keys via `/key/list`. Supports server-side filtering and pagination. Raw key values are never returned; each entry is identified by its hashed token.
+Lists AI-SecurityGw API keys via `/key/list`. Supports server-side filtering and pagination. Raw key values are never returned; each entry is identified by its hashed token.
 
 ## Example Usage
 

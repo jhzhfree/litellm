@@ -526,7 +526,7 @@ def print_verbose(print_statement: object):
 
     verbose_proxy_logger.debug("%s\n%s", print_statement, traceback.format_exc())
     if litellm.set_verbose:
-        print(f"LiteLLM Proxy: {redact_string(str(print_statement))}")  # noqa: T201
+        print(f"AI-SecurityGw: {redact_string(str(print_statement))}")  # noqa: T201
 
 
 def _get_email_logger_class():
@@ -7490,7 +7490,7 @@ class PrismaClient:
                     if new_user_row is None:
                         raise HTTPException(
                             status_code=403,
-                            detail="SSO for more than 5 users requires a LiteLLM Enterprise license. Existing users can still sign in.",
+                            detail="SSO for more than 5 users requires an AI-SecurityGw Enterprise license. Existing users can still sign in.",
                         )
                 except UniqueViolationError as e:
                     _raise_user_unique_conflict(e, db_data["user_id"], allow_existing=allow_existing_user)
@@ -10809,10 +10809,10 @@ def require_enterprise_license(feature: str | None = None) -> None:
     from litellm.proxy.proxy_server import premium_user
 
     if feature:
-        detail_msg = f"This feature is only available for LiteLLM Enterprise users: {feature}. {CommonProxyErrors.not_premium_user.value}"
+        detail_msg = f"This feature is only available for AI-SecurityGw Enterprise users: {feature}. {CommonProxyErrors.not_premium_user.value}"
     else:
         detail_msg = (
-            f"This feature is only available for LiteLLM Enterprise users. {CommonProxyErrors.not_premium_user.value}"
+            f"This feature is only available for AI-SecurityGw Enterprise users. {CommonProxyErrors.not_premium_user.value}"
         )
 
     if not premium_user:

@@ -1,5 +1,5 @@
 """
-✨ SCIM v2 Endpoints for LiteLLM Proxy using Internal User/Team Management
+✨ SCIM v2 Endpoints for AI-SecurityGw using Internal User/Team Management
 
 This is an enterprise feature and requires a premium license.
 """

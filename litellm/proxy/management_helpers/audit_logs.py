@@ -1,5 +1,5 @@
 """
-Functions to create audit logs for LiteLLM Proxy
+Functions to create audit logs for AI-SecurityGw
 """
 
 import asyncio

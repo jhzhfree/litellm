@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # 构建并推送拆分后的镜像到 22.6 registry。
 #   ai-gw/rust:2     Rust 编译产物 wheel（artifact，非运行服务）
-#   ai-gw/python:2   完整 litellm proxy 服务（容器内 4000）
+#   ai-gw/python:2   完整 AI-SecurityGw 服务（容器内 4000）
 #   ai-gw/ui:2       nginx 静态 UI（反代 API 到 python）
 #   ai-gw/cockpit:2  独立系统配置服务（内网可配置端口，默认 4002）
 # 其它镜像（postgres/prometheus）不在此脚本处理。
@@ -60,13 +60,13 @@ for component in "${COMPONENTS[@]}"; do
   case "$component" in
     rust)
       build_component artifact litellm/deploy/docker/split/Dockerfile.rust \
-        "$REGISTRY/$PREFIX/rust:$TAG" --build-arg "LITELLM_BUILD_IMAGE=$BUILD_IMAGE"
+        "$REGISTRY/$PREFIX/rust:$TAG" --build-arg "AI_SECURITYGW_BUILD_IMAGE=$BUILD_IMAGE"
       ;;
     python)
       build_component runtime litellm/deploy/docker/split/Dockerfile.python \
         "$REGISTRY/$PREFIX/python:$TAG" \
-        --build-arg "LITELLM_BUILD_IMAGE=$BUILD_IMAGE" \
-        --build-arg "LITELLM_RUNTIME_IMAGE=$BUILD_IMAGE" \
+        --build-arg "AI_SECURITYGW_BUILD_IMAGE=$BUILD_IMAGE" \
+        --build-arg "AI_SECURITYGW_RUNTIME_IMAGE=$BUILD_IMAGE" \
         --build-arg "NATIVE_IMAGE=$REGISTRY/$PREFIX/rust:$TAG"
       ;;
     ui)

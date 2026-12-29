@@ -1,6 +1,6 @@
 # Homebrew formula for the `lite` CLI
 
-[`lite.rb`](../../packaging/homebrew/lite.rb) is the canonical source for the Homebrew formula that installs the thin LiteLLM CLI (`litellm[cli]`). It lives here so it is versioned with the code, but Homebrew serves formulae from a tap, so it has to be published to the `BerriAI/homebrew-litellm` tap to be installable.
+[`lite.rb`](../../packaging/homebrew/lite.rb) is the canonical source for the Homebrew formula that installs the thin AI-SecurityGw CLI (`litellm[cli]`). It lives here so it is versioned with the code, but Homebrew serves formulae from a tap, so it has to be published to the `BerriAI/homebrew-litellm` tap to be installable.
 
 Once published, end users install with
 

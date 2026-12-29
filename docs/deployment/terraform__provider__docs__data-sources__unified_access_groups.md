@@ -2,12 +2,12 @@
 page_title: "litellm_unified_access_groups Data Source - terraform-provider-litellm"
 subcategory: ""
 description: |-
-  Retrieves all LiteLLM unified access groups.
+  Retrieves all AI-SecurityGw unified access groups.
 ---
 
 # litellm_unified_access_groups (Data Source)
 
-Retrieves all LiteLLM unified access groups configured on the proxy.
+Retrieves all AI-SecurityGw unified access groups configured on the proxy.
 
 ## Example Usage
 

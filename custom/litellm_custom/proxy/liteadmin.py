@@ -179,7 +179,7 @@ def validate_native_configuration(
     if not worker_url:
         raise HTTPException(404, "LiteAdmin Slack is not enabled")
     if not enterprise:
-        raise HTTPException(403, "LiteAdmin Slack requires LiteLLM Enterprise")
+        raise HTTPException(403, "LiteAdmin Slack requires AI-SecurityGw Enterprise")
     if not database_available:
         raise HTTPException(503, "LiteAdmin requires a database")
     try:

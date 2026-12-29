@@ -20,7 +20,7 @@
 - 类型按格式命名，绝不按发起者命名（`formats::messages::MessagesRequest`，而不是 `AnthropicMessagesRequest`）
 - 格式定义的字段即使各提供商支持情况不同，也保留在格式类型中
 - 保持唯一的定义和导入路径。随类型一起迁移消费方，而不是添加再导出
-- LiteLLM 的规范化契约也在这里。`ChatCompletionsResponse` 是交给宿主的响应，因此不要把它换成更完整的上游 schema
+- AI-SecurityGw 的规范化契约也在这里。`ChatCompletionsResponse` 是交给宿主的响应，因此不要把它换成更完整的上游 schema
 
 ## 提供商
 

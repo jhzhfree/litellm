@@ -1,6 +1,6 @@
 # litellm_tag Resource
 
-Manages a tag in LiteLLM. Tags are used for spend tracking, budgets, and tag-based routing to specific model deployments
+Manages a tag in AI-SecurityGw. Tags are used for spend tracking, budgets, and tag-based routing to specific model deployments
 
 ## Example Usage
 

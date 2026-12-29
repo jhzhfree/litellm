@@ -1,10 +1,10 @@
-# 为 LiteLLM 做贡献
+# 为 AI-SecurityGw 做贡献
 
-感谢您有兴趣为 LiteLLM 做贡献！我们欢迎各种形式的贡献——从错误修复和文档改进，到新功能和新集成。
+感谢您有兴趣为 AI-SecurityGw 做贡献！我们欢迎各种形式的贡献——从错误修复和文档改进，到新功能和新集成。
 
 ## **提交 PR 前的检查清单**
 
-以下是提交给 LiteLLM 的任何 PR 的核心要求：
+以下是提交给 AI-SecurityGw 的任何 PR 的核心要求：
 
 - [ ] **签署贡献者许可协议（CLA）**——[查看详情](#contributor-license-agreement-cla)
 - [ ] **保持范围独立**——您的更改每次应只解决一个具体问题
@@ -25,7 +25,7 @@
 
 ## **贡献者许可协议（CLA）**
 
-在为 LiteLLM 贡献代码之前，您必须签署我们的[贡献者许可协议（CLA）](https://cla-assistant.io/BerriAI/litellm)。这是所有贡献合并到主仓库的法律要求。
+在为 AI-SecurityGw 贡献代码之前，您必须签署我们的[贡献者许可协议（CLA）](https://cla-assistant.io/BerriAI/litellm)。这是所有贡献合并到主仓库的法律要求。
 
 **重要提示**：我们强烈建议在开始贡献工作之前审阅并签署 CLA，以避免 PR 流程出现任何延误。
 
@@ -210,7 +210,7 @@ make test-unit-helm            # Run Helm unit tests
 
 ## 代码质量标准
 
-LiteLLM 遵循[Google Python 风格指南](https://google.github.io/styleguide/pyguide.html)。
+AI-SecurityGw 遵循[Google Python 风格指南](https://google.github.io/styleguide/pyguide.html)。
 
 我们的自动化质量检查包括：
 - **Ruff**：用于格式化、lint 和代码质量
@@ -265,7 +265,7 @@ LiteLLM 遵循[Google Python 风格指南](https://google.github.io/styleguide/p
 
 ```bash
 curl -sD - http://localhost:4000/v1/chat/completions \
-  -H "Authorization: Bearer $LITELLM_MASTER_KEY" \
+  -H "Authorization: Bearer $AI_SECURITYGW_MASTER_KEY" \
   -H "Content-Type: application/json" \
   -d '{"model": "your-model", "messages": [{"role": "user", "content": "hi"}]}'
 ```
@@ -278,7 +278,7 @@ curl -sD - http://localhost:4000/v1/chat/completions \
 
 **保留零价格。** 在 [`model_prices_and_context_window.json`](../../model_prices_and_context_window.json) 中，显式的 `0.0` 表示该计价操作是免费的。字段缺失或为 `null` 表示未指定费率，因此相关计算器可能使用回退值。例如，当未配置批量输入费率时，批量缓存写入会使用 `cache_creation_input_token_cost`（如果已设置），否则使用普通输入费率，然后应用批量折扣。普通输入费率为零，并不会使单独计价的缓存读取或写入变为免费。在替换回退值之前先测试 `rate is None`，因为 `row.get("cache_creation_input_token_cost") or fallback` 会丢弃有效的零值。即使字符费率为零，语音也保持按字符计价优先于按词元计价。如果两个费率都未配置，语音成本计算会抛出错误。其模型查找保留未设置的费率，而不是将兼容性默认值当作显式零价格。Perplexity 保留已配置的旧版搜索费率优先于当前搜索费率，包括零值。注册自定义价格时，`None` 表示保持现有费率不变，`0.0` 表示覆盖它
 
-**在添加管道之前先寻找现有机制。** LiteLLM 已经有通用路径，用于在端点、提供商转换和成本跟踪之间传递数据。为同一数据再手工打造第二条路径，是提供商 PR 在合并前被重写的一个常见原因。[`ARCHITECTURE.md`](../../ARCHITECTURE.md) 展示了各层所在位置，[`docs/adrs/`](../adrs/AGENTS.md) 中的决策记录解释了它们为何如此设计。例如，[关于提供商用量字段的 ADR](../adrs/adr_001_provider_usage_fields_ride_as_usage_extras.md) 介绍了提供商特定的用量字段如何到达成本跟踪。如果您找不到所需的机制，请在 PR 中说明，或在构建之前先在 [#pr-review on Slack](https://join.slack.com/t/litellmossslack/shared_invite/zt-3o7nkuyfr-p_kbNJj8taRfXGgQI1~YyA) 中询问
+**在添加管道之前先寻找现有机制。** AI-SecurityGw 已经有通用路径，用于在端点、提供商转换和成本跟踪之间传递数据。为同一数据再手工打造第二条路径，是提供商 PR 在合并前被重写的一个常见原因。[`ARCHITECTURE.md`](../../ARCHITECTURE.md) 展示了各层所在位置，[`docs/adrs/`](../adrs/AGENTS.md) 中的决策记录解释了它们为何如此设计。例如，[关于提供商用量字段的 ADR](../adrs/adr_001_provider_usage_fields_ride_as_usage_extras.md) 介绍了提供商特定的用量字段如何到达成本跟踪。如果您找不到所需的机制，请在 PR 中说明，或在构建之前先在 [#pr-review on Slack](https://join.slack.com/t/litellmossslack/shared_invite/zt-3o7nkuyfr-p_kbNJj8taRfXGgQI1~YyA) 中询问
 
 **从用量对象计费新的提供商用量字段。** 将该字段作为额外字段保留在用量对象上，并在该提供商的 `cost_calculator.py` 中读取它。没有该文件的提供商需要新增一个 `cost_calculator.py`，并在 `cost_per_token`（`litellm/cost_calculator.py`）中为其添加一个分支，该函数按提供商选择计算器。如果提供商的转换从命名字段构建 `Usage`，如 Anthropic、Gemini 和 Bedrock Converse 所做的那样，请也在那里传递新字段。流式请求会在 `ChunkProcessor.calculate_usage`（`litellm/litellm_core_utils/streaming_chunk_builder_utils.py`）中重建用量，该方法目前尚不像 Responses-to-chat 桥接那样复制额外字段（减去一个简短的排除列表），因此在它支持之前，请通过在那里命名该字段来为流式请求计费，就像 Anthropic 的 `inference_geo` 那样。对于自行报告请求费用的提供商，如 OpenRouter 在 `usage.cost` 中所做的那样，在任何计算器运行之前，从 `_hidden_params` 按该费用计费，除非部署设置了自己的价格。当该字段统计的是内置工具（如网络搜索）时，请将提供商添加到 `litellm/llms/__init__.py` 中的 `get_cost_for_web_search_request`，并且仅在现有闸门都不触发时，才在 `litellm/litellm_core_utils/llm_cost_calc/tool_call_cost_tracking.py` 中添加一个闸门。然后在证明中展示该字段在每个到达的端点上的成本，包括流式
 
@@ -288,7 +288,7 @@ curl -sD - http://localhost:4000/v1/chat/completions \
 
 ## 本地构建与运行
 
-### LiteLLM 代理服务器
+### AI-SecurityGw 代理服务器
 
 要在本地运行代理服务器：
 
@@ -309,12 +309,12 @@ uv run litellm --config your_config.yaml
 docker build -f docker/Dockerfile.non_root -t litellm_dev .
 
 # Generate a master key. Requests send it as the bearer token
-export LITELLM_MASTER_KEY="sk-$(openssl rand -hex 32)"
+export AI_SECURITYGW_MASTER_KEY="sk-$(openssl rand -hex 32)"
 
 # Run with your config
 docker run \
     -v $(pwd)/proxy_config.yaml:/app/config.yaml \
-    -e LITELLM_MASTER_KEY \
+    -e AI_SECURITYGW_MASTER_KEY \
     -p 4000:4000 \
     litellm_dev \
     --config /app/config.yaml --detailed_debug
@@ -387,4 +387,4 @@ npm run build
 - 🧪 测试覆盖率改进
 - 🔌 新的 LLM 提供商集成
 
-感谢您为 LiteLLM 做贡献！🚀
+感谢您为 AI-SecurityGw 做贡献！🚀

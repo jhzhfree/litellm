@@ -1,6 +1,6 @@
 # `litellm_agent` 数据源
 
-检索 LiteLLM 代理上现有 A2A agent 的信息。
+检索 AI-SecurityGw 代理上现有 A2A agent 的信息。
 
 ## 示例用法
 

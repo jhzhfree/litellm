@@ -9,12 +9,12 @@
       ],
       "environment": {
         "DATABASE_URL": "postgresql://dev_gateway:${DEV_DB_PASSWORD:?Run init_env.py}@db:5432/dev_gateway",
-        "LITELLM_MASTER_KEY": "${DEV_MASTER_KEY:?Run init_env.py}",
+        "AI_SECURITYGW_MASTER_KEY": "${DEV_MASTER_KEY:?Run init_env.py}",
         "UI_USERNAME": "${DEV_UI_USERNAME:?Run init_env.py}",
         "UI_PASSWORD": "${DEV_UI_PASSWORD:?Run init_env.py}",
-        "LITELLM_TELEMETRY_DISABLED": "true",
-        "LITELLM_OFFLINE_MODE": "true",
-        "LITELLM_LOCAL_MODEL_COST_MAP": "true"
+        "AI_SECURITYGW_TELEMETRY_DISABLED": "true",
+        "AI_SECURITYGW_OFFLINE_MODE": "true",
+        "AI_SECURITYGW_LOCAL_MODEL_COST_MAP": "true"
       },
       "volumes": [
         "./proxy_config.json:/app/dev_proxy_config.json:ro"

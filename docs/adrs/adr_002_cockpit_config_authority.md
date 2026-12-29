@@ -14,7 +14,7 @@ Two requirements shape the config path. Cockpit must be isolated from the servin
 
 Cockpit is a standalone FastAPI service in `cockpit/` built as its own image `ai-gw/cockpit:1` and exposed on a configurable internal port (`COCKPIT_PORT`, default 4002, bound to the internal interface only). It does not share the core process or the dashboard port.
 
-System configuration is authoritative in cockpit. Cockpit stores versioned config in its own file store on a mounted volume and pushes a snapshot to the core over an internal endpoint `POST /internal/v1/cockpit/config`, authenticated by a shared secret `COCKPIT_INTERNAL_TOKEN` that is never exposed outside the internal network. The core writes the received snapshot into `LiteLLM_ConfigOverrides` under a dedicated `config_type` and never accepts direct edits to that key from management endpoints, so there is a single writer and no dual-write conflict. A monotonic revision on each snapshot lets the core reject stale pushes, and `config_sync_pubsub` already propagates `litellm_configoverrides` changes to other workers.
+System configuration is authoritative in cockpit. Cockpit stores versioned config in its own file store on a mounted volume and pushes a snapshot to the core over an internal endpoint `POST /internal/v1/cockpit/config`, authenticated by a shared secret `COCKPIT_INTERNAL_TOKEN` that is never exposed outside the internal network. The core writes the received snapshot into `AI-SecurityGw_ConfigOverrides` under a dedicated `config_type` and never accepts direct edits to that key from management endpoints, so there is a single writer and no dual-write conflict. A monotonic revision on each snapshot lets the core reject stale pushes, and `config_sync_pubsub` already propagates `litellm_configoverrides` changes to other workers.
 
 Identity reuses the `identity-platform` Keycloak realm. Cockpit validates the JWT against `JWT_PUBLIC_KEY_URL`, `JWT_ISSUER`, and `JWT_AUDIENCE` from `gateway-sso.env` and restricts system config mutations to admin roles. Cockpit does not implement a second IdP.
 
@@ -26,7 +26,7 @@ Building a separate Go governance executor and Vue3 console as the plan original
 
 Hosting cockpit as a route inside the existing dashboard and sharing its port. This is simpler to deploy, but couples system config availability and access control to the serving UI, and cannot satisfy the requirement for an independent service on a configurable internal port.
 
-Letting cockpit and the core both write `LiteLLM_ConfigOverrides` directly against the shared database. This avoids an internal HTTP hop, but creates two writers for the same config rows and makes conflict resolution and audit attribution unreliable. Pushing from one authority keeps the write path single and auditable.
+Letting cockpit and the core both write `AI-SecurityGw_ConfigOverrides` directly against the shared database. This avoids an internal HTTP hop, but creates two writers for the same config rows and makes conflict resolution and audit attribution unreliable. Pushing from one authority keeps the write path single and auditable.
 
 ## Consequences
 
@@ -34,7 +34,7 @@ Benefits:
 
 - System config has one writer and an explicit push-down path, so dashboard edits cannot clobber cockpit state
 - Cockpit can be restarted, scaled, or taken offline on its own port without touching model serving
-- Reusing Keycloak and the existing `LiteLLM_ConfigOverrides` sync path keeps new code and new tables to a minimum
+- Reusing Keycloak and the existing `AI-SecurityGw_ConfigOverrides` sync path keeps new code and new tables to a minimum
 
 Costs:
 

@@ -2,12 +2,12 @@
 page_title: "litellm_unified_access_group Data Source - terraform-provider-litellm"
 subcategory: ""
 description: |-
-  Retrieves information about an existing LiteLLM unified access group.
+  Retrieves information about an existing AI-SecurityGw unified access group.
 ---
 
 # litellm_unified_access_group (Data Source)
 
-Retrieves information about an existing LiteLLM unified access group by ID.
+Retrieves information about an existing AI-SecurityGw unified access group by ID.
 
 ## Example Usage
 

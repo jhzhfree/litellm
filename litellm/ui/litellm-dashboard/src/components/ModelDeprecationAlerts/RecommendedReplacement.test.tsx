@@ -12,8 +12,8 @@ describe("recommended replacement", () => {
   it("should render the model with its cost-map source and provider notice", () => {
     render(<RecommendedReplacement recommendation={recommendation} />);
     expect(screen.getByText("new-model")).toBeInTheDocument();
-    expect(screen.getByText(/Security Gateway model cost map/)).toBeInTheDocument();
-    expect(screen.queryByRole("link", { name: "Security Gateway model cost map" })).not.toBeInTheDocument();
+    expect(screen.getByText(/AI-SecurityGw model cost map/)).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "AI-SecurityGw model cost map" })).not.toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Provider deprecation notice/ })).toHaveAttribute(
       "href",
       recommendation.deprecation_source,
@@ -24,7 +24,7 @@ describe("recommended replacement", () => {
       <RecommendedReplacement recommendation={{ ...recommendation, successor_model_source: "deployment_config" }} />,
     );
     expect(screen.getByText(/Deployment configuration/)).toBeInTheDocument();
-    expect(screen.queryByRole("link", { name: "Security Gateway model cost map" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "AI-SecurityGw model cost map" })).not.toBeInTheDocument();
   });
   it("should omit provenance when no replacement is provided", () => {
     render(<RecommendedReplacement recommendation={{}} />);

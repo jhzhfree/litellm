@@ -1,8 +1,8 @@
 <h1 align="center">
-        🚅 LiteLLM
+        🚅 AI-SecurityGw
     </h1>
     <p align="center">
-        <p align="center">LiteLLM AI 网关
+        <p align="center">AI-SecurityGw AI 网关
         </p>
         <p align="center">面向 100+ LLM 的开源 AI 网关。自托管。企业级。以 OpenAI 格式调用任意 LLM。</p>
         <p align="center">
@@ -12,7 +12,7 @@
         <a href="https://ssh.cloud.google.com/cloudshell/editor?cloudshell_git_repo=https%3A%2F%2Fgithub.com%2FBerriAI%2Fterraform-google-litellm&cloudshell_git_branch=v1.105.0&cloudshell_workspace=examples%2Fdefault&cloudshell_tutorial=TUTORIAL.md&cloudshell_image=gcr.io/ds-artifacts-cloudshell/deploystack_custom_image&shellonly=true" target="_blank" rel="nofollow"><img src="./.github/deploy-on-gcp.png" alt="部署到 GCP" height="40"></a>
         </p>
     </p>
-<h4 align="center"><a href="https://docs.litellm.ai/docs/simple_proxy" target="_blank">LiteLLM Proxy Server（AI 网关）</a> | <a href="https://docs.litellm.ai/docs/enterprise#hosted-litellm-proxy" target="_blank"> 托管版 Proxy</a> | <a href="https://litellm.ai/enterprise"target="_blank">企业版</a> | <a href="https://www.litellm.ai/ai-gateway" target="_blank">官网</a></h4>
+<h4 align="center"><a href="https://docs.litellm.ai/docs/simple_proxy" target="_blank">AI-SecurityGw Server（AI 网关）</a> | <a href="https://docs.litellm.ai/docs/enterprise#hosted-litellm-proxy" target="_blank"> 托管版 Proxy</a> | <a href="https://litellm.ai/enterprise"target="_blank">企业版</a> | <a href="https://www.litellm.ai/ai-gateway" target="_blank">官网</a></h4>
 <h4 align="center">
     <a href="https://pypi.org/project/litellm/" target="_blank">
         <img src="https://img.shields.io/pypi/v/litellm.svg" alt="PyPI 版本">
@@ -37,24 +37,24 @@
     </a>
 </h4>
 
-<img alt="LiteLLM AI 网关" src="https://github.com/user-attachments/assets/c5ee0412-6fb5-4fb6-ab5b-bafae4209ca6" />
+<img alt="AI-SecurityGw AI 网关" src="https://github.com/user-attachments/assets/c5ee0412-6fb5-4fb6-ab5b-bafae4209ca6" />
 
 ---
 
-## LiteLLM 是什么
+## AI-SecurityGw 是什么
 
-LiteLLM 是一个开源 AI 网关，为你提供单一统一的接口，使用 OpenAI 格式调用 100+ 个 LLM 提供商 —— OpenAI、Anthropic、Gemini、Bedrock、Azure 等。
+AI-SecurityGw 是一个开源 AI 网关，为你提供单一统一的接口，使用 OpenAI 格式调用 100+ 个 LLM 提供商 —— OpenAI、Anthropic、Gemini、Bedrock、Azure 等。
 
 可将其用作 **Python SDK** 直接集成到库中，也可部署 **AI 网关（Proxy Server）** 作为团队或组织的集中式服务。
 
-[**跳转到 LiteLLM Proxy（LLM 网关）文档**](https://docs.litellm.ai/docs/simple_proxy) <br>
+[**跳转到 AI-SecurityGw（LLM 网关）文档**](https://docs.litellm.ai/docs/simple_proxy) <br>
 [**跳转到支持的 LLM 提供商**](https://docs.litellm.ai/docs/providers)
 
 ---
 
-## 为什么选择 LiteLLM
+## 为什么选择 AI-SecurityGw
 
-跨提供商管理 LLM 调用很快就会变得复杂 —— 每种模型都有不同的 SDK、认证方式、请求格式和错误类型。LiteLLM 消除了这些摩擦：
+跨提供商管理 LLM 调用很快就会变得复杂 —— 每种模型都有不同的 SDK、认证方式、请求格式和错误类型。AI-SecurityGw 消除了这些摩擦：
 
 - **统一 API** —— 一个接口对接 100+ 个 LLM，无需在各类提供商专用 SDK 之间来回切换
 - **无缝兼容 OpenAI** —— 更换提供商时无需重写代码
@@ -222,8 +222,8 @@ from a2a.types import Message, Part, Role, SendMessageRequest
 from a2a.utils.constants import TransportProtocol
 from uuid import uuid4
 
-base_url = "http://localhost:4000/a2a/my-agent"  # LiteLLM proxy + agent name
-headers = {"Authorization": "Bearer <your-master-key>"}    # LiteLLM master key or a virtual key
+base_url = "http://localhost:4000/a2a/my-agent"  # AI-SecurityGw proxy + agent name
+headers = {"Authorization": "Bearer <your-master-key>"}    # AI-SecurityGw master key or a virtual key
 
 async with httpx.AsyncClient(headers=headers, timeout=60.0) as http_client:
     resolver = A2ACardResolver(httpx_client=http_client, base_url=base_url)
@@ -272,7 +272,7 @@ async with stdio_client(server_params) as (read, write):
         # Load MCP tools in OpenAI format
         tools = await mcp_client.load_mcp_tools(session=session, format="openai")
 
-        # Use with any LiteLLM model
+        # Use with any AI-SecurityGw model
         response = await litellm.acompletion(
             model="gpt-4o",
             messages=[{"role": "user", "content": "What's 3 + 5?"}],
@@ -307,7 +307,7 @@ curl -X POST 'http://0.0.0.0:4000/v1/chat/completions' \
 ```json
 {
   "mcpServers": {
-    "LiteLLM": {
+    "AI-SecurityGw": {
       "url": "http://localhost:4000/mcp/",
       "headers": {
         "x-litellm-api-key": "Bearer <your-master-key>"
@@ -415,7 +415,7 @@ print(result.text, result.cost, [f.path for f in result.files])
 | [Jina AI (`jina_ai`)](https://docs.litellm.ai/docs/providers/jina_ai) |  |  |  | ✅ |  |  |  |  |  |  |
 | [Lambda AI (`lambda_ai`)](https://docs.litellm.ai/docs/providers/lambda_ai) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |
 | [Lemonade (`lemonade`)](https://docs.litellm.ai/docs/providers/lemonade) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |
-| [LiteLLM Proxy (`litellm_proxy`)](https://docs.litellm.ai/docs/providers/litellm_proxy) | ✅ | ✅ | ✅ | ✅ | ✅ |  |  |  |  |  |
+| [AI-SecurityGw (`litellm_proxy`)](https://docs.litellm.ai/docs/providers/litellm_proxy) | ✅ | ✅ | ✅ | ✅ | ✅ |  |  |  |  |  |
 | [Llamafile (`llamafile`)](https://docs.litellm.ai/docs/providers/llamafile) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |
 | [LM Studio (`lm_studio`)](https://docs.litellm.ai/docs/providers/lm_studio) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |
 | [Maritalk (`maritalk`)](https://docs.litellm.ai/docs/providers/maritalk) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |
@@ -476,21 +476,21 @@ print(result.text, result.cost, [f.path for f in result.files])
 
 ## 快速开始
 
-你可以通过 Proxy Server 或 Python SDK 使用 LiteLLM。两者都提供统一接口来访问多个 LLM（100+ 个 LLM）。请选择最适合你需求的方案：
+你可以通过 Proxy Server 或 Python SDK 使用 AI-SecurityGw。两者都提供统一接口来访问多个 LLM（100+ 个 LLM）。请选择最适合你需求的方案：
 
 <table style={{width: '100%', tableLayout: 'fixed'}}>
 <thead>
 <tr>
 <th style={{width: '14%'}}></th>
-<th style={{width: '43%'}}><strong><a href="https://docs.litellm.ai/docs/simple_proxy">LiteLLM AI 网关</a></strong></th>
-<th style={{width: '43%'}}><strong><a href="https://docs.litellm.ai/docs/python_sdk">LiteLLM Python SDK</a></strong></th>
+<th style={{width: '43%'}}><strong><a href="https://docs.litellm.ai/docs/simple_proxy">AI-SecurityGw AI 网关</a></strong></th>
+<th style={{width: '43%'}}><strong><a href="https://docs.litellm.ai/docs/python_sdk">AI-SecurityGw Python SDK</a></strong></th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td style={{width: '14%'}}><strong>使用场景</strong></td>
 <td style={{width: '43%'}}>用于访问多个 LLM 的集中服务（LLM 网关）</td>
-<td style={{width: '43%'}}>在你的 Python 代码中直接使用 LiteLLM</td>
+<td style={{width: '43%'}}>在你的 Python 代码中直接使用 AI-SecurityGw</td>
 </tr>
 <tr>
 <td style={{width: '14%'}}><strong>适用人群？</strong></td>
@@ -511,7 +511,7 @@ print(result.text, result.cost, [f.path for f in result.files])
 
 ### 使用 Terraform 在 AWS 或 GCP 上部署
 
-使用已发布的 Terraform 模块，将 LiteLLM proxy 作为生产就绪的组件化技术栈运行（网关、后端、UI 分别部署为独立服务；托管 Postgres + Redis + 对象存储）。两个模块均在[公共 Terraform Registry](https://registry.terraform.io/namespaces/BerriAI) 上 —— 无需认证。
+使用已发布的 Terraform 模块，将 AI-SecurityGw proxy 作为生产就绪的组件化技术栈运行（网关、后端、UI 分别部署为独立服务；托管 Postgres + Redis + 对象存储）。两个模块均在[公共 Terraform Registry](https://registry.terraform.io/namespaces/BerriAI) 上 —— 无需认证。
 
 #### AWS —— ECS Fargate + Aurora + ElastiCache + ALB
 
@@ -637,7 +637,7 @@ terraform apply
 - 完整的组件化拆分（网关 / 后端 / UI 作为独立服务）
 - 托管 Postgres（写入端 + 只读端）和 Redis
 - 用于 proxy 状态和文件上传的版本化对象存储
-- 在你的云密钥管理服务中自动生成的 `LITELLM_MASTER_KEY`
+- 在你的云密钥管理服务中自动生成的 `AI_SECURITYGW_MASTER_KEY`
 - 在 proxy 启动前运行 `prisma migrate deploy` 的一次性迁移任务
 - 与 [Helm chart](../../helm/litellm) 相同的 `proxy_config` 接口 —— 以类型化 map 形式传入 YAML
 
@@ -659,7 +659,7 @@ Terraform 模块位于本仓库的 [`terraform/litellm/aws/`](../../terraform/li
 
 ### 验证 Docker 镜像签名
 
-所有发布到 GHCR 的 LiteLLM Docker 镜像均使用 [cosign](https://docs.sigstore.dev/cosign/overview/) 签名。发布版本使用 [commit `e82a3c6`](https://github.com/BerriAI/litellm/commit/e82a3c646908ba0a6ee0beddc4310d7a6cac4065) 中引入的密钥签名。
+所有发布到 GHCR 的 AI-SecurityGw Docker 镜像均使用 [cosign](https://docs.sigstore.dev/cosign/overview/) 签名。发布版本使用 [commit `e82a3c6`](https://github.com/BerriAI/litellm/commit/e82a3c646908ba0a6ee0beddc4310d7a6cac4065) 中引入的密钥签名。
 
 **使用固定的 commit hash 验证（推荐）：**
 
@@ -692,7 +692,7 @@ cosign verify \
 [与创始人交流](https://enterprise.litellm.ai/demo)
 
 涵盖内容：
-- ✅ **[LiteLLM 商业许可证](https://docs.litellm.ai/docs/enterprise)下的特性：**
+- ✅ **[AI-SecurityGw 商业许可证](https://docs.litellm.ai/docs/enterprise)下的特性：**
 - ✅ **特性优先级排序**
 - ✅ **定制集成**
 - ✅ **专业支持 - 专属 discord + slack**
@@ -701,9 +701,9 @@ cosign verify \
 
 # 贡献指南
 
-我们欢迎对 LiteLLM 的贡献！无论是修复 bug、添加特性还是改进文档，我们都感谢你的帮助。
+我们欢迎对 AI-SecurityGw 的贡献！无论是修复 bug、添加特性还是改进文档，我们都感谢你的帮助。
 
-如果你想与我们的团队紧密合作，请查看 [LiteLLM OSS Champions](https://www.litellm.ai/champions)，这是面向受信任的 OSS 贡献者的计划，拥有专属 Slack 频道，并可在路线图中发声
+如果你想与我们的团队紧密合作，请查看 [AI-SecurityGw OSS Champions](https://www.litellm.ai/champions)，这是面向受信任的 OSS 贡献者的计划，拥有专属 Slack 频道，并可在路线图中发声
 
 ## 贡献者快速入门
 
@@ -721,11 +721,11 @@ make format-check   # Check formatting only
 
 详细的贡献指南请参阅 [CONTRIBUTING.md](../../CONTRIBUTING.md)。
 
-> **📖 想要贡献文档？** LiteLLM 文档已迁移到单独的仓库：[BerriAI/litellm-docs](https://github.com/BerriAI/litellm-docs)。请在那里提交文档 PR。文档发布于 [docs.litellm.ai](https://docs.litellm.ai)。
+> **📖 想要贡献文档？** AI-SecurityGw 文档已迁移到单独的仓库：[BerriAI/litellm-docs](https://github.com/BerriAI/litellm-docs)。请在那里提交文档 PR。文档发布于 [docs.litellm.ai](https://docs.litellm.ai)。
 
 ## 代码质量 / Lint 检查
 
-LiteLLM 遵循 [Google Python 风格指南](https://google.github.io/styleguide/pyguide.html)。
+AI-SecurityGw 遵循 [Google Python 风格指南](https://google.github.io/styleguide/pyguide.html)。
 
 我们的自动化检查包括：
 - **Ruff** —— 格式化、lint 检查与代码质量

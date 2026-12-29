@@ -69,7 +69,7 @@ describe("PriceDataReload", () => {
     render(<PriceDataReload accessToken="sk-test" />);
 
     expect(await screen.findByText("LITELLM_LOCAL_MODEL_COST_MAP")).toBeInTheDocument();
-    expect(screen.getByText("LITELLM_OFFLINE_MODE")).toBeInTheDocument();
+    expect(screen.getByText("AI_SECURITYGW_OFFLINE_MODE")).toBeInTheDocument();
   });
 
   it("shows which revision of the cost map is loaded when the source reports one", async () => {

@@ -35,7 +35,7 @@
 - `execution.py` owns generic inline execution, stream iteration and the step classes Rust constructs
 - Native entrypoints return an unstarted `Execution`. `execution.synchronous` or `execution.asynchronous` hands it to the caller through `run` or `drive`, so Rust never names a Python driver or stream class
 - Keep one driver, implementing generator-style `send` (`send(None)` starts), `throw` and idempotent `close`
-- Generic steps and suspension handling never depend on LiteLLM response metadata. Public stream construction, `_hidden_params` and header compatibility stay in the product wrappers, and generic stream heads stay opaque
+- Generic steps and suspension handling never depend on AI-SecurityGw response metadata. Public stream construction, `_hidden_params` and header compatibility stay in the product wrappers, and generic stream heads stay opaque
 - Await each selected suspension in the caller's task, so hooks keep their thread, loop and context
 - Return a final awaitable as a value instead of awaiting it implicitly
 - Closing, cancellation and `GeneratorExit` release the execution without replaying provider work or starting more callbacks

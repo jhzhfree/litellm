@@ -1,6 +1,6 @@
 # litellm_prompt 资源
 
-管理 LiteLLM 中的提示词。提示词使你可以管理来自 Langfuse 等外部提供商的提示词模板，或内联的 dotprompt 内容。
+管理 AI-SecurityGw 中的提示词。提示词使你可以管理来自 Langfuse 等外部提供商的提示词模板，或内联的 dotprompt 内容。
 
 ## 使用示例
 

@@ -3,12 +3,12 @@
 page_title: "litellm_vector_store Resource - terraform-provider-litellm"
 subcategory: ""
 description: |-
-  Manages a LiteLLM vector store for storing and retrieving vector embeddings.
+  Manages an AI-SecurityGw vector store for storing and retrieving vector embeddings.
 ---
 
 # litellm_vector_store (Resource)
 
-Manages a LiteLLM vector store for storing and retrieving vector embeddings. Vector stores enable semantic search and retrieval-augmented generation (RAG) capabilities using officially supported providers including AWS Bedrock Knowledge Bases, OpenAI Vector Stores, Azure Vector Stores, Vertex AI RAG Engine, and PG Vector.
+Manages an AI-SecurityGw vector store for storing and retrieving vector embeddings. Vector stores enable semantic search and retrieval-augmented generation (RAG) capabilities using officially supported providers including AWS Bedrock Knowledge Bases, OpenAI Vector Stores, Azure Vector Stores, Vertex AI RAG Engine, and PG Vector.
 
 ## Example Usage
 
@@ -35,7 +35,7 @@ resource "litellm_vector_store" "bedrock_kb" {
   custom_llm_provider      = "bedrock"
   litellm_credential_name  = litellm_credential.bedrock_cred.credential_name
 
-  vector_store_description = "Bedrock vector store for the LiteLLM website knowledgebase"
+  vector_store_description = "Bedrock vector store for the AI-SecurityGw website knowledgebase"
 
   vector_store_metadata = {
     source = "https://www.litellm.com/docs"
@@ -193,7 +193,7 @@ The following arguments are supported:
 * `custom_llm_provider` - (Required) The vector store provider. Supported values: "bedrock", "openai", "azure", "vertex_ai", "pgvector".
 * `vector_store_description` - (Optional) Description of the vector store.
 * `vector_store_metadata` - (Optional) Map of metadata associated with the vector store.
-* `litellm_credential_name` - (Optional) Name of the LiteLLM credential to use for authentication.
+* `litellm_credential_name` - (Optional) Name of the AI-SecurityGw credential to use for authentication.
 * `litellm_params` - (Optional, Sensitive) Map of additional parameters specific to the vector store provider. Do not put API keys or other secrets here; this map is stored unencrypted in state, and `terraform plan` warns when it sees a secret-looking key such as `api_key` or `aws_secret_access_key`. Store secrets in a `litellm_credential` (`credential_values_wo`) and reference it via `litellm_credential_name`.
 
 ## Attributes Reference
@@ -206,7 +206,7 @@ In addition to all arguments above, the following attributes are exported:
 
 ## Supported Providers
 
-The following vector store providers are officially supported by LiteLLM:
+The following vector store providers are officially supported by AI-SecurityGw:
 
 * **AWS Bedrock Knowledge Bases** - Managed knowledge bases on AWS Bedrock
 * **OpenAI Vector Stores** - OpenAI's native vector store service
@@ -269,6 +269,6 @@ terraform import litellm_vector_store.example "vector-store-id"
 * Vector stores require appropriate credentials for the chosen provider.
 * The `litellm_params` field allows provider-specific configuration.
 * Some providers may require additional setup outside of Terraform (e.g., creating Knowledge Bases in AWS Bedrock, Vector Stores in OpenAI).
-* Ensure your vector store provider is properly configured and accessible from your LiteLLM instance.
-* Only the officially supported providers listed above are guaranteed to work with LiteLLM's vector store integration.
-* For the most up-to-date list of supported providers, refer to the [LiteLLM documentation](https://docs.litellm.ai/docs/completion/knowledgebase).
+* Ensure your vector store provider is properly configured and accessible from your AI-SecurityGw instance.
+* Only the officially supported providers listed above are guaranteed to work with AI-SecurityGw's vector store integration.
+* For the most up-to-date list of supported providers, refer to the [AI-SecurityGw documentation](https://docs.litellm.ai/docs/completion/knowledgebase).

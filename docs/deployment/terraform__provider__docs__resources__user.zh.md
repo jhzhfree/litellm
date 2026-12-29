@@ -1,6 +1,6 @@
 # `litellm_user` 资源
 
-管理 LiteLLM 代理上的内部用户。内部用户可以登录 Admin UI、拥有 API 密钥并属于团队
+管理 AI-SecurityGw 代理上的内部用户。内部用户可以登录 Admin UI、拥有 API 密钥并属于团队
 
 ## 示例用法
 

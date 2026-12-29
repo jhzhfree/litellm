@@ -1,10 +1,10 @@
-# LiteLLM on GCP (Cloud Run)
+# AI-SecurityGw on GCP (Cloud Run)
 
 [![Open in Cloud Shell](https://gstatic.com/cloudssh/images/open-btn.svg)](https://ssh.cloud.google.com/cloudshell/editor?cloudshell_git_repo=https%3A%2F%2Fgithub.com%2FBerriAI%2Fterraform-google-litellm&cloudshell_git_branch=v1.105.0&cloudshell_workspace=examples%2Fdefault&cloudshell_tutorial=TUTORIAL.md&cloudshell_image=gcr.io/ds-artifacts-cloudshell/deploystack_custom_image&shellonly=true)
 
 The button above opens the [DeployStack](https://github.com/GoogleCloudPlatform/deploystack) installer in Cloud Shell, walks you through `TUTORIAL.md`, and runs `terraform apply` once you've answered the prompts. The rest of this README is the manual / advanced path.
 
-Deploys the componentized LiteLLM proxy on GCP:
+Deploys the componentized AI-SecurityGw proxy on GCP:
 
 - **VPC** + Private Services Access range + a Serverless VPC Access connector
   so Cloud Run can reach private IPs
@@ -12,7 +12,7 @@ Deploys the componentized LiteLLM proxy on GCP:
   password auth via Secret Manager
 - **Memorystore (Redis)** for caching + rate limiting, private IP only
 - **GCS bucket** — private, versioned, uniform IAM; exposed as `GCS_BUCKET_NAME`
-- **Secret Manager** entries for `LITELLM_MASTER_KEY` and `DATABASE_PASSWORD`
+- **Secret Manager** entries for `AI_SECURITYGW_MASTER_KEY` and `DATABASE_PASSWORD`
 - **Cloud Run v2** services for `gateway` (port 4000), `backend` (port 4001),
   and `ui` (port 3000), all using a shared runtime service account
 - **Cloud Run Job** (`litellm-migrations`) that runs `prisma migrate deploy` from the dedicated `ghcr.io/berriai/litellm-migrations` image
@@ -27,7 +27,7 @@ Deploys the componentized LiteLLM proxy on GCP:
 There are four images: `litellm-gateway`, `litellm-backend`, `litellm-ui`,
 and `litellm-migrations` (slim image used only by the one-off Cloud Run
 Job — runs `prisma migrate deploy` against the writer DB and exits).
-Bump them together when bumping LiteLLM.
+Bump them together when bumping AI-SecurityGw.
 
 **Required override.** The `image_registry` default (`ghcr.io/berriai`)
 does **not** work as-is — Cloud Run only accepts images from Artifact
@@ -61,7 +61,7 @@ The four `litellm-<component>:${image_tag}` URIs are composed from
 Registry `BerriAI/litellm/google`) ships with `image_tag` stamped to its
 own release tag, so bumping the module version bumps all four images with
 it. A git ref of this monorepo has no published images of its own, so
-there `image_tag` is required. Set `image_tag` to pin a different LiteLLM
+there `image_tag` is required. Set `image_tag` to pin a different AI-SecurityGw
 release. Set `gateway_image` / `backend_image` / `ui_image` /
 `migrations_image` only if you need a per-component override (custom
 build, different tag).
@@ -90,7 +90,7 @@ Two further notes:
 
 ## Database authentication
 
-LiteLLM's `init_iam_db_url_from_env()` mints **AWS RDS** tokens via boto3 —
+AI-SecurityGw's `init_iam_db_url_from_env()` mints **AWS RDS** tokens via boto3 —
 it doesn't speak GCP IAM. To IAM-auth against Cloud SQL from Cloud Run you'd
 need the Cloud SQL Auth Proxy as a sidecar, which complicates the service
 spec. This stack therefore uses **password authentication**:
@@ -134,13 +134,13 @@ proxy_config = {
     },
   ]
   general_settings = {
-    master_key   = "os.environ/LITELLM_MASTER_KEY"
+    master_key   = "os.environ/AI_SECURITYGW_MASTER_KEY"
     database_url = "os.environ/DATABASE_URL"
   }
 }
 ```
 
-LiteLLM resolves `os.environ/<NAME>` references against the container
+AI-SecurityGw resolves `os.environ/<NAME>` references against the container
 environment. Provider API keys belong in `*_extra_secrets` and are
 referenced from the YAML by env-var name.
 
@@ -374,7 +374,7 @@ change are the tenant slug, env, and the two pre-issued secrets:
 ```bash
 cd terraform/litellm/gcp/examples/default
 export TF_VAR_litellm_master_key="sk-..."   # the tenant's master key
-export TF_VAR_litellm_license="lic-..."     # their LITELLM_LICENSE
+export TF_VAR_litellm_license="lic-..."     # their AI_SECURITYGW_LICENSE
 
 terraform apply \
   -var "project_id=my-gcp-project" \
@@ -391,7 +391,7 @@ Both `litellm_master_key` and `litellm_license` are optional:
 - Omit `litellm_master_key` → the stack auto-generates a random `sk-…`
   value (trial/dev path).
 - Omit `litellm_license` → no license secret is created and gateway/
-  backend run without `LITELLM_LICENSE` (OSS-only).
+  backend run without `AI_SECURITYGW_LICENSE` (OSS-only).
 
 Use `TF_VAR_*` env vars rather than tfvars files for these — values
 written to a tfvars file end up in `terraform.tfstate` and any committed
@@ -511,7 +511,7 @@ with its own provider config (one `examples/default`-style root per project),
 or fork the module to add `configuration_aliases` and pass per-instance
 `providers = { ... }`.
 
-## Dependencies only (run LiteLLM on GKE)
+## Dependencies only (run AI-SecurityGw on GKE)
 
 Set `create_runtime = false` to provision Cloud SQL, Memorystore, GCS,
 Secret Manager, and the runtime service account without Cloud Run or the

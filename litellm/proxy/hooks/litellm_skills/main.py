@@ -1,5 +1,5 @@
 """
-Skills Injection Hook for LiteLLM Proxy
+Skills Injection Hook for AI-SecurityGw
 
 Main hook that orchestrates skill processing:
 - Fetches skills from LiteLLM DB

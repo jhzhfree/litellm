@@ -291,7 +291,7 @@ def postgres_connection_budget_message(
         reader: Final = int(reader_limit) if reader_limit is not None else 0
     except ValueError:
         return (
-            "LiteLLM Proxy: Postgres connection budget per pod = workers x (writer connection_limit + "
+            "AI-SecurityGw: Postgres connection budget per pod = workers x (writer connection_limit + "
             f"{'rust writer pool + ' if rust_writer_limit else ''}reader connection_limit"
             f"{' + rust reader pool' if rust_reader_limit else ''}) "
             f"(workers={num_workers!r}, writer={writer_limit!r}, reader={reader_limit!r}); "
@@ -307,7 +307,7 @@ def postgres_connection_budget_message(
     engines: Final = terms[0] if len(terms) == 1 else f"({' + '.join(terms)})"
     per_pod: Final = workers * (writer + rust_writer_limit + reader + rust_reader)
     return (
-        f"LiteLLM Proxy: Postgres connection budget per pod = {workers} worker(s) x {engines} = up to {per_pod} "
+        f"AI-SecurityGw: Postgres connection budget per pod = {workers} worker(s) x {engines} = up to {per_pod} "
         "connections; keep pods x that figure under max_connections minus superuser_reserved_connections"
     )
 

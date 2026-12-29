@@ -1,6 +1,6 @@
 # litellm_projects（数据源）
 
-检索调用方可见的所有 LiteLLM 项目列表
+检索调用方可见的所有 AI-SecurityGw 项目列表
 
 ## 使用示例
 

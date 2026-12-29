@@ -1947,12 +1947,12 @@ def test_print_startup_message_keeps_colors_only_on_a_color_terminal(
     monkeypatch.setattr(sys, "stderr", _CapturedStream(stderr_tty))
     assert (_plain_log_format(sys.stdout, sys.stderr) == _COLOR_LOG_FORMAT) is want_color
 
-    print_startup_message("\n\033[1;32mLiteLLM: Proxy initialized with Config, Set models:\033[0m\n")
+    print_startup_message("\n\033[1;32mAI-SecurityGw: Proxy initialized with Config, Set models:\033[0m\n")
 
     assert stdout.getvalue() == (
-        "\n\033[1;32mLiteLLM: Proxy initialized with Config, Set models:\033[0m\n\n"
+        "\n\033[1;32mAI-SecurityGw: Proxy initialized with Config, Set models:\033[0m\n\n"
         if want_color
-        else "\nLiteLLM: Proxy initialized with Config, Set models:\n\n"
+        else "\nAI-SecurityGw: Proxy initialized with Config, Set models:\n\n"
     )
 
 
@@ -1979,7 +1979,7 @@ def test_print_startup_message_writes_nothing_when_suppressed(
     if json_logs:
         turn_on_json()
 
-    print_startup_message("\033[32mLiteLLM: Proxy initialized with Search Tools:\033[0m\n\033[32m    web-search (tavily)\033[0m")
+    print_startup_message("\033[32mAI-SecurityGw: Proxy initialized with Search Tools:\033[0m\n\033[32m    web-search (tavily)\033[0m")
 
     assert capfd.readouterr() == ("", "")
 
@@ -1997,7 +1997,7 @@ def test_print_startup_warning_still_prints_when_suppressed(
     if json_logs:
         turn_on_json()
 
-    print_startup_warning("\033[1;33mLiteLLM: --ciphers is not applied when using --run_granian.\033[0m\n")
+    print_startup_warning("\033[1;33mAI-SecurityGw: --ciphers is not applied when using --run_granian.\033[0m\n")
 
     out, err = capfd.readouterr()
     assert err == ""
@@ -2005,11 +2005,11 @@ def test_print_startup_warning_still_prints_when_suppressed(
     assert len(lines) == 1, lines
     if json_logs:
         record: Final = json.loads(lines[0])
-        assert record["message"] == "LiteLLM: --ciphers is not applied when using --run_granian."
+        assert record["message"] == "AI-SecurityGw: --ciphers is not applied when using --run_granian."
         assert record["level"] == "WARNING"
         assert str(record["logger"]).startswith("test_logging.py:"), record["logger"]
     else:
-        assert lines[0] == "LiteLLM: --ciphers is not applied when using --run_granian."
+        assert lines[0] == "AI-SecurityGw: --ciphers is not applied when using --run_granian."
 
 
 def test_print_startup_message_is_one_json_record_in_json_mode(
@@ -2024,7 +2024,7 @@ def test_print_startup_message_is_one_json_record_in_json_mode(
     verbose_proxy_logger.setLevel(logging.WARNING)
 
     print_startup_message(
-        "\n\033[1;32mLiteLLM: Proxy initialized with Config, Set models:\033[0m\n\033[32m    gpt-4o\033[0m\n\n"
+        "\n\033[1;32mAI-SecurityGw: Proxy initialized with Config, Set models:\033[0m\n\033[32m    gpt-4o\033[0m\n\n"
     )
 
     out, err = capfd.readouterr()
@@ -2032,7 +2032,7 @@ def test_print_startup_message_is_one_json_record_in_json_mode(
     lines: Final = [raw for raw in out.splitlines() if raw.strip()]
     assert len(lines) == 1, lines
     record: Final = json.loads(lines[0])
-    assert record["message"] == "LiteLLM: Proxy initialized with Config, Set models:\n    gpt-4o"
+    assert record["message"] == "AI-SecurityGw: Proxy initialized with Config, Set models:\n    gpt-4o"
     assert record["level"] == "INFO"
     assert record["component"] == "LiteLLM Proxy"
     assert str(record["logger"]).startswith("test_logging.py:"), record["logger"]

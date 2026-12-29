@@ -564,7 +564,7 @@ async def get_litellm_blog_posts() -> BlogPostsResponse:
             posts=await GetBlogPosts.aget_blog_posts(url=litellm.blog_posts_url, fetch=_fetch_remote_bytes)
         )
     except Exception as e:
-        verbose_logger.warning("LiteLLM: get_litellm_blog_posts endpoint fallback triggered: %s", str(e))
+        verbose_logger.warning("AI-SecurityGw: get_litellm_blog_posts endpoint fallback triggered: %s", str(e))
         return BlogPostsResponse(posts=GetBlogPosts.load_local_blog_posts())
 
 
@@ -606,7 +606,7 @@ async def _resolve_autorouter_presets(
         return await fetch(url)
     except Exception as e:
         verbose_logger.warning(
-            "LiteLLM: failed to fetch auto-router presets from %s: %s. Serving the bundled catalog for the life of this process.",
+            "AI-SecurityGw: failed to fetch auto-router presets from %s: %s. Serving the bundled catalog for the life of this process.",
             url,
             str(e),
         )

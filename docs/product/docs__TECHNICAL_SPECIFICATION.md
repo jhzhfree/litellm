@@ -66,7 +66,7 @@ Gateway 必须暴露 OpenAI 兼容端点，路径与处理函数如下（`proxy_
 
 ### 5.2 管理 API
 
-Gateway 必须提供 key、team、organization、user 等管理端点，集中通过 `app.include_router` 挂载（`proxy_server.py:22490` 到 `:22556`）。管理端点必须纳入鉴权与路由权限控制，定义见 `auth/route_checks.py` 与 `_types.py` 的 `LiteLLMRoutes` 枚举。
+Gateway 必须提供 key、team、organization、user 等管理端点，集中通过 `app.include_router` 挂载（`proxy_server.py:22490` 到 `:22556`）。管理端点必须纳入鉴权与路由权限控制，定义见 `auth/route_checks.py` 与 `_types.py` 的 `AI-SecurityGwRoutes` 枚举。
 
 所有新增 POST 端点必须在 `app.openapi()` 中具备 request body schema、description 与 200 response schema，由 OA 门禁强制检查。
 
@@ -102,7 +102,7 @@ SDK 必须通过 `litellm/__init__.py` 的 `from .main import *`（`:1414`）导
 
 ### 7.1 实体定义
 
-持久化实体的权威 Pydantic 定义必须位于 `litellm/models/`，包括 user、verification token、team、spend log、error log、budget、organization、end user、project 等。`proxy/_types.py` 可再导出以保持兼容。新实体必须继承 `LiteLLMPydanticObjectBase`（`types/llms/base.py:9`）并声明为 frozen。
+持久化实体的权威 Pydantic 定义必须位于 `litellm/models/`，包括 user、verification token、team、spend log、error log、budget、organization、end user、project 等。`proxy/_types.py` 可再导出以保持兼容。新实体必须继承 `AI-SecurityGwPydanticObjectBase`（`types/llms/base.py:9`）并声明为 frozen。
 
 ### 7.2 数据库 schema
 
@@ -114,11 +114,11 @@ Prisma Json 列以字符串返回，仓储必须在写时 `json.dumps`、读时 
 
 ### 7.4 删除与审计规范
 
-可删除实体必须采用归档后删除，在同一事务内写 `LiteLLM_Deleted*` 归档表并删主表（`repositories/team_repository.py:302`）。归档记录必须包含 `deleted_at`、`deleted_by`、`deleted_by_api_key`、`litellm_changed_by`。
+可删除实体必须采用归档后删除，在同一事务内写 `AI-SecurityGw_Deleted*` 归档表并删主表（`repositories/team_repository.py:302`）。归档记录必须包含 `deleted_at`、`deleted_by`、`deleted_by_api_key`、`litellm_changed_by`。
 
 ### 7.5 Spend log 规范
 
-每次 LLM 调用必须产生一条花费记录，字段包括 spend、模型、token 用量、key、team、user 等。成本值由 `response_cost_calculator`（`cost_calculator.py:2502`）计算，写入 `response._hidden_params["response_cost"]`，经回调与 payload 构造（`spend_tracking_utils.py:944`）最终由 `spend_log_insert.py:68` 批量插入 `LiteLLM_SpendLogs`。
+每次 LLM 调用必须产生一条花费记录，字段包括 spend、模型、token 用量、key、team、user 等。成本值由 `response_cost_calculator`（`cost_calculator.py:2502`）计算，写入 `response._hidden_params["response_cost"]`，经回调与 payload 构造（`spend_tracking_utils.py:944`）最终由 `spend_log_insert.py:68` 批量插入 `AI-SecurityGw_SpendLogs`。
 
 ## 8 性能规格
 

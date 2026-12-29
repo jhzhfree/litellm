@@ -95,7 +95,7 @@ def _log_applied(consent: TelemetryConsent, destination: TelemetryDestination | 
     elif consent != OFF:
         verbose_proxy_logger.warning(
             "telemetry: %s are on but no usable destination is chosen, recording nothing. Set "
-            "LITELLM_TELEMETRY_DESTINATION or pick one on the Telemetry page",
+            "AI_SECURITYGW_TELEMETRY_DESTINATION or pick one on the Telemetry page",
             groups,
         )
 

@@ -1,8 +1,8 @@
 <h1 align="center">
-        🚅 LiteLLM
+        🚅 AI-SecurityGw
     </h1>
     <p align="center">
-        <p align="center">LiteLLM AI Gateway
+        <p align="center">AI-SecurityGw AI Gateway
         </p>
         <p align="center">Open Source AI Gateway for 100+ LLMs. Self-hosted. Enterprise-ready. Call any LLM in OpenAI format.</p>
         <p align="center">
@@ -12,7 +12,7 @@
         <a href="https://ssh.cloud.google.com/cloudshell/editor?cloudshell_git_repo=https%3A%2F%2Fgithub.com%2FBerriAI%2Fterraform-google-litellm&cloudshell_git_branch=v1.105.0&cloudshell_workspace=examples%2Fdefault&cloudshell_tutorial=TUTORIAL.md&cloudshell_image=gcr.io/ds-artifacts-cloudshell/deploystack_custom_image&shellonly=true" target="_blank" rel="nofollow"><img src="./.github/deploy-on-gcp.png" alt="Deploy on GCP" height="40"></a>
         </p>
     </p>
-<h4 align="center"><a href="https://docs.litellm.ai/docs/simple_proxy" target="_blank">LiteLLM Proxy Server (AI Gateway)</a> | <a href="https://docs.litellm.ai/docs/enterprise#hosted-litellm-proxy" target="_blank"> Hosted Proxy</a> | <a href="https://litellm.ai/enterprise"target="_blank">Enterprise Tier</a> | <a href="https://www.litellm.ai/ai-gateway" target="_blank">Website</a></h4>
+<h4 align="center"><a href="https://docs.litellm.ai/docs/simple_proxy" target="_blank">AI-SecurityGw Server (AI Gateway)</a> | <a href="https://docs.litellm.ai/docs/enterprise#hosted-litellm-proxy" target="_blank"> Hosted Proxy</a> | <a href="https://litellm.ai/enterprise"target="_blank">Enterprise Tier</a> | <a href="https://www.litellm.ai/ai-gateway" target="_blank">Website</a></h4>
 <h4 align="center">
     <a href="https://pypi.org/project/litellm/" target="_blank">
         <img src="https://img.shields.io/pypi/v/litellm.svg" alt="PyPI Version">
@@ -37,24 +37,24 @@
     </a>
 </h4>
 
-<img alt="LiteLLM AI Gateway" src="https://github.com/user-attachments/assets/c5ee0412-6fb5-4fb6-ab5b-bafae4209ca6" />
+<img alt="AI-SecurityGw AI Gateway" src="https://github.com/user-attachments/assets/c5ee0412-6fb5-4fb6-ab5b-bafae4209ca6" />
 
 ---
 
-## What is LiteLLM
+## What is AI-SecurityGw
 
-LiteLLM is an open source AI Gateway that gives you a single, unified interface to call 100+ LLM providers — OpenAI, Anthropic, Gemini, Bedrock, Azure, and more — using the OpenAI format.
+AI-SecurityGw is an open source AI Gateway that gives you a single, unified interface to call 100+ LLM providers — OpenAI, Anthropic, Gemini, Bedrock, Azure, and more — using the OpenAI format.
 
 Use it as a **Python SDK** for direct library integration, or deploy the **AI Gateway (Proxy Server)** as a centralized service for your team or organization.
 
-[**Jump to LiteLLM Proxy (LLM Gateway) Docs**](https://docs.litellm.ai/docs/simple_proxy) <br>
+[**Jump to AI-SecurityGw (LLM Gateway) Docs**](https://docs.litellm.ai/docs/simple_proxy) <br>
 [**Jump to Supported LLM Providers**](https://docs.litellm.ai/docs/providers)
 
 ---
 
-## Why LiteLLM
+## Why AI-SecurityGw
 
-Managing LLM calls across providers gets complicated fast — different SDKs, auth patterns, request formats, and error types for every model. LiteLLM removes that friction:
+Managing LLM calls across providers gets complicated fast — different SDKs, auth patterns, request formats, and error types for every model. AI-SecurityGw removes that friction:
 
 - **Unified API** — one interface for 100+ LLMs, no provider-specific SDK juggling
 - **Drop-in OpenAI compatibility** — swap providers without rewriting your code
@@ -229,8 +229,8 @@ from a2a.types import Message, Part, Role, SendMessageRequest
 from a2a.utils.constants import TransportProtocol
 from uuid import uuid4
 
-base_url = "http://localhost:4000/a2a/my-agent"  # LiteLLM proxy + agent name
-headers = {"Authorization": "Bearer <your-master-key>"}    # LiteLLM master key or a virtual key
+base_url = "http://localhost:4000/a2a/my-agent"  # AI-SecurityGw proxy + agent name
+headers = {"Authorization": "Bearer <your-master-key>"}    # AI-SecurityGw master key or a virtual key
 
 async with httpx.AsyncClient(headers=headers, timeout=60.0) as http_client:
     resolver = A2ACardResolver(httpx_client=http_client, base_url=base_url)
@@ -279,7 +279,7 @@ async with stdio_client(server_params) as (read, write):
         # Load MCP tools in OpenAI format
         tools = await mcp_client.load_mcp_tools(session=session, format="openai")
 
-        # Use with any LiteLLM model
+        # Use with any AI-SecurityGw model
         response = await litellm.acompletion(
             model="gpt-4o",
             messages=[{"role": "user", "content": "What's 3 + 5?"}],
@@ -314,7 +314,7 @@ curl -X POST 'http://0.0.0.0:4000/v1/chat/completions' \
 ```json
 {
   "mcpServers": {
-    "LiteLLM": {
+    "AI-SecurityGw": {
       "url": "http://localhost:4000/mcp/",
       "headers": {
         "x-litellm-api-key": "Bearer <your-master-key>"
@@ -422,7 +422,7 @@ Set `LITELLM_PROXY_API_BASE` and `LITELLM_PROXY_API_KEY` and every model call th
 | [Jina AI (`jina_ai`)](https://docs.litellm.ai/docs/providers/jina_ai) |  |  |  | ✅ |  |  |  |  |  |  |
 | [Lambda AI (`lambda_ai`)](https://docs.litellm.ai/docs/providers/lambda_ai) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |
 | [Lemonade (`lemonade`)](https://docs.litellm.ai/docs/providers/lemonade) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |
-| [LiteLLM Proxy (`litellm_proxy`)](https://docs.litellm.ai/docs/providers/litellm_proxy) | ✅ | ✅ | ✅ | ✅ | ✅ |  |  |  |  |  |
+| [AI-SecurityGw (`litellm_proxy`)](https://docs.litellm.ai/docs/providers/litellm_proxy) | ✅ | ✅ | ✅ | ✅ | ✅ |  |  |  |  |  |
 | [Llamafile (`llamafile`)](https://docs.litellm.ai/docs/providers/llamafile) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |
 | [LM Studio (`lm_studio`)](https://docs.litellm.ai/docs/providers/lm_studio) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |
 | [Maritalk (`maritalk`)](https://docs.litellm.ai/docs/providers/maritalk) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |
@@ -483,21 +483,21 @@ Set `LITELLM_PROXY_API_BASE` and `LITELLM_PROXY_API_KEY` and every model call th
 
 ## Get Started
 
-You can use LiteLLM through either the Proxy Server or Python SDK. Both give you a unified interface to access multiple LLMs (100+ LLMs). Choose the option that best fits your needs:
+You can use AI-SecurityGw through either the Proxy Server or Python SDK. Both give you a unified interface to access multiple LLMs (100+ LLMs). Choose the option that best fits your needs:
 
 <table style={{width: '100%', tableLayout: 'fixed'}}>
 <thead>
 <tr>
 <th style={{width: '14%'}}></th>
-<th style={{width: '43%'}}><strong><a href="https://docs.litellm.ai/docs/simple_proxy">LiteLLM AI Gateway</a></strong></th>
-<th style={{width: '43%'}}><strong><a href="https://docs.litellm.ai/docs/python_sdk">LiteLLM Python SDK</a></strong></th>
+<th style={{width: '43%'}}><strong><a href="https://docs.litellm.ai/docs/simple_proxy">AI-SecurityGw AI Gateway</a></strong></th>
+<th style={{width: '43%'}}><strong><a href="https://docs.litellm.ai/docs/python_sdk">AI-SecurityGw Python SDK</a></strong></th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td style={{width: '14%'}}><strong>Use Case</strong></td>
 <td style={{width: '43%'}}>Central service (LLM Gateway) to access multiple LLMs</td>
-<td style={{width: '43%'}}>Use LiteLLM directly in your Python code</td>
+<td style={{width: '43%'}}>Use AI-SecurityGw directly in your Python code</td>
 </tr>
 <tr>
 <td style={{width: '14%'}}><strong>Who Uses It?</strong></td>
@@ -518,7 +518,7 @@ Support for more providers. Missing a provider or LLM Platform, raise a [feature
 
 ### Deploy on AWS or GCP with Terraform
 
-Run the LiteLLM proxy as a production-ready componentized stack (gateway, backend, UI on separate services; managed Postgres + Redis + object store) using the published Terraform modules. Both modules are on the [public Terraform Registry](https://registry.terraform.io/namespaces/BerriAI) — no auth needed.
+Run the AI-SecurityGw proxy as a production-ready componentized stack (gateway, backend, UI on separate services; managed Postgres + Redis + object store) using the published Terraform modules. Both modules are on the [public Terraform Registry](https://registry.terraform.io/namespaces/BerriAI) — no auth needed.
 
 #### AWS — ECS Fargate + Aurora + ElastiCache + ALB
 
@@ -644,7 +644,7 @@ Provider API keys live in Secret Manager; reference resource IDs (e.g. `projects
 - The full componentized split (gateway / backend / UI as independent services)
 - Managed Postgres (writer + reader) and Redis
 - Versioned object store for proxy state + file uploads
-- An auto-generated `LITELLM_MASTER_KEY` in your cloud's secret manager
+- An auto-generated `AI_SECURITYGW_MASTER_KEY` in your cloud's secret manager
 - A one-off migration job that runs `prisma migrate deploy` before the proxy starts
 - The same `proxy_config` surface as the [Helm chart](../../helm/litellm) — pass YAML as a typed map
 
@@ -665,7 +665,7 @@ The Terraform modules live at [`terraform/litellm/aws/`](../../terraform/litellm
 
 ### Verify Docker Image Signatures
 
-All LiteLLM Docker images published to GHCR are signed with [cosign](https://docs.sigstore.dev/cosign/overview/). Releases are signed with the key introduced in [commit `e82a3c6`](https://github.com/BerriAI/litellm/commit/e82a3c646908ba0a6ee0beddc4310d7a6cac4065).
+All AI-SecurityGw Docker images published to GHCR are signed with [cosign](https://docs.sigstore.dev/cosign/overview/). Releases are signed with the key introduced in [commit `e82a3c6`](https://github.com/BerriAI/litellm/commit/e82a3c646908ba0a6ee0beddc4310d7a6cac4065).
 
 **Verify using the pinned commit hash (recommended):**
 
@@ -698,7 +698,7 @@ For companies that need better security, user management and professional suppor
 [Talk to founders](https://enterprise.litellm.ai/demo)
 
 This covers:
-- ✅ **Features under the [LiteLLM Commercial License](https://docs.litellm.ai/docs/enterprise):**
+- ✅ **Features under the [AI-SecurityGw Commercial License](https://docs.litellm.ai/docs/enterprise):**
 - ✅ **Feature Prioritization**
 - ✅ **Custom Integrations**
 - ✅ **Professional Support - Dedicated discord + slack**
@@ -707,9 +707,9 @@ This covers:
 
 # Contributing
 
-We welcome contributions to LiteLLM! Whether you're fixing bugs, adding features, or improving documentation, we appreciate your help.
+We welcome contributions to AI-SecurityGw! Whether you're fixing bugs, adding features, or improving documentation, we appreciate your help.
 
-If you want to work closely with our team, check out [LiteLLM OSS Champions](https://www.litellm.ai/champions), our program for trusted OSS contributors with their own Slack channel and a voice in the roadmap
+If you want to work closely with our team, check out [AI-SecurityGw OSS Champions](https://www.litellm.ai/champions), our program for trusted OSS contributors with their own Slack channel and a voice in the roadmap
 
 ## Quick Start for Contributors
 
@@ -727,11 +727,11 @@ make format-check   # Check formatting only
 
 For detailed contributing guidelines, see [CONTRIBUTING.md](../../CONTRIBUTING.md).
 
-> **📖 Contributing to documentation?** The LiteLLM docs have moved to a separate repository: [BerriAI/litellm-docs](https://github.com/BerriAI/litellm-docs). Please open doc PRs there. Docs are served at [docs.litellm.ai](https://docs.litellm.ai).
+> **📖 Contributing to documentation?** The AI-SecurityGw docs have moved to a separate repository: [BerriAI/litellm-docs](https://github.com/BerriAI/litellm-docs). Please open doc PRs there. Docs are served at [docs.litellm.ai](https://docs.litellm.ai).
 
 ## Code Quality / Linting
 
-LiteLLM follows the [Google Python Style Guide](https://google.github.io/styleguide/pyguide.html).
+AI-SecurityGw follows the [Google Python Style Guide](https://google.github.io/styleguide/pyguide.html).
 
 Our automated checks include:
 - **Ruff** for formatting, linting, and code quality

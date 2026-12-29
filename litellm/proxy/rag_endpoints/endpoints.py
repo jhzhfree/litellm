@@ -1,5 +1,5 @@
 """
-RAG Endpoints for LiteLLM Proxy.
+RAG Endpoints for AI-SecurityGw.
 
 Provides:
 - /rag/ingest: All-in-one document ingestion pipeline (Upload -> Chunk -> Embed -> Vector Store)

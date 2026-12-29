@@ -2,12 +2,12 @@
 page_title: "litellm_access_group Data Source - terraform-provider-litellm"
 subcategory: ""
 description: |-
-  Retrieves information about an existing LiteLLM model access group.
+  Retrieves information about an existing AI-SecurityGw model access group.
 ---
 
 # litellm_access_group (Data Source)
 
-Retrieves information about an existing LiteLLM model access group by name.
+Retrieves information about an existing AI-SecurityGw model access group by name.
 
 ## Example Usage
 

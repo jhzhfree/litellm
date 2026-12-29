@@ -34,7 +34,7 @@
 
 ## 流式传输
 
-- 每种格式的 `src/base_llm/<format>/streaming.rs` 都暴露相同的三个名字：`event_stream`（字节到类型化事件）、`decode`（整个流到类型化事件）和 `encode`（一个类型化事件到 LiteLLM 代理发送给客户端的 SSE 帧）。调用方使用模块路径，绝不使用厂商前缀
+- 每种格式的 `src/base_llm/<format>/streaming.rs` 都暴露相同的三个名字：`event_stream`（字节到类型化事件）、`decode`（整个流到类型化事件）和 `encode`（一个类型化事件到 AI-SecurityGw 代理发送给客户端的 SSE 帧）。调用方使用模块路径，绝不使用厂商前缀
 - SSE 分帧、`[DONE]` 和通用辅助函数位于 `src/base_llm/sse.rs`。Messages 帧是 `event:` 加 `data:`；Chat Completions 和 Responses 帧是裸 `data:`，与 Python 代理写入的方式一致
 - 解码是严格的：格式错误的事件，或 Messages 流上的 `[DONE]`，都是 `InvalidResponse` 并结束流。Python 从不会以这种方式让流失败；这种差异是刻意的，`src/base_llm/sse.rs` 列出了 Python 针对每种格式的行为。在事件中间被切断的流会丢弃该事件，这是 SSE 规范的要求
 - 什么会结束或失败流属于该格式的事件类型（`is_terminal`、`is_failure`）。`inference/src/caching.rs` 中缓存的成功检查仍然匹配类型字符串；应将其迁移到类型化事件上，而不是增加新的字符串匹配

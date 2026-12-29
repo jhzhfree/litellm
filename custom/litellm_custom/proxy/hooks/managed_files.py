@@ -1027,7 +1027,7 @@ class _PROXY_LiteLLMManagedFiles(CustomLogger, BaseFileEndpoints):
         model_mappings: dict[str, str],
         user_api_key_dict: UserAPIKeyAuth,
     ) -> None:
-        verbose_logger.info(f"Storing LiteLLM Managed File object with id={file_id} in cache")
+        verbose_logger.info(f"Storing AI-SecurityGw Managed File object with id={file_id} in cache")
         storage_metadata: Final = _storage_metadata_of(file_object)
         flat_model_file_ids: Final = [
             canonical_provider_file_id(provider_file_id) for provider_file_id in model_mappings.values()
@@ -1082,7 +1082,7 @@ class _PROXY_LiteLLMManagedFiles(CustomLogger, BaseFileEndpoints):
             where={"unified_file_id": file_id},
             data={"create": db_data, "update": update_data},
         )
-        verbose_logger.debug(f"LiteLLM Managed File object with id={file_id} stored in db: {result}")
+        verbose_logger.debug(f"AI-SecurityGw Managed File object with id={file_id} stored in db: {result}")
 
     async def _resolve_creator_org_id(self, user_api_key_dict: UserAPIKeyAuth) -> str | None:
         if user_api_key_dict.org_id:
@@ -1153,7 +1153,7 @@ class _PROXY_LiteLLMManagedFiles(CustomLogger, BaseFileEndpoints):
         still takes the new status, for an ended batch the cost poller has yet to bill,
         since the poll query skips rows whose status column says the batch ended.
         """
-        verbose_logger.info(f"Storing LiteLLM Managed {file_purpose} object with id={unified_object_id} in cache")
+        verbose_logger.info(f"Storing AI-SecurityGw Managed {file_purpose} object with id={unified_object_id} in cache")
         managed_database: Final = _managed_database(self.prisma_client)
         managed_object_table: Final = managed_database.litellm_managedobjecttable
         preserved_model_id: Final = (
@@ -1290,7 +1290,7 @@ class _PROXY_LiteLLMManagedFiles(CustomLogger, BaseFileEndpoints):
         ## get old value
         initial_value = await file_table.find_first(where={"unified_file_id": file_id})
         if initial_value is None:
-            raise Exception(f"LiteLLM Managed File object with id={file_id} not found")
+            raise Exception(f"AI-SecurityGw Managed File object with id={file_id} not found")
         ## delete old value
         await self.internal_usage_cache.async_set_cache(
             key=file_id,
@@ -2224,7 +2224,7 @@ class _PROXY_LiteLLMManagedFiles(CustomLogger, BaseFileEndpoints):
                 potential_model_id = get_model_id_from_unified_batch_id(potential_llm_object_id)
                 if potential_model_id is None:
                     raise Exception(
-                        f"LiteLLM Managed {accessor_key} with id={retrieve_object_id} is invalid - does not contain encoded model_id."
+                        f"AI-SecurityGw Managed {accessor_key} with id={retrieve_object_id} is invalid - does not contain encoded model_id."
                     )
                 data["model"] = potential_model_id
                 data[accessor_key] = get_batch_id_from_unified_batch_id(potential_llm_object_id)
@@ -2855,7 +2855,7 @@ class _PROXY_LiteLLMManagedFiles(CustomLogger, BaseFileEndpoints):
 
         # Case 1 : This is not a managed file
         if not stored_file_object:
-            raise Exception(f"LiteLLM Managed File object with id={file_id} not found")
+            raise Exception(f"AI-SecurityGw Managed File object with id={file_id} not found")
 
         # Case 2: Managed file and the file object exists in the database
         # The stored file_object has the raw provider ID. Replace with the unified ID
@@ -2900,7 +2900,7 @@ class _PROXY_LiteLLMManagedFiles(CustomLogger, BaseFileEndpoints):
         model_mapping: Final = next(iter(stored_file_object.model_mappings.items()), None)
         if model_mapping is None:
             raise Exception(
-                f"LiteLLM Managed File object with id={file_id} has no file_object and no provider route to fetch it"
+                f"AI-SecurityGw Managed File object with id={file_id} has no file_object and no provider route to fetch it"
             )
 
         model_id, model_file_id = model_mapping
@@ -2918,7 +2918,7 @@ class _PROXY_LiteLLMManagedFiles(CustomLogger, BaseFileEndpoints):
             raise Exception(f"Failed to retrieve file {file_id} from provider: {e!s}") from e
         if not fetch_route_available:
             raise Exception(
-                f"LiteLLM Managed File object with id={file_id} has no file_object and no provider route to fetch it"
+                f"AI-SecurityGw Managed File object with id={file_id} has no file_object and no provider route to fetch it"
             )
         if response is None:
             raise ValueError("Provider file details could not be retrieved")
@@ -3297,10 +3297,10 @@ class _PROXY_LiteLLMManagedFiles(CustomLogger, BaseFileEndpoints):
                 except Exception as e:
                     exception_dict[model_id] = str(e)
             raise Exception(
-                f"LiteLLM Managed File object with id={file_id} not found. Checked model id's: {specific_model_file_id_mapping.keys()}. Errors: {exception_dict}"
+                f"AI-SecurityGw Managed File object with id={file_id} not found. Checked model id's: {specific_model_file_id_mapping.keys()}. Errors: {exception_dict}"
             )
         else:
-            raise Exception(f"LiteLLM Managed File object with id={file_id} not found")
+            raise Exception(f"AI-SecurityGw Managed File object with id={file_id} not found")
 
     async def _storage_backend_content(
         self, storage_backend_name: str, storage_url: str, purpose: str | None

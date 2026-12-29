@@ -1,6 +1,6 @@
 # litellm_agents 数据源
 
-检索注册在 LiteLLM 代理上的 A2A 智能体（agent）列表。
+检索注册在 AI-SecurityGw 代理上的 A2A 智能体（agent）列表。
 
 ## 示例用法
 

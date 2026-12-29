@@ -1,6 +1,6 @@
 # litellm_user Data Source
 
-Retrieves information about an existing LiteLLM user by ID
+Retrieves information about an existing AI-SecurityGw user by ID
 
 ## Example Usage
 

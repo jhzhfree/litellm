@@ -125,7 +125,7 @@ async def create_fine_tuning_job(
         # Convert Pydantic model to dict
 
         verbose_proxy_logger.debug(
-            "Request received by LiteLLM:\n%s",
+            "Request received by AI-SecurityGw:\n%s",
             json.dumps(data, indent=4),
         )
 

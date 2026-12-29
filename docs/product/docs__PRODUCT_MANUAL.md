@@ -136,7 +136,7 @@ model_list:
       api_key: os.environ/OPENAI_API_KEY
 
 general_settings:
-  master_key: os.environ/LITELLM_MASTER_KEY
+  master_key: os.environ/AI_SECURITYGW_MASTER_KEY
 ```
 
 配置支持 `os.environ/` 前缀从环境变量读取敏感值，避免把密钥写进文件。启动前可用 `--validate_config` 校验配置。

@@ -153,7 +153,7 @@ class TestConvertMcpServersMapping:
         monkeypatch.delenv("LITELLM_ENABLE_MCP_STDIO", raising=False)
         result = _single({"mcpServers": {"local": {"command": "npx", "args": ["-y", "@example/mcp-server"]}}})
         assert isinstance(result, ConnectorConversionError)
-        assert "LITELLM_ENABLE_MCP_STDIO=true" in result.error
+        assert "AI_SECURITYGW_ENABLE_MCP_STDIO=true" in result.error
 
     def test_unsupported_type_returns_error(self):
         result = _single({"mcpServers": {"ws": {"type": "websocket", "url": "wss://x.example"}}})

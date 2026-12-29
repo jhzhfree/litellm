@@ -1,12 +1,12 @@
-# LiteLLM on AWS (ECS Fargate)
+# AI-SecurityGw on AWS (ECS Fargate)
 
-Deploys the componentized LiteLLM proxy on AWS:
+Deploys the componentized AI-SecurityGw proxy on AWS:
 
 - **VPC** with public + private subnets across the AZs you pass in, one NAT gateway (skipped when you pass an existing `vpc_id`)
 - **Aurora Postgres** cluster — one writer instance + one reader instance, **IAM database authentication enabled** (skipped when `create_database = false`)
 - **ElastiCache Redis** (private, replication group with multi-AZ failover and at-rest + in-transit encryption) for caching + rate limiting (skipped when `create_redis = false`)
 - **S3 bucket** (private, versioned, SSE-S3) — exposed to gateway + backend as `S3_BUCKET_NAME` / `S3_REGION_NAME` for cache backend, request log archival, and `/v1/files` storage
-- **Secrets Manager** entries for `LITELLM_MASTER_KEY` (auto-generated, `sk-…`) and the Aurora master password (bootstrap-only)
+- **Secrets Manager** entries for `AI_SECURITYGW_MASTER_KEY` (auto-generated, `sk-…`) and the Aurora master password (bootstrap-only)
 - **ECS Fargate cluster** running three services — `gateway`, `backend`, `ui`
 - **Application Load Balancer** (public, HTTP/80) with path-based routing:
   - LLM data-plane prefixes (`/v1/chat/*`, `/v1/embeddings`, …) → `gateway`
@@ -62,7 +62,7 @@ Leaving the URL empty runs without the component entirely:
 
 - No database: no virtual keys, teams, spend tracking, or UI persistence, and
   `STORE_MODEL_IN_DB` is not set, so models come from `proxy_config`. Requests
-  authenticate with `LITELLM_MASTER_KEY` only.
+  authenticate with `AI_SECURITYGW_MASTER_KEY` only.
 - No Redis: rate limits, budgets, and router cooldowns are per-task rather
   than cluster-wide, which is only sane at one task per service.
 
@@ -115,13 +115,13 @@ proxy_config = {
     },
   ]
   general_settings = {
-    master_key   = "os.environ/LITELLM_MASTER_KEY"
+    master_key   = "os.environ/AI_SECURITYGW_MASTER_KEY"
     database_url = "os.environ/DATABASE_URL"
   }
 }
 ```
 
-LiteLLM resolves `os.environ/<NAME>` references in the YAML against the
+AI-SecurityGw resolves `os.environ/<NAME>` references in the YAML against the
 container's environment. That means provider API keys belong in
 `*_extra_secrets` (next section), and your YAML just references them by name.
 
@@ -320,7 +320,7 @@ gateway_metrics_port               = 4001
 gateway_target_requests_per_second = 90
 gateway_target_tokens_per_second   = 6000000
 gateway_tokens_metric = {
-  namespace  = "LiteLLM/Prometheus"
+  namespace  = "AI-SecurityGw/Prometheus"
   dimensions = { ClusterName = "acme-litellm-prod", TaskDefinitionFamily = "acme-litellm-prod-gateway" }
 }
 ```
@@ -394,7 +394,7 @@ change are the tenant slug, env, and the two pre-issued secrets:
 ```bash
 cd terraform/litellm/aws/examples/default
 export TF_VAR_litellm_master_key="sk-..."   # the tenant's master key
-export TF_VAR_litellm_license="lic-..."     # their LITELLM_LICENSE
+export TF_VAR_litellm_license="lic-..."     # their AI_SECURITYGW_LICENSE
 
 terraform apply \
   -var "region=us-west-2" \
@@ -424,7 +424,7 @@ Both `litellm_master_key` and `litellm_license` are optional:
 - Omit `litellm_master_key` → the stack auto-generates a random `sk-…`
   value (trial/dev path).
 - Omit `litellm_license` → no license secret is created and gateway/
-  backend run without `LITELLM_LICENSE` (OSS-only).
+  backend run without `AI_SECURITYGW_LICENSE` (OSS-only).
 
 Use `TF_VAR_*` env vars rather than tfvars files for these — values
 written to a tfvars file end up in `terraform.tfstate` and any committed
@@ -500,7 +500,7 @@ the writer DB and exits). A published module version (Terraform Registry
 `BerriAI/litellm/aws`) ships with `image_tag` stamped to its own release
 tag, so bumping the module version bumps all four images with it. A git
 ref of this monorepo has no published images of its own, so there
-`image_tag` is required. Set `image_tag` to pin a different LiteLLM
+`image_tag` is required. Set `image_tag` to pin a different AI-SecurityGw
 release, or
 `image_registry` to pull the same four images from a mirror. Set
 `gateway_image` / `backend_image` / `ui_image` / `migrations_image` only

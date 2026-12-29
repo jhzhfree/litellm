@@ -1,6 +1,6 @@
 # litellm_team_member Resource
 
-Manages individual team member configurations in LiteLLM. This resource allows you to add, update, and remove team members with specific permissions and budget limits.
+Manages individual team member configurations in AI-SecurityGw. This resource allows you to add, update, and remove team members with specific permissions and budget limits.
 
 ## Example Usage
 

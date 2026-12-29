@@ -3,12 +3,12 @@
 page_title: "litellm_key Data Source - terraform-provider-litellm"
 subcategory: ""
 description: |-
-  Retrieves information about an existing LiteLLM API key.
+  Retrieves information about an existing AI-SecurityGw API key.
 ---
 
 # litellm_key (Data Source)
 
-Retrieves information about an existing LiteLLM API key via `/key/info`. Pass either the raw key or its hashed token. The raw key value is never written to state beyond the input you provide; the data source ID is the hashed token.
+Retrieves information about an existing AI-SecurityGw API key via `/key/info`. Pass either the raw key or its hashed token. The raw key value is never written to state beyond the input you provide; the data source ID is the hashed token.
 
 ## Example Usage
 

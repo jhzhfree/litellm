@@ -1,12 +1,12 @@
-# AWS 上的 LiteLLM（ECS Fargate）
+# AWS 上的 AI-SecurityGw（ECS Fargate）
 
-在 AWS 上部署组件化的 LiteLLM 代理：
+在 AWS 上部署组件化的 AI-SecurityGw 代理：
 
 - **VPC**，在你传入的各个 AZ 中包含公有 + 私有子网，以及一个 NAT 网关（传入现有 `vpc_id` 时跳过）
 - **Aurora Postgres** 集群 — 一个写入实例 + 一个读取实例，**IAM 数据库认证已启用**（`create_database = false` 时跳过）
 - **ElastiCache Redis**（私有，复制组，支持多可用区故障转移以及静态 + 传输中加密），用于缓存 + 限流（`create_redis = false` 时跳过）
 - **S3 存储桶**（私有、启用版本控制、SSE-S3）— 以 `S3_BUCKET_NAME` / `S3_REGION_NAME` 形式暴露给网关和后端，用于缓存后端、请求日志归档和 `/v1/files` 存储
-- **Secrets Manager** 条目，用于保存 `LITELLM_MASTER_KEY`（自动生成，`sk-…`）和 Aurora 主密码（仅用于引导）
+- **Secrets Manager** 条目，用于保存 `AI_SECURITYGW_MASTER_KEY`（自动生成，`sk-…`）和 Aurora 主密码（仅用于引导）
 - **ECS Fargate 集群**，运行三个服务 — `gateway`、`backend`、`ui`
 - **Application Load Balancer**（公有，HTTP/80）采用基于路径的路由：
   - LLM 数据平面前缀（`/v1/chat/*`、`/v1/embeddings`、…）→ `gateway`
@@ -41,7 +41,7 @@ redis_url       = "rediss://:...@cache.internal:6379"
 
 将 URL 留空则完全不使用该组件运行：
 
-- 无数据库：没有虚拟密钥、团队、支出跟踪或 UI 持久化，并且不设置 `STORE_MODEL_IN_DB`，因此模型来自 `proxy_config`。请求仅通过 `LITELLM_MASTER_KEY` 认证。
+- 无数据库：没有虚拟密钥、团队、支出跟踪或 UI 持久化，并且不设置 `STORE_MODEL_IN_DB`，因此模型来自 `proxy_config`。请求仅通过 `AI_SECURITYGW_MASTER_KEY` 认证。
 - 无 Redis：限流、预算和路由冷却按任务而非集群范围生效，这只有在每个服务仅一个任务时才合理。
 
 ## Aurora + IAM 认证
@@ -74,13 +74,13 @@ proxy_config = {
     },
   ]
   general_settings = {
-    master_key   = "os.environ/LITELLM_MASTER_KEY"
+    master_key   = "os.environ/AI_SECURITYGW_MASTER_KEY"
     database_url = "os.environ/DATABASE_URL"
   }
 }
 ```
 
-LiteLLM 会将 YAML 中的 `os.environ/<NAME>` 引用解析为容器环境变量。这意味着提供商 API 密钥应放在 `*_extra_secrets`（下一节）中，而你的 YAML 只需按名称引用它们。
+AI-SecurityGw 会将 YAML 中的 `os.environ/<NAME>` 引用解析为容器环境变量。这意味着提供商 API 密钥应放在 `*_extra_secrets`（下一节）中，而你的 YAML 只需按名称引用它们。
 
 ### 额外环境变量
 
@@ -203,7 +203,7 @@ gateway_metrics_port               = 4001
 gateway_target_requests_per_second = 90
 gateway_target_tokens_per_second   = 6000000
 gateway_tokens_metric = {
-  namespace  = "LiteLLM/Prometheus"
+  namespace  = "AI-SecurityGw/Prometheus"
   dimensions = { ClusterName = "acme-litellm-prod", TaskDefinitionFamily = "acme-litellm-prod-gateway" }
 }
 ```
@@ -242,7 +242,7 @@ collector_enabled = true
 ```bash
 cd terraform/litellm/aws/examples/default
 export TF_VAR_litellm_master_key="sk-..."   # the tenant's master key
-export TF_VAR_litellm_license="lic-..."     # their LITELLM_LICENSE
+export TF_VAR_litellm_license="lic-..."     # their AI_SECURITYGW_LICENSE
 
 terraform apply \
   -var "region=us-west-2" \
@@ -270,7 +270,7 @@ module "litellm" {
 `litellm_master_key` 和 `litellm_license` 都是可选的：
 
 - 省略 `litellm_master_key` → 堆栈自动生成一个随机的 `sk-…` 值（试用/开发路径）。
-- 省略 `litellm_license` → 不创建许可证密钥，网关/后端在没有 `LITELLM_LICENSE` 的情况下运行（仅 OSS）。
+- 省略 `litellm_license` → 不创建许可证密钥，网关/后端在没有 `AI_SECURITYGW_LICENSE` 的情况下运行（仅 OSS）。
 
 这些值请使用 `TF_VAR_*` 环境变量，而不是 tfvars 文件 — 写入 tfvars 文件的值会进入 `terraform.tfstate` 以及任何已提交的示例文件。
 
@@ -324,7 +324,7 @@ module "litellm" {
 
 ## 镜像拉取
 
-默认拉取 `ghcr.io/berriai/litellm-<component>:${image_tag}`，该镜像可匿名读取。共有四个镜像：`litellm-gateway`、`litellm-backend`、`litellm-ui` 和 `litellm-migrations`（仅由一次性迁移任务使用的精简镜像 — 对写入数据库运行 `prisma migrate deploy` 后退出）。已发布的模块版本（Terraform Registry `BerriAI/litellm/aws`）会将 `image_tag` 固定为其自身的发布标签，因此升级模块版本会同时升级所有四个镜像。这个 monorepo 的 git ref 没有自己发布的镜像，因此此时 `image_tag` 是必填的。设置 `image_tag` 可固定到其他 LiteLLM 发布版本，或设置 `image_registry` 从镜像仓库拉取同样的四个镜像。仅在需要按组件覆盖时设置 `gateway_image` / `backend_image` / `ui_image` / `migrations_image`（自定义构建、不同标签）。要从私有仓库拉取：
+默认拉取 `ghcr.io/berriai/litellm-<component>:${image_tag}`，该镜像可匿名读取。共有四个镜像：`litellm-gateway`、`litellm-backend`、`litellm-ui` 和 `litellm-migrations`（仅由一次性迁移任务使用的精简镜像 — 对写入数据库运行 `prisma migrate deploy` 后退出）。已发布的模块版本（Terraform Registry `BerriAI/litellm/aws`）会将 `image_tag` 固定为其自身的发布标签，因此升级模块版本会同时升级所有四个镜像。这个 monorepo 的 git ref 没有自己发布的镜像，因此此时 `image_tag` 是必填的。设置 `image_tag` 可固定到其他 AI-SecurityGw 发布版本，或设置 `image_registry` 从镜像仓库拉取同样的四个镜像。仅在需要按组件覆盖时设置 `gateway_image` / `backend_image` / `ui_image` / `migrations_image`（自定义构建、不同标签）。要从私有仓库拉取：
 
 - **ECR（同账户）**：执行角色已有 `AmazonECSTaskExecutionRolePolicy`，它授予同账户仓库的 ECR 拉取权限。无需额外配置。
 - **ECR（跨账户）**：为执行角色附加策略，允许对外部仓库 ARN 执行 `ecr:GetAuthorizationToken` + `ecr:BatchGetImage`。

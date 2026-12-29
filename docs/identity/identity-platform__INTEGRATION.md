@@ -66,7 +66,7 @@
 
 - 身份平台：`identity-platform/compose.yaml`、`realm.json`、`smoke.py`、`.env`（`IDENTITY_DB_PASSWORD` / `IDENTITY_ADMIN_USER` / `IDENTITY_ADMIN_PASSWORD`）
 - 网关 JWT：`litellm/proxy/auth/handle_jwt.py`（`JWTHandler`）、`litellm/proxy/auth/user_api_key_auth.py`（请求分派）
-- 配置类型：`litellm/proxy/_types.py` 的 `LiteLLM_JWTAuth`（4938 起）、`JWTIssuerConfig`（4843 起）、`RoleMapping`（4781）
+- 配置类型：`litellm/proxy/_types.py` 的 `AI-SecurityGw_JWTAuth`（4938 起）、`JWTIssuerConfig`（4843 起）、`RoleMapping`（4781）
 - 启动初始化：`litellm/proxy/proxy_server.py:11372-11404`（`initialize_jwt_auth`）
 - SSO：`litellm/proxy/management_endpoints/ui_sso.py`（`/sso/key/generate` 1140 起、`/sso/callback` 2297 起）、`litellm/proxy/config_resolvers/sso.py`（环境变量映射）
 - UI：`ui/litellm-dashboard/src/app/login/LoginPage.tsx`（SSO 按钮/自动跳转）
@@ -105,7 +105,7 @@
 
 ### 2.3 claims → 网关身份映射（真实字段名）
 
-全部定义在 `litellm/proxy/_types.py` 的 `LiteLLM_JWTAuth` / `JWTIssuerConfig`。常用字段：
+全部定义在 `litellm/proxy/_types.py` 的 `AI-SecurityGw_JWTAuth` / `JWTIssuerConfig`。常用字段：
 
 | 字段 | 作用 |
 |---|---|
@@ -239,7 +239,7 @@ TOKEN=$(curl -s -X POST \
 
 ```yaml
 general_settings:
-  master_key: os.environ/LITELLM_MASTER_KEY
+  master_key: os.environ/AI_SECURITYGW_MASTER_KEY
   store_model_in_db: true
   enable_jwt_auth: true
   litellm_jwtauth:
@@ -417,7 +417,7 @@ curl -s -o /dev/null -w '%{http_code}\n' \
 - `identity-platform/DESIGN.md`（目标态设计，非当前实现）
 - `identity-platform/VALIDATION.md`（已通过的组件级验证）
 - `identity-platform/realm.json` / `smoke.py` / `compose.yaml`
-- `litellm/proxy/_types.py`（`LiteLLM_JWTAuth` / `JWTIssuerConfig` / `RoleMapping`）
+- `litellm/proxy/_types.py`（`AI-SecurityGw_JWTAuth` / `JWTIssuerConfig` / `RoleMapping`）
 - `litellm/proxy/auth/handle_jwt.py`（`JWTHandler`）
 - `litellm/proxy/management_endpoints/ui_sso.py`、`litellm/proxy/config_resolvers/sso.py`
 - `tests/e2e/gateway/perf_ci_config.yml`（JWT 配置样例）

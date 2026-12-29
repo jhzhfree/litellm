@@ -1,6 +1,6 @@
-# LiteLLM Architecture - LiteLLM SDK + AI Gateway
+# AI-SecurityGw Architecture - AI-SecurityGw SDK + AI Gateway
 
-This document helps contributors understand where to make changes in LiteLLM.
+This document helps contributors understand where to make changes in AI-SecurityGw.
 
 For why a layer is shaped the way it is, read the architecture decision records in [`docs/adrs/`](../adrs/AGENTS.md) (Python SDK and proxy) and [`litellm-rust/docs/adrs/`](../../litellm-rust/docs/adrs/AGENTS.md) (Rust core)
 
@@ -8,12 +8,12 @@ For why a layer is shaped the way it is, read the architecture decision records 
 
 ## How It Works
 
-The LiteLLM AI Gateway (Proxy) uses the LiteLLM SDK internally for all LLM calls:
+The AI-SecurityGw AI Gateway (Proxy) uses the AI-SecurityGw SDK internally for all LLM calls:
 
 ```
-OpenAI SDK (client)    ──▶  LiteLLM AI Gateway (proxy/)  ──▶  LiteLLM SDK (litellm/)  ──▶  LLM API
-Anthropic SDK (client) ──▶  LiteLLMAI Gateway (proxy/)  ──▶  LiteLLM SDK (litellm/)  ──▶  LLM API
-Any HTTP client        ──▶  LiteLLMAI Gateway (proxy/)  ──▶  LiteLLM SDK (litellm/)  ──▶  LLM API
+OpenAI SDK (client)    ──▶  AI-SecurityGw AI Gateway (proxy/)  ──▶  AI-SecurityGw SDK (litellm/)  ──▶  LLM API
+Anthropic SDK (client) ──▶  AI-SecurityGwAI Gateway (proxy/)  ──▶  AI-SecurityGw SDK (litellm/)  ──▶  LLM API
+Any HTTP client        ──▶  AI-SecurityGwAI Gateway (proxy/)  ──▶  AI-SecurityGw SDK (litellm/)  ──▶  LLM API
 ```
 
 The **AI Gateway** adds authentication, rate limiting, budgets, and routing on top of the SDK.
@@ -185,10 +185,10 @@ graph LR
     end
 
     subgraph "PostgreSQL (proxy/schema.prisma)"
-        Keys["LiteLLM_VerificationToken"]
-        Teams["LiteLLM_TeamTable"]
-        SpendLogs["LiteLLM_SpendLogs"]
-        Users["LiteLLM_UserTable"]
+        Keys["AI-SecurityGw_VerificationToken"]
+        Teams["AI-SecurityGw_TeamTable"]
+        SpendLogs["AI-SecurityGw_SpendLogs"]
+        Users["AI-SecurityGw_UserTable"]
     end
 
     Auth --> InternalCache
@@ -247,7 +247,7 @@ Cost lookup falls back to the response model when the provider-reported name can
 
 Database entities and the operations on them live in two packages at the root of `litellm/` so both the gateway (`proxy/`) and the SDK can use them without importing proxy internals:
 
-- `litellm/models/` holds the canonical Pydantic definitions for every persisted entity (`LiteLLM_VerificationToken`, `LiteLLM_TeamTable`, `LiteLLM_UserTable`, etc.). `proxy/_types.py` re-exports these for backwards compatibility, so existing imports keep working.
+- `litellm/models/` holds the canonical Pydantic definitions for every persisted entity (`AI-SecurityGw_VerificationToken`, `AI-SecurityGw_TeamTable`, `AI-SecurityGw_UserTable`, etc.). `proxy/_types.py` re-exports these for backwards compatibility, so existing imports keep working.
 - `litellm/repositories/` holds the data-access layer. `BaseRepository[T]` provides the generic CRUD (`find_by_id`, `find_many`, `create`, `update`, `delete`, `count`, `exists`); entity repositories such as `VerificationTokenRepository`, `TeamRepository`, and `UserRepository` add domain-specific queries and writes on top of it.
 
 Conventions to follow when touching this layer:
@@ -255,7 +255,7 @@ Conventions to follow when touching this layer:
 | Concern | How it's handled |
 |---------|------------------|
 | JSON columns | Prisma `Json` columns are stored as JSON strings. Repositories `json.dumps()` on write and `json.loads()` on read (see `_to_model` and the `_build_*_data` helpers). |
-| Archive-then-delete | `delete_team` / `delete_token` copy the row into the `LiteLLM_Deleted*` table and delete the original inside a single `prisma_client.db.tx()` transaction. Archive payloads are built explicitly so only columns that exist on the archive table are written. |
+| Archive-then-delete | `delete_team` / `delete_token` copy the row into the `AI-SecurityGw_Deleted*` table and delete the original inside a single `prisma_client.db.tx()` transaction. Archive payloads are built explicitly so only columns that exist on the archive table are written. |
 | Column vs. field names | Where a model field differs from its DB column (for example `org_id` maps to the `organization_id` column), the repository translates in both directions rather than relying on Pydantic to guess. |
 | Array mutations | Adds use Prisma's atomic `push` (`add_member`, `add_admin`, `add_models`) to avoid read-modify-write races. Removals fall back to read-modify-write because Prisma has no atomic array remove. |
 

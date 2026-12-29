@@ -1,6 +1,6 @@
 # litellm_project Resource
 
-Manages a project in LiteLLM. Projects sit between teams and keys in the hierarchy, allowing fine-grained budget and model access control within a team
+Manages a project in AI-SecurityGw. Projects sit between teams and keys in the hierarchy, allowing fine-grained budget and model access control within a team
 
 ## Example Usage
 
@@ -55,7 +55,7 @@ The following arguments are supported:
 
 In addition to all arguments above, the following attributes are exported:
 
-* `id` - The project ID assigned by LiteLLM
+* `id` - The project ID assigned by AI-SecurityGw
 * `spend` - Current spend for the project
 * `created_at` - Timestamp when the project was created
 * `updated_at` - Timestamp when the project was last updated

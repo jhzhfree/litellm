@@ -71,7 +71,7 @@ def _print_policies_on_startup(
     Print loaded policies to console on startup (similar to model list).
     """
     header: Final = (
-        f"{_green_color_code}\nLiteLLM Policy Engine: Loaded {len(policies_config)} policies{_reset_color_code}\n"
+        f"{_green_color_code}\nAI-SecurityGw Policy Engine: Loaded {len(policies_config)} policies{_reset_color_code}\n"
     )
     policy_lines: Final = tuple(
         chain.from_iterable(

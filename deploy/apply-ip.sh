@@ -91,17 +91,17 @@ values.update({
     "GATEWAY_PUBLIC_URL": gateway_url,
     "IDENTITY_PUBLIC_URL": identity_url,
     "PROMETHEUS_PUBLIC_URL": prometheus_url,
-    "LITELLM_UI_IDENTITY_ADMIN_URL": identity_url + "/admin/",
-    "LITELLM_UI_PROMETHEUS_URL": prometheus_url + "/",
+    "AI_SECURITYGW_UI_IDENTITY_ADMIN_URL": identity_url + "/admin/",
+    "AI_SECURITYGW_UI_PROMETHEUS_URL": prometheus_url + "/",
     "PYTHON_IMAGE": f"{registry_host}/ai-gw/python:{image_tag}",
     "UI_IMAGE": f"{registry_host}/ai-gw/ui:{image_tag}",
     "RUST_IMAGE": f"{registry_host}/ai-gw/rust:{image_tag}",
 })
-values.setdefault("LITELLM_BACKEND_URL", "")
+values.setdefault("AI_SECURITYGW_BACKEND_URL", "")
 deploy_order = [
     "DEPLOY_HOST_IP", "REGISTRY_HOST", "IMAGE_TAG", "BUILD_PROXY",
     "GATEWAY_PUBLIC_URL", "IDENTITY_PUBLIC_URL", "PROMETHEUS_PUBLIC_URL",
-    "LITELLM_BACKEND_URL", "LITELLM_UI_IDENTITY_ADMIN_URL", "LITELLM_UI_PROMETHEUS_URL",
+    "AI_SECURITYGW_BACKEND_URL", "AI_SECURITYGW_UI_IDENTITY_ADMIN_URL", "AI_SECURITYGW_UI_PROMETHEUS_URL",
     "CORE_PORT", "MONITOR_PORT", "PYTHON_IMAGE", "UI_IMAGE", "RUST_IMAGE",
 ]
 write_env(deploy_env, values, deploy_order)
@@ -173,7 +173,7 @@ if [[ "$restart" -eq 1 ]]; then
     fi
   done
   if [[ -n "$gateway_compose" ]]; then
-    docker compose -p ai-tokengw -f "$gateway_compose" up -d --force-recreate core ui
+    docker compose -p ai-securitygw -f "$gateway_compose" up -d --force-recreate core ui
   else
     echo "skip gateway restart: no docker-compose.yml or docker-compose.prod.yml in $script_dir" >&2
   fi

@@ -5,10 +5,10 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 Up to `0.4.0` the provider had its own version line, cut from the headings in
-this file. It now ships at the **LiteLLM version**, on every LiteLLM release
+this file. It now ships at the **AI-SecurityGw version**, on every AI-SecurityGw release
 channel, built from the same commit as the proxy (see `RELEASING.md`). The
 headings below no longer drive a release; they record what changed and which
-LiteLLM line first carried it. A change that breaks existing configurations
+AI-SecurityGw line first carried it. A change that breaks existing configurations
 or state must be called out loudly here, because the version number can no
 longer signal it.
 
@@ -52,7 +52,7 @@ longer signal it.
 ### Fixed
 
 - **model**: `additional_drop_params` in `litellm_model.additional_litellm_params` is now sent to the proxy as the deployment's `additional_drop_params` list, the same list a `model_list` entry takes. Before, the provider never sent the list and instead deleted every key it named from `litellm_params`, so a `store` or `vertex_location` listed there was lost and requests still carried the parameters (#38349). The value must be a JSON list of parameter names such as `jsonencode(["store"])`, which `terraform plan` now checks, and `null` entries are skipped as before. When the configuration sets the list, refresh reads the stored list back from the proxy, so a list changed outside Terraform shows up as drift. On a model an older provider created, the proxy has no stored list, so the first plan after upgrading shows the list and every listed key the configuration sets as changes, since that apply writes them. A write-only secret such as `model_api_key_wo` is never shown in a plan
-- **user**: `litellm_user` updates no longer send `blocked`, which `/user/update` writes into the user table where no such column exists, so every update failed with a 400 (`Could not find field at upsertOneLiteLLM_UserTable.create.blocked`). Create still sends `blocked`, including `false`, so a `default_internal_user_params.blocked` on the proxy cannot block the auto-created key. Changing `blocked` after creation has no effect, since the proxy has no user-level block; use `litellm_key_block` instead
+- **user**: `litellm_user` updates no longer send `blocked`, which `/user/update` writes into the user table where no such column exists, so every update failed with a 400 (`Could not find field at upsertOneAI-SecurityGw_UserTable.create.blocked`). Create still sends `blocked`, including `false`, so a `default_internal_user_params.blocked` on the proxy cannot block the auto-created key. Changing `blocked` after creation has no effect, since the proxy has no user-level block; use `litellm_key_block` instead
 - **key**: `litellm_key` and `litellm_key_block` drop a key deleted outside Terraform from state again now that `/key/info` serves deleted keys with `status = "deleted"` instead of a 404, so plan recreates it, and destroying a `litellm_key` the proxy already deleted succeeds instead of failing on the 404 `No keys found` from `/key/delete`
 - **model**: `litellm_model` refresh now reads the `{"data": [...]}` envelope `/model/info` returns, so `model_info` fields changed outside Terraform show up as drift instead of silently keeping the previous state
 - **key**: An update that changes `team_id` and fails because the key was already cascade-deleted along with its previous team now recovers by recreating the key under the new team, instead of aborting the apply. The key's absence is confirmed against the proxy first, so an unrelated failure still errors out, and a `team_id` change between two teams that both still exist stays a plain in-place update
@@ -74,13 +74,13 @@ longer signal it.
 - **model** (breaking): on a proxy that includes [#46902](https://github.com/BerriAI/litellm/pull/46902), `litellm_model` updates now save the `model_info` the provider sends to `/model/update`, so `pricing_base_model`, `tier` and `mode` changes take effect. The first apply after upgrading the proxy overwrites values set outside Terraform with the configuration's, including `tier`, which defaults to `free`, and `base_model`, which falls back to the deployment name when `pricing_base_model` is unset. Run `terraform plan` before that apply and copy any value to keep into the configuration
 - **model** (breaking): a key named in `additional_litellm_params.additional_drop_params` is no longer deleted from the deployment's `litellm_params`. A configuration that also sets that key, such as `vertex_location`, stores it on the deployment at its next apply, and the proxy applies the drop list to requests instead. For `vertex_location` this changes routing. `/v1/messages` calls now go to the configured region, while chat completions drop a listed `vertex_location` and use the default region. To keep such a key off a deployment, remove its attribute and replace the model with `terraform apply -replace`, which gives it a new model id, since an update keeps a stored value the provider leaves out. `model`, `custom_llm_provider` and `merge_reasoning_content_in_choices` are always sent. A value that is not a JSON list of names, such as a bare `"store"` or an empty string, now fails the plan, and with it `terraform destroy`, instead of being stored as a string the proxy ignores. Rewrite it as `jsonencode([...])`, or remove the model without fixing it through `terraform destroy -refresh=false`
 - **key** (breaking): `model_max_budget` on `litellm_key` is now a JSON string of per-model budget objects (`jsonencode({"gpt-4o-mini" = {budget_limit = 50, time_period = "30d"}})`), matching `litellm_user`, `litellm_budget` and `litellm_tag`. The old `map(number)` form sent bare numbers to `/key/generate`, which the proxy rejects with a 500 (`'int' object is not iterable`), so every key with a non-empty `model_max_budget` failed to apply. Existing state upgrades automatically (schema version 1) and the attribute is refilled from the proxy on the next read; configurations still using the map form must be rewritten
-- **Versioning**: the provider is now published at the LiteLLM version, from the same commit as the proxy, on every LiteLLM release (dev, rc, stable). The `0.x` line ends at `0.4.0`; a `~> 0.4` constraint will not receive further releases, so re-pin to the LiteLLM version your proxy runs (for example `~> 1.99.0`). Existing `0.x` versions remain in the registry and keep verifying
+- **Versioning**: the provider is now published at the AI-SecurityGw version, from the same commit as the proxy, on every AI-SecurityGw release (dev, rc, stable). The `0.x` line ends at `0.4.0`; a `~> 0.4` constraint will not receive further releases, so re-pin to the AI-SecurityGw version your proxy runs (for example `~> 1.99.0`). Existing `0.x` versions remain in the registry and keep verifying
 
 ## [0.4.0] - 2026-08-06
 
 ### Fixed
 
-- **organization**: Send `PATCH` instead of `POST` to `/organization/update` and `/organization/member_update`, matching the methods the LiteLLM proxy serves; organization and organization member updates previously failed with a 405
+- **organization**: Send `PATCH` instead of `POST` to `/organization/update` and `/organization/member_update`, matching the methods the AI-SecurityGw proxy serves; organization and organization member updates previously failed with a 405
 - **team_member**: Include `role` in the update payload so a role change on an existing `litellm_team_member` is applied instead of being silently dropped
 
 ### Changed
@@ -124,7 +124,7 @@ Released from the mirror repository before the source move was complete; this en
 
 **Migration steps for existing `litellm_key` resources:**
 
-1. Find the `token_id` for each key via the LiteLLM UI or `GET /key/info?key=<your-key>`
+1. Find the `token_id` for each key via the AI-SecurityGw UI or `GET /key/info?key=<your-key>`
 2. Remove the old resource from state:
    ```
    terraform state rm litellm_key.example
@@ -221,18 +221,18 @@ resource "aws_ssm_parameter" "litellm_key" {
   - Consolidated all scattered example files into organized documentation structure
   - Enhanced all resource documentation with multiple real-world examples
   - Added comprehensive cross-resource integration examples
-- **Vector Store Documentation**: Updated to reflect only officially supported LiteLLM providers
+- **Vector Store Documentation**: Updated to reflect only officially supported AI-SecurityGw providers
   - Removed unsupported providers (Pinecone, Weaviate, Chroma, Qdrant, Milvus, FAISS)
   - Added accurate examples for supported providers: AWS Bedrock Knowledge Bases, OpenAI Vector Stores, Azure Vector Stores, Vertex AI RAG Engine, PG Vector
   - Updated provider-specific parameters with correct configurations
-  - Added references to official LiteLLM documentation
+  - Added references to official AI-SecurityGw documentation
 - **Project Organization**: Cleaned up project structure
   - Removed scattered example files from root directory
   - Consolidated all examples into comprehensive documentation
   - Updated README.md to reflect current capabilities and structure
 
 ### Fixed
-- Corrected vector store provider documentation to match LiteLLM's official capabilities
+- Corrected vector store provider documentation to match AI-SecurityGw's official capabilities
 - Updated all documentation links and references for accuracy
 
 ## [0.3.11] - 2025-08-10
@@ -307,8 +307,8 @@ resource "aws_ssm_parameter" "litellm_key" {
 ## [0.3.6] - 2025-08-08
 
 ### Fixed
-- Fixed issue where models deleted from LiteLLM proxy caused terraform plan to fail instead of planning recreation
-- Enhanced ErrorResponse struct to properly parse LiteLLM proxy error format with Detail field
+- Fixed issue where models deleted from AI-SecurityGw proxy caused terraform plan to fail instead of planning recreation
+- Enhanced ErrorResponse struct to properly parse AI-SecurityGw proxy error format with Detail field
 - Improved isModelNotFoundError function to detect "not found on litellm proxy" messages in Detail.Error field
 
 ## [0.3.5] - 2025-08-08
@@ -334,7 +334,7 @@ resource "aws_ssm_parameter" "litellm_key" {
 ## [0.2.8] - 2025-04-23
 
 ### Fixed
-- Added delay after model creation to fix "model not found" errors when the LiteLLM proxy hasn't fully registered the model yet
+- Added delay after model creation to fix "model not found" errors when the AI-SecurityGw proxy hasn't fully registered the model yet
 
 ## [0.2.7] - 2025-04-23
 
@@ -370,7 +370,7 @@ resource "aws_ssm_parameter" "litellm_key" {
 ## [1.0.0] - 2024-01-17
 
 ### Added
-- Initial release of the LiteLLM Terraform Provider
-- Support for managing LiteLLM models
+- Initial release of the AI-SecurityGw Terraform Provider
+- Support for managing AI-SecurityGw models
 - Support for managing teams and team members
 - Comprehensive documentation for all resources

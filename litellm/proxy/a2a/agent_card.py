@@ -157,7 +157,7 @@ def _filter_capabilities(upstream_capabilities: object) -> Mapping[str, object]:
 
 
 def _default_litellm_provider(proxy_base_url: str) -> Mapping[str, str]:
-    return {"organization": "LiteLLM Proxy", "url": proxy_base_url}
+    return {"organization": "AI-SecurityGw", "url": proxy_base_url}
 
 
 def merge_agent_card(

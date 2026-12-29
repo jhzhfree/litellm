@@ -51,7 +51,7 @@ BURST_SIZE: Final = 16
 CACHE_SETTINGS: Final[Mapping[str, JsonValue]] = {"cache": True, "cache_params": {"type": "redis"}}
 STDOUT_CAP: Final = 4096
 POLICY_COUNT: Final = 60
-POLICY_LIST_HEADER: Final = "LiteLLM Policy Engine: Loaded"
+POLICY_LIST_HEADER: Final = "AI-SecurityGw Policy Engine: Loaded"
 TRUNCATION_MARKER: Final = "litellm_truncated"
 DEPRECATED_FLAG: Final = "--enforce_prisma_migration_check"
 DEPRECATED_FLAG_NOTICE: Final = "--enforce_prisma_migration_check is deprecated and has no effect"
@@ -465,7 +465,7 @@ def test_plain_logs_control_prints_startup_text(gateway: Gateway, tmp_path: Path
             log,
         )
     assert any(PLAIN_LOG_LINE.match(line) and REDIS_AUTH_CACHE_LINE in line for line in plaintext), log
-    assert any(line.startswith(f"LiteLLM Proxy: {CONNECTION_BUDGET_LINE}") for line in plaintext), log
+    assert any(line.startswith(f"AI-SecurityGw: {CONNECTION_BUDGET_LINE}") for line in plaintext), log
 
 
 def _records(log: str) -> tuple[dict[str, JsonValue], ...]:

@@ -228,10 +228,8 @@ def test_model_max_budget_update_is_refused_by_the_handler_without_a_license(gat
             assert rejected.json() == {
                 "detail": {
                     "error": "Invalid model_max_budget: You must have an enterprise license to set model_max_budget. "
-                    "You must be a LiteLLM Enterprise user to use this feature. If you have a license please set "
-                    "`LITELLM_LICENSE` in your env. Get a 7 day trial key here: https://www.litellm.ai/enterprise#trial. "
-                    "\nPricing: https://www.litellm.ai/#pricing. Example of valid model_max_budget: "
-                    "https://docs.litellm.ai/docs/proxy/users"
+                    "You must be an AI-SecurityGw licensed user to use this feature. If you have a license please set "
+                    "`AI_SECURITYGW_LICENSE` in your env."
                 }
             }, rejected.text
             assert _budget_row(budget_id) == before

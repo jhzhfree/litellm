@@ -2,7 +2,7 @@
 
 ## 边界迁移
 
-将领域组合保留在此处，将执行机制保留在 `litellm-host-python` 中。一个辅助函数不能仅仅因为使用了 PyO3 就属于运行时适配器。LiteLLM 的参数规则、提供商默认值、公共响应、公共异常策略以及缓存或密钥管理器兼容性仍然是产品的职责
+将领域组合保留在此处，将执行机制保留在 `litellm-host-python` 中。一个辅助函数不能仅仅因为使用了 PyO3 就属于运行时适配器。AI-SecurityGw 的参数规则、提供商默认值、公共响应、公共异常策略以及缓存或密钥管理器兼容性仍然是产品的职责
 
 桥接层向运行时适配器提供 Python 生命周期绑定和公共流构造。保留单一的内联协程驱动器。移除宿主中硬编码的导入时，不得引入另一个驱动器或为调用方钩子另起 asyncio 任务
 
@@ -61,14 +61,14 @@
 
 ## 职责
 
-`python-bridge` 是 Python LiteLLM 与 Rust 转换之间的 PyO3 边界。
-保持本 crate 精简。它暴露 LiteLLM Rust API、组装领域请求、
+`python-bridge` 是 Python AI-SecurityGw 与 Rust 转换之间的 PyO3 边界。
+保持本 crate 精简。它暴露 AI-SecurityGw Rust API、组装领域请求、
 将领域错误映射为 Python 异常，并将通用转换和
 GIL 处理委托给 `litellm-host-python`。
 
 ## 桥接形态
 
-- 每个顶层 LiteLLM 路由优先只提供一个稳定方法，例如
+- 每个顶层 AI-SecurityGw 路由优先只提供一个稳定方法，例如
   `messages(...)`，调用对应的 `litellm-inference-<fmt>` 入口点。
 - 除非有实测理由，不要为每个提供商辅助函数添加一个导出的 PyO3 函数。
 - 提供商分派属于 `litellm-inference-*` 路由 crate（例如

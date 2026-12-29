@@ -17,7 +17,7 @@ litellm/proxy/mcp_server/
   server.py                  # ASGI/MCP route handling, sessions, tool calls   [PR7: 7-arm only — move BYOK/OAuth pre-fetch into resolver]
   mcp_server_manager.py      # upstream server registry, clients, tool routing  [PR7: _create_mcp_client swaps resolve_mcp_auth -> resolve_credentials]
   auth/
-    user_api_key_auth_mcp.py # LiteLLM admission auth and MCP request headers
+    user_api_key_auth_mcp.py # AI-SecurityGw admission auth and MCP request headers
     token_exchange.py        # OAuth token exchange handling                    [unchanged, V1TokenExchangeAdapter delegates here]
     litellm_auth_handler.py  # authenticated-user adapter for MCP sessions
   client_allowlist.py        # gateway-level client application allowlist (mcp_allowed_clients), a leaf module with no litellm.proxy imports
@@ -38,7 +38,7 @@ litellm/proxy/mcp_server/
   toolset_db.py              # MCP toolset DB access
   rest_endpoints.py          # proxy REST facade for listing/calling MCP tools   [PR7: 7-arm only — pass identity + inbound token down instead of mcp_auth_header]
   openapi_to_mcp_generator.py# OpenAPI spec to MCP tool generation
-  sampling_handler.py        # MCP sampling to LiteLLM completion flow
+  sampling_handler.py        # MCP sampling to AI-SecurityGw completion flow
   elicitation_handler.py     # MCP elicitation relay flow
   semantic_tool_filter.py    # semantic filtering of available MCP tools
   tool_search.py             # opt-in virtual tools (mcp_tool_search + mcp_tool_call) for large catalogs
@@ -59,7 +59,7 @@ module materially harder to understand.
 
 ## Implementation Rules
 
-- Preserve the boundary between LiteLLM admission auth and upstream MCP auth.
+- Preserve the boundary between AI-SecurityGw admission auth and upstream MCP auth.
   Admission belongs in `auth/user_api_key_auth_mcp.py`. Upstream token exchange,
   delegated auth, per-user OAuth, BYOK, and raw header forwarding belong in the
   dedicated OAuth/header modules.
@@ -69,7 +69,7 @@ module materially harder to understand.
   correctly.
 - Be especially careful with legacy `delegate_auth_to_upstream: true`. `auth_type: oauth2`
   with `delegate_auth_to_upstream: true` is deprecated but still supported. A bare
-  `Authorization` that is a LiteLLM credential is validated and never forwarded. Any other
+  `Authorization` that is an AI-SecurityGw credential is validated and never forwarded. Any other
   bearer is the upstream token: it is forwarded, and the caller is admitted as the JWT or
   custom-auth user it also proves when that user is granted the server, else anonymously.
   New servers should use `auth_type: true_passthrough` or `auth_type: oauth_delegate`.
@@ -77,7 +77,7 @@ module materially harder to understand.
 - Keep database-backed fields in sync across migrations, typed models under
   `litellm/types/mcp.py` or `litellm/types/mcp_server/`, config loading, this
   package, and dashboard state when the field is user-visible.
-- Use the official MCP SDK types and established LiteLLM Pydantic models where
+- Use the official MCP SDK types and established AI-SecurityGw Pydantic models where
   they exist. Avoid untyped protocol dictionaries at package boundaries.
 - Keep security-sensitive logic easy to audit. Header forwarding, IP filtering,
   public internet checks, token storage, env var interpolation, and credential

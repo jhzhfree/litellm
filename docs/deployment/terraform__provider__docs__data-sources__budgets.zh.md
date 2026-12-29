@@ -1,6 +1,6 @@
 # litellm_budgets 数据源
 
-检索 LiteLLM 代理上配置的所有预算。
+检索 AI-SecurityGw 代理上配置的所有预算。
 
 ## 使用示例
 

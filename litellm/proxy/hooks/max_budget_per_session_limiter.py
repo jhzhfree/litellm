@@ -1,5 +1,5 @@
 """
-Per-Session Budget Limiter for LiteLLM Proxy.
+Per-Session Budget Limiter for AI-SecurityGw.
 
 Enforces a dollar-amount cap per session (identified by `session_id` /
 `x-litellm-trace-id`). After each successful LLM call the response cost is

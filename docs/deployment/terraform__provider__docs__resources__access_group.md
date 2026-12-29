@@ -2,12 +2,12 @@
 page_title: "litellm_access_group Resource - terraform-provider-litellm"
 subcategory: ""
 description: |-
-  Manages a LiteLLM model access group.
+  Manages an AI-SecurityGw model access group.
 ---
 
 # litellm_access_group (Resource)
 
-Manages a LiteLLM model access group. Access groups bundle model deployments under one name so keys and teams can be granted access to the whole group at once.
+Manages an AI-SecurityGw model access group. Access groups bundle model deployments under one name so keys and teams can be granted access to the whole group at once.
 
 ## Example Usage
 

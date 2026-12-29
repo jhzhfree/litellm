@@ -1,6 +1,6 @@
 # litellm_jwt_key_mapping
 
-Maps a JWT claim value to a LiteLLM virtual key. Every JWT client identified by a claim, typically `client_id`, `azp` or `sub`, then gets the model restrictions, budgets, rate limits, guardrails and spend tracking of the virtual key it maps to, without that key ever being handed to the client.
+Maps a JWT claim value to an AI-SecurityGw virtual key. Every JWT client identified by a claim, typically `client_id`, `azp` or `sub`, then gets the model restrictions, budgets, rate limits, guardrails and spend tracking of the virtual key it maps to, without that key ever being handed to the client.
 
 The mappings only take effect once JWT auth is enabled on the proxy, which is configuration rather than API state:
 
@@ -72,7 +72,7 @@ resource "litellm_jwt_key_mapping" "developer" {
 
 ## Attribute Reference
 
-- `id` - The mapping ID assigned by LiteLLM
+- `id` - The mapping ID assigned by AI-SecurityGw
 - `created_at` - Timestamp when the mapping was created
 - `updated_at` - Timestamp when the mapping was last updated
 - `created_by` - User who created the mapping

@@ -1,6 +1,6 @@
 # litellm_guardrail Resource
 
-Manages a guardrail in LiteLLM. Guardrails provide content filtering, PII detection, prompt injection protection, and more.
+Manages a guardrail in AI-SecurityGw. Guardrails provide content filtering, PII detection, prompt injection protection, and more.
 
 ## Example Usage
 
@@ -43,7 +43,7 @@ resource "litellm_guardrail" "pii_guard" {
 
 ## Attribute Reference
 
-* `id` - The guardrail ID assigned by LiteLLM.
+* `id` - The guardrail ID assigned by AI-SecurityGw.
 * `created_at` - Timestamp when the guardrail was created.
 
 ## Import

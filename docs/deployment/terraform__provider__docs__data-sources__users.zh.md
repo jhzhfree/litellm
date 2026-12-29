@@ -1,6 +1,6 @@
 # litellm_users 数据源
 
-检索一页 LiteLLM 用户，可使用可选的服务器端过滤器
+检索一页 AI-SecurityGw 用户，可使用可选的服务器端过滤器
 
 ## 使用示例
 

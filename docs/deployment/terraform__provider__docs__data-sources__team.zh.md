@@ -3,12 +3,12 @@
 page_title: "litellm_team Data Source - terraform-provider-litellm"
 subcategory: ""
 description: |-
-  Retrieves information about an existing LiteLLM team.
+  Retrieves information about an existing AI-SecurityGw team.
 ---
 
 # litellm_team (Data Source)
 
-通过 `/team/info` 检索现有 LiteLLM 团队的信息。使用它可引用在 Terraform 之外或其他配置中创建的团队。
+通过 `/team/info` 检索现有 AI-SecurityGw 团队的信息。使用它可引用在 Terraform 之外或其他配置中创建的团队。
 
 ## 示例用法
 

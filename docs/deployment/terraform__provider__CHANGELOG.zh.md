@@ -4,7 +4,7 @@
 
 格式基于 [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)。
 
-直到 `0.4.0` 之前，该提供商都有自己的版本线，从本文件的标题中截取。现在它随 **LiteLLM 版本**一起发布，在每个 LiteLLM 发布渠道上，与代理从同一个 commit 构建（参见 `RELEASING.md`）。下面的标题不再驱动发布；它们记录发生了哪些变化以及哪条 LiteLLM 版本线最先包含该变化。破坏现有配置或状态的变更必须在此醒目地指出，因为版本号不再能发出这种信号。
+直到 `0.4.0` 之前，该提供商都有自己的版本线，从本文件的标题中截取。现在它随 **AI-SecurityGw 版本**一起发布，在每个 AI-SecurityGw 发布渠道上，与代理从同一个 commit 构建（参见 `RELEASING.md`）。下面的标题不再驱动发布；它们记录发生了哪些变化以及哪条 AI-SecurityGw 版本线最先包含该变化。破坏现有配置或状态的变更必须在此醒目地指出，因为版本号不再能发出这种信号。
 
 ## [Unreleased]
 
@@ -38,7 +38,7 @@
 ### 修复
 
 - **model**：`litellm_model.additional_litellm_params` 中的 `additional_drop_params` 现在作为部署的 `additional_drop_params` 列表发送给代理，与 `model_list` 条目接受的列表相同。此前，提供商从不发送该列表，反而会从 `litellm_params` 中删除它命名的每个 key，因此其中列出的 `store` 或 `vertex_location` 会丢失，而请求仍带有这些参数（#38349）。该值必须是参数名称的 JSON 列表，例如 `jsonencode(["store"])`，`terraform plan` 现在会检查这一点，`null` 条目如前所述会被跳过。当配置设置了该列表时，刷新会从代理读回存储的列表，因此在 Terraform 之外更改的列表会显示为漂移。对于较旧提供商创建的模型，代理没有存储的列表，因此升级后的第一次 plan 会显示该列表以及配置设置的每个列出的 key 为更改，因为那次 apply 会写入它们。只写机密（例如 `model_api_key_wo`）永远不会显示在 plan 中
-- **user**：`litellm_user` 更新不再发送 `blocked`，因为 `/user/update` 会将其写入 user 表中不存在的列，导致每次更新都以 400 失败（`Could not find field at upsertOneLiteLLM_UserTable.create.blocked`）。创建时仍会发送 `blocked`，包括 `false`，因此代理上的 `default_internal_user_params.blocked` 不会阻止自动创建的密钥。创建后更改 `blocked` 无效，因为代理没有 user 级别的阻止；请改用 `litellm_key_block`
+- **user**：`litellm_user` 更新不再发送 `blocked`，因为 `/user/update` 会将其写入 user 表中不存在的列，导致每次更新都以 400 失败（`Could not find field at upsertOneAI-SecurityGw_UserTable.create.blocked`）。创建时仍会发送 `blocked`，包括 `false`，因此代理上的 `default_internal_user_params.blocked` 不会阻止自动创建的密钥。创建后更改 `blocked` 无效，因为代理没有 user 级别的阻止；请改用 `litellm_key_block`
 - **key**：`litellm_key` 和 `litellm_key_block` 现在会在密钥在 Terraform 之外被删除时再次将其从状态中移除，因为 `/key/info` 现在以 `status = "deleted"` 而非 404 提供已删除的密钥，因此 plan 会重新创建它，并且销毁代理已删除的 `litellm_key` 会成功，而不是因 `/key/delete` 返回 404 `No keys found` 而失败
 - **model**：`litellm_model` 刷新现在会读取 `/model/info` 返回的 `{"data": [...]}` 信封，因此在 Terraform 之外更改的 `model_info` 字段会显示为漂移，而不是静默保留先前的状态
 - **key**：更改 `team_id` 的更新如果该密钥已与其先前的团队一起被级联删除而失败，现在会通过在新的团队下重新创建密钥来恢复，而不是中止 apply。首先会针对代理确认密钥不存在，因此无关的失败仍会报错，而两个都仍然存在的团队之间的 `team_id` 更改仍是普通的就地更新
@@ -60,13 +60,13 @@
 - **model**（破坏性）：在包含 [#46902](https://github.com/BerriAI/litellm/pull/46902) 的代理上，`litellm_model` 更新现在会保存提供商发送到 `/model/update` 的 `model_info`，因此 `pricing_base_model`、`tier` 和 `mode` 的更改会生效。升级代理后的第一次 apply 会用配置中的值覆盖在 Terraform 之外设置的值，包括默认为 `free` 的 `tier`，以及在 `pricing_base_model` 未设置时回退到部署名称的 `base_model`。在该 apply 之前运行 `terraform plan`，并将任何需要保留的值复制到配置中
 - **model**（破坏性）：`additional_litellm_params.additional_drop_params` 中命名的 key 不再从部署的 `litellm_params` 中删除。同时设置该 key 的配置（例如 `vertex_location`）会在下次 apply 时将其存储在部署上，而代理会对请求应用丢弃列表。对于 `vertex_location`，这会改变路由。`/v1/messages` 调用现在会前往配置的区域，而 chat completions 会丢弃列表中列出的 `vertex_location` 并使用默认区域。要使这样的 key 不出现在部署上，请移除其属性并用 `terraform apply -replace` 替换模型，这会为其提供新的模型 ID，因为更新会保留提供商未包含但已存储的值。`model`、`custom_llm_provider` 和 `merge_reasoning_content_in_choices` 始终会发送。不是名称 JSON 列表的值（例如裸的 `"store"` 或空字符串）现在会使 plan 失败，并连带使 `terraform destroy` 失败，而不是作为代理忽略的字符串存储。请将其改写为 `jsonencode([...])`，或通过 `terraform destroy -refresh=false` 在不修复的情况下移除模型
 - **key**（破坏性）：`litellm_key` 上的 `model_max_budget` 现在是按模型预算对象的 JSON 字符串（`jsonencode({"gpt-4o-mini" = {budget_limit = 50, time_period = "30d"}})`），与 `litellm_user`、`litellm_budget` 和 `litellm_tag` 一致。旧的 `map(number)` 形式会向 `/key/generate` 发送裸数字，代理以 500 拒绝（`'int' object is not iterable`），因此每个带有非空 `model_max_budget` 的密钥都无法 apply。现有状态会自动升级（schema 版本 1），并在下一次读取时从代理重新填充该属性；仍使用 map 形式的配置必须重写
-- **版本控制**：提供商现在以 LiteLLM 版本发布，与代理来自同一个 commit，在每次 LiteLLM 发布（dev、rc、stable）时发布。`0.x` 线终止于 `0.4.0`；`~> 0.4` 约束将不再收到后续发布，因此请重新固定到你的代理运行的 LiteLLM 版本（例如 `~> 1.99.0`）。现有的 `0.x` 版本仍保留在注册表中并继续可验证
+- **版本控制**：提供商现在以 AI-SecurityGw 版本发布，与代理来自同一个 commit，在每次 AI-SecurityGw 发布（dev、rc、stable）时发布。`0.x` 线终止于 `0.4.0`；`~> 0.4` 约束将不再收到后续发布，因此请重新固定到你的代理运行的 AI-SecurityGw 版本（例如 `~> 1.99.0`）。现有的 `0.x` 版本仍保留在注册表中并继续可验证
 
 ## [0.4.0] - 2026-08-06
 
 ### 修复
 
-- **organization**：向 `/organization/update` 和 `/organization/member_update` 发送 `PATCH` 而不是 `POST`，与 LiteLLM 代理提供的方法一致；组织和组织成员更新此前会以 405 失败
+- **organization**：向 `/organization/update` 和 `/organization/member_update` 发送 `PATCH` 而不是 `POST`，与 AI-SecurityGw 代理提供的方法一致；组织和组织成员更新此前会以 405 失败
 - **team_member**：在更新 payload 中包含 `role`，使现有 `litellm_team_member` 上的角色更改被应用，而不是被静默丢弃
 
 ### 变更
@@ -110,7 +110,7 @@
 
 **现有 `litellm_key` 资源的迁移步骤：**
 
-1. 通过 LiteLLM UI 或 `GET /key/info?key=<your-key>` 找到每个密钥的 `token_id`
+1. 通过 AI-SecurityGw UI 或 `GET /key/info?key=<your-key>` 找到每个密钥的 `token_id`
 2. 从状态中移除旧资源：
    ```
    terraform state rm litellm_key.example
@@ -207,18 +207,18 @@ resource "aws_ssm_parameter" "litellm_key" {
   - 将所有分散的示例文件整合到有组织的文档结构中
   - 用多个真实世界的示例增强所有资源文档
   - 新增全面的跨资源集成示例
-- **向量存储文档**：更新以仅反映 LiteLLM 官方支持的提供商
+- **向量存储文档**：更新以仅反映 AI-SecurityGw 官方支持的提供商
   - 移除不支持的提供商（Pinecone、Weaviate、Chroma、Qdrant、Milvus、FAISS）
   - 为受支持的提供商添加准确的示例：AWS Bedrock Knowledge Bases、OpenAI Vector Stores、Azure Vector Stores、Vertex AI RAG Engine、PG Vector
   - 使用正确的配置更新特定于提供商的参数
-  - 新增对 LiteLLM 官方文档的引用
+  - 新增对 AI-SecurityGw 官方文档的引用
 - **项目组织**：清理项目结构
   - 从根目录移除分散的示例文件
   - 将所有示例整合到全面的文档中
   - 更新 README.md 以反映当前的能力和结构
 
 ### 修复
-- 更正向量存储提供商文档以匹配 LiteLLM 的官方能力
+- 更正向量存储提供商文档以匹配 AI-SecurityGw 的官方能力
 - 更新所有文档链接和引用以确保准确性
 
 ## [0.3.11] - 2025-08-10
@@ -293,8 +293,8 @@ resource "aws_ssm_parameter" "litellm_key" {
 ## [0.3.6] - 2025-08-08
 
 ### 修复
-- 修复从 LiteLLM 代理删除模型导致 terraform plan 失败而不是规划重新创建的问题
-- 增强 ErrorResponse 结构体以正确解析带 Detail 字段的 LiteLLM 代理错误格式
+- 修复从 AI-SecurityGw 代理删除模型导致 terraform plan 失败而不是规划重新创建的问题
+- 增强 ErrorResponse 结构体以正确解析带 Detail 字段的 AI-SecurityGw 代理错误格式
 - 改进 isModelNotFoundError 函数，以检测 Detail.Error 字段中的 "not found on litellm proxy" 消息
 
 ## [0.3.5] - 2025-08-08
@@ -320,7 +320,7 @@ resource "aws_ssm_parameter" "litellm_key" {
 ## [0.2.8] - 2025-04-23
 
 ### 修复
-- 在模型创建后增加延迟，以修复 LiteLLM 代理尚未完全注册模型时的 "model not found" 错误
+- 在模型创建后增加延迟，以修复 AI-SecurityGw 代理尚未完全注册模型时的 "model not found" 错误
 
 ## [0.2.7] - 2025-04-23
 
@@ -356,7 +356,7 @@ resource "aws_ssm_parameter" "litellm_key" {
 ## [1.0.0] - 2024-01-17
 
 ### 新增
-- LiteLLM Terraform Provider 的初始版本
-- 支持管理 LiteLLM 模型
+- AI-SecurityGw Terraform Provider 的初始版本
+- 支持管理 AI-SecurityGw 模型
 - 支持管理团队和团队成员
 - 为所有资源提供全面的文档

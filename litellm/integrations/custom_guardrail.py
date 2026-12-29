@@ -1614,7 +1614,7 @@ class CustomGuardrail(CustomLogger):
         }
 
         Args:
-            request_data: The original `request_data` passed to LiteLLM Proxy
+            request_data: The original `request_data` passed to AI-SecurityGw
         """
         requested_guardrails: Final = self.get_guardrail_from_metadata(request_data)
 

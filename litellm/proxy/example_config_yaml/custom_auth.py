@@ -49,5 +49,5 @@ async def generate_key_fn(data: GenerateKeyRequest):
     else:
         return {
             "decision": True,
-            "message": "This violates LiteLLM Proxy Rules. No team id provided.",
+            "message": "This violates AI-SecurityGw Rules. No team id provided.",
         }

@@ -1,6 +1,6 @@
-# LiteLLM Terraform 技术栈
+# AI-SecurityGw Terraform 技术栈
 
-两个自包含、可复用的 Terraform **模块**，用于部署**组件化**的 LiteLLM proxy —— 网关、后端和 UI 作为三个独立容器（规范 chart 见 `helm/litellm/`，采用相同的拆分方式）。
+两个自包含、可复用的 Terraform **模块**，用于部署**组件化**的 AI-SecurityGw proxy —— 网关、后端和 UI 作为三个独立容器（规范 chart 见 `helm/litellm/`，采用相同的拆分方式）。
 
 每个模块都**不声明自己的 `provider` 块**，因此可以用 `count` / `for_each` / `depends_on` 调用，由调用方控制 region、assume-role / impersonation、别名和 `default_tags`。开箱即用的根配置位于 `<stack>/examples/default/` —— 这是一条命令即可部署的路径。要将某个技术栈嵌入你自己的配置，请按 source 调用模块：
 
@@ -65,7 +65,7 @@ proxy 被拆分为三个可部署单元：
               │                                  │  (versioned)   │   │
               │   ┌────────────────────────┐    └────────────────┘   │
               │   │  Secrets Manager       │                         │
-              │   │  • LITELLM_MASTER_KEY  │    ┌────────────────┐   │
+              │   │  • AI_SECURITYGW_MASTER_KEY  │    ┌────────────────┐   │
               │   │  • DB master password  │    │ One-off ECS    │   │
               │   │  • user-supplied API   │    │ task: prisma   │   │
               │   │    keys (referenced)   │    │ migrate deploy │   │
@@ -109,7 +109,7 @@ proxy 被拆分为三个可部署单元：
               │                                  │  GCS bucket      │    │
               │   ┌────────────────────────┐    │  (versioned)     │    │
               │   │  Secret Manager        │    └──────────────────┘    │
-              │   │  • LITELLM_MASTER_KEY  │                            │
+              │   │  • AI_SECURITYGW_MASTER_KEY  │                            │
               │   │  • DB password         │    ┌──────────────────┐    │
               │   │  • user-supplied API   │    │ Cloud Run Job:   │    │
               │   │    keys (referenced)   │    │ prisma migrate   │    │
@@ -128,7 +128,7 @@ proxy 被拆分为三个可部署单元：
 
 ## 迁移
 
-LiteLLM 的 proxy 在启动时会运行 `prisma migrate deploy`，但在首次 apply 时，网关/后端可能会与空数据库竞争。两个技术栈都提供一次性迁移任务，针对后端镜像运行 `python litellm/proxy/prisma_migration.py`：
+AI-SecurityGw 的 proxy 在启动时会运行 `prisma migrate deploy`，但在首次 apply 时，网关/后端可能会与空数据库竞争。两个技术栈都提供一次性迁移任务，针对后端镜像运行 `python litellm/proxy/prisma_migration.py`：
 
 - AWS：一个 `aws_ecs_task_definition`（`litellm-migrations`）。使用 `aws ecs run-task` 运行 —— 命令会打印在 `terraform output` 中。
 - GCP：一个 `google_cloud_run_v2_job`（`litellm-migrations`）。使用 `gcloud run jobs execute` 运行 —— 命令会打印在 `terraform output` 中。

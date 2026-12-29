@@ -1,6 +1,6 @@
-# LiteLLM 架构 - LiteLLM SDK + AI 网关
+# AI-SecurityGw 架构 - AI-SecurityGw SDK + AI 网关
 
-本文档帮助贡献者了解在 LiteLLM 中应在何处进行修改。
+本文档帮助贡献者了解在 AI-SecurityGw 中应在何处进行修改。
 
 关于某一层为何采用当前形态，请阅读 [`docs/adrs/`](../adrs/AGENTS.md)（Python SDK 与代理）以及 [`litellm-rust/docs/adrs/`](../../litellm-rust/docs/adrs/AGENTS.md)（Rust 核心）中的架构决策记录。
 
@@ -8,12 +8,12 @@
 
 ## 工作原理
 
-LiteLLM AI 网关（代理）在所有 LLM 调用内部使用 LiteLLM SDK：
+AI-SecurityGw AI 网关（代理）在所有 LLM 调用内部使用 AI-SecurityGw SDK：
 
 ```
-OpenAI SDK (client)    ──▶  LiteLLM AI Gateway (proxy/)  ──▶  LiteLLM SDK (litellm/)  ──▶  LLM API
-Anthropic SDK (client) ──▶  LiteLLMAI Gateway (proxy/)  ──▶  LiteLLM SDK (litellm/)  ──▶  LLM API
-Any HTTP client        ──▶  LiteLLMAI Gateway (proxy/)  ──▶  LiteLLM SDK (litellm/)  ──▶  LLM API
+OpenAI SDK (client)    ──▶  AI-SecurityGw AI Gateway (proxy/)  ──▶  AI-SecurityGw SDK (litellm/)  ──▶  LLM API
+Anthropic SDK (client) ──▶  AI-SecurityGwAI Gateway (proxy/)  ──▶  AI-SecurityGw SDK (litellm/)  ──▶  LLM API
+Any HTTP client        ──▶  AI-SecurityGwAI Gateway (proxy/)  ──▶  AI-SecurityGw SDK (litellm/)  ──▶  LLM API
 ```
 
 **AI 网关**在 SDK 之上提供认证、限流、预算和路由能力。
@@ -185,10 +185,10 @@ graph LR
     end
 
     subgraph "PostgreSQL (proxy/schema.prisma)"
-        Keys["LiteLLM_VerificationToken"]
-        Teams["LiteLLM_TeamTable"]
-        SpendLogs["LiteLLM_SpendLogs"]
-        Users["LiteLLM_UserTable"]
+        Keys["AI-SecurityGw_VerificationToken"]
+        Teams["AI-SecurityGw_TeamTable"]
+        SpendLogs["AI-SecurityGw_SpendLogs"]
+        Users["AI-SecurityGw_UserTable"]
     end
 
     Auth --> InternalCache
@@ -247,7 +247,7 @@ graph LR
 
 数据库实体及其操作位于 `litellm/` 根目录下的两个包中，这样网关（`proxy/`）和 SDK 都可以使用它们，而无需导入代理内部实现：
 
-- `litellm/models/` 保存每个持久化实体的规范 Pydantic 定义（`LiteLLM_VerificationToken`、`LiteLLM_TeamTable`、`LiteLLM_UserTable` 等）。`proxy/_types.py` 为向后兼容重新导出这些定义，因此现有导入仍然有效。
+- `litellm/models/` 保存每个持久化实体的规范 Pydantic 定义（`AI-SecurityGw_VerificationToken`、`AI-SecurityGw_TeamTable`、`AI-SecurityGw_UserTable` 等）。`proxy/_types.py` 为向后兼容重新导出这些定义，因此现有导入仍然有效。
 - `litellm/repositories/` 保存数据访问层。`BaseRepository[T]` 提供通用 CRUD（`find_by_id`、`find_many`、`create`、`update`、`delete`、`count`、`exists`）；`VerificationTokenRepository`、`TeamRepository` 和 `UserRepository` 等实体仓储在此基础上增加特定于领域的查询和写入操作。
 
 修改这一层时应遵循的约定：
@@ -255,7 +255,7 @@ graph LR
 | 关注点 | 处理方式 |
 |--------|----------|
 | JSON 列 | Prisma 的 `Json` 列以 JSON 字符串存储。仓储在写入时执行 `json.dumps()`，读取时执行 `json.loads()`（参见 `_to_model` 和 `_build_*_data` 辅助函数）。 |
-| 先归档后删除 | `delete_team` / `delete_token` 将行复制到 `LiteLLM_Deleted*` 表，并在单个 `prisma_client.db.tx()` 事务中删除原始行。归档负载显式构建，只写入归档表中存在的列。 |
+| 先归档后删除 | `delete_team` / `delete_token` 将行复制到 `AI-SecurityGw_Deleted*` 表，并在单个 `prisma_client.db.tx()` 事务中删除原始行。归档负载显式构建，只写入归档表中存在的列。 |
 | 列名与字段名 | 当模型字段与数据库列不同时（例如 `org_id` 映射到 `organization_id` 列），仓储在两个方向上进行转换，而不是依赖 Pydantic 猜测。 |
 | 数组变更 | 添加使用 Prisma 的原子 `push`（`add_member`、`add_admin`、`add_models`）以避免读-改-写竞争。删除则回退到读-改-写，因为 Prisma 没有原子数组移除操作。 |
 

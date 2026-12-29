@@ -11,10 +11,10 @@ describe("deploymentWarningContent", () => {
   });
 
   it.each([
-    { expiry: "2026-10-14", title: "Your Security Gateway Enterprise license expires today (Oct 14, 2026)" },
-    { expiry: "2026-10-15", title: "Your Security Gateway Enterprise license expires in 1 day (Oct 15, 2026)" },
-    { expiry: "2026-11-13", title: "Your Security Gateway Enterprise license expires in 30 days (Nov 13, 2026)" },
-    { expiry: "2026-10-13", title: "Your Security Gateway Enterprise license expired on Oct 13, 2026" },
+    { expiry: "2026-10-14", title: "Your AI-SecurityGw Enterprise license expires today (Oct 14, 2026)" },
+    { expiry: "2026-10-15", title: "Your AI-SecurityGw Enterprise license expires in 1 day (Oct 15, 2026)" },
+    { expiry: "2026-11-13", title: "Your AI-SecurityGw Enterprise license expires in 30 days (Nov 13, 2026)" },
+    { expiry: "2026-10-13", title: "Your AI-SecurityGw Enterprise license expired on Oct 13, 2026" },
   ])("should title a license expiring on $expiry by its distance from today", ({ expiry, title }) => {
     expect(deploymentWarningContent(`license_expiry:${expiry}`, NOW).title).toBe(title);
   });

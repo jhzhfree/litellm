@@ -1,6 +1,6 @@
 # litellm_budgets Data Source
 
-Retrieves all budgets configured on the LiteLLM proxy
+Retrieves all budgets configured on the AI-SecurityGw proxy
 
 ## Example Usage
 

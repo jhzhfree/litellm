@@ -1524,7 +1524,7 @@ class InMemoryGuardrailHandler:
 
 
 ########################################################
-# In Memory Guardrail Handler for LiteLLM Proxy
+# In Memory Guardrail Handler for AI-SecurityGw
 ########################################################
 IN_MEMORY_GUARDRAIL_HANDLER: Final = InMemoryGuardrailHandler()
 

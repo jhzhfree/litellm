@@ -31,7 +31,7 @@
         },
         "id": 3,
         "panels": [],
-        "title": "LiteLLM Proxy Level Metrics",
+        "title": "AI-SecurityGw Level Metrics",
         "type": "row"
       },
       {
@@ -592,7 +592,7 @@
         },
         "id": 4,
         "panels": [],
-        "title": "LiteLLM Metrics by Virtual Key and Team",
+        "title": "AI安全网关 Metrics by Virtual Key and Team",
         "type": "row"
       },
       {
@@ -600,7 +600,7 @@
           "type": "prometheus",
           "uid": "${DS_PROMETHEUS}"
         },
-        "description": "Requests per second by Key Alias (keys are LiteLLM Virtual Keys). If key is None - means no Alias Set ",
+        "description": "Requests per second by Key Alias (keys are AI安全网关 Virtual Keys). If key is None - means no Alias Set ",
         "fieldConfig": {
           "defaults": {
             "color": {
@@ -820,7 +820,7 @@
     },
     "timepicker": {},
     "timezone": "browser",
-    "title": "LiteLLM Prod v2",
+    "title": "AI安全网关 Prod v2",
     "uid": "be059pwgrlg5cf",
     "version": 17,
     "weekStart": ""

@@ -4,9 +4,9 @@
 
 本计划编制日期为 2026-12-29（CST），交付版本为 `V1.1`，基于当前 `ai-gw-2` 分支与拆分镜像架构制定，目标是交付可离线部署、可授权管控、可在麒麟 V11 稳定运行的基础版本安装包。
 
-产品名称必须全局统一。中文名称为 `AI安全网关`，英文名称为 `AI-SecurityGw`。界面、帮助文档、错误提示、OpenAPI 描述、安装包与发布文档均使用该名称，不再使用 `AI-GovernanceGw`、`AI治理网关`、`Security Gateway`、`LiteLLM` 作为产品外观名称。代码仓库中的 `LICENSE`、`NOTICE` 与第三方依赖声明保留以满足开源合规要求。
+产品名称必须全局统一。中文名称为 `AI安全网关`，英文名称为 `AI-SecurityGw`。界面、帮助文档、错误提示、OpenAPI 描述、安装包与发布文档均使用该名称，不再使用 `AI-SecurityGw`、`AI安全网关`、`AI-SecurityGw`、`AI-SecurityGw` 作为产品外观名称。代码仓库中的 `LICENSE`、`NOTICE` 与第三方依赖声明保留以满足开源合规要求。
 
-当前代码命名现状已核对。`zh.json` 中 `AI安全网关` 出现 239 处，`shell.brand.name` 为 `AI安全网关`，符合口径。`en.json` 中 `Security Gateway` 出现 239 处，`shell.brand.name` 为 `Security Gateway`；`zh-CN.json` 残留 37 处 `LiteLLM`。另有 34 个非测试源码文件和 58 个测试文件仍含 `Security Gateway`。这部分替换安排在任务一中完成。
+当前代码命名现状已核对。`zh.json` 中 `AI安全网关` 出现 239 处，`shell.brand.name` 为 `AI安全网关`，符合口径。`en.json` 中 `AI-SecurityGw` 出现 239 处，`shell.brand.name` 为 `AI-SecurityGw`；`zh-CN.json` 残留 37 处 `AI-SecurityGw`。另有 34 个非测试源码文件和 58 个测试文件仍含 `AI-SecurityGw`。这部分替换安排在任务一中完成。
 
 ## 2. 总体安排（以任务为索引）
 
@@ -27,7 +27,7 @@
 | 命名口径与品牌替换清单 | 2026-12-29 | 2027-01-08 | 替换清单、CI 品牌守卫脚本、麒麟 V11 环境基线确认 | 目标 OS 版本、内核、glibc、CPU 架构确认，清单覆盖全部外观层文件 |
 | 品牌与外链全量替换 | 2027-01-11 | 2027-01-15 | 更新 `en.json`、`zh.json`、`zh-CN.json`、`src/i18n/untranslated/productNames.ts`、`src/app/layout.tsx`、`APIReferenceView.tsx`、OpenAPI 描述、nginx 错误页、镜像标签与 58 个测试文件 | 英文界面统一显示 `AI-SecurityGw`，中文界面统一显示 `AI安全网关`，旧品牌词 0 命中 |
 | 产品帮助文档前置 | 2027-01-11 | 2027-01-15 | 随 UI 镜像打包的离线帮助中心，挂载 `/help` | 中英双语、全文搜索、按角色导航可用，覆盖安装、模型接入、密钥与预算、审计日志、MCP、设备与授权、故障排查 |
-| 国内模型成本费用适配 | 2027-01-11 | 2027-01-15 | 国内模型价目表、价目校验脚本、离线增量更新能力 | 补充 DeepSeek、Qwen、GLM、Moonshot、MiniMax、豆包、文心、StepFun 等模型的上下文与定价规则，标注币种与生效日期，衔接 `model_prices_and_context_window.json`、`LITELLM_MODEL_COST_MAP_PATH`、`/reload/model_cost_map` 与 `docs/adrs/adr_003_ui_model_pricing_overrides.md`，成本与价目表一致 |
+| 国内模型成本费用适配 | 2027-01-11 | 2027-01-15 | 国内模型价目表、价目校验脚本、离线增量更新能力 | 补充 DeepSeek、Qwen、GLM、Moonshot、MiniMax、豆包、文心、StepFun 等模型的上下文与定价规则，标注币种与生效日期，衔接 `model_prices_and_context_window.json`、`AI_SECURITYGW_MODEL_COST_MAP_PATH`、`/reload/model_cost_map` 与 `docs/adrs/adr_003_ui_model_pricing_overrides.md`，成本与价目表一致 |
 
 ### 3.2 国产操作系统适配（2027-01-18 至 2027-02-04，交付版本 V1.1）
 

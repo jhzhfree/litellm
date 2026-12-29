@@ -1,7 +1,7 @@
-# LiteLLM Terraform stacks
+# AI-SecurityGw Terraform stacks
 
 Two self-contained, reusable Terraform **modules** that deploy the
-**componentized** LiteLLM proxy — the gateway, backend, and UI as three
+**componentized** AI-SecurityGw proxy — the gateway, backend, and UI as three
 independent containers (see `helm/litellm/` for the canonical chart with the
 same split).
 
@@ -80,7 +80,7 @@ everything else to the backend.
               │                                  │  (versioned)   │   │
               │   ┌────────────────────────┐    └────────────────┘   │
               │   │  Secrets Manager       │                         │
-              │   │  • LITELLM_MASTER_KEY  │    ┌────────────────┐   │
+              │   │  • AI_SECURITYGW_MASTER_KEY  │    ┌────────────────┐   │
               │   │  • DB master password  │    │ One-off ECS    │   │
               │   │  • user-supplied API   │    │ task: prisma   │   │
               │   │    keys (referenced)   │    │ migrate deploy │   │
@@ -124,7 +124,7 @@ everything else to the backend.
               │                                  │  GCS bucket      │    │
               │   ┌────────────────────────┐    │  (versioned)     │    │
               │   │  Secret Manager        │    └──────────────────┘    │
-              │   │  • LITELLM_MASTER_KEY  │                            │
+              │   │  • AI_SECURITYGW_MASTER_KEY  │                            │
               │   │  • DB password         │    ┌──────────────────┐    │
               │   │  • user-supplied API   │    │ Cloud Run Job:   │    │
               │   │    keys (referenced)   │    │ prisma migrate   │    │
@@ -150,7 +150,7 @@ pin to a specific tag for production:
 
 ## Migrations
 
-LiteLLM's proxy runs `prisma migrate deploy` at startup, but on first apply
+AI-SecurityGw's proxy runs `prisma migrate deploy` at startup, but on first apply
 the gateway/backend can race the empty database. Both stacks expose a
 one-off migration task that runs `python litellm/proxy/prisma_migration.py`
 against the backend image:

@@ -89,7 +89,7 @@ flowchart TB
 | GatewayBinding | provider、issuer、subject、client_id、revision、active | 网关管理；关联资源权限和最近身份匹配记录 |
 | Credential | credential_id、类型、公钥指纹、有效期、状态 | 平台记录公开元数据；私钥或密钥材料按机制由工作负载端持有 |
 
-当前网关 `LiteLLM_AgentIdentity` 对 provider/tenant_id/client_id 和 issuer/service_principal_id 有唯一约束。外部模式复用 tenant_id 为 issuer，service_principal_id 为 sub。当前设计近似一个客户端/主体绑定一个网关 Agent。多个独立 Agent 不应共享同一应用令牌，再靠请求体 agent_id 切换身份。第一期每个独立受管 Agent 单独申请身份；多个副本可共享同一逻辑 Agent 的服务身份，但只能得到同一权限。需要副本级审计或隔离时，新增实例主体或独立密钥及认证契约，不偷偷扩大现有唯一性模型。
+当前网关 `AI-SecurityGw_AgentIdentity` 对 provider/tenant_id/client_id 和 issuer/service_principal_id 有唯一约束。外部模式复用 tenant_id 为 issuer，service_principal_id 为 sub。当前设计近似一个客户端/主体绑定一个网关 Agent。多个独立 Agent 不应共享同一应用令牌，再靠请求体 agent_id 切换身份。第一期每个独立受管 Agent 单独申请身份；多个副本可共享同一逻辑 Agent 的服务身份，但只能得到同一权限。需要副本级审计或隔离时，新增实例主体或独立密钥及认证契约，不偷偷扩大现有唯一性模型。
 
 后续 API 用 issuer、subject_id 的中性字段，兼容层将旧字段转换到内部模型。数据库迁移须显式记录旧新映射、唯一冲突和回滚方式，不把显示名称替换当作身份迁移。
 

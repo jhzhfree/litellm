@@ -1,0 +1,29 @@
+name: Brand guard
+
+on:
+  pull_request:
+    branches:
+      - main
+      - "litellm_**"
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+jobs:
+  brand-guard:
+    name: AI安全网关 branding
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
+        with:
+          persist-credentials: false
+      - name: Check product surfaces for legacy branding
+        run: python3 scripts/brand_guard.py

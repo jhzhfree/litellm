@@ -11,7 +11,7 @@ export enum VectorStoreProviders {
   Bedrock = "Amazon Bedrock",
   S3Vectors = "Amazon S3 Vectors",
   OpenSearch = "Amazon OpenSearch",
-  PgVector = "PostgreSQL pgvector (Security Gateway Connector)",
+  PgVector = "PostgreSQL pgvector (AI-SecurityGw Connector)",
   VertexRagEngine = "Vertex AI RAG Engine",
   VertexAiSearch = "Vertex AI Search",
   OpenAI = "OpenAI",

@@ -1,5 +1,5 @@
 """
-Call Hook for LiteLLM Proxy which allows Langfuse prompt management.
+Call Hook for AI-SecurityGw which allows Langfuse prompt management.
 """
 
 from collections.abc import Mapping

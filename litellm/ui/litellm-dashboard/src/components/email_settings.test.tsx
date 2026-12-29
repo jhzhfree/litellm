@@ -44,7 +44,7 @@ describe("EmailSettings", () => {
     renderWithProviders(<EmailSettings accessToken="sk-test" premiumUser alerts={alerts} />);
 
     expect(screen.getByText("Email Server Settings")).toBeInTheDocument();
-    expect(screen.queryByRole("link", { name: /Security Gateway Docs: email alerts/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /AI-SecurityGw Docs: email alerts/ })).not.toBeInTheDocument();
   });
 
   it("renders one named input per email variable and none for other alert types", () => {

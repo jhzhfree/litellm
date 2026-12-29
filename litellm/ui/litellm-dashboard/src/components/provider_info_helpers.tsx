@@ -143,7 +143,7 @@ export enum Providers {
   LAMBDA_AI = "Lambda Ai",
   Laya = "Laya",
   LEMONADE = "Lemonade",
-  LITELLM_PROXY = "Security Gateway",
+  LITELLM_PROXY = "AI-SecurityGw",
   LLAMAFILE = "Llamafile",
   LM_STUDIO = "Lm Studio",
   LLAMA = "Meta Llama",

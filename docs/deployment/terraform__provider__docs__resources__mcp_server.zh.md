@@ -3,12 +3,12 @@
 page_title: "litellm_mcp_server Resource - terraform-provider-litellm"
 subcategory: ""
 description: |-
-  Manages an MCP (Model Context Protocol) server in LiteLLM.
+  Manages an MCP (Model Context Protocol) server in AI-SecurityGw.
 ---
 
 # litellm_mcp_server（资源）
 
-管理 LiteLLM 中的 MCP（Model Context Protocol）服务器。MCP 服务器提供可由 LLM 通过 LiteLLM 代理使用的工具和资源。
+管理 AI-SecurityGw 中的 MCP（Model Context Protocol）服务器。MCP 服务器提供可由 LLM 通过 AI-SecurityGw 代理使用的工具和资源。
 
 ## 示例用法
 
@@ -232,7 +232,7 @@ terraform import litellm_mcp_server.example server-id-here
 
 ## 访问控制
 
-使用 `mcp_access_groups` 控制哪些团队或用户可以访问 MCP 服务器工具。这与 LiteLLM 的权限管理系统集成。
+使用 `mcp_access_groups` 控制哪些团队或用户可以访问 MCP 服务器工具。这与 AI-SecurityGw 的权限管理系统集成。
 
 ## 成本跟踪
 

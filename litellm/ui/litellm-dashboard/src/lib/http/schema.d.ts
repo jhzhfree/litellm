@@ -7220,7 +7220,7 @@ export interface paths {
         };
         /**
          * Global View Spend Tags
-         * @description LiteLLM Enterprise - View Spend Per Request Tag. Used by LiteLLM UI
+         * @description AI-SecurityGw Enterprise - View Spend Per Request Tag. Used by LiteLLM UI
          *
          *     Example Request:
          *     ```
@@ -17940,7 +17940,7 @@ export interface paths {
         };
         /**
          * View Spend Tags
-         * @description LiteLLM Enterprise - View Spend Per Request Tag
+         * @description AI-SecurityGw Enterprise - View Spend Per Request Tag
          *
          *     - Admin callers (PROXY_ADMIN / PROXY_ADMIN_VIEW_ONLY) see tag aggregates
          *       across every spend log.
@@ -21124,7 +21124,7 @@ export interface paths {
         /**
          * New User
          * @description Use this to create a new INTERNAL user with a budget.
-         *     Internal Users can access LiteLLM Admin UI to make keys, request access to models.
+         *     Internal Users can access AI-SecurityGw Admin UI to make keys, request access to models.
          *     This creates a new user and generates a new api key for the new user. The new api key is returned.
          *
          *     Returns user id, budget + new key.
@@ -45827,7 +45827,7 @@ export interface components {
             methods?: string[] | null;
             /**
              * Path
-             * @description The route to be added to the LiteLLM Proxy Server.
+             * @description The route to be added to the AI-SecurityGw Server.
              */
             path: string;
             /**

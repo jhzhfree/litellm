@@ -1,6 +1,6 @@
 # litellm_search_tools Data Source
 
-Retrieves the list of search tools configured on the LiteLLM proxy, from both the database and the proxy config.
+Retrieves the list of search tools configured on the AI-SecurityGw proxy, from both the database and the proxy config.
 
 ## Example Usage
 

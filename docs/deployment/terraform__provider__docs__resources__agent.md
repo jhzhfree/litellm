@@ -1,6 +1,6 @@
 # litellm_agent Resource
 
-Manages an A2A (Agent-to-Agent) agent on the LiteLLM proxy. Agents are AI-powered entities that can be discovered, invoked, and composed using the A2A protocol.
+Manages an A2A (Agent-to-Agent) agent on the AI-SecurityGw proxy. Agents are AI-powered entities that can be discovered, invoked, and composed using the A2A protocol.
 
 ## Example Usage
 
@@ -57,8 +57,8 @@ resource "litellm_agent" "hello_world" {
 The following arguments are supported:
 
 * `agent_name` - (Required) Name of the agent. Must be unique on the proxy.
-* `agent_card_params` - (Required) The A2A agent card as a JSON object string (use `jsonencode`). Supports the standard A2A card fields: `name`, `description`, `url`, `version`, `protocolVersion`, `capabilities`, `skills`, `defaultInputModes`, `defaultOutputModes`, `preferredTransport`, `iconUrl`, `provider`, `documentationUrl`, and more. The proxy merges LiteLLM-fronting fields (such as `supportedInterfaces`) into the stored card, so the value you configure stays authoritative in state.
-* `litellm_params` - (Optional, Sensitive) LiteLLM-specific parameters as a JSON object string. May include secrets such as `api_key`, so the value is never read back from the API; the configured value is authoritative.
+* `agent_card_params` - (Required) The A2A agent card as a JSON object string (use `jsonencode`). Supports the standard A2A card fields: `name`, `description`, `url`, `version`, `protocolVersion`, `capabilities`, `skills`, `defaultInputModes`, `defaultOutputModes`, `preferredTransport`, `iconUrl`, `provider`, `documentationUrl`, and more. The proxy merges AI-SecurityGw-fronting fields (such as `supportedInterfaces`) into the stored card, so the value you configure stays authoritative in state.
+* `litellm_params` - (Optional, Sensitive) AI-SecurityGw-specific parameters as a JSON object string. May include secrets such as `api_key`, so the value is never read back from the API; the configured value is authoritative.
 * `object_permission` - (Optional) Access control permissions as a JSON object string with keys `mcp_servers`, `mcp_access_groups`, `mcp_tool_permissions`, `models`, and `agents`.
 * `static_headers` - (Optional, Sensitive) Map of static headers sent with agent requests. May hold tokens, so it is never read back from the API.
 * `extra_headers` - (Optional) List of incoming request header names to forward to the agent.
@@ -71,7 +71,7 @@ The following arguments are supported:
 
 In addition to all arguments above, the following attributes are exported:
 
-* `id` - The agent ID assigned by LiteLLM.
+* `id` - The agent ID assigned by AI-SecurityGw.
 * `created_at` - Timestamp when the agent was created.
 * `updated_at` - Timestamp when the agent was last updated.
 * `created_by` - User who created the agent.

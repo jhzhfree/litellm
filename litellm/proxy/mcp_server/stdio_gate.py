@@ -1,10 +1,11 @@
-import os
 from typing import Final
 
 from litellm._logging import verbose_logger
+from litellm._product_env import get_product_env
 from litellm.types.mcp import MCPTransport
 
-MCP_STDIO_ENABLED_ENV_VAR: Final = "LITELLM_ENABLE_MCP_STDIO"
+MCP_STDIO_ENABLED_ENV_VAR: Final = "AI_SECURITYGW_ENABLE_MCP_STDIO"
+MCP_STDIO_LEGACY_ENV_VAR: Final = "LITELLM_ENABLE_MCP_STDIO"
 MCP_STDIO_DISABLED_MESSAGE: Final = (
     f"stdio MCP servers are disabled on this proxy. "
     f"Set {MCP_STDIO_ENABLED_ENV_VAR}=true on the proxy and restart to enable them"
@@ -12,11 +13,11 @@ MCP_STDIO_DISABLED_MESSAGE: Final = (
 
 
 def is_mcp_stdio_enabled() -> bool:
-    return os.getenv(MCP_STDIO_ENABLED_ENV_VAR, "").strip().lower() == "true"
+    return (get_product_env(MCP_STDIO_ENABLED_ENV_VAR, "") or "").strip().lower() == "true"
 
 
 def is_mcp_stdio_flag_key(env_var_name: str) -> bool:
-    return env_var_name.upper() == MCP_STDIO_ENABLED_ENV_VAR
+    return env_var_name.upper() in {MCP_STDIO_ENABLED_ENV_VAR, MCP_STDIO_LEGACY_ENV_VAR}
 
 
 def is_mcp_stdio_blocked(transport: str | None) -> bool:

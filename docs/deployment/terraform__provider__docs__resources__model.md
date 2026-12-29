@@ -1,6 +1,6 @@
 # litellm_model Resource
 
-Manages a LiteLLM model configuration. This resource allows you to create, update, and delete model configurations in your LiteLLM instance.
+Manages an AI-SecurityGw model configuration. This resource allows you to create, update, and delete model configurations in your AI-SecurityGw instance.
 
 ## Example Usage
 
@@ -61,7 +61,7 @@ resource "litellm_model" "bedrock_claude" {
   aws_secret_access_key = var.aws_secret_access_key
   aws_region_name       = "us-east-1"
   aws_session_name      = "litellm-cross-account-session"
-  aws_role_name         = "arn:aws:iam::123456789012:role/LiteLLMCrossAccountRole"
+  aws_role_name         = "arn:aws:iam::123456789012:role/AI-SecurityGwCrossAccountRole"
 
   input_cost_per_million_tokens  = 3.0
   output_cost_per_million_tokens = 15.0
@@ -120,9 +120,9 @@ The following arguments are supported:
 
 * `base_model` - (Required) string. The actual model identifier from the provider (e.g., "gpt-4", "claude-2").
 
-* `pricing_base_model` - (Optional) string. A pricing key fed to `model_info.base_model` **independently of routing**. When set, `litellm_params.model` still routes via `base_model`, but LiteLLM looks up cost against this key. Useful when the routing/deployment name differs from the cost-map key — e.g. an Azure deployment routed as `azure/gpt-4.1` whose real tier is Data Zone: set `pricing_base_model = "us/gpt-4.1-2025-04-14"` so it is billed at the Data Zone rate. When unset, `base_model` drives pricing as before.
+* `pricing_base_model` - (Optional) string. A pricing key fed to `model_info.base_model` **independently of routing**. When set, `litellm_params.model` still routes via `base_model`, but AI-SecurityGw looks up cost against this key. Useful when the routing/deployment name differs from the cost-map key — e.g. an Azure deployment routed as `azure/gpt-4.1` whose real tier is Data Zone: set `pricing_base_model = "us/gpt-4.1-2025-04-14"` so it is billed at the Data Zone rate. When unset, `base_model` drives pricing as before.
 
-* `litellm_credential_name` - (Optional) string. Name of a LiteLLM credential to use for this model.
+* `litellm_credential_name` - (Optional) string. Name of an AI-SecurityGw credential to use for this model.
 
 * `tier` - (Optional) string. The usage tier for this model. Valid values are `"free"` or `"paid"`. Default: `"free"`.
 
@@ -175,7 +175,7 @@ The following arguments are supported:
 * `vertex_credentials_wo` - (Optional, Write-only) string (Sensitive). Same as `vertex_credentials`, but never written to plan or state. Requires Terraform 1.11 or later and `vertex_credentials_wo_version`.
 * `vertex_credentials_wo_version` - (Optional) integer. Bump it whenever `vertex_credentials_wo` changes to trigger an update.
 
-* `additional_litellm_params` - (Optional) map(string). A map of arbitrary additional parameters that will be merged into the `litellm_params` object sent to the LiteLLM API. This is intended for provider-specific or experimental options not exposed as dedicated arguments.
+* `additional_litellm_params` - (Optional) map(string). A map of arbitrary additional parameters that will be merged into the `litellm_params` object sent to the AI-SecurityGw API. This is intended for provider-specific or experimental options not exposed as dedicated arguments.
 
   Conversion and behavior rules (how the provider handles values):
   * When values in the map are strings the provider will attempt to coerce them:

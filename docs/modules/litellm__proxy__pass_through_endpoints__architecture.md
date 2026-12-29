@@ -7,7 +7,7 @@ Even "pass-through" endpoints must perform essential transformations. The reques
 ```mermaid
 sequenceDiagram
     participant Client
-    participant Proxy as LiteLLM Proxy
+    participant Proxy as AI-SecurityGw
     participant Provider as LLM Provider
 
     Client->>Proxy: POST /vertex_ai/v1/projects/.../generateContent
@@ -21,7 +21,7 @@ sequenceDiagram
 
     rect rgb(240, 240, 240)
         Note over Proxy: 2. Auth Header Replacement
-        Note over Proxy: LiteLLM key → provider credentials
+        Note over Proxy: AI安全网关 key → provider credentials
     end
 
     rect rgb(240, 240, 240)
@@ -51,7 +51,7 @@ sequenceDiagram
 ## Essential Transformations
 
 - **URL Construction** - Build correct provider URL (e.g., regional endpoints for Vertex AI, Bedrock)
-- **Auth Header Replacement** - Swap LiteLLM virtual key for actual provider credentials
+- **Auth Header Replacement** - Swap AI安全网关 virtual key for actual provider credentials
 
 ## Extra Operations
 

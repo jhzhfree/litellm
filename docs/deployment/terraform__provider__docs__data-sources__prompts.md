@@ -1,6 +1,6 @@
 # litellm_prompts Data Source
 
-Retrieves the list of all prompts configured on the LiteLLM proxy.
+Retrieves the list of all prompts configured on the AI-SecurityGw proxy.
 
 ## Example Usage
 

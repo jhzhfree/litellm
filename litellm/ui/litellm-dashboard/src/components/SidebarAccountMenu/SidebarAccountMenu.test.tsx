@@ -233,7 +233,7 @@ describe("SidebarAccountMenu", () => {
     const user = userEvent.setup();
     renderWithProviders(<SidebarAccountMenu onLogout={mockOnLogout} />);
     await openMenu(user);
-    expect(screen.getByTitle("Thanks for using Security Gateway!")).toBeInTheDocument();
+    expect(screen.getByTitle("Thanks for using AI-SecurityGw!")).toBeInTheDocument();
   });
 
   it("should hide the bouncing icon when Hide Bouncing Icon is enabled", async () => {
@@ -241,7 +241,7 @@ describe("SidebarAccountMenu", () => {
     mockUseDisableBouncingIconImpl = () => true;
     renderWithProviders(<SidebarAccountMenu onLogout={mockOnLogout} />);
     await openMenu(user);
-    expect(screen.queryByTitle("Thanks for using Security Gateway!")).not.toBeInTheDocument();
+    expect(screen.queryByTitle("Thanks for using AI-SecurityGw!")).not.toBeInTheDocument();
   });
 
   it("wires the email row to the shared copy button", async () => {

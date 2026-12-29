@@ -47,7 +47,7 @@ def _usage_and_completion(response: object) -> tuple[Mapping[str, object], objec
             return {}, _NO_OUTPUT
 
 
-# This file includes the custom callbacks for LiteLLM Proxy
+# This file includes the custom callbacks for AI-SecurityGw
 # Once defined, these can be passed in proxy_config.yaml
 class DeepEvalLogger(CustomLogger):
     """Logs litellm traces to DeepEval's platform."""

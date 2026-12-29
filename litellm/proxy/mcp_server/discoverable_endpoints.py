@@ -2382,7 +2382,7 @@ async def register_client_with_server(
         )
     register_data: Final[Mapping[str, object]] = (
         {
-            "client_name": "LiteLLM Proxy",
+            "client_name": "AI-SecurityGw",
             "redirect_uris": [current_redirect_uri],
             "grant_types": ["authorization_code", "refresh_token"],
             "response_types": ["code"],

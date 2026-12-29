@@ -3,12 +3,12 @@
 page_title: "litellm_organizations Data Source - terraform-provider-litellm"
 subcategory: ""
 description: |-
-  Lists LiteLLM organizations.
+  Lists AI-SecurityGw organizations.
 ---
 
 # litellm_organizations (Data Source)
 
-Lists LiteLLM organizations via `/organization/list`.
+Lists AI-SecurityGw organizations via `/organization/list`.
 
 ## Example Usage
 

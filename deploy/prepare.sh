@@ -9,7 +9,7 @@ if [ ! -f .env ]; then
   exit 1
 fi
 
-master_key="$(grep -E '^LITELLM_MASTER_KEY=' .env | head -1 | cut -d= -f2- | tr -d '\"' | tr -d \')"
+master_key="$(grep -E '^AI_SECURITYGW_MASTER_KEY=' .env | head -1 | cut -d= -f2- | tr -d '\"' | tr -d \')"
 # 未设置时使用 compose 中的默认主密钥（sk-ai-gw-default），保证监控凭据与应用一致
 master_key="${master_key:-sk-ai-gw-default}"
 

@@ -1,14 +1,14 @@
-# LiteLLM Terraform Provider
+# AI-SecurityGw Terraform Provider
 
-此 Terraform provider 允许你通过基础设施即代码（Infrastructure as Code）管理 LiteLLM 资源。它通过 LiteLLM REST API 支持管理模型、团队、团队成员、API 密钥、用户、组织、预算、标签、项目、护栏、提示词、智能体、搜索工具、访问组、回退、MCP 服务器、凭据和向量存储，并为每一项提供只读数据源。
+此 Terraform provider 允许你通过基础设施即代码（Infrastructure as Code）管理 AI-SecurityGw 资源。它通过 AI-SecurityGw REST API 支持管理模型、团队、团队成员、API 密钥、用户、组织、预算、标签、项目、护栏、提示词、智能体、搜索工具、访问组、回退、MCP 服务器、凭据和向量存储，并为每一项提供只读数据源。
 
 ## 真实来源
 
-本目录（[BerriAI/litellm](https://github.com/BerriAI/litellm) 中的 `terraform/provider/`）是该 provider 的真实来源。[BerriAI/terraform-provider-litellm](https://github.com/BerriAI/terraform-provider-litellm) 只是一个供公共 Terraform Registry 拉取的轻量发布镜像；请勿在那里提交 PR。变更都落在这里，由 CI 构建 provider、运行测试，并根据代理生成的 OpenAPI schema（`tools/endpointaudit/`）静态审计 provider 调用的每个端点，因此 provider 不会悄悄与 LiteLLM API 脱节。同样的审计还会反向作为覆盖率关卡运行：schema 中的每个管理端点都必须被某个资源或数据源覆盖，或者在 `tools/endpointaudit/coverage_allowlist.txt` 中有记录在案条目，过时的白名单条目会导致 CI 失败。发布时会将本目录镜像到拆分仓库并打标签，从而触发那里的 goreleaser 工作流（参见 `RELEASING.md`）
+本目录（[BerriAI/litellm](https://github.com/BerriAI/litellm) 中的 `terraform/provider/`）是该 provider 的真实来源。[BerriAI/terraform-provider-litellm](https://github.com/BerriAI/terraform-provider-litellm) 只是一个供公共 Terraform Registry 拉取的轻量发布镜像；请勿在那里提交 PR。变更都落在这里，由 CI 构建 provider、运行测试，并根据代理生成的 OpenAPI schema（`tools/endpointaudit/`）静态审计 provider 调用的每个端点，因此 provider 不会悄悄与 AI-SecurityGw API 脱节。同样的审计还会反向作为覆盖率关卡运行：schema 中的每个管理端点都必须被某个资源或数据源覆盖，或者在 `tools/endpointaudit/coverage_allowlist.txt` 中有记录在案条目，过时的白名单条目会导致 CI 失败。发布时会将本目录镜像到拆分仓库并打标签，从而触发那里的 goreleaser 工作流（参见 `RELEASING.md`）
 
 ## 版本管理
 
-provider 版本**就是 LiteLLM 版本**。每次 LiteLLM 发布（dev、rc 和 stable）都会以与代理相同的版本发布 provider，并基于同一提交构建，因此 provider 的 `1.99.0` 就是随代理 `1.99.0` 一起发布并针对该代理 API 审计过的版本。请将 provider 固定到你所运行代理的版本线：
+provider 版本**就是 AI-SecurityGw 版本**。每次 AI-SecurityGw 发布（dev、rc 和 stable）都会以与代理相同的版本发布 provider，并基于同一提交构建，因此 provider 的 `1.99.0` 就是随代理 `1.99.0` 一起发布并针对该代理 API 审计过的版本。请将 provider 固定到你所运行代理的版本线：
 
 ```hcl
 version = "~> 1.99.0"
@@ -16,11 +16,11 @@ version = "~> 1.99.0"
 
 预发布版本（`1.99.0-rc.1`、`1.99.0-dev.1`）也会发布；Terraform 只有在精确固定版本时才会选择它们。
 
-`0.1.0` 至 `0.4.0` 版本早于该方案，位于独立的版本线上。它们仍保留在注册表中，但 **`~> 0.4` 约束永远不会选中其他版本**：请重新固定到 LiteLLM 版本以持续接收更新。
+`0.1.0` 至 `0.4.0` 版本早于该方案，位于独立的版本线上。它们仍保留在注册表中，但 **`~> 0.4` 约束永远不会选中其他版本**：请重新固定到 AI-SecurityGw 版本以持续接收更新。
 
 ## 特性
 
-- 管理 LiteLLM 模型配置
+- 管理 AI-SecurityGw 模型配置
 - 将模型关联到特定团队
 - 创建和管理团队
 - 配置团队成员及其权限
@@ -37,14 +37,14 @@ version = "~> 1.99.0"
 
 ## 使用 Provider
 
-要在 Terraform 配置中使用 LiteLLM provider，需要在 <code>terraform</code> 块中声明它：
+要在 Terraform 配置中使用 AI-SecurityGw provider，需要在 <code>terraform</code> 块中声明它：
 
 ```hcl
 terraform {
   required_providers {
     litellm = {
       source  = "BerriAI/litellm"
-      version = "~> 1.99.0" # the LiteLLM version your proxy runs
+      version = "~> 1.99.0" # the AI-SecurityGw version your proxy runs
     }
   }
 }
@@ -55,7 +55,7 @@ provider "litellm" {
 }
 ```
 
-然后，你可以使用该 provider 管理 LiteLLM 资源。以下是创建模型配置的示例：
+然后，你可以使用该 provider 管理 AI-SecurityGw 资源。以下是创建模型配置的示例：
 
 ```hcl
 resource "litellm_model" "gpt4" {
@@ -236,6 +236,6 @@ make test
 
 - 始终使用环境变量或安全的密钥管理方案处理敏感信息，例如 API 密钥和 AWS 凭据。
 - 有关详细用法示例和配置选项，请参阅 `docs/` 目录中的完整文档。
-- 保持 provider 版本与你运行代理的 LiteLLM 版本一致；参见[版本管理](#versioning)。
+- 保持 provider 版本与你运行代理的 AI-SecurityGw 版本一致；参见[版本管理](#versioning)。
 - provider 现在支持 AWS 跨账号访问，可在模型资源中使用 `aws_session_name` 和 `aws_role_name` 参数。
 - 所有示例配置均已合并到文档中，以便更好地组织和维护。

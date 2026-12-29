@@ -3,12 +3,12 @@
 page_title: "litellm_credential Data Source - terraform-provider-litellm"
 subcategory: ""
 description: |-
-  Retrieves information about an existing LiteLLM credential.
+  Retrieves information about an existing AI-SecurityGw credential.
 ---
 
 # litellm_credential (Data Source)
 
-Retrieves information about an existing LiteLLM credential. This data source allows you to reference credentials that were created outside of Terraform or in other Terraform configurations.
+Retrieves information about an existing AI-SecurityGw credential. This data source allows you to reference credentials that were created outside of Terraform or in other Terraform configurations.
 
 ## Example Usage
 

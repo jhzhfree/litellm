@@ -35,7 +35,7 @@ def test_print_verbose_when_set_verbose_true_prints_redacted(monkeypatch, capsys
     print_verbose("hello world")
     captured = capsys.readouterr()
     snapshot = {
-        "out_has_prefix": "LiteLLM Proxy:" in captured.out,
+        "out_has_prefix": "AI-SecurityGw:" in captured.out,
         "out_has_payload": "hello world" in captured.out,
         "no_stderr": captured.err == "",
     }

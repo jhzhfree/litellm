@@ -1,8 +1,8 @@
-# Deploy LiteLLM on GCP
+# Deploy AI-SecurityGw on GCP
 
 <walkthrough-tutorial-duration duration="25"></walkthrough-tutorial-duration>
 
-This walkthrough provisions the full LiteLLM stack on GCP via Cloud Run, Cloud SQL, Memorystore Redis, and an external HTTPS load balancer. You'll answer a few prompts; DeployStack writes a `terraform.tfvars` and runs `terraform apply` against the project you select.
+This walkthrough provisions the full AI-SecurityGw stack on GCP via Cloud Run, Cloud SQL, Memorystore Redis, and an external HTTPS load balancer. You'll answer a few prompts; DeployStack writes a `terraform.tfvars` and runs `terraform apply` against the project you select.
 
 ## Prerequisites
 
@@ -31,7 +31,7 @@ gcloud services enable \
 
 ## Create the Artifact Registry passthrough to GHCR
 
-Cloud Run only pulls from Artifact Registry, `gcr.io`, or `docker.io`; it rejects `ghcr.io` URIs at apply time. The four LiteLLM images live on GHCR, so the stack needs a remote Artifact Registry repo pointed at GHCR. This is a one-time setup per project.
+Cloud Run only pulls from Artifact Registry, `gcr.io`, or `docker.io`; it rejects `ghcr.io` URIs at apply time. The four AI-SecurityGw images live on GHCR, so the stack needs a remote Artifact Registry repo pointed at GHCR. This is a one-time setup per project.
 
 ```bash
 gcloud artifacts repositories create litellm \
@@ -46,7 +46,7 @@ If the repo already exists, this command exits with a clear error and you can mo
 
 ## (Optional) Set tenant secrets
 
-The stack auto-generates a `LITELLM_MASTER_KEY` if you don't supply one. If you have an enterprise license or want a pre-chosen master key, export them as `TF_VAR_*` env vars before running the installer so they end up in Secret Manager but not in `terraform.tfvars`.
+The stack auto-generates a `AI_SECURITYGW_MASTER_KEY` if you don't supply one. If you have an enterprise license or want a pre-chosen master key, export them as `TF_VAR_*` env vars before running the installer so they end up in Secret Manager but not in `terraform.tfvars`.
 
 ```bash
 export TF_VAR_litellm_master_key="sk-..."   # optional; auto-generated if omitted

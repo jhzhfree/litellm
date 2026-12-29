@@ -1,6 +1,6 @@
 # litellm_fallback (Data Source)
 
-检索某个 LiteLLM 模型的回退配置。使用它来引用在 Terraform 之外配置的回退。
+检索某个 AI-SecurityGw 模型的回退配置。使用它来引用在 Terraform 之外配置的回退。
 
 ## Example Usage
 

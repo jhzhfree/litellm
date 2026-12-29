@@ -1,6 +1,6 @@
 # litellm_budget Resource
 
-Manages a budget object on the LiteLLM proxy. Budgets can be attached to keys, teams, organizations, and end users to enforce spend limits
+Manages a budget object on the AI-SecurityGw proxy. Budgets can be attached to keys, teams, organizations, and end users to enforce spend limits
 
 ## Example Usage
 

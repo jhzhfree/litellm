@@ -3,12 +3,12 @@
 page_title: "litellm_teams Data Source - terraform-provider-litellm"
 subcategory: ""
 description: |-
-  Lists LiteLLM teams with optional server-side filters.
+  Lists AI-SecurityGw teams with optional server-side filters.
 ---
 
 # litellm_teams (Data Source)
 
-通过 `/team/list` 列出 LiteLLM 团队。支持按用户和组织筛选。
+通过 `/team/list` 列出 AI-SecurityGw 团队。支持按用户和组织筛选。
 
 ## Example Usage
 

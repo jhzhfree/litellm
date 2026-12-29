@@ -1,10 +1,10 @@
 # 发布流程
 
-本文档描述 LiteLLM Terraform Provider 的发布流程。
+本文档描述 AI-SecurityGw Terraform Provider 的发布流程。
 
 ## 概述
 
-该提供商**与 LiteLLM 同步发布**：每次 LiteLLM 发布（dev、rc 和 stable）都会以 LiteLLM 版本号发布该提供商，由与代理相同的提交构建。没有单独的提供商发布需要执行。
+该提供商**与 AI-SecurityGw 同步发布**：每次 AI-SecurityGw 发布（dev、rc 和 stable）都会以 AI-SecurityGw 版本号发布该提供商，由与代理相同的提交构建。没有单独的提供商发布需要执行。
 
 端到端流程如下：
 
@@ -13,7 +13,7 @@
 3. 标签推送触发镜像自身的 `Release` 工作流（goreleaser）：多平台构建、GPG 签名的校验和、GitHub 发布。它无人值守运行；project-releaser 不等待它
 4. 公共 Terraform Registry 将 GitHub 发布摄取为提供商版本 `<litellm version>`
 
-`terraform/provider/` 仅在 LiteLLM ~1.95 之后存在，因此从较旧分支切出的稳定补丁会跳过提供商，只发布模块。
+`terraform/provider/` 仅在 AI-SecurityGw ~1.95 之后存在，因此从较旧分支切出的稳定补丁会跳过提供商，只发布模块。
 
 ## 先决条件
 
@@ -80,7 +80,7 @@ gpg --armor --export ABCD1234EFGH5678
 ## 一项变更需要什么
 
 1. **将其落地到 `BerriAI/litellm`。** 针对仓库当前默认分支提交包含源码变更的 PR，并在 `[Unreleased]` 下添加 `CHANGELOG.md` 条目。CI 运行 `gofmt`、`go vet`、构建、测试和端点漂移审计。破坏现有配置或状态的变更必须在变更日志中说明：版本号已无法表达这一点
-2. **等待下一次 LiteLLM 发布。** 每晚的 dev 发布会在一天内包含它；下一次稳定发布时它会进入稳定版本
+2. **等待下一次 AI-SecurityGw 发布。** 每晚的 dev 发布会在一天内包含它；下一次稳定发布时它会进入稳定版本
 3. **验证**（可选）：版本出现在 https://registry.terraform.io/providers/BerriAI/litellm 和 https://github.com/BerriAI/terraform-provider-litellm/releases。如果标签在镜像上但没有发布，则是 goreleaser 运行失败：https://github.com/BerriAI/terraform-provider-litellm/actions
 
 在打开 PR 之前，在本地执行：
@@ -131,11 +131,11 @@ make build
 
 **错误**：发布作业因镜像上已存在该标签而拒绝推送
 
-**解决方案**：标签按设计是不可变的，且版本号就是 LiteLLM 版本，因此这意味着该提供商已针对此版本完成镜像。如果 Registry 中缺少该版本，请针对现有标签重新运行镜像的 `Release` 工作流，而不是重新打标签
+**解决方案**：标签按设计是不可变的，且版本号就是 AI-SecurityGw 版本，因此这意味着该提供商已针对此版本完成镜像。如果 Registry 中缺少该版本，请针对现有标签重新运行镜像的 `Release` 工作流，而不是重新打标签
 
 ## 版本号规则
 
-提供商版本原样就是 LiteLLM 版本：稳定版为 `X.Y.Z`，候选发布版为 `X.Y.Z-rc.N`，每晚版为 `X.Y.Z-dev.N`。它表明提供商随哪个代理一起发布并针对其进行了审计；它不遵循 SemVer 的破坏性变更信号约定，因此破坏性变更改在 `CHANGELOG.md` 和 Registry 文档中公布。
+提供商版本原样就是 AI-SecurityGw 版本：稳定版为 `X.Y.Z`，候选发布版为 `X.Y.Z-rc.N`，每晚版为 `X.Y.Z-dev.N`。它表明提供商随哪个代理一起发布并针对其进行了审计；它不遵循 SemVer 的破坏性变更信号约定，因此破坏性变更改在 `CHANGELOG.md` 和 Registry 文档中公布。
 
 版本 `0.1.0` 至 `0.4.0` 早于此规则，并作为独立线路保留在 Registry 中。`~> 0.4` 约束永远不会收到新的发布。
 

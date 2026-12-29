@@ -1,5 +1,5 @@
 """
-Sensitive Data Routing Hook for LiteLLM Proxy.
+Sensitive Data Routing Hook for AI-SecurityGw.
 
 When a guardrail detects sensitive data and is configured with on_sensitive_data='route',
 this hook manages:

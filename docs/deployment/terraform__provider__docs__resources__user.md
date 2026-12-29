@@ -1,6 +1,6 @@
 # litellm_user Resource
 
-Manages an internal user on the LiteLLM proxy. Internal users can log into the Admin UI, own API keys, and belong to teams
+Manages an internal user on the AI-SecurityGw proxy. Internal users can log into the Admin UI, own API keys, and belong to teams
 
 ## Example Usage
 

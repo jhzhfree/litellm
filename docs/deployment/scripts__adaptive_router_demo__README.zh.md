@@ -1,6 +1,6 @@
 # 自适应路由器 —— 实时演示
 
-一个 5 分钟的演示，展示 LiteLLM 的自适应路由器如何实时学习到：智能模型更适合代码任务，而快速模型足以应对事实查询。
+一个 5 分钟的演示，展示 AI-SecurityGw 的自适应路由器如何实时学习到：智能模型更适合代码任务，而快速模型足以应对事实查询。
 
 ```
 ┌─ traffic.py ──┐    ┌─ litellm proxy ──────────┐    ┌─ dashboard.html ─┐
@@ -37,8 +37,8 @@
 
 ```bash
 export OPENAI_API_KEY=sk-...     # underlying models hit OpenAI
-export LITELLM_MASTER_KEY="sk-$(openssl rand -hex 32)"   # the example config reads its master key from here
-echo "$LITELLM_MASTER_KEY"       # copy it, the chat page and dashboard ask for it
+export AI_SECURITYGW_MASTER_KEY="sk-$(openssl rand -hex 32)"   # the example config reads its master key from here
+echo "$AI_SECURITYGW_MASTER_KEY"       # copy it, the chat page and dashboard ask for it
 uv run litellm \
     --config litellm/proxy/example_config_yaml/adaptive_router_example.yaml \
     --port 4000
@@ -61,13 +61,13 @@ uv run litellm \
 - 每条响应都会显示路由器选择了哪个模型以及推断出的请求类型（来自 `x-litellm-adaptive-router-model` 和 `x-litellm-request-type` 响应头）。
 - 侧边栏的门控指示器会告诉你会话何时累积了足够消息、老虎机开始更新（4 轮以上）。
 
-> **关于响应头的说明：** 只有在代理设置了 `Access-Control-Expose-Headers` 时，浏览器才能读取模型/类型响应头。LiteLLM 默认会暴露它们。如果信息面板显示 `check dashboard`，路由器仍在工作 —— 你可以在 `dashboard.html` 中验证选择结果。
+> **关于响应头的说明：** 只有在代理设置了 `Access-Control-Expose-Headers` 时，浏览器才能读取模型/类型响应头。AI-SecurityGw 默认会暴露它们。如果信息面板显示 `check dashboard`，路由器仍在工作 —— 你可以在 `dashboard.html` 中验证选择结果。
 
 ## 4. 打开仪表盘
 
 仪表盘是一个单独的静态 HTML 文件。可以任选一种方式：
 
-- **简单方式：** 双击 `dashboard.html`。大多数浏览器会从 `file://` 加载它，而 LiteLLM 代理的 CORS 默认设置（`*`）会接受它。
+- **简单方式：** 双击 `dashboard.html`。大多数浏览器会从 `file://` 加载它，而 AI-SecurityGw 代理的 CORS 默认设置（`*`）会接受它。
 - **如果你的浏览器阻止 `file://` 请求：**
 
   ```bash
@@ -80,7 +80,7 @@ uv run litellm \
 在连接栏中填写：
 
 - **代理 URL：** `http://localhost:4000`
-- **主密钥：** 步骤 1 中打印的 `LITELLM_MASTER_KEY`。
+- **主密钥：** 步骤 1 中打印的 `AI_SECURITYGW_MASTER_KEY`。
 
 点击 **Connect**。仪表盘每 500 毫秒轮询一次 `GET /adaptive_router/state`（仅限管理员的端点，每个配置的路由器返回一个快照）。
 

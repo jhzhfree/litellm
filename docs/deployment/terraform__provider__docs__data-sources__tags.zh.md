@@ -1,6 +1,6 @@
 # litellm_tags（数据源）
 
-检索所有 LiteLLM 标签的列表。这包括通过 `litellm_tag` 或 API 创建的存储标签，以及请求中传入的动态标签
+检索所有 AI-SecurityGw 标签的列表。这包括通过 `litellm_tag` 或 API 创建的存储标签，以及请求中传入的动态标签
 
 ## 示例用法
 

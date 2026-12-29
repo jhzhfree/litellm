@@ -4231,14 +4231,14 @@ class ProxyBaseLLMRequestProcessing:
         _payload_str: Final = json.dumps(self.data, default=str)
         if len(_payload_str) > MAX_PAYLOAD_SIZE_FOR_DEBUG_LOG:
             verbose_proxy_logger.debug(
-                "Request received by LiteLLM: payload too large to log (%d bytes, limit %d). Keys: %s",
+                "Request received by AI-SecurityGw: payload too large to log (%d bytes, limit %d). Keys: %s",
                 len(_payload_str),
                 MAX_PAYLOAD_SIZE_FOR_DEBUG_LOG,
                 (list(self.data.keys()) if isinstance(self.data, dict) else type(self.data).__name__),
             )
         else:
             verbose_proxy_logger.debug(
-                "Request received by LiteLLM:\n%s",
+                "Request received by AI-SecurityGw:\n%s",
                 _payload_str,
             )
 

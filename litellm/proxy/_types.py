@@ -2409,7 +2409,7 @@ class PassThroughGenericEndpoint(LiteLLMPydanticObjectBase):
         default=None,
         description="Optional unique identifier for the pass-through endpoint. If not provided, endpoints will be identified by path for backwards compatibility.",
     )
-    path: str = Field(description="The route to be added to the LiteLLM Proxy Server.")
+    path: str = Field(description="The route to be added to the AI-SecurityGw Server.")
     target: str = Field(description="The URL to which requests for this path should be forwarded.")
     headers: dict = Field(
         default={},
@@ -5313,7 +5313,7 @@ class IdJagRequestingApp(LiteLLMBaseModel):
 
 class LiteLLM_JWTAuth(LiteLLMPydanticObjectBase):
     """
-    A class to define the roles and permissions for a LiteLLM Proxy w/ JWT Auth.
+    A class to define the roles and permissions for an AI-SecurityGw w/ JWT Auth.
 
     Attributes:
     - admin_jwt_scope: The JWT scope required for proxy admin roles.

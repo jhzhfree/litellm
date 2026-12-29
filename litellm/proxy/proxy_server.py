@@ -72,6 +72,7 @@ from pydantic.main import IncEx
 from pydantic_core import PydanticSerializationError, to_json, to_jsonable_python
 from typing_extensions import Never, NotRequired, ReadOnly, TypedDict, assert_never
 
+from litellm._product_env import apply_product_env_defaults
 from litellm._uuid import uuid
 from litellm.constants import (
     AIOHTTP_CONNECTOR_LIMIT,
@@ -337,7 +338,7 @@ def generate_feedback_box():
                 "\033[1;37m" + "#" + " " * box_width + "#\033[0m",
                 "\033[1;37m" + "#" + "-" * box_width + "#\033[0m",
                 "",
-                " Thank you for using LiteLLM! - Krrish & Ishaan",
+                " Thank you for using AI-SecurityGw!",
                 "",
                 "",
                 "",
@@ -1389,13 +1390,14 @@ else:
 ui_link: Final = f"{server_root_path}/ui"
 fallback_login_link: Final = f"{server_root_path}/fallback/login"
 model_hub_link: Final = f"{server_root_path}/ui/model_hub_table"
-ui_message = f"👉 [```LiteLLM Admin Panel on /ui```]({ui_link}). Create, Edit Keys with SSO. Having issues? Try [```Fallback Login```]({fallback_login_link})"
-ui_message += "\n\n💸 [```LiteLLM Model Cost Map```](https://models.litellm.ai/)."
+ui_message = f"👉 [```AI-SecurityGw Admin Panel on /ui```]({ui_link}). Create, Edit Keys with SSO. Having issues? Try [```Fallback Login```]({fallback_login_link})"
 
-ui_message += f"\n\n🔎 [```LiteLLM Model Hub```]({model_hub_link}). See available models on the proxy. [**Docs**](https://docs.litellm.ai/docs/proxy/ai_hub)"
+ui_message += f"\n\n🔎 [```AI-SecurityGw Model Hub```]({model_hub_link}). See available models on the proxy."
+
+apply_product_env_defaults()
 
 ### CUSTOM BRANDING [ENTERPRISE FEATURE] ###
-title: Final = os.getenv("DOCS_TITLE", "Security Gateway API")
+title: Final = os.getenv("DOCS_TITLE", "AI-SecurityGw API")
 _title: Final = title
 _description: Final = os.getenv("DOCS_DESCRIPTION", "AI安全网关，提供模型接入、路由、密钥与用量管理接口。")
 
@@ -1552,7 +1554,7 @@ async def _flush_request_accumulators(prisma: PrismaClient) -> None:
 
 async def proxy_shutdown_event(worker_heartbeat: ProxyWorkerHeartbeat | None = None) -> None:
     global prisma_client, master_key, user_custom_auth, user_custom_key_generate, user_custom_key_update
-    verbose_proxy_logger.info("Shutting down LiteLLM Proxy Server")
+    verbose_proxy_logger.info("Shutting down AI-SecurityGw Server")
     if worker_heartbeat is not None and prisma_client:
         await worker_heartbeat.deregister()
     if prisma_client:
@@ -3135,7 +3137,7 @@ try:
             else:
                 # Case 4b: Population failed - fall back to packaged UI
                 verbose_proxy_logger.warning(
-                    "Failed to populate UI at %s: %s. Falling back to packaged UI at %s. For read-only deployments, pre-build UI in Dockerfile or set LITELLM_UI_PATH to a writable emptyDir volume.",
+                    "Failed to populate UI at %s: %s. Falling back to packaged UI at %s. For read-only deployments, pre-build UI in Dockerfile or set AI_SECURITYGW_UI_PATH to a writable emptyDir volume.",
                     runtime_ui_path,
                     error,
                     packaged_ui_path,
@@ -4575,7 +4577,7 @@ def run_ollama_serve():
             subprocess.Popen(command, stdout=devnull, stderr=devnull)
     except Exception as e:
         verbose_proxy_logger.debug(
-            "\n            LiteLLM Warning: proxy started with `ollama` model\n`ollama serve` failed with Exception%s. \nEnsure you run `ollama serve`\n        ",
+            "\n            AI-SecurityGw Warning: proxy started with `ollama` model\n`ollama serve` failed with Exception%s. \nEnsure you run `ollama serve`\n        ",
             e,
         )
 
@@ -6987,7 +6989,7 @@ class ProxyConfig:
                         )
                     )
                     if litellm.cache is not None:
-                        verbose_proxy_logger.debug("%sSet Cache on LiteLLM Proxy%s", blue_color_code, reset_color_code)
+                        verbose_proxy_logger.debug("%sSet Cache on AI-SecurityGw%s", blue_color_code, reset_color_code)
                 elif key == "cache" and value is False:
                     pass
                 elif key == "guardrails":
@@ -7007,7 +7009,7 @@ class ProxyConfig:
 
                     set_global_prompt_directory(value)
                     verbose_proxy_logger.info(
-                        "%sSet Global Prompt Directory on LiteLLM Proxy%s", blue_color_code, reset_color_code
+                        "%sSet Global Prompt Directory on AI-SecurityGw%s", blue_color_code, reset_color_code
                     )
                 elif key == "global_bitbucket_config":
                     from litellm.integrations.bitbucket import (
@@ -7016,14 +7018,14 @@ class ProxyConfig:
 
                     set_global_bitbucket_config(value)
                     verbose_proxy_logger.info(
-                        "%sSet Global BitBucket Config on LiteLLM Proxy%s", blue_color_code, reset_color_code
+                        "%sSet Global BitBucket Config on AI-SecurityGw%s", blue_color_code, reset_color_code
                     )
                 elif key == "global_gitlab_config":
                     from litellm.integrations.gitlab import set_global_gitlab_config
 
                     set_global_gitlab_config(value)
                     verbose_proxy_logger.info(
-                        "%sSet Global Gitlab Config on LiteLLM Proxy%s", blue_color_code, reset_color_code
+                        "%sSet Global Gitlab Config on AI-SecurityGw%s", blue_color_code, reset_color_code
                     )
                 elif key == "priority_reservation_settings":
                     from litellm.types.utils import PriorityReservationSettings
@@ -7344,7 +7346,7 @@ class ProxyConfig:
                 litellm_master_key_hash = hash_token(master_key)
             else:
                 verbose_proxy_logger.critical(
-                    "LITELLM_MASTER_KEY is not set! All requests will be treated as INTERNAL_USER with no admin access. Set LITELLM_MASTER_KEY for production use."
+                    "AI_SECURITYGW_MASTER_KEY is not set! All requests will be treated as INTERNAL_USER with no admin access. Set AI_SECURITYGW_MASTER_KEY for production use."
                 )
             ### USER API KEY CACHE TTL (in-memory + Redis when Redis auth sharing is enabled) ###
             user_api_key_cache_ttl: Final = general_settings.get("user_api_key_cache_ttl", None)
@@ -7385,7 +7387,7 @@ class ProxyConfig:
                 if not _pkce_no_redis_warning_emitted:
                     _pkce_no_redis_warning_emitted = True
                     verbose_proxy_logger.warning(
-                        "GENERIC_CLIENT_USE_PKCE=true but Redis is not configured for LiteLLM caching. "
+                        "GENERIC_CLIENT_USE_PKCE=true but Redis is not configured for AI-SecurityGw caching. "
                         "PKCE verifiers will not be shared across instances — callbacks may land on a "
                         "different pod than the login request and fail silently. "
                         "Configure Redis via the 'cache' section in your proxy config, "
@@ -7401,7 +7403,7 @@ class ProxyConfig:
                 if not _cp_no_redis_warning_emitted:
                     _cp_no_redis_warning_emitted = True
                     verbose_proxy_logger.warning(
-                        "control_plane_url is configured but Redis is not configured for LiteLLM caching. "
+                        "control_plane_url is configured but Redis is not configured for AI-SecurityGw caching. "
                         "Login codes (SSO and /v3/login) will not be shared across instances — "
                         "the /v3/login/exchange call may land on a different pod and fail with 401. "
                         "Configure Redis via the 'cache' section in your proxy config, "
@@ -7477,7 +7479,7 @@ class ProxyConfig:
             allowed_ips: Final = general_settings.get("allowed_ips", None)
             if allowed_ips is not None and premium_user is False:
                 raise ValueError(
-                    "allowed_ips is an Enterprise Feature. Please add a valid LITELLM_LICENSE to your environment."
+                    "allowed_ips is an Enterprise Feature. Please add a valid AI_SECURITYGW_LICENSE to your environment."
                 )
             ## BUDGET RESCHEDULER ##
             proxy_budget_rescheduler_min_time = general_settings.get(
@@ -7548,7 +7550,7 @@ class ProxyConfig:
         if model_list:
             router_params["model_list"] = model_list
             validate_auto_router_capability_limits(model_list, limit=_license_check.auto_router_capability_limit())
-            print_startup_message("\033[32mLiteLLM: Proxy initialized with Config, Set models:\033[0m")
+            print_startup_message("\033[32mAI-SecurityGw: Proxy initialized with Config, Set models:\033[0m")
             for model in model_list:
                 ### LOAD FROM os.environ/ ###
                 for k, v in model["litellm_params"].items():
@@ -7585,7 +7587,7 @@ class ProxyConfig:
         ## SEARCH TOOLS SETTINGS
         search_tools: Final[list[SearchToolTypedDict] | None] = self.parse_search_tools(config)
         if search_tools:
-            print_startup_message("\033[32mLiteLLM: Proxy initialized with Search Tools:\033[0m")
+            print_startup_message("\033[32mAI-SecurityGw: Proxy initialized with Search Tools:\033[0m")
             for tool in search_tools:
                 print_startup_message(
                     f"\033[32m    {tool.get('search_tool_name', '')} "
@@ -7921,7 +7923,7 @@ class ProxyConfig:
             model.model_info["blocked"] = bool(getattr(model, "blocked", False))
 
         if premium_user is True:
-            # seeing "created_at", "updated_at", "created_by", "updated_by" is a LiteLLM Enterprise Feature
+            # seeing "created_at", "updated_at", "created_by", "updated_by" is an AI-SecurityGw Enterprise Feature
             model.model_info["created_at"] = getattr(model, "created_at", None)
             model.model_info["updated_at"] = getattr(model, "updated_at", None)
             model.model_info["created_by"] = getattr(model, "created_by", None)
@@ -10088,9 +10090,9 @@ async def initialize(
         master_key, \
         user_custom_auth, \
         prisma_client
-    from litellm.proxy.common_utils.banner import LITELLM_BANNER
+    from litellm.proxy.common_utils.banner import AI_SECURITYGW_BANNER
 
-    print_startup_message(f"\n{LITELLM_BANNER}\n")
+    print_startup_message(f"\n{AI_SECURITYGW_BANNER}\n")
     if os.getenv("LITELLM_DONT_SHOW_FEEDBACK_BOX", "").lower() != "true":
         generate_feedback_box()
     user_model = model
@@ -12137,7 +12139,7 @@ class ProxyStartupEvent:
             except Exception as e:
                 verbose_proxy_logger.debug("Failed to setup batch cost checking: %s", e)
                 verbose_proxy_logger.debug(
-                    "Checking batch cost for LiteLLM Managed Files is an Enterprise Feature. Skipping..."
+                    "Checking batch cost for AI-SecurityGw Managed Files is an Enterprise Feature. Skipping..."
                 )
 
         ### CHECK RESPONSES COST ###
@@ -12166,7 +12168,7 @@ class ProxyStartupEvent:
             except Exception as e:
                 verbose_proxy_logger.debug("Failed to setup responses cost checking: %s", e)
                 verbose_proxy_logger.debug(
-                    "Checking responses cost for LiteLLM Managed Files is an Enterprise Feature. Skipping..."
+                    "Checking responses cost for AI-SecurityGw Managed Files is an Enterprise Feature. Skipping..."
                 )
 
         # MEMORY LEAK FIX: Start scheduler with paused=False to avoid backlog processing
@@ -12701,7 +12703,7 @@ class ProxyStartupEvent:
         """
         if not get_secret_bool("LITELLM_ENABLE_PYROSCOPE", False):
             verbose_proxy_logger.debug(
-                "LiteLLM: Pyroscope profiling is disabled (set LITELLM_ENABLE_PYROSCOPE=true to enable)."
+                "AI-SecurityGw: Pyroscope profiling is disabled (set AI_SECURITYGW_ENABLE_PYROSCOPE=true to enable)."
             )
             return
         try:
@@ -12710,13 +12712,13 @@ class ProxyStartupEvent:
             app_name: Final = os.getenv("PYROSCOPE_APP_NAME")
             if not app_name:
                 raise ValueError(
-                    "LITELLM_ENABLE_PYROSCOPE is true but PYROSCOPE_APP_NAME is not set. "
+                    "AI_SECURITYGW_ENABLE_PYROSCOPE is true but PYROSCOPE_APP_NAME is not set. "
                     "Set PYROSCOPE_APP_NAME when enabling Pyroscope."
                 )
             server_address: Final = os.getenv("PYROSCOPE_SERVER_ADDRESS")
             if not server_address:
                 raise ValueError(
-                    "LITELLM_ENABLE_PYROSCOPE is true but PYROSCOPE_SERVER_ADDRESS is not set. "
+                    "AI_SECURITYGW_ENABLE_PYROSCOPE is true but PYROSCOPE_SERVER_ADDRESS is not set. "
                     "Set PYROSCOPE_SERVER_ADDRESS when enabling Pyroscope."
                 )
             tags: Final = {}
@@ -12759,7 +12761,7 @@ class ProxyStartupEvent:
                     raise ValueError(f"PYROSCOPE_SAMPLE_RATE must be a number, got: {sample_rate_env!r}")
             pyroscope.configure(**configure_kwargs)
             msg = (
-                f"LiteLLM: Pyroscope profiling started (app_name={app_name}, server_address={server_address}). "
+                f"AI-SecurityGw: Pyroscope profiling started (app_name={app_name}, server_address={server_address}). "
                 f"View CPU profiles at the Pyroscope UI and select application '{app_name}'."
             )
             if "sample_rate" in configure_kwargs:
@@ -12767,7 +12769,7 @@ class ProxyStartupEvent:
             verbose_proxy_logger.info(msg)
         except ImportError:
             verbose_proxy_logger.warning(
-                "LiteLLM: LITELLM_ENABLE_PYROSCOPE is set but the 'pyroscope-io' package is not installed. "
+                "AI-SecurityGw: AI_SECURITYGW_ENABLE_PYROSCOPE is set but the 'pyroscope-io' package is not installed. "
                 "Pyroscope profiling will not run. Install with: pip install pyroscope-io"
             )
 
@@ -19601,7 +19603,7 @@ async def model_info_v1(
         raise HTTPException(
             status_code=500,
             detail={
-                "error": "LLM Model List not loaded in. Make sure you passed models in your config.yaml or on the LiteLLM Admin UI. - https://docs.litellm.ai/docs/proxy/configs"
+                "error": "LLM Model List not loaded in. Make sure you passed models in your config.yaml or on the AI-SecurityGw Admin UI."
             },
         )
 
@@ -19609,7 +19611,7 @@ async def model_info_v1(
         raise HTTPException(
             status_code=500,
             detail={
-                "error": "LLM Router is not loaded in. Make sure you passed models in your config.yaml or on the LiteLLM Admin UI. - https://docs.litellm.ai/docs/proxy/configs"
+                "error": "LLM Router is not loaded in. Make sure you passed models in your config.yaml or on the AI-SecurityGw Admin UI."
             },
         )
 
@@ -20896,7 +20898,7 @@ async def onboarding(invite_link: str, request: Request):
 
     if master_key is None:
         raise ProxyException(
-            message="Master Key not set for Proxy. Please set Master Key to use Admin UI. Set `LITELLM_MASTER_KEY` in .env or set general_settings:master_key in config.yaml.  https://docs.litellm.ai/docs/proxy/virtual_keys. If set, use `--detailed_debug` to debug issue.",
+            message="Master Key not set for Proxy. Please set Master Key to use Admin UI. Set `AI_SECURITYGW_MASTER_KEY` in .env or set general_settings:master_key in config.yaml. If set, use `--detailed_debug` to debug issue.",
             type=ProxyErrorTypes.auth_error,
             param="master_key",
             code=status.HTTP_500_INTERNAL_SERVER_ERROR,
@@ -20984,7 +20986,7 @@ def _get_onboarding_claims_from_request(request: Request) -> dict[str, object]:
 
     if master_key is None:
         raise ProxyException(
-            message="Master Key not set for Proxy. Please set Master Key to use Admin UI. Set `LITELLM_MASTER_KEY` in .env or set general_settings:master_key in config.yaml.  https://docs.litellm.ai/docs/proxy/virtual_keys. If set, use `--detailed_debug` to debug issue.",
+            message="Master Key not set for Proxy. Please set Master Key to use Admin UI. Set `AI_SECURITYGW_MASTER_KEY` in .env or set general_settings:master_key in config.yaml. If set, use `--detailed_debug` to debug issue.",
             type=ProxyErrorTypes.auth_error,
             param="master_key",
             code=status.HTTP_500_INTERNAL_SERVER_ERROR,
@@ -23662,7 +23664,7 @@ async def get_anthropic_beta_headers_reload_status(
 
 @router.get("/", dependencies=[Depends(user_api_key_auth)])
 async def home(request: Request):
-    return "LiteLLM: RUNNING"
+    return "AI-SecurityGw: RUNNING"
 
 
 @router.get(

@@ -1,6 +1,6 @@
 # litellm_budget Data Source
 
-按 ID 检索现有 LiteLLM 预算的信息
+按 ID 检索现有 AI-SecurityGw 预算的信息
 
 ## Example Usage
 

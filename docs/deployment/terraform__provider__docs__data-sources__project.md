@@ -1,6 +1,6 @@
 # litellm_project (Data Source)
 
-Retrieves information about an existing LiteLLM project, including its budget settings
+Retrieves information about an existing AI-SecurityGw project, including its budget settings
 
 ## Example Usage
 

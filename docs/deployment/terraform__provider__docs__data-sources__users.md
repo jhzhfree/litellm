@@ -1,6 +1,6 @@
 # litellm_users Data Source
 
-Retrieves a page of LiteLLM users, with optional server-side filters
+Retrieves a page of AI-SecurityGw users, with optional server-side filters
 
 ## Example Usage
 

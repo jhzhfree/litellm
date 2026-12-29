@@ -1,6 +1,6 @@
 # litellm_tags (Data Source)
 
-Retrieves the list of all LiteLLM tags. This includes stored tags created via `litellm_tag` or the API, and dynamic tags that were passed on requests
+Retrieves the list of all AI-SecurityGw tags. This includes stored tags created via `litellm_tag` or the API, and dynamic tags that were passed on requests
 
 ## Example Usage
 

@@ -1,6 +1,6 @@
 # litellm_key_block Resource
 
-Manages the blocked state of an existing LiteLLM API key. Creating this resource blocks the key; destroying it unblocks the key.
+Manages the blocked state of an existing AI-SecurityGw API key. Creating this resource blocks the key; destroying it unblocks the key.
 
 If the key is unblocked outside of Terraform (or deleted), the resource is removed from state and Terraform plans to re-block it on the next apply.
 

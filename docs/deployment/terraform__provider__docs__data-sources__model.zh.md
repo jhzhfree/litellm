@@ -3,7 +3,7 @@
 page_title: "litellm_model Data Source - terraform-provider-litellm"
 subcategory: ""
 description: |-
-  Retrieves information about a model deployment on the LiteLLM proxy.
+  Retrieves information about a model deployment on the AI-SecurityGw proxy.
 ---
 
 # litellm_model（数据源）
@@ -26,7 +26,7 @@ output "gpt4o_provider" {
 
 支持以下参数：
 
-* `model_id`——（必需）LiteLLM 模型 ID（`x-litellm-model-id` 响应头的值）。
+* `model_id`——（必需）AI-SecurityGw 模型 ID（`x-litellm-model-id` 响应头的值）。
 
 ## 属性参考
 

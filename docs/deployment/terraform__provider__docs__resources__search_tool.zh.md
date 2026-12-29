@@ -1,6 +1,6 @@
 # litellm_search_tool 资源
 
-管理 LiteLLM 代理上的搜索工具配置。搜索工具将代理的 `/search` 端点连接到外部搜索提供商，例如 Tavily、Perplexity 或 Exa。
+管理 AI-SecurityGw 代理上的搜索工具配置。搜索工具将代理的 `/search` 端点连接到外部搜索提供商，例如 Tavily、Perplexity 或 Exa。
 
 ## 用法示例
 
@@ -31,7 +31,7 @@ resource "litellm_search_tool" "tavily" {
 
 除上述所有参数外，还会导出以下属性：
 
-* `id`——LiteLLM 分配的搜索工具 ID。
+* `id`——AI-SecurityGw 分配的搜索工具 ID。
 * `created_at`——搜索工具的创建时间戳。
 * `updated_at`——搜索工具上次更新的时间戳。
 

@@ -1,6 +1,6 @@
 # litellm_fallback 资源
 
-管理 LiteLLM 中某个模型的回退（fallback）配置。当对主模型的调用在重试后仍然失败时，会触发回退。
+管理 AI-SecurityGw 中某个模型的回退（fallback）配置。当对主模型的调用在重试后仍然失败时，会触发回退。
 
 ## 示例用法
 

@@ -1,15 +1,15 @@
 # Docker 开发指南
 
-本指南提供使用 Docker 和 Docker Compose 构建和运行 LiteLLM 应用程序的说明。
+本指南提供使用 Docker 和 Docker Compose 构建和运行 AI-SecurityGw 应用程序的说明。
 
-> **只想运行 LiteLLM？** 本指南从源代码构建。若改为运行已发布的
+> **只想运行 AI-SecurityGw？** 本指南从源代码构建。若改为运行已发布的
 > 镜像，请使用此目录中的 `docker-compose.quickstart.yml` —— 即
 > [Docker 快速入门](https://docs.litellm.ai/docs/proxy/docker_quick_start) 文档所述的
 > 双服务栈（网关 + Postgres）：
 >
 > ```bash
 > curl -sSLO https://github.com/BerriAI/litellm/raw/main/docker/docker-compose.quickstart.yml
-> printf 'LITELLM_MASTER_KEY=sk-%s\nLITELLM_SALT_KEY=sk-%s\n' "$(openssl rand -hex 32)" "$(openssl rand -hex 32)" > .env
+> printf 'AI_SECURITYGW_MASTER_KEY=sk-%s\nLITELLM_SALT_KEY=sk-%s\n' "$(openssl rand -hex 32)" "$(openssl rand -hex 32)" > .env
 > docker compose -f docker-compose.quickstart.yml up -d
 > ```
 
@@ -24,19 +24,19 @@
 
 ### 1. 设置主密钥
 
-应用程序需要一个 `LITELLM_MASTER_KEY` 来签名和验证词元（token）。在运行应用程序之前，必须将此密钥设置为环境变量。
+应用程序需要一个 `AI_SECURITYGW_MASTER_KEY` 来签名和验证词元（token）。在运行应用程序之前，必须将此密钥设置为环境变量。
 
 在项目根目录创建一个 `.env` 文件，并添加以下行：
 
 ```
-LITELLM_MASTER_KEY=your-secret-key
+AI_SECURITYGW_MASTER_KEY=your-secret-key
 ```
 
 将 `your-secret-key` 替换为一个强随机生成的秘密。
 
 ### 2. 构建并运行容器
 
-设置好 `LITELLM_MASTER_KEY` 后，可以使用以下命令构建并运行容器：
+设置好 `AI_SECURITYGW_MASTER_KEY` 后，可以使用以下命令构建并运行容器：
 
 ```bash
 docker compose up -d --build
@@ -72,11 +72,11 @@ docker compose down
 
 ## 嵌入式 LiteAdmin MCP
 
-包含嵌入式 LiteAdmin MCP 的源码构建可以在现有 LiteLLM 端口上通过 `/admin/mcp` 提供服务。此功能尚未发布。保留你现有的数据库、主密钥和代理配置，然后将以下设置添加到服务容器的环境中：
+包含嵌入式 LiteAdmin MCP 的源码构建可以在现有 AI-SecurityGw 端口上通过 `/admin/mcp` 提供服务。此功能尚未发布。保留你现有的数据库、主密钥和代理配置，然后将以下设置添加到服务容器的环境中：
 
 ```bash
 LITELLM_ENABLE_ADMIN_MCP=true
-LITELLM_LICENSE="your-enterprise-license"
+AI_SECURITYGW_LICENSE="your-enterprise-license"
 PROXY_BASE_URL=https://gateway.example.com
 ```
 
@@ -126,4 +126,4 @@ docker run --rm --network none --entrypoint prisma ghcr.io/berriai/litellm:main-
 ## 故障排除
 
 -   **`build_admin_ui.sh: not found`**：如果 Docker 构建上下文设置不正确，可能会出现此错误。请确保从项目根目录运行 `docker-compose` 命令。
--   **`Master key is not initialized`**：此错误表示未设置 `LITELLM_MASTER_KEY` 环境变量。请确保已在项目根目录创建了定义了 `LITELLM_MASTER_KEY` 的 `.env` 文件。
+-   **`Master key is not initialized`**：此错误表示未设置 `AI_SECURITYGW_MASTER_KEY` 环境变量。请确保已在项目根目录创建了定义了 `AI_SECURITYGW_MASTER_KEY` 的 `.env` 文件。

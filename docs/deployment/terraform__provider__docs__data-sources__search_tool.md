@@ -1,6 +1,6 @@
 # litellm_search_tool Data Source
 
-Retrieves information about an existing search tool on the LiteLLM proxy.
+Retrieves information about an existing search tool on the AI-SecurityGw proxy.
 
 ## Example Usage
 

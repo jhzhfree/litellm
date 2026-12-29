@@ -682,7 +682,7 @@ async def view_spend_tags(
     ),
 ):
     """
-    LiteLLM Enterprise - View Spend Per Request Tag
+    AI-SecurityGw Enterprise - View Spend Per Request Tag
 
     - Admin callers (PROXY_ADMIN / PROXY_ADMIN_VIEW_ONLY) see tag aggregates
       across every spend log.
@@ -2253,7 +2253,7 @@ async def global_view_spend_tags(
     ),
 ):
     """
-    LiteLLM Enterprise - View Spend Per Request Tag. Used by LiteLLM UI
+    AI-SecurityGw Enterprise - View Spend Per Request Tag. Used by LiteLLM UI
 
     Example Request:
     ```

@@ -1,5 +1,5 @@
 """
-Agent Permission Handler for LiteLLM Proxy.
+Agent Permission Handler for AI-SecurityGw.
 
 Handles agent permission checking for keys and teams using object_permission_id.
 Follows the same pattern as MCP permission handling.

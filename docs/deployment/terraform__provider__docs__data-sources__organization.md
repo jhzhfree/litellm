@@ -3,12 +3,12 @@
 page_title: "litellm_organization Data Source - terraform-provider-litellm"
 subcategory: ""
 description: |-
-  Retrieves information about an existing LiteLLM organization.
+  Retrieves information about an existing AI-SecurityGw organization.
 ---
 
 # litellm_organization (Data Source)
 
-Retrieves information about an existing LiteLLM organization via `/organization/info`, including its attached budget settings.
+Retrieves information about an existing AI-SecurityGw organization via `/organization/info`, including its attached budget settings.
 
 ## Example Usage
 

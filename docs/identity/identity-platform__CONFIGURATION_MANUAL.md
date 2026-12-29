@@ -1,6 +1,6 @@
 # 身份平台与认证模块配置使用手册
 
-本手册覆盖 LiteLLM 网关接入身份平台的完整配置和操作流程，面向网关管理员、身份平台管理员和 Agent 运维人员。内容基于当前分支 `litellm_identity_platform_integration` 的代码（HEAD `0bea702903`）。
+本手册覆盖 AI-SecurityGw 网关接入身份平台的完整配置和操作流程，面向网关管理员、身份平台管理员和 Agent 运维人员。内容基于当前分支 `litellm_identity_platform_integration` 的代码（HEAD `0bea702903`）。
 
 ## 0. 阅读前须知
 
@@ -312,8 +312,8 @@ python identity-platform/smoke_agentctl.py \
 网关管理 UI 在 Settings 分组下显示两个外链入口。后端 `/sso/get/ui_settings` 只在调用者为 PROXY_ADMIN 时返回以下两个 URL。
 
 ```dotenv
-LITELLM_UI_IDENTITY_ADMIN_URL=https://identity.example.internal/admin/
-LITELLM_UI_PROMETHEUS_URL=https://monitor.example.internal/query
+AI_SECURITYGW_UI_IDENTITY_ADMIN_URL=https://identity.example.internal/admin/
+AI_SECURITYGW_UI_PROMETHEUS_URL=https://monitor.example.internal/query
 ```
 
 URL 不允许包含用户名、密码、query 和 fragment，未配置时对应入口隐藏。前端还要求用户角色为 proxy admin 且非只读，因此 `admin_viewer` 加 `isViewOnly` 不会看到入口。入口在 Settings 展开后可见，文案为「身份平台」和「Prometheus」，点击在新标签页打开。
@@ -324,7 +324,7 @@ URL 不允许包含用户名、密码、query 和 fragment，未配置时对应�
 
 生产 Compose 包含 `core`、`db`、`monitor` 和 `ui` 四个服务。对外入口是 `ui`，默认映射宿主机 `${CORE_PORT:-4000}` 到容器 3000。`core` 只在容器内暴露 4000，由 Nginx 反向代理。Prometheus 默认映射 `${MONITOR_PORT:-9090}`。`PYTHON_IMAGE` 和 `UI_IMAGE` 为必填，未设置时部署会报错。
 
-离线发布使用 `deploy/offline-release/compose.yaml`，所有镜像 `pull_policy: never`，服务处于 `internal: true` 的隔离网络，默认 `BIND_ADDRESS=127.0.0.1`，网关端口默认 `4400`，与生产 compose 的 `4000` 不同。离线环境需要 `LITELLM_TELEMETRY_DISABLED=true`、`LITELLM_OFFLINE_MODE=true` 和 `LITELLM_LOCAL_MODEL_COST_MAP=true`。
+离线发布使用 `deploy/offline-release/compose.yaml`，所有镜像 `pull_policy: never`，服务处于 `internal: true` 的隔离网络，默认 `BIND_ADDRESS=127.0.0.1`，网关端口默认 `4400`，与生产 compose 的 `4000` 不同。离线环境需要 `AI_SECURITYGW_TELEMETRY_DISABLED=true`、`AI_SECURITYGW_OFFLINE_MODE=true` 和 `AI_SECURITYGW_LOCAL_MODEL_COST_MAP=true`。
 
 拆分镜像构建产物命名遵循固定产品标签，构建时使用 `docker/split/build.sh native|gateway|ui` 并提供 `IMAGE_TAG`。原生扩展随 Python 镜像绑定，Rust 代码变更后需要重新组装 Python 镜像，不要混用不同架构或 Python ABI 的产物。
 
@@ -339,7 +339,7 @@ URL 不允许包含用户名、密码、query 和 fragment，未配置时对应�
 | 语言资源 | `vitest run --project unit src/i18n/locales.test.ts` | 4 通过 |
 | 管理控制台外链入口 | `vitest run --project component src/components/leftnav.test.tsx -t "management consoles"` | 2 通过 |
 
-侧边栏组件测试全量运行有 17 项失败，均为既有分支定制文案与上游测试期望不一致，例如测试查找 `/litellm home/i` 而实际渲染为 `Security Gateway`。本次提交新增的两项控制台入口测试均通过，这些失败与身份平台改动无关。
+侧边栏组件测试全量运行有 17 项失败，均为既有分支定制文案与上游测试期望不一致，例如测试查找 `/litellm home/i` 而实际渲染为 `AI-SecurityGw`。本次提交新增的两项控制台入口测试均通过，这些失败与身份平台改动无关。
 
 `identity-platform/VALIDATION.md` 记录了更早的组件级和隔离环境验证。需要在预发布环境补做的事项包括：生成 Prisma 客户端后重跑 4 项被阻挡的 SSO 测试，使用真实网关数据库验证 SSO 会话和员工绑定，使用测试邮箱验证访客激活，运行 `smoke_agentctl.py` 验证真实网关绑定和停用，验证 systemd 单元启动，以及确认原有认证方式仍可登录。
 

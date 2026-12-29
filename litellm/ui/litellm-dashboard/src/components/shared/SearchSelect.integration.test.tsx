@@ -31,11 +31,11 @@ describe("SearchSelect", () => {
     expect(screen.getByRole("combobox")).toHaveValue("Growth");
   });
 
-  it("should keep the Security Gateway logo visible after selection and remove it when cleared", async () => {
+  it("should keep the AI-SecurityGw logo visible after selection and remove it when cleared", async () => {
     const user = userEvent.setup();
     const options = [
       {
-        label: "Security Gateway",
+        label: "AI-SecurityGw",
         value: "LITELLM_PROXY",
         icon: <ProviderLogo provider="litellm_proxy" className="w-5 h-5" />,
       },
@@ -47,10 +47,10 @@ describe("SearchSelect", () => {
     render(<Controlled />);
     const input = screen.getByRole("combobox", { name: "Provider" });
 
-    await chooseSelectOption(user, input, /Security Gateway/);
+    await chooseSelectOption(user, input, /AI-SecurityGw/);
     await user.tab();
 
-    expect(input).toHaveValue("Security Gateway");
+    expect(input).toHaveValue("AI-SecurityGw");
     expect(screen.getByRole("img", { name: "litellm_proxy logo" })).toHaveAttribute(
       "src",
       expect.stringContaining("ai_gw_logo"),

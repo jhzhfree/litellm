@@ -1,6 +1,6 @@
 # litellm_project（数据源）
 
-检索已有 LiteLLM 项目的信息，包括其预算设置。
+检索已有 AI-SecurityGw 项目的信息，包括其预算设置。
 
 ## 使用示例
 

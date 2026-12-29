@@ -1,6 +1,6 @@
 对于 URL 查询状态（标签页、筛选器、分页、深链接），请遵循 [.agents/skills/url-state/SKILL.md](../../ui/litellm-dashboard/.agents/skills/url-state/SKILL.md)
 
-绝不要将 LiteLLM 词元或 API 密钥放入 `localStorage`。`localStorage` 在浏览器关闭后仍然存在。优先使用 `httpOnly` cookie，或者最多使用 `sessionStorage`，并理解任何 Web 存储都可被注入脚本读取（XSS），只有 httpOnly cookie 不能被读取
+绝不要将 AI-SecurityGw 词元或 API 密钥放入 `localStorage`。`localStorage` 在浏览器关闭后仍然存在。优先使用 `httpOnly` cookie，或者最多使用 `sessionStorage`，并理解任何 Web 存储都可被注入脚本读取（XSS），只有 httpOnly cookie 不能被读取
 
 当你修复 `eslint-suppressions.json` 中已获豁免的 lint 违规时，运行 `eslint . --prune-suppressions` 并提交更新后的基线，使门禁逐步收紧，而不是留下过时的抑制项
 

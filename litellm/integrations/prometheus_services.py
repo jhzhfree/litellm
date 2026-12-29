@@ -1,4 +1,4 @@
-# used for monitoring litellm services health on `/metrics` endpoint on LiteLLM Proxy
+# used for monitoring litellm services health on `/metrics` endpoint on AI-SecurityGw
 #### What this does ####
 #    On success + failure, log events to Prometheus for litellm / adjacent services (litellm, redis, postgres, llm api providers)
 

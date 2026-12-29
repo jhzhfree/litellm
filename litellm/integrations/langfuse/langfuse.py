@@ -734,7 +734,7 @@ class LangFuseLogger:
             metadata_entries: Final = _object_mapping(metadata)
             if metadata_entries is not None:
                 for key, value in metadata_entries.items():
-                    # generate langfuse tags - Default Tags sent to Langfuse from LiteLLM Proxy
+                    # generate langfuse tags - Default Tags sent to Langfuse from AI-SecurityGw
                     if (
                         litellm.langfuse_default_tags is not None
                         and isinstance(litellm.langfuse_default_tags, list)

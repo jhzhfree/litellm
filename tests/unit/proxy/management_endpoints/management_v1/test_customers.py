@@ -83,8 +83,7 @@ def test_customer_portal_limits_and_free_tier_problem(premium: bool) -> None:
     if not premium:
         assert sixth.json()["detail"] == (
             "Customer Management free tier limit reached: up to 5 customer organizations, 5 teams per organization and "
-            "5 members per team without a LiteLLM Enterprise license. Upgrade to Enterprise to remove the limits: "
-            "https://www.litellm.ai/enterprise"
+            "5 members per team without an AI-SecurityGw Enterprise license."
         )
 
 

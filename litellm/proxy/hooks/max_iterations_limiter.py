@@ -1,5 +1,5 @@
 """
-Max Iterations Limiter for LiteLLM Proxy.
+Max Iterations Limiter for AI-SecurityGw.
 
 Enforces a per-session cap on the number of LLM calls an agentic loop can make.
 Callers send a `session_id` with each request (via `x-litellm-session-id` header

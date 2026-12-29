@@ -1,8 +1,8 @@
-# 在 GCP 上部署 LiteLLM
+# 在 GCP 上部署 AI-SecurityGw
 
 <walkthrough-tutorial-duration duration="25"></walkthrough-tutorial-duration>
 
-本演练通过 Cloud Run、Cloud SQL、Memorystore Redis 和外部 HTTPS 负载均衡器在 GCP 上配置完整的 LiteLLM 技术栈。你只需回答几个提示问题；DeployStack 会写入一份 `terraform.tfvars`，并对你选择的项目执行 `terraform apply`。
+本演练通过 Cloud Run、Cloud SQL、Memorystore Redis 和外部 HTTPS 负载均衡器在 GCP 上配置完整的 AI-SecurityGw 技术栈。你只需回答几个提示问题；DeployStack 会写入一份 `terraform.tfvars`，并对你选择的项目执行 `terraform apply`。
 
 ## 前置条件
 
@@ -31,7 +31,7 @@ gcloud services enable \
 
 ## 创建指向 GHCR 的 Artifact Registry 直通仓库
 
-Cloud Run 只从 Artifact Registry、`gcr.io` 或 `docker.io` 拉取镜像；在 apply 时会拒绝 `ghcr.io` URI。四个 LiteLLM 镜像托管在 GHCR 上，因此该技术栈需要一个指向 GHCR 的远程 Artifact Registry 仓库。这是每个项目只需做一次的设置。
+Cloud Run 只从 Artifact Registry、`gcr.io` 或 `docker.io` 拉取镜像；在 apply 时会拒绝 `ghcr.io` URI。四个 AI-SecurityGw 镜像托管在 GHCR 上，因此该技术栈需要一个指向 GHCR 的远程 Artifact Registry 仓库。这是每个项目只需做一次的设置。
 
 ```bash
 gcloud artifacts repositories create litellm \
@@ -46,7 +46,7 @@ gcloud artifacts repositories create litellm \
 
 ## （可选）设置租户机密
 
-如果你不提供 `LITELLM_MASTER_KEY`，该技术栈会自动生成一个。如果你有企业许可证，或希望预先指定主密钥，请在运行安装程序之前将它们导出为 `TF_VAR_*` 环境变量，这样它们会进入 Secret Manager 而不会写入 `terraform.tfvars`。
+如果你不提供 `AI_SECURITYGW_MASTER_KEY`，该技术栈会自动生成一个。如果你有企业许可证，或希望预先指定主密钥，请在运行安装程序之前将它们导出为 `TF_VAR_*` 环境变量，这样它们会进入 Secret Manager 而不会写入 `terraform.tfvars`。
 
 ```bash
 export TF_VAR_litellm_master_key="sk-..."   # optional; auto-generated if omitted

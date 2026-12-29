@@ -213,7 +213,7 @@ lifespan 从 `proxy_server.py:1586` 的 `proxy_startup_event` 开始。启动时
 
 ### 5.1 模型与仓储
 
-持久化实体的 Pydantic 定义放在 `litellm/models/`，比如 user 在 `models/user.py:19`，token 在 `models/verification_token.py:16`，team 在 `models/team.py:86`，spend log 在 `models/spend_logs.py:16`。它们大多继承 `litellm/types/llms/base.py:9` 的 `LiteLLMPydanticObjectBase`。按仓库约定，新模型应声明为 frozen。
+持久化实体的 Pydantic 定义放在 `litellm/models/`，比如 user 在 `models/user.py:19`，token 在 `models/verification_token.py:16`，team 在 `models/team.py:86`，spend log 在 `models/spend_logs.py:16`。它们大多继承 `litellm/types/llms/base.py:9` 的 `AI-SecurityGwPydanticObjectBase`。按仓库约定，新模型应声明为 frozen。
 
 数据访问层在 `litellm/repositories/`。`litellm/repositories/base_repository.py:42` 的 `BaseRepository(ABC, Generic[T])` 提供泛型 CRUD，`find_by_id`、`find_many`、`find_many_in`、`create`、`update`、`delete`、`count`、`exists`。具体实体仓储继承它并加领域方法，`team_repository.py` 是个好参考。
 
@@ -261,7 +261,7 @@ lifespan 从 `proxy_server.py:1586` 的 `proxy_startup_event` 开始。启动时
 
 先判断它是管理端点还是新的 LLM 推理端点。
 
-管理端点可以直接在 `proxy_server.py` 的 router 上加 `@router.post` 或 `@router.get`，也可以新建模块放到 `management_endpoints/` 等目录，再仿照 `:22489` 到 `:22556` 加 `app.include_router`。然后处理三件事。在 `auth/route_checks.py` 和 `_types.py` 的 `LiteLLMRoutes` 枚举里登记鉴权与路由权限，见 `:148` 到 `:256`。引入新配置项时改 `_types.py` 的 `ConfigYAML` 或 `ConfigGeneralSettings`，以及 `ProxyConfig.load_config`。需要新后台任务或中间件时改 lifespan 或 middleware 注册区。
+管理端点可以直接在 `proxy_server.py` 的 router 上加 `@router.post` 或 `@router.get`，也可以新建模块放到 `management_endpoints/` 等目录，再仿照 `:22489` 到 `:22556` 加 `app.include_router`。然后处理三件事。在 `auth/route_checks.py` 和 `_types.py` 的 `AI-SecurityGwRoutes` 枚举里登记鉴权与路由权限，见 `:148` 到 `:256`。引入新配置项时改 `_types.py` 的 `ConfigYAML` 或 `ConfigGeneralSettings`，以及 `ProxyConfig.load_config`。需要新后台任务或中间件时改 lifespan 或 middleware 注册区。
 
 新的 LLM 推理端点更复杂，要动 `route_llm_request.py` 的 route_type 映射和分派、`common_request_processing.py` 的公共处理、`litellm_pre_call_utils.py` 的 pre-call 与别名逻辑。
 
@@ -269,11 +269,11 @@ lifespan 从 `proxy_server.py:1586` 的 `proxy_startup_event` 开始。启动时
 
 ### 6.3 加一个需要持久化的实体
 
-1. 在 `litellm/models/<entity>.py` 定义 Pydantic 实体，继承 `LiteLLMPydanticObjectBase` 并声明 frozen。若旧代码从 `proxy/_types.py` import，就在那里再导出一次。
+1. 在 `litellm/models/<entity>.py` 定义 Pydantic 实体，继承 `AI-SecurityGwPydanticObjectBase` 并声明 frozen。若旧代码从 `proxy/_types.py` import，就在那里再导出一次。
 2. 在根目录 `schema.prisma` 加表和字段，然后同步到另外两份副本。
-3. 用 `ci_cd/run_migration.py` 生成只改 schema 的迁移，绝不在迁移里改写数据行。如果实体可删除且需要留痕，增加对应的 `LiteLLM_Deleted*` 表。
+3. 用 `ci_cd/run_migration.py` 生成只改 schema 的迁移，绝不在迁移里改写数据行。如果实体可删除且需要留痕，增加对应的 `AI-SecurityGw_Deleted*` 表。
 4. 新建 `litellm/repositories/<entity>_repository.py`，继承 `BaseRepository[T]`，实现 `table` 和 `model_class`，显式处理 JSON 列的 dumps 与 loads，按需注册到 `repositories/__init__.py` 或 `table_repositories.py`。
-5. 接业务入口。若实体参与计费，把成本接进 `LiteLLM_SpendLogs` 并更新 `spend_log_insert.py` 的列白名单。
+5. 接业务入口。若实体参与计费，把成本接进 `AI-SecurityGw_SpendLogs` 并更新 `spend_log_insert.py` 的列白名单。
 6. 补持久化用例和迁移 DML 检查，测试镜像放在 `tests/unit/repositories/`。
 
 ### 6.4 修一个 bug
@@ -375,7 +375,7 @@ LIT001 禁止任何注解里出现可变集合类型，优先用推导式加 `tu
 | Virtual Key | 网关签发的 API key，承载预算、模型和路由权限 |
 | hidden params | 响应对象上的内部字段，成本和 provider 上报数据放这里 |
 | extras | Pydantic 模型上未显式声明但保留的字段，provider 专属 usage 字段走这里 |
-| spend log | 记录每次调用花费的 `LiteLLM_SpendLogs` 行 |
-| 归档后删除 | 删除实体时先写 `LiteLLM_Deleted*` 表再删主表，保证审计可追溯 |
+| spend log | 记录每次调用花费的 `AI-SecurityGw_SpendLogs` 行 |
+| 归档后删除 | 删除实体时先写 `AI-SecurityGw_Deleted*` 表再删主表，保证审计可追溯 |
 | 门禁 | 比较分支与 merge-base 违规数、不许增长的自动化检查 |
 | shard | CI matrix 里的一个测试分片，按路径切分测试 |

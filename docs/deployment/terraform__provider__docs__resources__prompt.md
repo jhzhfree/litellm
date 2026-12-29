@@ -1,6 +1,6 @@
 # litellm_prompt Resource
 
-Manages a prompt in LiteLLM. Prompts let you manage prompt templates from external providers such as Langfuse, or inline dotprompt content.
+Manages a prompt in AI-SecurityGw. Prompts let you manage prompt templates from external providers such as Langfuse, or inline dotprompt content.
 
 ## Example Usage
 

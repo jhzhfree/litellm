@@ -37,7 +37,7 @@
      每个列表以一句平实的句子开头，说明流程在哪里失败（Before）或成功（After），然后是编号步骤
      保持精简：每个列表目标 3 到 5 步，每步一行，最多约 20 个词，绝不用填充步骤把较短的流程凑数。覆盖 PR 改变的那一条路径，并将变体（大小写、其他字段、第二个端点）作为从句并入其所属步骤，而非单独列步。下方的示例即为目标长度
      每一步都是用户所做或所观察到的事：他们访问的 HTTP 方法和完整 URL、发送的内容，以及可见的返回内容（状态码、错误文本、ID 的形状）。UI 步骤要写出页面 URL 和屏幕上的内容
-     不要写 LiteLLM 内部细节：绝不提及函数、文件、数据库表、配置类、钩子、回调或代码路径。"上传返回一个看起来像 OpenAI 自家 `file-abc123` 的 ID，而不是网关返回的乱序 ID" 是正确的；"没有注册 managed-file 行" 是错误的
+     不要写 AI-SecurityGw 内部细节：绝不提及函数、文件、数据库表、配置类、钩子、回调或代码路径。"上传返回一个看起来像 OpenAI 自家 `file-abc123` 的 ID，而不是网关返回的乱序 ID" 是正确的；"没有注册 managed-file 行" 是错误的
      在两个列表分叉之前保持逐步完全一致，使改变的步骤一目了然
      如果该 bug 涉及安全或授权后果，请在两个列表末尾写明另一个用户能够或不再能够做什么
      每当新提交改变了 PR 的行为时，都要重新生成本节（包括截图），使其绝不描述较旧的版本
@@ -73,7 +73,7 @@ After：同一请求返回了真实的词元计数，因此面板显示真实支
 
 ## 提交前检查清单
 
-**在请求 LiteLLM 维护者审阅你的 PR 之前，请完成所有项目**
+**在请求 AI-SecurityGw 维护者审阅你的 PR 之前，请完成所有项目**
 
 - [ ] 我添加了有意义的测试
 - [ ] 覆盖我改动的那几个测试文件在本地通过，例如 `uv run pytest tests/unit/<your_test_file>.py -v`。将整套测试（`make test-unit-*`、`make test-unit`）留给 CI：它在约 15 分钟内完成，而笔记本电脑可能需要一小时或更久
@@ -83,7 +83,7 @@ After：同一请求返回了真实的词元计数，因此面板显示真实支
 
 ## PR 合并延迟？
 
-如果你的 PR 合并出现延迟，请在 [Slack (#pr-review)](https://join.slack.com/t/litellmossslack/shared_invite/zt-3o7nkuyfr-p_kbNJj8taRfXGgQI1~YyA) 上联系 LiteLLM 团队。
+如果你的 PR 合并出现延迟，请在 [Slack (#pr-review)](https://join.slack.com/t/litellmossslack/shared_invite/zt-3o7nkuyfr-p_kbNJj8taRfXGgQI1~YyA) 上联系 AI-SecurityGw 团队。
 
 ## 截图 / 修复证明
 
@@ -160,7 +160,7 @@ After：同一请求返回了真实的词元计数，因此面板显示真实支
 示例检查清单：
 
 - tests/e2e/quota_management/ratelimit/test_rate_limit_e2e.py::TestKeyRateLimits::test_rpm_limit_blocks_over_limit - 一个每分钟允许 2 次请求的密钥恰好服务 2 次并拒绝第 3 次
-  - [ ] 生成一个受限密钥：curl -X POST http://localhost:4000/key/generate -H "Authorization: Bearer $LITELLM_MASTER_KEY" -d '{"rpm_limit": 2}'
+  - [ ] 生成一个受限密钥：curl -X POST http://localhost:4000/key/generate -H "Authorization: Bearer $AI_SECURITYGW_MASTER_KEY" -d '{"rpm_limit": 2}'
   - [ ] 在一分钟内用该密钥发送三次 /v1/chat/completions 请求
   - [ ] 期望前两次返回 200，第三次返回 429 并指明 rpm 限制
   - [ ] 健全性检查：添加此测试是有意义的，不是敷衍了事（例如断言实际预期支出而非仅 spend > 0），也不太可能不稳定

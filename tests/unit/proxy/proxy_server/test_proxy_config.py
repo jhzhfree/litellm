@@ -2380,7 +2380,7 @@ async def test_ProxyConfig_lists_each_search_tool_as_its_own_json_record(
     messages: Final = [json.loads(raw)["message"] for raw in capfd.readouterr().out.splitlines() if raw.strip()]
     listing: Final = [message for message in messages if "Search Tools" in message or "-search (" in message]
     assert listing == [
-        "LiteLLM: Proxy initialized with Search Tools:",
+        "AI-SecurityGw: Proxy initialized with Search Tools:",
         "    web-search (tavily)",
         "    news-search (exa_ai)",
     ], messages

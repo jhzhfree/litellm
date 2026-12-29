@@ -77,7 +77,7 @@ describe("AdvancedSettings", () => {
       fireEvent.click(screen.getByText("Advanced Settings"));
     });
     await waitFor(() => {
-      expect(screen.getByText("Security Gateway Params")).toBeInTheDocument();
+      expect(screen.getByText("AI-SecurityGw Params")).toBeInTheDocument();
     });
   });
 

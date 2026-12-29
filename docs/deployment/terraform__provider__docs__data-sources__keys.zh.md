@@ -3,12 +3,12 @@
 page_title: "litellm_keys Data Source - terraform-provider-litellm"
 subcategory: ""
 description: |-
-  Lists LiteLLM API keys with optional server-side filters.
+  Lists AI-SecurityGw API keys with optional server-side filters.
 ---
 
 # litellm_keys（数据源）
 
-通过 `/key/list` 列出 LiteLLM API 密钥。支持服务端筛选和分页。绝不会返回原始密钥值；每个条目通过其哈希后的 token 标识。
+通过 `/key/list` 列出 AI-SecurityGw API 密钥。支持服务端筛选和分页。绝不会返回原始密钥值；每个条目通过其哈希后的 token 标识。
 
 ## 用法示例
 

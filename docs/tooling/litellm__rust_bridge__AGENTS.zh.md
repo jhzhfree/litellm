@@ -35,7 +35,7 @@
 - `execution.py` 负责通用内联执行、流迭代以及 Rust 构造的 step 类
 - 原生入口点返回一个未启动的 `Execution`。`execution.synchronous` 或 `execution.asynchronous` 通过 `run` 或 `drive` 将其交给调用方，因此 Rust 绝不命名 Python driver 或 stream 类
 - 只保留一个 driver，实现生成器风格的 `send`（`send(None)` 启动）、`throw` 和幂等的 `close`
-- 通用步骤和挂起处理绝不依赖 LiteLLM 响应元数据。公共流构造、`_hidden_params` 和请求头兼容性保留在产品包装器中，通用流头保持不透明
+- 通用步骤和挂起处理绝不依赖 AI-SecurityGw 响应元数据。公共流构造、`_hidden_params` 和请求头兼容性保留在产品包装器中，通用流头保持不透明
 - 在调用方的任务中 await 每个选定的挂起点，使 hooks 保持其线程、事件循环和上下文
 - 将最终的 awaitable 作为值返回，而不是隐式地 await 它
 - 关闭、取消和 `GeneratorExit` 会释放执行，而不会重放提供商工作或启动更多回调

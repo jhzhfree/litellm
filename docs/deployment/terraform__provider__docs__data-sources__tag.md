@@ -1,6 +1,6 @@
 # litellm_tag (Data Source)
 
-Retrieves information about an existing LiteLLM tag, including its budget settings
+Retrieves information about an existing AI-SecurityGw tag, including its budget settings
 
 ## Example Usage
 

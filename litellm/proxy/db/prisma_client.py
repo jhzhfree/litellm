@@ -1307,7 +1307,7 @@ class PrismaManager:
                     try:
                         from litellm_proxy_extras.utils import ProxyExtrasDBManager
                     except ImportError as e:
-                        verbose_proxy_logger.error("\x1b[1;31mLiteLLM: Failed to import proxy extras. Got %s\x1b[0m", e)
+                        verbose_proxy_logger.error("\x1b[1;31mAI-SecurityGw: Failed to import proxy extras. Got %s\x1b[0m", e)
                         return False
 
                     prisma_dir = PrismaManager._get_prisma_dir()
@@ -1323,7 +1323,7 @@ class PrismaManager:
                             run_prisma,
                         )
                     except ImportError as e:
-                        verbose_proxy_logger.error("\x1b[1;31mLiteLLM: Failed to import proxy extras. Got %s\x1b[0m", e)
+                        verbose_proxy_logger.error("\x1b[1;31mAI-SecurityGw: Failed to import proxy extras. Got %s\x1b[0m", e)
                         return False
 
                     from litellm_proxy_extras.utils import ProxyExtrasDBManager
@@ -1367,7 +1367,7 @@ class PrismaManager:
         try:
             from litellm_proxy_extras.utils import ProxyExtrasDBManager
         except ImportError as e:
-            verbose_proxy_logger.error("\x1b[1;31mLiteLLM: Failed to import proxy extras. Got %s\x1b[0m", e)
+            verbose_proxy_logger.error("\x1b[1;31mAI-SecurityGw: Failed to import proxy extras. Got %s\x1b[0m", e)
             return False
         return ProxyExtrasDBManager.build_request_log_indexes()
 
@@ -1391,7 +1391,7 @@ class PrismaManager:
         try:
             from litellm_proxy_extras.utils import ProxyExtrasDBManager
         except ImportError as e:
-            verbose_proxy_logger.error("\x1b[1;31mLiteLLM: Failed to import proxy extras. Got %s\x1b[0m", e)
+            verbose_proxy_logger.error("\x1b[1;31mAI-SecurityGw: Failed to import proxy extras. Got %s\x1b[0m", e)
             return
         ProxyExtrasDBManager.start_request_log_index_build()
 

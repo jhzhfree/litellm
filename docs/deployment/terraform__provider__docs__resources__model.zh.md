@@ -1,6 +1,6 @@
 # `litellm_model` 资源
 
-管理 LiteLLM 模型配置。此资源允许你在 LiteLLM 实例中创建、更新和删除模型配置。
+管理 AI-SecurityGw 模型配置。此资源允许你在 AI-SecurityGw 实例中创建、更新和删除模型配置。
 
 ## 示例用法
 
@@ -61,7 +61,7 @@ resource "litellm_model" "bedrock_claude" {
   aws_secret_access_key = var.aws_secret_access_key
   aws_region_name       = "us-east-1"
   aws_session_name      = "litellm-cross-account-session"
-  aws_role_name         = "arn:aws:iam::123456789012:role/LiteLLMCrossAccountRole"
+  aws_role_name         = "arn:aws:iam::123456789012:role/AI-SecurityGwCrossAccountRole"
 
   input_cost_per_million_tokens  = 3.0
   output_cost_per_million_tokens = 15.0
@@ -120,9 +120,9 @@ resource "litellm_model" "azure_gpt4" {
 
 * `base_model` - （必填）字符串。来自提供商的实际模型标识符（例如 "gpt-4"、"claude-2"）。
 
-* `pricing_base_model` - （可选）字符串。一个定价键，会**独立于路由**提供给 `model_info.base_model`。设置后，`litellm_params.model` 仍通过 `base_model` 路由，但 LiteLLM 会按此键查询成本。当路由/部署名称与成本映射键不同时很有用 — 例如某个 Azure 部署以 `azure/gpt-4.1` 路由，但其实际层级是 Data Zone：设置 `pricing_base_model = "us/gpt-4.1-2025-04-14"`，使其按 Data Zone 费率计费。未设置时，`base_model` 仍像以前一样决定定价。
+* `pricing_base_model` - （可选）字符串。一个定价键，会**独立于路由**提供给 `model_info.base_model`。设置后，`litellm_params.model` 仍通过 `base_model` 路由，但 AI-SecurityGw 会按此键查询成本。当路由/部署名称与成本映射键不同时很有用 — 例如某个 Azure 部署以 `azure/gpt-4.1` 路由，但其实际层级是 Data Zone：设置 `pricing_base_model = "us/gpt-4.1-2025-04-14"`，使其按 Data Zone 费率计费。未设置时，`base_model` 仍像以前一样决定定价。
 
-* `litellm_credential_name` - （可选）字符串。该模型要使用的 LiteLLM 凭据名称。
+* `litellm_credential_name` - （可选）字符串。该模型要使用的 AI-SecurityGw 凭据名称。
 
 * `tier` - （可选）字符串。该模型的使用层级。有效值为 `"free"` 或 `"paid"`。默认值：`"free"`。
 
@@ -175,7 +175,7 @@ resource "litellm_model" "azure_gpt4" {
 * `vertex_credentials_wo` - （可选，只写）字符串（敏感）。与 `vertex_credentials` 相同，但从不写入计划或状态。需要 Terraform 1.11 或更高版本以及 `vertex_credentials_wo_version`。
 * `vertex_credentials_wo_version` - （可选）整数。每当 `vertex_credentials_wo` 变化时都要递增它，以触发更新。
 
-* `additional_litellm_params` - （可选）map(string)。任意附加参数的 map，它们会被合并到发送给 LiteLLM API 的 `litellm_params` 对象中。此参数用于未作为专门参数公开的特定提供商或实验性选项。
+* `additional_litellm_params` - （可选）map(string)。任意附加参数的 map，它们会被合并到发送给 AI-SecurityGw API 的 `litellm_params` 对象中。此参数用于未作为专门参数公开的特定提供商或实验性选项。
 
   转换与行为规则（该提供商如何处理值）：
   * 当 map 中的值为字符串时，该提供商会尝试强制转换：

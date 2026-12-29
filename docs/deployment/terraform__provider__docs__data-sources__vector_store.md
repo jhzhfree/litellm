@@ -3,12 +3,12 @@
 page_title: "litellm_vector_store Data Source - terraform-provider-litellm"
 subcategory: ""
 description: |-
-  Retrieves information about an existing LiteLLM vector store.
+  Retrieves information about an existing AI-SecurityGw vector store.
 ---
 
 # litellm_vector_store (Data Source)
 
-Retrieves information about an existing LiteLLM vector store. This data source allows you to reference vector stores that were created outside of Terraform or in other Terraform configurations.
+Retrieves information about an existing AI-SecurityGw vector store. This data source allows you to reference vector stores that were created outside of Terraform or in other Terraform configurations.
 
 ## Example Usage
 
@@ -114,8 +114,8 @@ In addition to all arguments above, the following attributes are exported:
 * `custom_llm_provider` - Custom LLM provider for the vector store.
 * `vector_store_description` - Description of the vector store.
 * `vector_store_metadata` - Map of metadata associated with the vector store.
-* `litellm_credential_name` - Name of the LiteLLM credential used.
-* `litellm_params` - Map of additional LiteLLM parameters.
+* `litellm_credential_name` - Name of the AI-SecurityGw credential used.
+* `litellm_params` - Map of additional AI-SecurityGw parameters.
 * `created_at` - Timestamp when the vector store was created.
 * `updated_at` - Timestamp when the vector store was last updated.
 
@@ -219,7 +219,7 @@ output "compliance_report" {
 
 ## Notes
 
-* Vector store IDs are unique identifiers assigned by the LiteLLM system.
+* Vector store IDs are unique identifiers assigned by the AI-SecurityGw system.
 * The data source will fail if the specified vector store ID does not exist.
-* All computed attributes reflect the current state of the vector store in the LiteLLM system.
+* All computed attributes reflect the current state of the vector store in the AI-SecurityGw system.
 * Use this data source to integrate with existing vector stores or to reference stores created outside of Terraform.

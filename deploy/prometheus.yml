@@ -1,12 +1,12 @@
-# 监控抓取配置（挂载到 ai-tokengw-monitor:/etc/prometheus/prometheus.yml）
-# 修改后执行: docker restart ai-tokengw-monitor
-# 如需重新抓取而不重启，可发送 SIGHUP: docker kill -s HUP ai-tokengw-monitor
+# 监控抓取配置（挂载到 ai-securitygw-monitor:/etc/prometheus/prometheus.yml）
+# 修改后执行: docker restart ai-securitygw-monitor
+# 如需重新抓取而不重启，可发送 SIGHUP: docker kill -s HUP ai-securitygw-monitor
 
 global:
   scrape_interval: 15s
 
 scrape_configs:
-  - job_name: "ai-tokengw-core"
+  - job_name: "ai-securitygw-core"
     metrics_path: /metrics
     authorization:
       type: Bearer

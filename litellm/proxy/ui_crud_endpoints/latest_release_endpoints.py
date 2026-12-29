@@ -235,7 +235,7 @@ async def get_latest_release_info(
 async def refresh_latest_release_info(client: _AsyncGetClient, cache: InMemoryCache, fetch_lock: asyncio.Lock) -> None:
     result: Final = await get_latest_release_info(client=client, cache=cache, fetch_lock=fetch_lock)
     if isinstance(result, LatestReleaseUnavailable):
-        verbose_proxy_logger.warning("LiteLLM: latest release info unavailable: %s", result.reason)
+        verbose_proxy_logger.warning("AI-SecurityGw: latest release info unavailable: %s", result.reason)
 
 
 @router.get(

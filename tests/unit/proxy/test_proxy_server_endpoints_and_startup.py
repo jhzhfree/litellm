@@ -16855,7 +16855,7 @@ def test_feedback_box_is_one_json_record_in_json_mode(
     assert len(lines) == 1, lines
     record: Final = json.loads(lines[0])
     assert "Give Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new" in record["message"]
-    assert "Thank you for using LiteLLM! - Krrish & Ishaan" in record["message"]
+    assert "Thank you for using AI-SecurityGw!" in record["message"]
     assert "\x1b[" not in record["message"]
 
 

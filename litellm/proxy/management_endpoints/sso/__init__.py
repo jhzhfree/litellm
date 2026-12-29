@@ -1,5 +1,5 @@
 """
-SSO (Single Sign-On) related modules for LiteLLM Proxy.
+SSO (Single Sign-On) related modules for AI-SecurityGw.
 
 This package contains custom SSO implementations and utilities.
 """

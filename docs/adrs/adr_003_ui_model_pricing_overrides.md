@@ -10,7 +10,7 @@ Overriding the bundled JSON file directly would require a rebuild or a mounted f
 
 ## Decision
 
-The core stores admin-authored pricing overrides in `LiteLLM_ConfigOverrides` under the dedicated `config_type` `model_pricing_overrides`, separate from the cockpit-owned `cockpit_system_config` row defined in ADR 002. A monotonically increasing revision guards each saved document.
+The core stores admin-authored pricing overrides in `AI-SecurityGw_ConfigOverrides` under the dedicated `config_type` `model_pricing_overrides`, separate from the cockpit-owned `cockpit_system_config` row defined in ADR 002. A monotonically increasing revision guards each saved document.
 
 The management API accepts and returns rates per million tokens, matching the dashboard's input units, and converts them to per-token rates when writing to the cost map. Accepting per-million field names also keeps pricing edits outside the request-body guard that bans per-token price fields on client inference calls.
 

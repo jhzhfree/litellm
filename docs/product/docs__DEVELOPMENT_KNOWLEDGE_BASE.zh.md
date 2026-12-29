@@ -218,8 +218,8 @@ Rust 侧还有 `litellm/rust/` 这个 workspace，`Cargo.toml` 用 `members = ["
 
 | 文件 | 用途 |
 |---|---|
-| `model_prices_and_context_window.json` | 定价与上下文窗口权威数据，供成本计算、能力探测、模型别名和最新模型改写使用。本分支用 `LITELLM_MODEL_COST_MAP_PATH` 本地挂载，支持 `POST /reload/model_cost_map` 热重载 |
-| `policy_templates.json` | 策略模板库，本分支用 `LITELLM_POLICY_TEMPLATES_PATH` 本地挂载替代外网拉取 |
+| `model_prices_and_context_window.json` | 定价与上下文窗口权威数据，供成本计算、能力探测、模型别名和最新模型改写使用。本分支用 `AI_SECURITYGW_MODEL_COST_MAP_PATH` 本地挂载，支持 `POST /reload/model_cost_map` 热重载 |
+| `policy_templates.json` | 策略模板库，本分支用 `AI_SECURITYGW_POLICY_TEMPLATES_PATH` 本地挂载替代外网拉取 |
 | `provider_endpoints_support.json` | provider 乘端点的支持矩阵，供 README 支持表格生成 |
 
 ## 5. 编码规范与开发流程
@@ -328,7 +328,7 @@ config 要复制一份，让 `router_settings` 的 `redis_host`、`redis_port` �
 | `INSTALL_UBUNTU24.md` | Ubuntu 24 安装说明 |
 | `offline-release/`、`dev-isolated/`、`identity-platform/` | 离线发布、隔离开发、身份平台配置 |
 
-成本表和策略模板通过 `LITELLM_MODEL_COST_MAP_PATH` 和 `LITELLM_POLICY_TEMPLATES_PATH` 从本地挂载，不访问外网，支持 `POST /reload/model_cost_map` 热重载。坏 JSON 重载失败会保留旧数据，这是 fail-safe。定价默认只读本地文件，远程拉取需要显式设置 `LITELLM_LOCAL_MODEL_COST_MAP=False` 才会启用；`litellm/model_prices_and_context_window_backup.json` 是默认定价源，`deploy/model_prices_and_context_window.json` 与根目录副本保持同步。
+成本表和策略模板通过 `AI_SECURITYGW_MODEL_COST_MAP_PATH` 和 `AI_SECURITYGW_POLICY_TEMPLATES_PATH` 从本地挂载，不访问外网，支持 `POST /reload/model_cost_map` 热重载。坏 JSON 重载失败会保留旧数据，这是 fail-safe。定价默认只读本地文件，远程拉取需要显式设置 `AI_SECURITYGW_LOCAL_MODEL_COST_MAP=False` 才会启用；`litellm/model_prices_and_context_window_backup.json` 是默认定价源，`deploy/model_prices_and_context_window.json` 与根目录副本保持同步。
 
 任务 1 已把该目录完整拷到 `/opt/deploy`，并把 `docker-compose.prod.yml` 改名为 `docker-compose.yml`。原目录里 4 个软链（SPLIT_IMAGES.md、dev-isolated/README.md、offline-release/README.md、offline-release/SPLIT_IMAGES.md）在副本中已解引用成真实文件，因此 `/opt/deploy` 是自包含的。副本文件清单与源目录唯一差异就是这次重命名。
 
@@ -346,7 +346,7 @@ Dockerfile 在 `litellm/deploy/docker/`，有 Dockerfile、Dockerfile.native、d
 4. 别误判 gate 卡死。它占全局槽会排队，给长超时等待。`make check` 的输出在 `.git/pre_commit_lint.log`。
 5. 未暂存改动会让 `make check` 的结论和 CI 不同，提交前把要提交的文件都 `git add`。离线时 gate 用 `make check BASE_REF=<ref>`，需要已 fetch。
 6. unit 新目录不登记 shard 等于没跑，`test_assert_ci_coverage.py` 会抓。
-7. record/replay 回放会用记录的 response id 作为 `LiteLLM_SpendLogs.request_id`，对旧库重放会因去重导致支出断言失败，需要 `E2E_RESET_SPEND_LOGS=1` 或新库。bundle 七天过期且被 gitignore。
+7. record/replay 回放会用记录的 response id 作为 `AI-SecurityGw_SpendLogs.request_id`，对旧库重放会因去重导致支出断言失败，需要 `E2E_RESET_SPEND_LOGS=1` 或新库。bundle 七天过期且被 gitignore。
 8. 迁移即停机风险。请求日志表禁 `ADD COLUMN DEFAULT` 和建索引，PG10 会重写堆，索引由迁移后任务并发创建。`GRANDFATHERED` 是封闭集合不可新增。
 9. 费率 0 的坑。`row.get(...) or fallback` 会吞掉合法的 0，必须先判断 `rate is None`。
 10. 本地开发环境。前端 `NEXT_PUBLIC_BASE_URL` 要指向本地后端 4001。后端托管的登录页来自静态快照不随 HMR，改 UI 后要跑 `scripts/sync-ui.sh`。Node 至少 24.14.1。Keycloak realm 只在首次导入，改配置用 `apply-realm-settings.py --strict`。`docker compose down` 绝不能加 `-v`，会删身份数据库卷。Maven 必须走 `keycloak-wecom/maven-settings.xml` 代理。

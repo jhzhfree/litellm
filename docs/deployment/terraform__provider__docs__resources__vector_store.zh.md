@@ -3,12 +3,12 @@
 page_title: "litellm_vector_store Resource - terraform-provider-litellm"
 subcategory: ""
 description: |-
-  Manages a LiteLLM vector store for storing and retrieving vector embeddings.
+  Manages an AI-SecurityGw vector store for storing and retrieving vector embeddings.
 ---
 
 # litellm_vector_store（资源）
 
-管理 LiteLLM 向量存储，用于存储和检索向量嵌入。向量存储支持使用官方支持的提供商（包括 AWS Bedrock Knowledge Bases、OpenAI Vector Stores、Azure Vector Stores、Vertex AI RAG Engine 和 PG Vector）实现语义搜索和检索增强生成（RAG）能力。
+管理 AI-SecurityGw 向量存储，用于存储和检索向量嵌入。向量存储支持使用官方支持的提供商（包括 AWS Bedrock Knowledge Bases、OpenAI Vector Stores、Azure Vector Stores、Vertex AI RAG Engine 和 PG Vector）实现语义搜索和检索增强生成（RAG）能力。
 
 ## 示例用法
 
@@ -35,7 +35,7 @@ resource "litellm_vector_store" "bedrock_kb" {
   custom_llm_provider      = "bedrock"
   litellm_credential_name  = litellm_credential.bedrock_cred.credential_name
 
-  vector_store_description = "Bedrock vector store for the LiteLLM website knowledgebase"
+  vector_store_description = "Bedrock vector store for the AI-SecurityGw website knowledgebase"
 
   vector_store_metadata = {
     source = "https://www.litellm.com/docs"
@@ -193,7 +193,7 @@ resource "litellm_vector_store" "pgvector_store" {
 * `custom_llm_provider` -（必需）向量存储提供商。支持的值："bedrock"、"openai"、"azure"、"vertex_ai"、"pgvector"。
 * `vector_store_description` -（可选）向量存储的描述。
 * `vector_store_metadata` -（可选）与向量存储关联的元数据映射。
-* `litellm_credential_name` -（可选）用于认证的 LiteLLM 凭证名称。
+* `litellm_credential_name` -（可选）用于认证的 AI-SecurityGw 凭证名称。
 * `litellm_params` -（可选，敏感）特定于向量存储提供商的其他参数映射。请勿在此处放置 API 密钥或其他机密信息；此映射在状态中以未加密形式存储，当 `terraform plan` 看到类似密钥的 key（例如 `api_key` 或 `aws_secret_access_key`）时会发出警告。请将机密信息存储在 `litellm_credential`（`credential_values_wo`）中，并通过 `litellm_credential_name` 引用它。
 
 ## 属性参考
@@ -206,7 +206,7 @@ resource "litellm_vector_store" "pgvector_store" {
 
 ## 支持的提供商
 
-以下向量存储提供商获得 LiteLLM 官方支持：
+以下向量存储提供商获得 AI-SecurityGw 官方支持：
 
 * **AWS Bedrock Knowledge Bases** - AWS Bedrock 上的托管知识库
 * **OpenAI Vector Stores** - OpenAI 的原生向量存储服务
@@ -269,6 +269,6 @@ terraform import litellm_vector_store.example "vector-store-id"
 * 向量存储需要为所选提供商配置相应的凭证。
 * `litellm_params` 字段允许特定于提供商的配置。
 * 某些提供商可能需要在 Terraform 之外进行额外设置（例如在 AWS Bedrock 中创建 Knowledge Bases、在 OpenAI 中创建 Vector Stores）。
-* 请确保你的向量存储提供商配置正确，并且可以从你的 LiteLLM 实例访问。
-* 只有上面列出的官方支持的提供商才能保证与 LiteLLM 的向量存储集成一起工作。
-* 要获取最新的受支持提供商列表，请参阅 [LiteLLM 文档](https://docs.litellm.ai/docs/completion/knowledgebase)。
+* 请确保你的向量存储提供商配置正确，并且可以从你的 AI-SecurityGw 实例访问。
+* 只有上面列出的官方支持的提供商才能保证与 AI-SecurityGw 的向量存储集成一起工作。
+* 要获取最新的受支持提供商列表，请参阅 [AI-SecurityGw 文档](https://docs.litellm.ai/docs/completion/knowledgebase)。

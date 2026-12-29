@@ -4,10 +4,10 @@
 
 目录布局与 `tests/e2e/` 对应：`test_e2e_http.py` 覆盖 `tests/e2e/e2e_http.py`，`logging/test_datadog_reader.py` 覆盖 `tests/e2e/logging/datadog_reader.py`，`claude_code/` 覆盖驱动器、构建器和探针，`cli_harness/` 覆盖版本解析器、CLI 环境锁定和限流器，`codex/` 覆盖 Codex 驱动器如何读取 CLI 的 JSONL 事件以及线程 rollout 文件中的压缩。新增 harness 测试时，请放在与其覆盖模块的套件文件夹相对应的目录下
 
-从仓库根目录运行它们。`e2e_config` 在导入时读取 `LITELLM_MASTER_KEY`，任何值都可以，CI lane 会设置一个假值：
+从仓库根目录运行它们。`e2e_config` 在导入时读取 `AI_SECURITYGW_MASTER_KEY`，任何值都可以，CI lane 会设置一个假值：
 
 ```bash
-LITELLM_MASTER_KEY=sk-harness uv run pytest tests/e2e_harness
+AI_SECURITYGW_MASTER_KEY=sk-harness uv run pytest tests/e2e_harness
 ```
 
 此处的 `pytest.ini` 将 `tests/e2e` 以及被测模块所在的套件文件夹加入路径，因此导入方式与套件内部完全一致（`from e2e_http import ...`、`from batch_cleanup import ...`）。`claude_code/test_request_determinism.py` 会驱动真实的 `claude` CLI。未安装该 CLI 时，用 `-m "not cli_determinism"` 取消选择它

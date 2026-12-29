@@ -1,6 +1,6 @@
 # litellm_guardrails 数据源
 
-检索 LiteLLM 代理上配置的所有护栏（guardrails）列表（来自配置和数据库）。敏感的 `litellm_params` 不会暴露。
+检索 AI-SecurityGw 代理上配置的所有护栏（guardrails）列表（来自配置和数据库）。敏感的 `litellm_params` 不会暴露。
 
 ## 使用示例
 

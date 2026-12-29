@@ -1,6 +1,6 @@
 # litellm_key 资源
 
-管理 LiteLLM API 密钥。
+管理 AI-SecurityGw API 密钥。
 
 ## 使用示例
 
@@ -56,9 +56,9 @@ resource "litellm_key" "example" {
 
 * `max_budget` -（可选）此密钥的最大预算。它为允许该密钥使用的总支出设定上限。
 
-* `user_id` -（可选）与此密钥关联的用户 ID。它将该密钥链接到 LiteLLM 系统中的特定用户。
+* `user_id` -（可选）与此密钥关联的用户 ID。它将该密钥链接到 AI-SecurityGw 系统中的特定用户。
 
-* `team_id` -（可选）与此密钥关联的团队 ID。它将该密钥链接到 LiteLLM 系统中的特定团队。
+* `team_id` -（可选）与此密钥关联的团队 ID。它将该密钥链接到 AI-SecurityGw 系统中的特定团队。
 
 * `max_parallel_requests` -（可选）此密钥允许的最大并行请求数。有助于控制并发使用量。
 
@@ -130,7 +130,7 @@ resource "litellm_key" "example" {
 
 ## 导入
 
-可以使用 `id` 导入 LiteLLM 密钥，例如：
+可以使用 `id` 导入 AI-SecurityGw 密钥，例如：
 
 ```
 $ terraform import litellm_key.example 12345

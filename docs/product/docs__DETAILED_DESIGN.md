@@ -158,7 +158,7 @@ proxy 侧入口是 `route_llm_request.py:755` 的 `route_request`，单次尝试
 
 ### 5.1 模型层
 
-持久化实体的 Pydantic 定义位于 `litellm/models/`，包括 user（`user.py:19`）、token（`verification_token.py:16`）、team（`team.py:86`）、spend log（`spend_logs.py:16`）、budget、organization、end user、project 等。它们大多继承 `litellm/types/llms/base.py:9` 的 `LiteLLMPydanticObjectBase`，再向上是 `base_model.py:12` 的 `LiteLLMBaseModel`。按约定新模型应声明为 frozen。`proxy/_types.py` 再导出这些模型以保持旧 import 兼容。
+持久化实体的 Pydantic 定义位于 `litellm/models/`，包括 user（`user.py:19`）、token（`verification_token.py:16`）、team（`team.py:86`）、spend log（`spend_logs.py:16`）、budget、organization、end user、project 等。它们大多继承 `litellm/types/llms/base.py:9` 的 `AI-SecurityGwPydanticObjectBase`，再向上是 `base_model.py:12` 的 `AI-SecurityGwBaseModel`。按约定新模型应声明为 frozen。`proxy/_types.py` 再导出这些模型以保持旧 import 兼容。
 
 ### 5.2 仓储层设计
 
@@ -240,7 +240,7 @@ SDK 的异步 API 用线程池包装同步实现，因此线程安全依赖同�
 
 ## 12 安全设计
 
-鉴权是默认要求，推理端点通过依赖注入强制校验。密钥不落日志，环境变量由 `validate_environment` 管理。SSO 与 JWT 为可选增强，需 premium license 的自定义 handler 在企业包。路由权限由 `LiteLLMRoutes` 枚举与 `route_checks.py` 控制，key 只能访问允许的路由与模型。ADR 001 禁止为追踪目的篡改字段，也间接保护了响应 schema 不被旁路破坏。
+鉴权是默认要求，推理端点通过依赖注入强制校验。密钥不落日志，环境变量由 `validate_environment` 管理。SSO 与 JWT 为可选增强，需 premium license 的自定义 handler 在企业包。路由权限由 `AI-SecurityGwRoutes` 枚举与 `route_checks.py` 控制，key 只能访问允许的路由与模型。ADR 001 禁止为追踪目的篡改字段，也间接保护了响应 schema 不被旁路破坏。
 
 ## 13 设计决策与约束
 

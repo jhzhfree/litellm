@@ -3,7 +3,7 @@
 page_title: "litellm_models Data Source - terraform-provider-litellm"
 subcategory: ""
 description: |-
-  Lists model deployments on the LiteLLM proxy.
+  Lists model deployments on the AI-SecurityGw proxy.
 ---
 
 # litellm_models（数据源）
@@ -30,9 +30,9 @@ output "model_names" {
 
 除上述所有参数外，还会导出以下属性：
 
-* `ids` - 返回模型的 LiteLLM 模型 ID。
+* `ids` - 返回模型的 AI-SecurityGw 模型 ID。
 * `models` - 模型对象列表。每个条目导出：
-  * `id` - LiteLLM 模型 ID。
+  * `id` - AI-SecurityGw 模型 ID。
   * `model_name` - 用于路由的公共模型名称。
   * `model` - 底层 `litellm_params` 中的 model。
   * `custom_llm_provider` - 该模型的提供商。

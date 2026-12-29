@@ -1,4 +1,4 @@
-"""Offline configuration contract; no Docker, imports of LiteLLM, or networking."""
+"""Offline configuration contract; no Docker, imports of AI安全网关, or networking."""
 import json
 from pathlib import Path
 
@@ -20,17 +20,17 @@ def validate(compose, proxy, key):
     assert db['networks'] == ['isolated']
     assert gateway['networks'] == ['isolated', 'published']
     env = gateway['environment']
-    assert set(env) == {'DATABASE_URL', 'LITELLM_MASTER_KEY', 'UI_USERNAME', 'UI_PASSWORD',
-                        'LITELLM_TELEMETRY_DISABLED', 'LITELLM_OFFLINE_MODE', 'LITELLM_LOCAL_MODEL_COST_MAP'}
-    for k in ('LITELLM_TELEMETRY_DISABLED', 'LITELLM_OFFLINE_MODE', 'LITELLM_LOCAL_MODEL_COST_MAP'):
+    assert set(env) == {'DATABASE_URL', 'AI_SECURITYGW_MASTER_KEY', 'UI_USERNAME', 'UI_PASSWORD',
+                        'AI_SECURITYGW_TELEMETRY_DISABLED', 'AI_SECURITYGW_OFFLINE_MODE', 'AI_SECURITYGW_LOCAL_MODEL_COST_MAP'}
+    for k in ('AI_SECURITYGW_TELEMETRY_DISABLED', 'AI_SECURITYGW_OFFLINE_MODE', 'AI_SECURITYGW_LOCAL_MODEL_COST_MAP'):
         assert env[k] == 'true'
-    for k in ('LITELLM_MASTER_KEY', 'UI_PASSWORD', 'DATABASE_URL'):
+    for k in ('AI_SECURITYGW_MASTER_KEY', 'UI_PASSWORD', 'DATABASE_URL'):
         assert ':?' in env[k] and ':-' not in env[k]
     assert ':?' in db['environment']['POSTGRES_PASSWORD']
     assert gateway['volumes'] == ['./proxy_config.json:/app/dev_proxy_config.json:ro']
     assert db['volumes'] == ['dev_database:/var/lib/postgresql/data']
     assert compose['volumes'] == {'dev_database': {}}
-    assert proxy['general_settings'] == {'master_key': 'os.environ/LITELLM_MASTER_KEY',
+    assert proxy['general_settings'] == {'master_key': 'os.environ/AI_SECURITYGW_MASTER_KEY',
         'store_model_in_db': False, 'store_prompts_in_spend_logs': False, 'disable_spend_logs': True}
     assert proxy['litellm_settings'] == {'turn_off_message_logging': True,
                                        'success_callback': [], 'failure_callback': []}

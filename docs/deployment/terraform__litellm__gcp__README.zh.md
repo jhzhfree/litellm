@@ -1,10 +1,10 @@
-# GCP 上的 LiteLLM（Cloud Run）
+# GCP 上的 AI-SecurityGw（Cloud Run）
 
 [![Open in Cloud Shell](https://gstatic.com/cloudssh/images/open-btn.svg)](https://ssh.cloud.google.com/cloudshell/editor?cloudshell_git_repo=https%3A%2F%2Fgithub.com%2FBerriAI%2Fterraform-google-litellm&cloudshell_git_branch=v1.105.0&cloudshell_workspace=examples%2Fdefault&cloudshell_tutorial=TUTORIAL.md&cloudshell_image=gcr.io/ds-artifacts-cloudshell/deploystack_custom_image&shellonly=true)
 
 上方按钮会在 Cloud Shell 中打开 [DeployStack](https://github.com/GoogleCloudPlatform/deploystack) 安装程序，引导你完成 `TUTORIAL.md`，并在你回答完提示后运行 `terraform apply`。本 README 的其余部分是手动 / 高级路径。
 
-在 GCP 上部署组件化的 LiteLLM 网关：
+在 GCP 上部署组件化的 AI-SecurityGw 网关：
 
 - **VPC** + Private Services Access 地址段 + 一个 Serverless VPC Access 连接器，
   使 Cloud Run 能够访问私有 IP
@@ -12,7 +12,7 @@
   通过 Secret Manager 进行密码认证
 - **Memorystore (Redis)**，用于缓存和限流，仅限私有 IP
 - **GCS 存储桶** —— 私有、启用版本控制、统一 IAM；以 `GCS_BUCKET_NAME` 形式暴露
-- 用于 `LITELLM_MASTER_KEY` 和 `DATABASE_PASSWORD` 的 **Secret Manager** 条目
+- 用于 `AI_SECURITYGW_MASTER_KEY` 和 `DATABASE_PASSWORD` 的 **Secret Manager** 条目
 - 用于 `gateway`（端口 4000）、`backend`（端口 4001）和 `ui`（端口 3000）的 **Cloud Run v2** 服务，全部使用共享的运行时服务账号
 - **Cloud Run Job**（`litellm-migrations`），从专用的 `ghcr.io/berriai/litellm-migrations` 镜像运行 `prisma migrate deploy`
 - 带有 serverless NEG 的**外部全局 HTTP(S) 负载均衡器**，其 URL 映射镜像了 helm-chart 的 ingress 路径路由：
@@ -25,7 +25,7 @@
 共有四个镜像：`litellm-gateway`、`litellm-backend`、`litellm-ui`
 和 `litellm-migrations`（仅由一次性 Cloud Run Job 使用的精简镜像 ——
 对写入数据库运行 `prisma migrate deploy` 后退出）。
-升级 LiteLLM 时请一并升级它们。
+升级 AI-SecurityGw 时请一并升级它们。
 
 **必须覆盖的配置。** `image_registry` 的默认值（`ghcr.io/berriai`）
 **无法**直接使用 —— Cloud Run 只接受来自 Artifact
@@ -58,7 +58,7 @@ image_registry = "us-central1-docker.pkg.dev/my-gcp-project/litellm/berriai"
 Registry 上的 `BerriAI/litellm/google`）会将 `image_tag` 固定为其
 自身的发布标签，因此升级模块版本会一并升级全部四个镜像。
 本 monorepo 的某个 git ref 没有自己发布的镜像，因此
-在那里 `image_tag` 是必需的。设置 `image_tag` 可锁定不同的 LiteLLM
+在那里 `image_tag` 是必需的。设置 `image_tag` 可锁定不同的 AI-SecurityGw
 发布版本。仅在需要逐组件覆盖（自定义构建、不同标签）时才设置
 `gateway_image` / `backend_image` / `ui_image` /
 `migrations_image`。
@@ -87,7 +87,7 @@ Registry 上的 `BerriAI/litellm/google`）会将 `image_tag` 固定为其
 
 ## 数据库认证
 
-LiteLLM 的 `init_iam_db_url_from_env()` 通过 boto3 生成 **AWS RDS** 词元——
+AI-SecurityGw 的 `init_iam_db_url_from_env()` 通过 boto3 生成 **AWS RDS** 词元——
 它不支持 GCP IAM。若要从 Cloud Run 对 Cloud SQL 进行 IAM 认证，
 需要以 sidecar 方式运行 Cloud SQL Auth Proxy，这会使服务
 规格变得复杂。因此该技术栈使用**密码认证**：
@@ -129,13 +129,13 @@ proxy_config = {
     },
   ]
   general_settings = {
-    master_key   = "os.environ/LITELLM_MASTER_KEY"
+    master_key   = "os.environ/AI_SECURITYGW_MASTER_KEY"
     database_url = "os.environ/DATABASE_URL"
   }
 }
 ```
 
-LiteLLM 会根据容器环境解析 `os.environ/<NAME>` 引用。
+AI-SecurityGw 会根据容器环境解析 `os.environ/<NAME>` 引用。
 提供商 API 密钥应放在 `*_extra_secrets` 中，并在 YAML 中按环境变量名引用。
 
 ### 额外环境变量 / 密钥
@@ -352,7 +352,7 @@ Cloud Run 在请求进行中时按实例分配 CPU，sidecar 共享该分配。
 ```bash
 cd terraform/litellm/gcp/examples/default
 export TF_VAR_litellm_master_key="sk-..."   # the tenant's master key
-export TF_VAR_litellm_license="lic-..."     # their LITELLM_LICENSE
+export TF_VAR_litellm_license="lic-..."     # their AI_SECURITYGW_LICENSE
 
 terraform apply \
   -var "project_id=my-gcp-project" \
@@ -368,7 +368,7 @@ terraform apply \
 - 省略 `litellm_master_key` → 技术栈自动生成随机的 `sk-…`
   值（试用/开发路径）。
 - 省略 `litellm_license` → 不创建许可证密钥，网关/
-  后端在没有 `LITELLM_LICENSE` 的情况下运行（仅 OSS）。
+  后端在没有 `AI_SECURITYGW_LICENSE` 的情况下运行（仅 OSS）。
 
 这些值请使用 `TF_VAR_*` 环境变量，而不是 tfvars 文件 —— 写入 tfvars 文件的
 值最终会出现在 `terraform.tfstate` 和任何已提交的示例文件中。
@@ -480,7 +480,7 @@ provider。这是有意设计的 —— 保持单命令路径简单 —— 但�
 （每个项目一个 `examples/default` 风格的根目录），或者 fork 该模块以添加
 `configuration_aliases` 并传入逐实例的 `providers = { ... }`。
 
-## 仅依赖项（在 GKE 上运行 LiteLLM）
+## 仅依赖项（在 GKE 上运行 AI-SecurityGw）
 
 设置 `create_runtime = false` 可在不创建 Cloud Run 或
 负载均衡器的情况下配置 Cloud SQL、Memorystore、GCS、

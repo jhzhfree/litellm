@@ -239,7 +239,7 @@ class TestProxyInitializationHelpers:
 
         # Assert
         mock_version.assert_called_once_with("litellm")
-        mock_echo.assert_called_once_with("\nLiteLLM: Current Version = 1.0.0\n")
+        mock_echo.assert_called_once_with("\nAI-SecurityGw: Current Version = 1.0.0\n")
 
     @pytest.mark.parametrize(
         ("host", "sends_master_key"),
@@ -4976,10 +4976,10 @@ def test_granian_flag_notices_are_json_records_in_json_mode(
     assert err == ""
     records: Final = [json.loads(raw) for raw in out.splitlines() if raw.strip()]
     assert [record["message"] for record in records] == [
-        "LiteLLM Proxy: Starting server on 0.0.0.0:4000 using Granian",
-        "LiteLLM: --max_requests_before_restart is not supported by Granian "
+        "AI-SecurityGw: Starting server on 0.0.0.0:4000 using Granian",
+        "AI-SecurityGw: --max_requests_before_restart is not supported by Granian "
         "(Granian uses workers_lifetime in seconds, not a per-request limit).",
-        "LiteLLM: --ciphers is not applied when using --run_granian.",
+        "AI-SecurityGw: --ciphers is not applied when using --run_granian.",
     ]
     assert [record["level"] for record in records] == ["INFO", "WARNING", "WARNING"]
 
@@ -4990,7 +4990,7 @@ def test_migration_data_check_exits_zero_when_there_is_nothing_to_dry_run(monkey
     assert ProxyInitializationHelpers.run_migration_data_check(use_migrate=False) == 0
 
     out, err = capfd.readouterr()
-    assert out == "LiteLLM Proxy: The schema is pushed rather than migrated, there is nothing to dry-run.\n"
+    assert out == "AI-SecurityGw: The schema is pushed rather than migrated, there is nothing to dry-run.\n"
     assert err == ""
 
 

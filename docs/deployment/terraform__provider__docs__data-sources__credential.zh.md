@@ -3,12 +3,12 @@
 page_title: "litellm_credential Data Source - terraform-provider-litellm"
 subcategory: ""
 description: |-
-  Retrieves information about an existing LiteLLM credential.
+  Retrieves information about an existing AI-SecurityGw credential.
 ---
 
 # litellm_credential（数据源）
 
-检索有关现有 LiteLLM 凭据的信息。该数据源允许你引用在 Terraform 之外创建或在其他 Terraform 配置中创建的凭据。
+检索有关现有 AI-SecurityGw 凭据的信息。该数据源允许你引用在 Terraform 之外创建或在其他 Terraform 配置中创建的凭据。
 
 ## 用法示例
 

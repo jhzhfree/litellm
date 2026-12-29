@@ -130,10 +130,10 @@ describe("guardrail_info_helpers", () => {
   });
 
   describe("shouldRenderContentFilterConfigSettings", () => {
-    it("should return true when dynamic providers include Security Gateway Content Filter", () => {
+    it("should return true when dynamic providers include AI-SecurityGw Content Filter", () => {
       populateGuardrailProviders({
         litellm_content_filter: {
-          ui_friendly_name: "Security Gateway Content Filter",
+          ui_friendly_name: "AI-SecurityGw Content Filter",
         },
       });
 

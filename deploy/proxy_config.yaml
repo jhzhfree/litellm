@@ -1,5 +1,5 @@
-# 核心应用主配置（挂载到 ai-tokengw-core:/app/proxy_config.yaml）
-# 修改后执行: docker restart ai-tokengw-core
+# 核心应用主配置（挂载到 ai-securitygw-core:/app/proxy_config.yaml）
+# 修改后执行: docker restart ai-securitygw-core
 # 该文件同时烤入镜像作为默认配置（/app/proxy_config.yaml），外置挂载优先于镜像内置版本。
 #
 # ── 添加模型 ─────────────────────────────────────────────
@@ -15,7 +15,7 @@ custom_guardrail_classes:
 
 general_settings:
   enterprise_features_enabled: false # 企业版功能总开关：true 显示组织/模型排行榜/Lens/Projects/遥测/社区与文档链接/Beta 标识等
-  master_key: os.environ/LITELLM_MASTER_KEY # 管理密钥（deploy/.env）
+  master_key: os.environ/AI_SECURITYGW_MASTER_KEY # 管理密钥（deploy/.env）
   store_model_in_db: true # 允许 UI 动态添加模型
   store_prompts_in_spend_logs: true # 内容审计: 日志中记录请求与响应内容（UI「日志」页可查）
   use_x_forwarded_for: true # 记录宿主机端口收到的真实客户端 IP（nginx 写入 X-Forwarded-For）

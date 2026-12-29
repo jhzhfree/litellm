@@ -6,14 +6,14 @@ services:
     pull_policy: never
     environment:
       DATABASE_URL: postgresql://gateway:${DB_PASSWORD:?Run init-env.py}@db:5432/gateway
-      LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY:?Run init-env.py}
-      LITELLM_UI_IDENTITY_ADMIN_URL: ${LITELLM_UI_IDENTITY_ADMIN_URL:-}
-      LITELLM_UI_PROMETHEUS_URL: ${LITELLM_UI_PROMETHEUS_URL:-}
+      AI_SECURITYGW_MASTER_KEY: ${AI_SECURITYGW_MASTER_KEY:?Run init-env.py}
+      AI_SECURITYGW_UI_IDENTITY_ADMIN_URL: ${AI_SECURITYGW_UI_IDENTITY_ADMIN_URL:-}
+      AI_SECURITYGW_UI_PROMETHEUS_URL: ${AI_SECURITYGW_UI_PROMETHEUS_URL:-}
       UI_USERNAME: ${UI_USERNAME:?Run init-env.py}
       UI_PASSWORD: ${UI_PASSWORD:?Run init-env.py}
-      LITELLM_TELEMETRY_DISABLED: 'true'
-      LITELLM_OFFLINE_MODE: 'true'
-      LITELLM_LOCAL_MODEL_COST_MAP: 'true'
+      AI_SECURITYGW_TELEMETRY_DISABLED: 'true'
+      AI_SECURITYGW_OFFLINE_MODE: 'true'
+      AI_SECURITYGW_LOCAL_MODEL_COST_MAP: 'true'
     volumes:
     - ./proxy_config.json:/app/offline_config.json:ro
     command:

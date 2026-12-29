@@ -1,6 +1,6 @@
-# LiteLLM Provider
+# AI-SecurityGw Provider
 
-The LiteLLM provider allows Terraform to manage LiteLLM resources. LiteLLM is a proxy service that standardizes the input/output across different LLM APIs, providing a unified interface for various language model providers.
+The AI-SecurityGw provider allows Terraform to manage AI-SecurityGw resources. AI-SecurityGw is a proxy service that standardizes the input/output across different LLM APIs, providing a unified interface for various language model providers.
 
 ## Example Usage
 
@@ -41,9 +41,9 @@ resource "litellm_team" "dev_team" {
 
 ## Available Resources
 
-The LiteLLM provider supports the following resources:
+The AI-SecurityGw provider supports the following resources:
 
-* `litellm_model` - Manage LiteLLM model configurations
+* `litellm_model` - Manage AI-SecurityGw model configurations
 * `litellm_team` - Manage teams and their permissions
 * `litellm_team_member` - Manage team member configurations
 * `litellm_team_member_add` - Add members to teams
@@ -55,19 +55,19 @@ The LiteLLM provider supports the following resources:
 
 ## Available Data Sources
 
-The LiteLLM provider supports the following data sources:
+The AI-SecurityGw provider supports the following data sources:
 
 * `litellm_credential` - Retrieve credential information
 * `litellm_vector_store` - Retrieve vector store information
 
 ## Authentication
 
-The LiteLLM provider requires an API key and base URL for authentication. These can be provided in the provider configuration block or via environment variables.
+The AI-SecurityGw provider requires an API key and base URL for authentication. These can be provided in the provider configuration block or via environment variables.
 
 ### Environment Variables
 
-- `LITELLM_API_BASE` - The base URL of your LiteLLM instance
-- `LITELLM_API_KEY` - Your LiteLLM API key
+- `LITELLM_API_BASE` - The base URL of your AI-SecurityGw instance
+- `LITELLM_API_KEY` - Your AI-SecurityGw API key
 
 ### Example with Environment Variables
 
@@ -93,13 +93,13 @@ provider "litellm" {}
 
 The following arguments are supported in the provider block:
 
-* `api_base` - (Required) The base URL of your LiteLLM instance. This can also be provided via the `LITELLM_API_BASE` environment variable.
-* `api_key` - (Required) The API key used to authenticate with LiteLLM. This can also be provided via the `LITELLM_API_KEY` environment variable.
+* `api_base` - (Required) The base URL of your AI-SecurityGw instance. This can also be provided via the `LITELLM_API_BASE` environment variable.
+* `api_key` - (Required) The API key used to authenticate with AI-SecurityGw. This can also be provided via the `LITELLM_API_KEY` environment variable.
 
 ## Getting Started
 
 1. Install the provider by adding it to your Terraform configuration
-2. Configure your LiteLLM instance URL and API key
+2. Configure your AI-SecurityGw instance URL and API key
 3. Start creating resources like models, teams, and credentials
 4. Use data sources to reference existing configurations
 

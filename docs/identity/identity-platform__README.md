@@ -1,7 +1,7 @@
 # 独立身份平台开发部署
 
 首次使用请参阅[配图操作手册](../../identity-platform/USER_MANUAL.md)。
-整体认证改造主方案见 [统一认证解决方案](../../identity-platform/SOLUTION.md)，覆盖 LiteLLM、Octop、AKB 的认证选择，企业 OIDC 联邦、企业目录同步、工作负载身份、SDK 和 DPoP。历史详细设计见 [设计说明书](../../identity-platform/DESIGN.md)，实施状态以主方案第二节与 [验证记录](../../identity-platform/VALIDATION.md) 为准。当前代码下的对接原理、配置字段与验证步骤见 [对接实操说明](../../identity-platform/INTEGRATION.md)。
+整体认证改造主方案见 [统一认证解决方案](../../identity-platform/SOLUTION.md)，覆盖 AI-SecurityGw、Octop、AKB 的认证选择，企业 OIDC 联邦、企业目录同步、工作负载身份、SDK 和 DPoP。历史详细设计见 [设计说明书](../../identity-platform/DESIGN.md)，实施状态以主方案第二节与 [验证记录](../../identity-platform/VALIDATION.md) 为准。当前代码下的对接原理、配置字段与验证步骤见 [对接实操说明](../../identity-platform/INTEGRATION.md)。
 
 此目录可单独使用 Docker Compose 运行，不依赖网关进程。本地 Compose 提供 Keycloak 管理台和管理 REST API。工作负载注册另由独立注册服务处理，可通过 `agentctl` 创建身份、建立网关绑定、领取凭证和停用。企业目录同步和真实网关数据库端到端验收仍待完成。
 
@@ -50,15 +50,15 @@ PYTHONPATH=. .venv/bin/python identity-platform/smoke_sso.py
 | 场景 | 设置和用法 |
 | --- | --- |
 | 复用企业员工登录 | 在业务 realm 的 **Identity providers** 中配置企业 OIDC IdP，或按 [企业微信接入指南](../../identity-platform/WECOM.md) 安装可选扫码登录插件。先用测试员工验证上游登录和 realm 主体，再让产品关联该主体。企业微信通讯录同步尚未交付。 |
-| LiteLLM 员工 SSO | 为 `gateway-console` 配置授权码、S256 PKCE 和网关实际回调。设置 [SSO 环境变量](../../identity-platform/gateway-sso.env.example)，再按文档配置 `LITELLM_UNIFIED_OIDC_ISSUER` 和 JWKS。先关联一名管理员并验证登录。关联员工时在「用户 → 邀请用户 → 关联已有员工」输入 Keycloak realm 用户 ID。[网关 SSO 与员工绑定](../../identity-platform/GATEWAY_INTEGRATION.md#网关预批准员工身份接入) |
-| LiteLLM 访客邀请 | 单独配置 Keycloak SMTP、访客管理客户端及受限用户属性。在「用户 → 邀请用户 → 邀请访客」先准备账号，再发送激活邮件。先用测试邮箱验收收信、验证邮箱、设置密码和登录。[访客配置](../../identity-platform/GATEWAY_INTEGRATION.md#从网关邀请访客) |
+| AI-SecurityGw 员工 SSO | 为 `gateway-console` 配置授权码、S256 PKCE 和网关实际回调。设置 [SSO 环境变量](../../identity-platform/gateway-sso.env.example)，再按文档配置 `LITELLM_UNIFIED_OIDC_ISSUER` 和 JWKS。先关联一名管理员并验证登录。关联员工时在「用户 → 邀请用户 → 关联已有员工」输入 Keycloak realm 用户 ID。[网关 SSO 与员工绑定](../../identity-platform/GATEWAY_INTEGRATION.md#网关预批准员工身份接入) |
+| AI-SecurityGw 访客邀请 | 单独配置 Keycloak SMTP、访客管理客户端及受限用户属性。在「用户 → 邀请用户 → 邀请访客」先准备账号，再发送激活邮件。先用测试邮箱验收收信、验证邮箱、设置密码和登录。[访客配置](../../identity-platform/GATEWAY_INTEGRATION.md#从网关邀请访客) |
 | Octop 登录 | 创建独立 Octop OIDC 客户端，填入 Octop 返回的回调地址，管理员先绑定并验证。再配置 `OCTOP_UNIFIED_OIDC_ISSUER` 和 `OCTOP_USER_AUTHENTICATION_MODE=unified_oidc`。需恢复旧模式时将认证模式设为 `legacy` 并重启。[Octop 配置与回滚](../../identity-platform/INTEGRATION.md#octop-启用与回滚) |
 | Agent 注册和认证 | 配置独立注册服务、专用操作员客户端、Keycloak 管理客户端、网关管理凭证和 `gateway.invoke` scope。运行 `agentctl register`、`status` 和 `credential`。将私有凭证文件交给 Agent 运行时，运行时用 Client Credentials 换取短期 Bearer 令牌。下线时用原操作编号执行 `disable`。[部署变量、命令和验收](../../identity-platform/GATEWAY_INTEGRATION.md#通过-agentctl-注册工作负载) |
 | AKB 委托访问 | 为 AKB 配置独立 audience、受信任 issuer 和 JWKS，并预先绑定用户主体。启用后知识库调用同时校验 Agent Service Key 和用户令牌。AKB 控制台统一 OIDC 登录尚未交付。[委托配置](../../identity-platform/INTEGRATION.md#45-octop-与-akb-使用同一签发者) |
 
 ## 验收命令
 
-在 LiteLLM 仓库根目录运行。身份平台 Compose 保持启动，以下默认使用 `identity-platform/.env` 中的本地引导账号配置。
+在 AI-SecurityGw 仓库根目录运行。身份平台 Compose 保持启动，以下默认使用 `identity-platform/.env` 中的本地引导账号配置。
 
 ```bash
 PYTHONPATH=. .venv/bin/python identity-platform/smoke_sso.py --unified-oidc

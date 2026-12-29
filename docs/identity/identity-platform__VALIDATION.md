@@ -72,7 +72,7 @@ SSO 与 PKCE 定向回归通过 49 项。员工绑定测试覆盖精确主体、
 
 `smoke_agentctl.py` 已用实际 CLI 子进程、本地 HTTP 注册服务和独立 Keycloak 跑通，网关使用 HTTP 替身。验证了重复注册、凭证文件权限、令牌签发、绑定认证时间检查，以及停用后同一枚 JWT 被替身拒绝和真实 Keycloak 拒绝新令牌。
 
-本次重新运行 `prisma generate --schema=schema.prisma`，Prisma 官方 query-engine 校验文件仍返回 HTTP 403。真实 LiteLLM 网关的请求授权、持久化绑定和停用结果仍待验收。
+本次重新运行 `prisma generate --schema=schema.prisma`，Prisma 官方 query-engine 校验文件仍返回 HTTP 403。真实 AI-SecurityGw 网关的请求授权、持久化绑定和停用结果仍待验收。
 
 停用操作增加了网关响应核对。模拟网关 HTTP 200 但返回错误 Agent ID 或仍为启用时，操作保留在 `disabling`，真实 Keycloak 继续签发令牌。恢复网关正常响应后，使用原操作编号重试成功，Keycloak 随后拒绝签发。网关托管 Agent 授权单元测试通过 270 项。Prisma 官方校验地址复查仍被网络代理拒绝，真实网关数据库验收尚未运行。
 
@@ -84,7 +84,7 @@ SSO 与 PKCE 定向回归通过 49 项。员工绑定测试覆盖精确主体、
 
 | 工程 | 结果 |
 | --- | --- |
-| LiteLLM | 网关 SSO 与托管 Agent 授权合计 714 项通过，4 项 SSO 测试因 Prisma 客户端未生成而失败。邀请用户页面 6 项集成测试通过，仪表盘类型检查通过。 |
+| AI-SecurityGw | 网关 SSO 与托管 Agent 授权合计 714 项通过，4 项 SSO 测试因 Prisma 客户端未生成而失败。邀请用户页面 6 项集成测试通过，仪表盘类型检查通过。 |
 | Octop | 用户认证、OIDC 集成和 Agent 身份管理合计 244 项通过。SQLite 升级测试从版本 42 执行至当前最新迁移并检查已有用户及续期功能。 |
 | AKB | 主体生命周期、工作负载身份服务和授权合计 23 项通过。 |
 | 独立注册服务 | 真实 Keycloak、注册 API 和 CLI 回归通过，网关使用 HTTP 替身。新增 systemd 服务单元和环境模板，当前沙箱的 `/run/systemd` 只读，尚未完成 systemd 服务启动验收。 |
@@ -103,9 +103,9 @@ SSO 与 PKCE 定向回归通过 49 项。员工绑定测试覆盖精确主体、
 - 员工目录只读服务账号可查询真实 realm 用户。访客可创建并保留待激活状态，重复准备复用原身份。网关开户使用替身，未验证 SMTP 投递。
 - Octop 工作负载从真实 Keycloak 取得令牌。网关 JWT 组件通过实时 JWKS 验签，并拒绝错误 audience、主体或 scope。
 - 实际 `agentctl` 与注册 API 完成注册、领取、重复领取拒绝和停用。网关使用 HTTP 替身，Keycloak 使用真实服务。
-- LiteLLM 的 PKCE、统一 OIDC 与开户定向回归 57 项通过。Octop 的 OIDC、SSO 和 Agent 身份定向回归 70 项通过。
+- AI-SecurityGw 的 PKCE、统一 OIDC 与开户定向回归 57 项通过。Octop 的 OIDC、SSO 和 Agent 身份定向回归 70 项通过。
 
-真实 LiteLLM 数据库用户绑定、控制台会话、访客邮件和 Agent 完整 HTTP 授权仍需联调。企业 IdP 联邦使用部署方的真实上游客户端另行验收。
+真实 AI-SecurityGw 数据库用户绑定、控制台会话、访客邮件和 Agent 完整 HTTP 授权仍需联调。企业 IdP 联邦使用部署方的真实上游客户端另行验收。
 # 企业微信身份提供方验证，2026-11-24
 
 新增 `keycloak-wecom` 原生 SPI，固定 Keycloak 26.4.7。`mvn -B verify` 的 11 项测试通过，覆盖成员校验、企业与成员身份隔离、外部联系人与禁用成员拒绝、API 错误和网络异常脱敏、会话校验、state 缺失、过期、串 realm/provider 及重放拒绝。将允许的成员状态从 1 故意改为 2 后，测试出现 1 项失败和 1 项错误；恢复后全部通过。

@@ -289,7 +289,7 @@ async def test_env_vars_lock_the_settings_and_are_listed_without_their_values(
     assert write.status_code == 409
     body: Final = _settings(read)
     assert (body.vetoed, body.editable, _enabled(read)) == (True, False, ())
-    assert body.environment_variables == ("LITELLM_TELEMETRY_DISABLED", "LITELLM_TELEMETRY_ENDPOINT")
+    assert body.environment_variables == ("AI_SECURITYGW_TELEMETRY_DISABLED", "AI_SECURITYGW_TELEMETRY_ENDPOINT")
     assert "secret" not in read.text
 
 

@@ -3,12 +3,12 @@
 page_title: "litellm_key Data Source - terraform-provider-litellm"
 subcategory: ""
 description: |-
-  Retrieves information about an existing LiteLLM API key.
+  Retrieves information about an existing AI-SecurityGw API key.
 ---
 
 # litellm_key（数据源）
 
-通过 `/key/info` 检索现有 LiteLLM API 密钥的信息。可以传入原始密钥或其哈希词元。除您提供的输入外，原始密钥值绝不写入状态；数据源 ID 是哈希词元。
+通过 `/key/info` 检索现有 AI-SecurityGw API 密钥的信息。可以传入原始密钥或其哈希词元。除您提供的输入外，原始密钥值绝不写入状态；数据源 ID 是哈希词元。
 
 ## 用法示例
 

@@ -1,10 +1,10 @@
 # Release Process
 
-This document describes the release process for the LiteLLM Terraform Provider.
+This document describes the release process for the AI-SecurityGw Terraform Provider.
 
 ## Overview
 
-The provider is released **in lockstep with LiteLLM**: every LiteLLM release (dev, rc and stable) publishes the provider at the LiteLLM version, built from the same commit as the proxy. There is no separate provider release to cut.
+The provider is released **in lockstep with AI-SecurityGw**: every AI-SecurityGw release (dev, rc and stable) publishes the provider at the AI-SecurityGw version, built from the same commit as the proxy. There is no separate provider release to cut.
 
 The flow, end to end:
 
@@ -13,7 +13,7 @@ The flow, end to end:
 3. The tag push triggers the mirror's own `Release` workflow (goreleaser): multi-platform build, GPG-signed checksums, GitHub release. It runs unattended; project-releaser does not wait for it
 4. The public Terraform Registry ingests the GitHub release as provider version `<litellm version>`
 
-`terraform/provider/` only exists from LiteLLM ~1.95, so a stable patch cut from an older line skips the provider and publishes only the modules.
+`terraform/provider/` only exists from AI-SecurityGw ~1.95, so a stable patch cut from an older line skips the provider and publishes only the modules.
 
 ## Prerequisites
 
@@ -80,7 +80,7 @@ Before publishing to the Terraform Registry:
 ## What a change needs
 
 1. **Land it in `BerriAI/litellm`.** Open a PR against the repository's current default branch with the source change and a `CHANGELOG.md` entry under `[Unreleased]`. CI runs `gofmt`, `go vet`, build, tests and the endpoint-drift audit. A change that breaks existing configurations or state must say so in the changelog: the version number cannot signal it any more
-2. **Wait for the next LiteLLM release.** The nightly dev release carries it within a day; it reaches a stable version on the next stable cut
+2. **Wait for the next AI-SecurityGw release.** The nightly dev release carries it within a day; it reaches a stable version on the next stable cut
 3. **Verify** (optional): the version appears at https://registry.terraform.io/providers/BerriAI/litellm and https://github.com/BerriAI/terraform-provider-litellm/releases. If the tag is on the mirror but there is no release, the goreleaser run failed: https://github.com/BerriAI/terraform-provider-litellm/actions
 
 Locally, before opening the PR:
@@ -131,11 +131,11 @@ The mirror's `.github/` directory (the `Release` workflow) is the one thing the 
 
 **Error**: The publish job refuses to push because the tag already exists on the mirror
 
-**Solution**: Tags are immutable by design and the version is the LiteLLM version, so this means the provider was already mirrored for this release. If the registry is missing the version, re-run the mirror's `Release` workflow for the existing tag rather than re-tagging
+**Solution**: Tags are immutable by design and the version is the AI-SecurityGw version, so this means the provider was already mirrored for this release. If the registry is missing the version, re-run the mirror's `Release` workflow for the existing tag rather than re-tagging
 
 ## Version Numbering
 
-The provider version is the LiteLLM version, verbatim: `X.Y.Z` for a stable release, `X.Y.Z-rc.N` for a release candidate and `X.Y.Z-dev.N` for a nightly. It says which proxy the provider shipped with and was audited against; it does not follow SemVer's break-signalling, so breaking changes are announced in `CHANGELOG.md` and the registry docs instead.
+The provider version is the AI-SecurityGw version, verbatim: `X.Y.Z` for a stable release, `X.Y.Z-rc.N` for a release candidate and `X.Y.Z-dev.N` for a nightly. It says which proxy the provider shipped with and was audited against; it does not follow SemVer's break-signalling, so breaking changes are announced in `CHANGELOG.md` and the registry docs instead.
 
 Versions `0.1.0` to `0.4.0` predate this and remain in the registry on their own line. A `~> 0.4` constraint never receives another release.
 

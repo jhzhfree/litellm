@@ -13,7 +13,7 @@
 | 服务 | 镜像 | 对外端口 | 说明 |
 |------|------|----------|------|
 | UI | `192.168.22.6:5000/ai-gw/ui:1` | **4000** | nginx 静态站点 + 反代 `/v1` 到 core |
-| Core | `192.168.22.6:5000/ai-gw/python:1` | 内部 4000 | LiteLLM Proxy（OpenAI 兼容 API + 管理后台） |
+| Core | `192.168.22.6:5000/ai-gw/python:1` | 内部 4000 | AI-SecurityGw（OpenAI 兼容 API + 管理后台） |
 | DB | `192.168.22.6:5000/ai-gw/postgres:16` | 内部 5432 | 业务数据、虚拟 key、请求日志 |
 | Monitor | `192.168.22.6:5000/ai-gw/prometheus:1` | **9190** | 指标抓取（9090 常被 clash 占用） |
 | Identity | `192.168.22.6:5000/ai-gw/identity:1` | **18080** | Keycloak 身份认证（简体中文已启用） |
@@ -116,7 +116,7 @@ sed -i "s/192\.168\.24\.200/${NEW_IP}/g" \
 
 | 文件 | 变量/位置 | 说明 |
 |------|-----------|------|
-| `/opt/deploy/.env` | `LITELLM_UI_IDENTITY_ADMIN_URL`、`LITELLM_UI_PROMETHEUS_URL` | UI 页面上的外部跳转链接（浏览器可达） |
+| `/opt/deploy/.env` | `AI_SECURITYGW_UI_IDENTITY_ADMIN_URL`、`AI_SECURITYGW_UI_PROMETHEUS_URL` | UI 页面上的外部跳转链接（浏览器可达） |
 | `/opt/deploy/identity-platform/.env` | `IDENTITY_PUBLIC_URL` | Keycloak 对外地址 |
 | `/opt/deploy/identity-platform/compose.yaml` | `KC_HOSTNAME` 默认值、`ports: '18080:8080'` | 已开放到 0.0.0.0，浏览器可访问 |
 | `/opt/deploy/prometheus.yml` | `core:4000` | 容器内部 DNS，**不要改** |
@@ -136,7 +136,7 @@ ls -l /opt/deploy/identity-platform/{compose.yaml,.env,realm.json,keycloak-theme
 
 | 文件 | 内容 | 说明 |
 |------|------|------|
-| `/opt/deploy/.env` | `LITELLM_MASTER_KEY=sk-smoke-1234`、`UI_PASSWORD=devpassword123` | **生产环境务必修改** |
+| `/opt/deploy/.env` | `AI_SECURITYGW_MASTER_KEY=sk-smoke-1234`、`UI_PASSWORD=devpassword123` | **生产环境务必修改** |
 | `/opt/deploy/.env` | `MONITOR_PORT=9190` | 若 9090 未被占用可改回 9090 |
 | `/opt/deploy/identity-platform/.env` | `IDENTITY_ADMIN_PASSWORD=...` | Keycloak admin 密码，务必修改 |
 | `/opt/deploy/proxy_config.yaml` | `model_list` 中的 `api_key` | DeepSeek 上游 key（首次启动写库，之后以 UI/DB 为准） |
@@ -187,7 +187,7 @@ docker compose -f compose.yaml up -d
 ```bash
 cd /opt/deploy
 docker compose -f docker-compose.yml ps
-docker logs ai-tokengw-core --tail 20
+docker logs ai-securitygw-core --tail 20
 ```
 
 ---
@@ -242,7 +242,7 @@ ufw allow 18080/tcp   # Keycloak
 # ---- 服务管理 ----
 cd /opt/deploy
 docker compose -f docker-compose.yml ps|logs -f|restart|down|up -d
-docker restart ai-tokengw-core          # 改 proxy_config.yaml 后生效
+docker restart ai-securitygw-core          # 改 proxy_config.yaml 后生效
 
 # ---- 镜像强制拉取 ----
 bash force-pull.sh --all                # 全部 6 个
@@ -271,12 +271,27 @@ bash stop-clean.sh --volumes            # 连数据卷一起删（危险，有�
 | 外部调 API 401 | master key 以 `.env` 为准（`sk-smoke-1234`），旧 `sk-ai-gw-default` 可能仍在库里但建议用新值 |
 | UI 上 Keycloak/Prometheus 链接打不开 | 地址是浏览器跳转链接，必须用**浏览器可达**的 IP（3.1 节） |
 | Keycloak 界面英文 | realm 默认关闭 i18n → 当前 `realm.json` 已内置 `internationalizationEnabled: true` + `defaultLocale: zh-Hans`；已在运行的实例可通过 Admin API 设置 |
-| 请求日志看不到刚发的请求 | UI 日志按时间窗查询且时间是 UTC + 后台批量落库，等 1 分钟并刷新时间范围 |
+| 请求日志看不到刚发的请求 | UI 日志按时间窗查询且时间是 CST（Asia/Shanghai）+ 后台批量落库，等 1 分钟并刷新时间范围 |
 
 ---
 
 ## 9. 数据与升级说明
 
-- 数据卷：`ai_tokengw_postgres_data`（业务数据/虚拟 key/请求日志）、`ai_tokengw_prometheus_data`、`identity-db`（Keycloak）。**重装/升级不要删卷**，否则虚拟 key 和日志丢失。
+- 数据卷：`ai_securitygw_postgres_data`（业务数据/虚拟 key/请求日志）、`ai_securitygw_prometheus_data`、`identity-db`（Keycloak）。**重装/升级不要删卷**，否则虚拟 key 和日志丢失。
 - 升级镜像：`bash force-pull.sh --gw-deploy` / `--identity-deploy`（自动拉取 + 重建）。
-- 备份：定期 `docker exec ai-tokengw-db pg_dump -U llmproxy litellm > litellm.sql` 与 `docker exec ai-identity-platform-database-1 pg_dump -U identity identity > identity.sql`。
+- 备份：定期 `docker exec ai-securitygw-db pg_dump -U llmproxy litellm > litellm.sql` 与 `docker exec ai-identity-platform-database-1 pg_dump -U identity identity > identity.sql`。
+
+### 9.1 从旧命名部署迁移
+
+旧部署使用 `ai-tokengw` 项目名与 `LITELLM_*` 环境变量。升级到 V1.1 时先停服务，再迁移配置与数据卷：
+
+1. 将 `/opt/deploy/.env` 中的 `LITELLM_MASTER_KEY`、`LITELLM_UI_IDENTITY_ADMIN_URL`、`LITELLM_UI_PROMETHEUS_URL`、`LITELLM_MODEL_COST_MAP_PATH`、`LITELLM_POLICY_TEMPLATES_PATH`、`LITELLM_GUARDRAIL_VIOLATION_MESSAGE_LOCALE`、`LITELLM_BACKEND_URL`、`LITELLM_SALT_KEY` 分别改名为对应的 `AI_SECURITYGW_*`，并把 `UI_PASSWORD` 更新为 `AI-SecurityGw@2026` 或自定义强口令。
+2. 执行 `docker compose -p ai-tokengw -f /opt/deploy/docker-compose.yml down` 停止旧容器。
+3. 迁移数据卷（以 postgres 为例，prometheus 与 cockpit 同理）：
+
+```bash
+docker run --rm -v ai_tokengw_postgres_data:/from -v ai_securitygw_postgres_data:/to alpine cp -a /from/. /to/
+```
+
+4. 使用新的 `/opt/deploy/docker-compose.yml` 执行 `docker compose -p ai-securitygw -f /opt/deploy/docker-compose.yml up -d`，随后 `docker logs ai-securitygw-core --tail 50` 确认启动横幅显示 `AI-SecurityGw`。
+5. 若暂时无法迁移，网关代码仍兼容旧 `LITELLM_*` 环境变量，但旧变量不得与新的 `AI_SECURITYGW_*` 同时配置不同值，规范名优先。

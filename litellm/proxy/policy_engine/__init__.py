@@ -1,5 +1,5 @@
 """
-LiteLLM Policy Engine
+AI-SecurityGw Policy Engine
 
 The Policy Engine allows administrators to define policies that combine guardrails
 with scoping rules. Policies can target specific teams, API keys, and models using

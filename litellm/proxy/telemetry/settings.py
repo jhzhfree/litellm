@@ -1,5 +1,7 @@
 """Environment policy for telemetry: the veto, the pinned groups, and which variables an admin should be told about"""
 
+import os
+from collections.abc import Mapping
 from dataclasses import dataclass
 from enum import Enum
 from typing import Annotated, Final
@@ -10,6 +12,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 from litellm.telemetry.consent import OFF, TelemetryConsent, parse_consent
 
 ENV_PREFIX: Final = "LITELLM_TELEMETRY_"
+CANONICAL_ENV_PREFIX: Final = "AI_SECURITYGW_TELEMETRY_"
 FLUSH_INTERVAL_SECONDS: Final = 300.0
 
 
@@ -53,9 +56,17 @@ class TelemetrySettings(BaseSettings):
         return destination
 
 
+def _canonical_env_values() -> Mapping[str, str]:
+    return {
+        name.upper().removeprefix(CANONICAL_ENV_PREFIX).lower(): value
+        for name, value in os.environ.items()
+        if name.upper().startswith(CANONICAL_ENV_PREFIX)
+    }
+
+
 def load_settings() -> TelemetrySettings | ValidationError:
     try:
-        return TelemetrySettings()
+        return TelemetrySettings(**_canonical_env_values())
     except ValidationError as e:
         return e
 
@@ -63,7 +74,7 @@ def load_settings() -> TelemetrySettings | ValidationError:
 def describe_errors(error: ValidationError) -> str:
     """Field names and messages only: the rejected value of ``endpoint`` can carry a token"""
     return "; ".join(
-        f"{ENV_PREFIX}{'.'.join(map(str, detail['loc'])).upper()}: {detail['msg']}"
+        f"{CANONICAL_ENV_PREFIX}{'.'.join(map(str, detail['loc'])).upper()}: {detail['msg']}"
         for detail in error.errors(include_input=False, include_url=False)
     )
 
@@ -95,5 +106,5 @@ def env_policy(settings: TelemetrySettings) -> EnvPolicy:
         vetoed=settings.disabled,
         pinned=_pinned_consent(settings.groups) if settings.groups is not None else None,
         destination=settings.destination,
-        set_variables=tuple(sorted(f"{ENV_PREFIX}{name.upper()}" for name in settings.model_fields_set)),
+        set_variables=tuple(sorted(f"{CANONICAL_ENV_PREFIX}{name.upper()}" for name in settings.model_fields_set)),
     )

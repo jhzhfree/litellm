@@ -188,6 +188,6 @@ def unsupported_server_warning(
     if flag is None or server is None:
         return None
     return (
-        f"LiteLLM Proxy: {flag} is not applied when using {server}, so a request that arrives "
+        f"AI-SecurityGw: {flag} is not applied when using {server}, so a request that arrives "
         "before the previous response has finished is still answered in order. Use uvicorn or --run_gunicorn."
     )

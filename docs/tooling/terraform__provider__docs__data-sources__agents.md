@@ -1,6 +1,6 @@
 # litellm_agents Data Source
 
-Retrieves the list of A2A agents registered on the LiteLLM proxy.
+Retrieves the list of A2A agents registered on the AI-SecurityGw proxy.
 
 ## Example Usage
 

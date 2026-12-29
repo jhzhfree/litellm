@@ -1,6 +1,6 @@
 # litellm_agent Data Source
 
-Retrieves information about an existing A2A agent on the LiteLLM proxy.
+Retrieves information about an existing A2A agent on the AI-SecurityGw proxy.
 
 ## Example Usage
 

@@ -1,6 +1,6 @@
 # litellm_guardrail 资源
 
-管理 LiteLLM 中的一个护栏（guardrail）。护栏提供内容过滤、PII 检测、提示词注入防护等功能。
+管理 AI-SecurityGw 中的一个护栏（guardrail）。护栏提供内容过滤、PII 检测、提示词注入防护等功能。
 
 ## 示例用法
 
@@ -43,7 +43,7 @@ resource "litellm_guardrail" "pii_guard" {
 
 ## 属性参考
 
-* `id` - LiteLLM 分配的护栏 ID。
+* `id` - AI-SecurityGw 分配的护栏 ID。
 * `created_at` - 护栏创建时的时间戳。
 
 ## 导入

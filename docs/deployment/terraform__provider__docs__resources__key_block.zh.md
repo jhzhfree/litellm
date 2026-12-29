@@ -1,6 +1,6 @@
 # litellm_key_block 资源
 
-管理已有 LiteLLM API 密钥的屏蔽状态。创建该资源会屏蔽该密钥；销毁它会解除屏蔽。
+管理已有 AI-SecurityGw API 密钥的屏蔽状态。创建该资源会屏蔽该密钥；销毁它会解除屏蔽。
 
 如果该密钥在 Terraform 之外被解除屏蔽（或被删除），该资源会从状态中移除，Terraform 会在下一次 apply 时计划重新屏蔽它。
 

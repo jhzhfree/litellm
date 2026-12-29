@@ -1,6 +1,6 @@
-# LiteLLM 健康检查客户端
+# AI-SecurityGw 健康检查客户端
 
-一款健康检查工具，用于测试 LiteLLM 代理上配置的所有模型。它使用 completion/embedding 请求测试每个模型，并报告健康状态、错误和响应时间。
+一款健康检查工具，用于测试 AI-SecurityGw 代理上配置的所有模型。它使用 completion/embedding 请求测试每个模型，并报告健康状态、错误和响应时间。
 
 ## 功能
 
@@ -112,11 +112,11 @@ export LITELLM_CUSTOM_AUTH_HEADER="x-custom-auth-header"
 
 ### 环境变量
 
-- `LITELLM_BASE_URL`（必需）：LiteLLM 代理的基础 URL
+- `LITELLM_BASE_URL`（必需）：AI-SecurityGw 代理的基础 URL
   - 示例：`https://litellm.example.com`
 - `LITELLM_API_KEY`（必需）：用于认证的 API 密钥
 - `LITELLM_CUSTOM_AUTH_HEADER`（可选）：用于认证的自定义请求头名称
-  - 当您的 LiteLLM 代理使用自定义认证头而非标准的 `Authorization` 请求头时，使用此项
+  - 当您的 AI-SecurityGw 代理使用自定义认证头而非标准的 `Authorization` 请求头时，使用此项
   - 示例：`x-custom-auth-header`（API 密钥将以 `Bearer <api_key>` 的形式在该请求头中发送）
 - `LITELLM_MODELS_YAML`（可选）：包含 model_list 的 YAML 配置文件路径
   - 如果提供，则从 YAML 读取模型，而非从 API 获取
@@ -313,4 +313,4 @@ spec:
 
 ## 许可证
 
-与 LiteLLM 项目相同。
+与 AI-SecurityGw 项目相同。

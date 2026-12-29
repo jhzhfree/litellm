@@ -665,7 +665,7 @@ async def _register_organization(
         if registered.code is ErrorCode.FREE_TIER_LIMIT:
             verbose_proxy_logger.warning(
                 "CUSTOMER TRACKING OFF for organization %s because the Customer Management free tier limit was reached. "
-                "Upgrade to Enterprise to remove the limits: https://www.litellm.ai/enterprise",
+                "Upgrade to Enterprise to remove the limits.",
                 customer_org_alias,
             )
             return None
@@ -734,7 +734,7 @@ async def _register_member(
         if registered.code is ErrorCode.FREE_TIER_LIMIT:
             verbose_proxy_logger.warning(
                 "CUSTOMER TRACKING OFF for member %s because the Customer Management free tier limit was reached. "
-                "Upgrade to Enterprise to remove the limits: https://www.litellm.ai/enterprise",
+                "Upgrade to Enterprise to remove the limits.",
                 customer_member_id,
             )
             return None

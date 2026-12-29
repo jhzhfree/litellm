@@ -2,12 +2,12 @@
 page_title: "litellm_unified_access_group Resource - terraform-provider-litellm"
 subcategory: ""
 description: |-
-  Manages a LiteLLM unified access group.
+  Manages an AI-SecurityGw unified access group.
 ---
 
 # litellm_unified_access_group (Resource)
 
-Manages a LiteLLM unified access group. Unified access groups grant access to models, MCP servers, and agents in one bundle, and can be assigned to teams and keys.
+Manages an AI-SecurityGw unified access group. Unified access groups grant access to models, MCP servers, and agents in one bundle, and can be assigned to teams and keys.
 
 ## Example Usage
 

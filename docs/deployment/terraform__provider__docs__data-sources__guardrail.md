@@ -1,6 +1,6 @@
 # litellm_guardrail Data Source
 
-Retrieves information about an existing LiteLLM guardrail by ID. Sensitive `litellm_params` are not exposed.
+Retrieves information about an existing AI-SecurityGw guardrail by ID. Sensitive `litellm_params` are not exposed.
 
 ## Example Usage
 

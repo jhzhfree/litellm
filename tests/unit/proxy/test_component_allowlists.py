@@ -365,7 +365,7 @@ def test_component_serves_expected_documentation(
 
     @application.get("/")
     async def status():
-        return "LiteLLM: RUNNING"
+        return "AI-SecurityGw: RUNNING"
 
     with TestClient(application) as client:
         schema = client.get(schema_path)
@@ -379,7 +379,7 @@ def test_component_serves_expected_documentation(
         reference = client.get(docs_path)
         if docs_path == "/" and viewer_status == 404:
             assert reference.status_code == 200
-            assert reference.json() == "LiteLLM: RUNNING"
+            assert reference.json() == "AI-SecurityGw: RUNNING"
         else:
             assert reference.status_code == viewer_status
             if viewer_status == 200:

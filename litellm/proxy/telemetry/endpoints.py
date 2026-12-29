@@ -212,7 +212,7 @@ async def get_telemetry_settings(
     store: Annotated[TelemetryStore | None, Depends(telemetry_store)],
 ) -> TelemetrySettingsResponse:
     """Which telemetry groups are on, whether env vars control them, where reports go and a last or sample report.
-    Nothing is recorded until a destination is chosen by ``LITELLM_TELEMETRY_DESTINATION`` or a saved setting"""
+    Nothing is recorded until a destination is chosen by ``AI_SECURITYGW_TELEMETRY_DESTINATION`` or a saved setting"""
     if user_api_key_dict.user_role not in (LitellmUserRoles.PROXY_ADMIN, LitellmUserRoles.PROXY_ADMIN_VIEW_ONLY):
         raise HTTPException(status_code=403, detail="Only proxy admin roles can view telemetry settings")
     return await _settings_response(runtime, await _stored(runtime), store is not None, user_api_key_dict)
@@ -229,7 +229,7 @@ async def update_telemetry_settings(
         raise HTTPException(status_code=403, detail="Only the proxy admin can change telemetry settings")
     policy: Final = runtime.policy
     if policy is None or policy.vetoed or policy.pinned is not None:
-        raise HTTPException(status_code=409, detail="Telemetry is set by LITELLM_TELEMETRY_* environment variables")
+        raise HTTPException(status_code=409, detail="Telemetry is set by AI_SECURITYGW_TELEMETRY_* environment variables")
     store: Final = runtime.store
     if store is None:
         raise HTTPException(status_code=500, detail=CommonProxyErrors.db_not_connected_error.value)
@@ -237,9 +237,9 @@ async def update_telemetry_settings(
     if not isinstance(consent, TelemetryConsent):
         raise HTTPException(status_code=400, detail=consent.message())
     if update.destination is not None and policy.destination is not None:
-        raise HTTPException(status_code=409, detail="The destination is set by LITELLM_TELEMETRY_DESTINATION")
+        raise HTTPException(status_code=409, detail="The destination is set by AI_SECURITYGW_TELEMETRY_DESTINATION")
     if update.destination is TelemetryDestination.HTTP and runtime.settings.endpoint is None:
-        raise HTTPException(status_code=400, detail="Set LITELLM_TELEMETRY_ENDPOINT to send reports over HTTP")
+        raise HTTPException(status_code=400, detail="Set AI_SECURITYGW_TELEMETRY_ENDPOINT to send reports over HTTP")
     try:
         await store.save_settings(consent, update.destination)
     except store_read_errors() as e:

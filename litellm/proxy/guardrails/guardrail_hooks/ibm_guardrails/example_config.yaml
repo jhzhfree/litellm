@@ -1,4 +1,4 @@
-# Example LiteLLM Proxy configuration for IBM Guardrails Detector
+# Example AI-SecurityGw configuration for IBM Guardrails Detector
 # Based on IBM's FMS Guardrails: https://github.com/foundation-model-stack/fms-guardrails-orchestr8
 
 # Example 1: Using IBM Detector Server directly
@@ -49,7 +49,7 @@ guardrails:
         score_threshold: 0.5  # Lower threshold for PII detection
         block_on_detection: true
 
-# Usage with LiteLLM Proxy:
+# Usage with AI-SecurityGw:
 # 1. Set environment variable:
 #    export IBM_GUARDRAILS_AUTH_TOKEN="your-auth-token"
 #

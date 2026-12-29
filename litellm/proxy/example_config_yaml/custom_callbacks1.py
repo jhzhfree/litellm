@@ -6,7 +6,7 @@ from litellm.proxy.proxy_server import DualCache, UserAPIKeyAuth
 from litellm.types.utils import CallTypesLiteral, LLMResponseTypes
 
 
-# This file includes the custom callbacks for LiteLLM Proxy
+# This file includes the custom callbacks for AI-SecurityGw
 # Once defined, these can be passed in proxy_config.yaml
 class MyCustomHandler(CustomLogger):  # https://docs.litellm.ai/docs/observability/custom_callback#callback-class
     # Class variables or attributes

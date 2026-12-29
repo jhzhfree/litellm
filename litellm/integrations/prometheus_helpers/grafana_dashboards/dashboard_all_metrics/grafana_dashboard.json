@@ -15,7 +15,7 @@
       }
     ]
   },
-  "description": "Every litellm_* Prometheus metric the LiteLLM proxy emits, one panel per metric family, grouped by theme.",
+  "description": "Every litellm_* Prometheus metric the AI安全网关 proxy emits, one panel per metric family, grouped by theme.",
   "editable": true,
   "fiscalYearStartMonth": 0,
   "graphTooltip": 1,
@@ -588,7 +588,7 @@
         "type": "prometheus",
         "uid": "${DS_PROMETHEUS}"
       },
-      "description": "End-to-end latency (seconds) for a request to LiteLLM Proxy Server, from the moment the request reached the proxy through the end of processing -- includes authentication, pre-call hooks, the LLM API call, and post-call processing",
+      "description": "End-to-end latency (seconds) for a request to AI-SecurityGw Server, from the moment the request reached the proxy through the end of processing -- includes authentication, pre-call hooks, the LLM API call, and post-call processing",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -825,7 +825,7 @@
         "type": "prometheus",
         "uid": "${DS_PROMETHEUS}"
       },
-      "description": "Latency overhead (seconds) added by LiteLLM processing",
+      "description": "Latency overhead (seconds) added by AI安全网关 processing",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -904,7 +904,7 @@
         "type": "prometheus",
         "uid": "${DS_PROMETHEUS}"
       },
-      "description": "Total internal latency (seconds) added by LiteLLM, including pre/post-call guardrails (excludes the LLM API call)",
+      "description": "Total internal latency (seconds) added by AI安全网关, including pre/post-call guardrails (excludes the LLM API call)",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -1702,7 +1702,7 @@
         "type": "prometheus",
         "uid": "${DS_PROMETHEUS}"
       },
-      "description": "Share of the provider's bill LiteLLM captured as spend over the scheduled capture-rate check's window (needs general_settings.spend_capture_rate_check); NaN while no rate is available",
+      "description": "Share of the provider's bill AI安全网关 captured as spend over the scheduled capture-rate check's window (needs general_settings.spend_capture_rate_check); NaN while no rate is available",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -1772,7 +1772,7 @@
         "type": "prometheus",
         "uid": "${DS_PROMETHEUS}"
       },
-      "description": "Total number of LiteLLM cache hits",
+      "description": "Total number of AI安全网关 cache hits",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -1829,7 +1829,7 @@
         "type": "prometheus",
         "uid": "${DS_PROMETHEUS}"
       },
-      "description": "Total number of LiteLLM cache misses",
+      "description": "Total number of AI安全网关 cache misses",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -1886,7 +1886,7 @@
         "type": "prometheus",
         "uid": "${DS_PROMETHEUS}"
       },
-      "description": "Total tokens served from LiteLLM cache",
+      "description": "Total tokens served from AI安全网关 cache",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -2298,7 +2298,7 @@
         "type": "prometheus",
         "uid": "${DS_PROMETHEUS}"
       },
-      "description": "LLM Deployment Analytics - Number of times a deployment has been cooled down by LiteLLM load balancing logic. exception_status is the status of the exception that caused the deployment to be cooled down",
+      "description": "LLM Deployment Analytics - Number of times a deployment has been cooled down by AI安全网关 load balancing logic. exception_status is the status of the exception that caused the deployment to be cooled down",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -4871,7 +4871,7 @@
         "type": "prometheus",
         "uid": "${DS_PROMETHEUS}"
       },
-      "description": "Total number of users in LiteLLM",
+      "description": "Total number of users in AI安全网关",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -4928,7 +4928,7 @@
         "type": "prometheus",
         "uid": "${DS_PROMETHEUS}"
       },
-      "description": "Number of billable users in LiteLLM (excludes SCIM-deactivated users)",
+      "description": "Number of billable users in AI安全网关 (excludes SCIM-deactivated users)",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -4985,7 +4985,7 @@
         "type": "prometheus",
         "uid": "${DS_PROMETHEUS}"
       },
-      "description": "Total number of teams in LiteLLM",
+      "description": "Total number of teams in AI安全网关",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -6956,7 +6956,7 @@
   },
   "timepicker": {},
   "timezone": "browser",
-  "title": "LiteLLM All Prometheus Metrics",
+  "title": "AI安全网关 All Prometheus Metrics",
   "uid": "litellm-all-prometheus-metrics",
   "version": 1,
   "weekStart": ""

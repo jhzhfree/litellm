@@ -113,7 +113,7 @@ async def _enterprise_license_required(
         raise HTTPException(
             status_code=403,
             detail={
-                "error": "Organizations are only available for LiteLLM Enterprise users. "
+                "error": "Organizations are only available for AI-SecurityGw Enterprise users. "
                 f"{CommonProxyErrors.not_premium_user.value}"
             },
         )

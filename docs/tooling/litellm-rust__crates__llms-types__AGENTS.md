@@ -20,7 +20,7 @@
 - Name types after the format, never the originator (`formats::messages::MessagesRequest`, not `AnthropicMessagesRequest`)
 - A field defined by the format stays in the format type even when provider support varies
 - Keep one canonical definition and import path. Move consumers with the type instead of adding re-exports
-- LiteLLM's normalized contracts live here too. `ChatCompletionsResponse` is the response handed to the host, so do not swap it for a fuller upstream schema
+- AI-SecurityGw's normalized contracts live here too. `ChatCompletionsResponse` is the response handed to the host, so do not swap it for a fuller upstream schema
 
 ## Providers
 

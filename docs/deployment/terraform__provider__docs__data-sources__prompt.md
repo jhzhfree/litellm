@@ -1,6 +1,6 @@
 # litellm_prompt Data Source
 
-Retrieves information about an existing LiteLLM prompt by ID. The provider API key is not exposed.
+Retrieves information about an existing AI-SecurityGw prompt by ID. The provider API key is not exposed.
 
 ## Example Usage
 

@@ -1,6 +1,6 @@
 # litellm_budget Data Source
 
-Retrieves information about an existing LiteLLM budget by ID
+Retrieves information about an existing AI-SecurityGw budget by ID
 
 ## Example Usage
 

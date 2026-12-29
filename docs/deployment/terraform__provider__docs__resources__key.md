@@ -1,6 +1,6 @@
 # litellm_key Resource
 
-Manages a LiteLLM API key.
+Manages an AI-SecurityGw API key.
 
 ## Example Usage
 
@@ -56,9 +56,9 @@ The following arguments are supported:
 
 * `max_budget` - (Optional) Maximum budget for this key. This sets an upper limit on the total spend allowed for this key.
 
-* `user_id` - (Optional) User ID associated with this key. This links the key to a specific user in the LiteLLM system.
+* `user_id` - (Optional) User ID associated with this key. This links the key to a specific user in the AI-SecurityGw system.
 
-* `team_id` - (Optional) Team ID associated with this key. This links the key to a specific team in the LiteLLM system.
+* `team_id` - (Optional) Team ID associated with this key. This links the key to a specific team in the AI-SecurityGw system.
 
 * `max_parallel_requests` - (Optional) Maximum number of parallel requests allowed for this key. This helps in controlling concurrent usage.
 
@@ -130,7 +130,7 @@ Recent updates have improved how the Key resource manages its state. The provide
 
 ## Import
 
-LiteLLM keys can be imported using the `id`, e.g.,
+AI-SecurityGw keys can be imported using the `id`, e.g.,
 
 ```
 $ terraform import litellm_key.example 12345

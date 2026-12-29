@@ -43,7 +43,7 @@ OCR 将 Python 一致性分支放在该顺序之前，每个分支匹配其自�
 
 两条路由都通过各自的 `is_request()` 询问 `litellm_auth::Error::is_request()`，因此缺少密钥或 API base 在两条路由上都是 `RuntimeError`，而缺少调用方可以传入的设置（例如 region）则是 `ValueError`
 
-使用 Python 含义匹配的标准类。缺失文件用 `PyFileNotFoundError` 是正确的，而文本说文件缺失的 `RuntimeError` 则不对。对于 Python 中定义的异常存在 `import_exception!`，但如今没有使用，因为 `failures.py` 通过 `litellm.exception_type` 映射到 LiteLLM 的公共异常
+使用 Python 含义匹配的标准类。缺失文件用 `PyFileNotFoundError` 是正确的，而文本说文件缺失的 `RuntimeError` 则不对。对于 Python 中定义的异常存在 `import_exception!`，但如今没有使用，因为 `failures.py` 通过 `litellm.exception_type` 映射到 AI-SecurityGw 的公共异常
 
 ## 拒绝（Declining）
 

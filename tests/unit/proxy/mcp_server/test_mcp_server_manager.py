@@ -856,7 +856,7 @@ class TestMCPServerManager:
             await manager._create_mcp_client(server)
 
         assert exc_info.value.status_code == 403
-        assert "LITELLM_ENABLE_MCP_STDIO=true" in str(exc_info.value.detail)
+        assert "AI_SECURITYGW_ENABLE_MCP_STDIO=true" in str(exc_info.value.detail)
 
     @pytest.mark.parametrize(
         "listing",
@@ -903,7 +903,7 @@ class TestMCPServerManager:
             manager._resolve_mcp_server_for_tool_call(server_name="stdio_call", name="echo")
 
         assert exc_info.value.status_code == 403
-        assert "LITELLM_ENABLE_MCP_STDIO=true" in str(exc_info.value.detail)
+        assert "AI_SECURITYGW_ENABLE_MCP_STDIO=true" in str(exc_info.value.detail)
 
     async def test_calling_an_unknown_tool_on_an_enabled_stdio_server_is_still_not_found(self, monkeypatch):
         monkeypatch.setenv("LITELLM_ENABLE_MCP_STDIO", "true")
@@ -957,7 +957,7 @@ class TestMCPServerManager:
         result = await manager.health_check_server(server.server_id)
 
         assert result.status == "unhealthy"
-        assert "LITELLM_ENABLE_MCP_STDIO=true" in (result.health_check_error or "")
+        assert "AI_SECURITYGW_ENABLE_MCP_STDIO=true" in (result.health_check_error or "")
 
     async def test_a_config_stdio_server_stays_registered_and_warns_while_stdio_is_not_enabled(
         self, monkeypatch, config_only_mcp_manager_factory, caplog
@@ -972,7 +972,7 @@ class TestMCPServerManager:
         assert [s.server_name for s in manager.config_mcp_servers.values()] == ["local_tools"]
         warnings = [m for m in caplog.messages if "local_tools" in m]
         assert len(warnings) == 1
-        assert "LITELLM_ENABLE_MCP_STDIO=true" in warnings[0]
+        assert "AI_SECURITYGW_ENABLE_MCP_STDIO=true" in warnings[0]
 
     async def test_a_config_stdio_server_loads_without_a_warning_once_stdio_is_enabled(
         self, monkeypatch, config_only_mcp_manager_factory, caplog
@@ -1006,7 +1006,7 @@ class TestMCPServerManager:
             await manager.update_server(row)
 
         assert "db-stdio" in manager.registry
-        assert sum("db_stdio" in m and "LITELLM_ENABLE_MCP_STDIO=true" in m for m in caplog.messages) == 1
+        assert sum("db_stdio" in m and "AI_SECURITYGW_ENABLE_MCP_STDIO=true" in m for m in caplog.messages) == 1
 
     def test_build_stdio_env_only_accepts_x_prefixed_placeholders(self):
         """Ensure only ${X-*} placeholders are substituted from headers."""

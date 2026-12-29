@@ -112,9 +112,9 @@ Multipart 的身份识别是棘手的角落，这些规则的存在是因为每�
 
 回放按测试通过规范化键匹配调用：`fixture_canonical.py` 规范化录制的请求（去除易变请求头和凭据字段，将唯一标记、生成的 ID、uuid 和时间戳替换为固定占位符，对象键排序），键是方法、边缘路径和内容哈希，因此身份在重新录制和机器更换后仍然存在，而任何真实内容漂移都会以 HTTP 599 返回，命名计算出的键、最接近的录制键及其文件以及内容差异，且绝不会退回到真实调用。不同键之间的匹配与顺序无关（并发调用可能交错），同一键内则按 FIFO（重试循环按录制顺序回放其响应）。通过的测试还必须消费完它的整段录制，否则拆卸会失败并指出遗留的键。无论哪种情况，修复方式始终是用 `E2E_FIXTURE_MODE=record` 重新录制。所有重写规则都在 `fixture_canonical.py` 中，因此新的易变请求头、凭据字段名或生成 ID 形态只需在那里改一处。录制每次都从头开始：它会清除之前的包（拒绝清除不是包的目录）且从不读取它。manifest 超过七天的回放包会在收集时硬失败并指出包的年龄，因此回放绝不能用与真实提供商漂移超过一周的 fixture 来认证
 
-回放的响应携带录制的提供商响应 ID，而 `LiteLLM_SpendLogs.request_id`（该表的主键）就是该 ID，因此针对仍保留录制运行记录的数据库进行回放会静默地对其支出插入去重，任何支出断言都会因零匹配行而变红，且代理日志中什么都没有。两种模式都用 `E2E_RESET_SPEND_LOGS=1` 运行（加上 runner 环境中的 `DATABASE_URL`），使每个会话在自身之后截断该表，或者针对全新数据库回放，这就是 CI 的形态
+回放的响应携带录制的提供商响应 ID，而 `AI-SecurityGw_SpendLogs.request_id`（该表的主键）就是该 ID，因此针对仍保留录制运行记录的数据库进行回放会静默地对其支出插入去重，任何支出断言都会因零匹配行而变红，且代理日志中什么都没有。两种模式都用 `E2E_RESET_SPEND_LOGS=1` 运行（加上 runner 环境中的 `DATABASE_URL`），使每个会话在自身之后截断该表，或者针对全新数据库回放，这就是 CI 的形态
 
-相同的 ID 重用会影响受管理对象表。回放的 `/v1/files` 或 `/v1/batches` 响应携带录制的提供商对象 ID，而 `LiteLLM_ManagedObjectTable.model_object_id` 是唯一的，因此针对仍保留录制运行行的数据库回放统一批次创建会因 Prisma 唯一约束冲突而失败，表现为 500，使路由器重试并耗尽录制。请针对全新数据库回放批次套件，或在运行前截断 `LiteLLM_ManagedObjectTable` 和 `LiteLLM_ManagedFileTable`
+相同的 ID 重用会影响受管理对象表。回放的 `/v1/files` 或 `/v1/batches` 响应携带录制的提供商对象 ID，而 `AI-SecurityGw_ManagedObjectTable.model_object_id` 是唯一的，因此针对仍保留录制运行行的数据库回放统一批次创建会因 Prisma 唯一约束冲突而失败，表现为 500，使路由器重试并耗尽录制。请针对全新数据库回放批次套件，或在运行前截断 `AI-SecurityGw_ManagedObjectTable` 和 `AI-SecurityGw_ManagedFileTable`
 
 当前已接入边缘的：`quota_management/spend_tracking/test_provider_edge_spend_e2e.py`（参考）、`llm_translation/test_chat_completions_contract_e2e.py`、`llm_translation/test_embeddings_endpoint_e2e.py` 中的 OpenAI 注册、`llm_translation/test_messages_e2e.py` 中的 Anthropic 部署（包括流式测试），以及 `batches/` 后面的 OpenAI 批次部署（`capabilities.openai_batch_params`）。两个提供商的挂载基址不同：OpenAI 部署注册 `f"{base}/v1"`，Anthropic 部署只注册 `base`，因为 litellm 的 Anthropic 处理器会自行向 `api_base` 追加 `/v1/messages`，而 OpenAI 处理器只追加 `/chat/completions`。在本地录制一个套件就是对你已经启动的代理运行两次：
 
@@ -326,7 +326,7 @@ other.<area>.<case>.<assertion>
 - 通过本地运行 litellm 代理来启动本地代理（`litellm --config <your-e2e-config>.yml --port 4000`，见 CONTRIBUTING.md），确保所有测试通过。如果某个测试因内部发现的问题而失败，请告知用户为其创建 linear 工单。
 
 - 不要使用 xfail 标记，测试应写成最终用户期望它通过的形式
-- `codex/` 套件是唯一的例外：一个被 LiteLLM 或提供商 bug 破坏的单一设置可以在该设置的 `pytest.param` 上带有 `pytest.mark.xfail(strict=True, reason=...)`，原因是一句简单的说明，这样它会继续运行，并在 bug 修复后变红。只能用 strict，且绝不能用于不稳定的设置（有时通过有时失败的设置）
+- `codex/` 套件是唯一的例外：一个被 AI-SecurityGw 或提供商 bug 破坏的单一设置可以在该设置的 `pytest.param` 上带有 `pytest.mark.xfail(strict=True, reason=...)`，原因是一句简单的说明，这样它会继续运行，并在 bug 修复后变红。只能用 strict，且绝不能用于不稳定的设置（有时通过有时失败的设置）
 
 - 一个单元格通过其前门（`PROXY_BASE_URL`）像客户一样访问整个堆栈，绝不能按地址访问某个网关 pod，并通过该前门的 N 次独立调用来证明跨副本属性，在其 docstring 中命名未命中几率（两个 pod 时为 2^-N）。`PROXY_REPLICA_URLS` 仅用于本质上按 pod 的回读（轮询直到管理写入在每个副本上收敛、`/metrics`、RSS），绝不用于在选定 pod 上引导某个单元格所断言的场景
 

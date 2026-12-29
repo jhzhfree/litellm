@@ -3,7 +3,7 @@
 page_title: "litellm_mcp_servers Data Source - terraform-provider-litellm"
 subcategory: ""
 description: |-
-  Lists LiteLLM MCP servers.
+  Lists AI-SecurityGw MCP servers.
 ---
 
 # litellm_mcp_servers（数据源）

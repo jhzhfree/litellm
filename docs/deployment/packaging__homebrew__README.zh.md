@@ -1,6 +1,6 @@
 # `lite` CLI 的 Homebrew formula
 
-[`lite.rb`](../../packaging/homebrew/lite.rb) 是安装精简 LiteLLM CLI（`litellm[cli]`）的 Homebrew formula 的权威来源。它放在这里是为了与代码一起进行版本控制，但 Homebrew 从 tap 提供 formula，因此必须发布到 `BerriAI/homebrew-litellm` tap 才能安装。
+[`lite.rb`](../../packaging/homebrew/lite.rb) 是安装精简 AI-SecurityGw CLI（`litellm[cli]`）的 Homebrew formula 的权威来源。它放在这里是为了与代码一起进行版本控制，但 Homebrew 从 tap 提供 formula，因此必须发布到 `BerriAI/homebrew-litellm` tap 才能安装。
 
 发布后，最终用户通过以下命令安装
 

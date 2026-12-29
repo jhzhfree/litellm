@@ -1,4 +1,4 @@
-- 用 Rust 实现纯 Python 的*数据格式*，用于 Python LiteLLM 写入、Rust 必须以字节兼容方式读取或写入的状态
+- 用 Rust 实现纯 Python 的*数据格式*，用于 Python AI-SecurityGw 写入、Rust 必须以字节兼容方式读取或写入的状态
   - 不使用 PyO3，不涉及活对象：真值判断、`__str__`、真实 Python 对象的描述符属于 `python-bridge` 的强制转换层
   - 格式*选择*留在调用方：`{timestamp, response}` 信封、diskcache 模式以及缓存键的配方都在 cache crate 中，只调用本 crate
 - 目标用户

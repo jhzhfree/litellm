@@ -1,6 +1,6 @@
 # litellm_team_block Resource
 
-Manages the blocked state of an existing LiteLLM team. Creating this resource blocks the team (all calls from its keys are rejected); destroying it unblocks the team.
+Manages the blocked state of an existing AI-SecurityGw team. Creating this resource blocks the team (all calls from its keys are rejected); destroying it unblocks the team.
 
 If the team is unblocked outside of Terraform (or deleted), the resource is removed from state and Terraform plans to re-block it on the next apply.
 

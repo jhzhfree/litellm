@@ -1,27 +1,27 @@
-name: ai-tokengw
+name: ai-securitygw
 # 拆分镜像运行时编排：core=python 镜像（完整 proxy），ui=nginx 静态站点并反代 API，
 # db/monitor 两个镜像保持不变。rust 镜像为构建期 wheel 产物，不参与运行时编排。
 services:
   core:
     image: ${REGISTRY_HOST:?Set REGISTRY_HOST}/ai-gw/python:${IMAGE_TAG:-2}
-    container_name: ai-tokengw-core
+    container_name: ai-securitygw-core
     environment:
       TZ: Asia/Shanghai
       DATABASE_URL: postgresql://llmproxy:${DB_PASSWORD:-dbpassword9090}@db:5432/litellm
       STORE_MODEL_IN_DB: 'True'
-      LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY:-sk-ai-gw-default}
-      LITELLM_UI_IDENTITY_ADMIN_URL: ${LITELLM_UI_IDENTITY_ADMIN_URL:-}
-      LITELLM_UI_PROMETHEUS_URL: ${LITELLM_UI_PROMETHEUS_URL:-}
+      AI_SECURITYGW_MASTER_KEY: ${AI_SECURITYGW_MASTER_KEY:-sk-ai-gw-default}
+      AI_SECURITYGW_UI_IDENTITY_ADMIN_URL: ${AI_SECURITYGW_UI_IDENTITY_ADMIN_URL:-}
+      AI_SECURITYGW_UI_PROMETHEUS_URL: ${AI_SECURITYGW_UI_PROMETHEUS_URL:-}
       UI_USERNAME: ${UI_USERNAME:-admin}
-      UI_PASSWORD: ${UI_PASSWORD:-AI-GovernanceGw@2026}
+      UI_PASSWORD: ${UI_PASSWORD:-AI-SecurityGw@2026}
       DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
       # 定价数据来源：本地挂载 JSON（不访问外网），外部修改后经
       # POST /reload/model_cost_map 热重载
-      LITELLM_MODEL_COST_MAP_PATH: ${LITELLM_MODEL_COST_MAP_PATH:-/app/model_prices_and_context_window.json}
+      AI_SECURITYGW_MODEL_COST_MAP_PATH: ${AI_SECURITYGW_MODEL_COST_MAP_PATH:-/app/model_prices_and_context_window.json}
       # 策略模板来源：本地挂载 JSON（不访问外网），替代 GitHub 拉取
-      LITELLM_POLICY_TEMPLATES_PATH: ${LITELLM_POLICY_TEMPLATES_PATH:-/app/policy_templates.json}
+      AI_SECURITYGW_POLICY_TEMPLATES_PATH: ${AI_SECURITYGW_POLICY_TEMPLATES_PATH:-/app/policy_templates.json}
       # 护栏拦截提示语语言：en（默认，保持原英文消息）/ zh（面向终端用户中文）
-      LITELLM_GUARDRAIL_VIOLATION_MESSAGE_LOCALE: ${LITELLM_GUARDRAIL_VIOLATION_MESSAGE_LOCALE:-en}
+      AI_SECURITYGW_GUARDRAIL_VIOLATION_MESSAGE_LOCALE: ${AI_SECURITYGW_GUARDRAIL_VIOLATION_MESSAGE_LOCALE:-en}
       COCKPIT_INTERNAL_TOKEN: ${COCKPIT_INTERNAL_TOKEN:-}
     volumes:
     - ./proxy_config.yaml:/app/proxy_config.yaml:ro
@@ -50,7 +50,7 @@ services:
     - 127.0.0.1:4011:4000
   db:
     image: ${REGISTRY_HOST:?Set REGISTRY_HOST}/ai-gw/postgres:16
-    container_name: ai-tokengw-db
+    container_name: ai-securitygw-db
     restart: always
     environment:
       TZ: Asia/Shanghai
@@ -68,7 +68,7 @@ services:
       retries: 10
   monitor:
     image: ${REGISTRY_HOST:?Set REGISTRY_HOST}/ai-gw/prometheus:1
-    container_name: ai-tokengw-monitor
+    container_name: ai-securitygw-monitor
     environment:
       TZ: Asia/Shanghai
     ports:
@@ -106,7 +106,7 @@ services:
       retries: 5
   cockpit:
     image: ${COCKPIT_IMAGE:-${REGISTRY_HOST:?Set REGISTRY_HOST}/ai-gw/cockpit:${IMAGE_TAG:-2}}
-    container_name: ai-tokengw-cockpit
+    container_name: ai-securitygw-cockpit
     environment:
       TZ: Asia/Shanghai
       COCKPIT_PORT: ${COCKPIT_PORT:-4002}
@@ -135,8 +135,8 @@ services:
       retries: 5
 volumes:
   postgres_data:
-    name: ai_tokengw_postgres_data
+    name: ai_securitygw_postgres_data
   prometheus_data:
-    name: ai_tokengw_prometheus_data
+    name: ai_securitygw_prometheus_data
   cockpit_data:
-    name: ai_tokengw_cockpit_data
+    name: ai_securitygw_cockpit_data

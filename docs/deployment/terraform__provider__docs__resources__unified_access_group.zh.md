@@ -2,12 +2,12 @@
 page_title: "litellm_unified_access_group Resource - terraform-provider-litellm"
 subcategory: ""
 description: |-
-  Manages a LiteLLM unified access group.
+  Manages an AI-SecurityGw unified access group.
 ---
 
 # litellm_unified_access_group（资源）
 
-管理 LiteLLM 统一访问组。统一访问组将模型、MCP 服务器和智能体的访问权限打包授予，并可分配给团队和密钥。
+管理 AI-SecurityGw 统一访问组。统一访问组将模型、MCP 服务器和智能体的访问权限打包授予，并可分配给团队和密钥。
 
 ## 示例用法
 

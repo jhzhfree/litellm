@@ -1,6 +1,6 @@
 # litellm_guardrail Data Source
 
-按 ID 检索现有 LiteLLM 防护栏的信息。敏感的 `litellm_params` 不会暴露。
+按 ID 检索现有 AI-SecurityGw 防护栏的信息。敏感的 `litellm_params` 不会暴露。
 
 ## Example Usage
 

@@ -1,10 +1,10 @@
 # 统一身份平台使用手册
 
-本手册面向平台管理员、网关管理员和 Agent 运维。截图来自 Keycloak 26.4.7 的隔离演示 realm `manual-demo`，其中的账号为示例。开发部署默认使用 `company`。LiteLLM、Octop 和 AKB 的操作入口用文字标明，截图覆盖身份平台控制台。
+本手册面向平台管理员、网关管理员和 Agent 运维。截图来自 Keycloak 26.4.7 的隔离演示 realm `manual-demo`，其中的账号为示例。开发部署默认使用 `company`。AI-SecurityGw、Octop 和 AKB 的操作入口用文字标明，截图覆盖身份平台控制台。
 
 ## 1. 启动平台并进入业务 realm
 
-在 LiteLLM 仓库执行以下命令，编辑 `.env`，为引导管理员和 PostgreSQL 分别配置独立密码。
+在 AI-SecurityGw 仓库执行以下命令，编辑 `.env`，为引导管理员和 PostgreSQL 分别配置独立密码。
 
 ```bash
 cd identity-platform
@@ -53,7 +53,7 @@ docker compose ps
 
 | 产品 | 操作 |
 | --- | --- |
-| LiteLLM 网关 | 以 `gateway-sso.env.example` 设置 Generic SSO，再配置统一 OIDC issuer 和 JWKS。预先关联一名管理员，验证 SSO 后再启用严格准入。回滚时移除统一 OIDC 设置并按部署方式重启。 |
+| AI-SecurityGw 网关 | 以 `gateway-sso.env.example` 设置 Generic SSO，再配置统一 OIDC issuer 和 JWKS。预先关联一名管理员，验证 SSO 后再启用严格准入。回滚时移除统一 OIDC 设置并按部署方式重启。 |
 | Octop 智能工作助手 | 从 Octop 的 OIDC 配置获取回调地址，先绑定管理员并试登录，再设置 `OCTOP_UNIFIED_OIDC_ISSUER` 和 `OCTOP_USER_AUTHENTICATION_MODE=unified_oidc`。恢复旧登录时设为 `legacy` 并重启。 |
 | AKB | 给外部委托访问配置独立 audience、issuer、JWKS 和授权客户端，预先关联用户主体。知识库调用同时使用 Agent Service Key 和用户令牌。控制台统一 OIDC 登录尚未交付。 |
 

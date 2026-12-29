@@ -1,6 +1,6 @@
 # litellm_search_tool 数据源
 
-检索有关 LiteLLM 网关上现有搜索工具的信息。
+检索有关 AI-SecurityGw 网关上现有搜索工具的信息。
 
 ## 用法示例
 

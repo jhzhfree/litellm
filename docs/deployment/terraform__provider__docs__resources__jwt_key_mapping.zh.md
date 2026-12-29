@@ -1,6 +1,6 @@
 # litellm_jwt_key_mapping
 
-将某个 JWT 声明值映射到 LiteLLM 虚拟密钥。每个由该声明（通常是 `client_id`、`azp` 或 `sub`）识别的 JWT 客户端，都会获得其映射到的虚拟密钥所具有的模型限制、预算、限流、防护栏和支出追踪，而无需将该密钥交给客户端。
+将某个 JWT 声明值映射到 AI-SecurityGw 虚拟密钥。每个由该声明（通常是 `client_id`、`azp` 或 `sub`）识别的 JWT 客户端，都会获得其映射到的虚拟密钥所具有的模型限制、预算、限流、防护栏和支出追踪，而无需将该密钥交给客户端。
 
 只有在代理上启用 JWT 认证后，映射才会生效；这属于配置而非 API 状态：
 
@@ -72,7 +72,7 @@ resource "litellm_jwt_key_mapping" "developer" {
 
 ## 属性参考
 
-- `id` - LiteLLM 分配的映射 ID
+- `id` - AI-SecurityGw 分配的映射 ID
 - `created_at` - 映射创建时的时间戳
 - `updated_at` - 映射最后更新时的时间戳
 - `created_by` - 创建映射的用户

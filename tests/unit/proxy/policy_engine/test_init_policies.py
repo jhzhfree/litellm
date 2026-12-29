@@ -30,7 +30,7 @@ POLICY_ROWS: Final = (
     "      condition.model: gpt-4o",
 )
 PLAIN_POLICY_TABLE: Final = (
-    "\x1b[92m\nLiteLLM Policy Engine: Loaded 1 policies\x1b[0m\n\n"
+    "\x1b[92m\nAI-SecurityGw Policy Engine: Loaded 1 policies\x1b[0m\n\n"
     "\x1b[94m  - pii-policy (inherits: base)\x1b[0m\n"
     "      description: Block PII\n"
     "      guardrails.add: ['pii-guard']\n"
@@ -102,7 +102,7 @@ def test_policy_table_is_one_json_record_in_json_mode(
     assert record["level"] == "INFO"
     assert record["message"] == "\n".join(
         (
-            "LiteLLM Policy Engine: Loaded 1 policies",
+            "AI-SecurityGw Policy Engine: Loaded 1 policies",
             "",
             *POLICY_ROWS,
             "",
@@ -127,7 +127,7 @@ def test_missing_attachments_warning_is_a_second_json_record(
     assert err == ""
     records: Final = [json.loads(raw) for raw in out.splitlines() if raw.strip()]
     assert [record["message"] for record in records] == [
-        "\n".join(("LiteLLM Policy Engine: Loaded 1 policies", "", *POLICY_ROWS)),
+        "\n".join(("AI-SecurityGw Policy Engine: Loaded 1 policies", "", *POLICY_ROWS)),
         NO_ATTACHMENTS_WARNING,
     ]
     assert [record["level"] for record in records] == ["INFO", "WARNING"]

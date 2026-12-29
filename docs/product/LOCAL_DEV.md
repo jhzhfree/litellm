@@ -1,4 +1,4 @@
-# 本地开发环境指南（AI安全网关 / Security Gateway）
+# 本地开发环境指南（AI安全网关 / AI-SecurityGw）
 
 > 适用机器：`192.168.24.202`（宿主机），仓库 `/opt/dev/litellm`，当前分支 `litellm_identity_platform_integration`。
 > 机器配置：31GB 内存 / 8 核。最后更新：2026-11-18。
@@ -6,7 +6,7 @@
 > 当前架构（2026-11-18 起）：
 > - **前后端镜像拆分**：Python 核心与静态 UI 分别构建、独立升级（见 `deploy/SPLIT_IMAGES.md`）。
 > - **独立身份认证平台**：Keycloak + 独立 PostgreSQL，位于 `identity-platform/`，与网关数据库隔离。
-> - **品牌**：界面文案 `AI安全网关` / `Security Gateway`；部署标识 `ai-tokengw-*` 容器名与 `ai-gw/*` 镜像名保持不变。
+> - **品牌**：界面文案 `AI安全网关` / `AI-SecurityGw`；部署标识 `ai-securitygw-*` 容器名与 `ai-gw/*` 镜像名保持不变。
 > - 身份平台与网关 JWT 的集成验证见 `identity-platform/VALIDATION.md`；**尚未固化到 `deploy/proxy_config.yaml`**，不能当成生产 SSO 方案。
 
 ## 1. 端口与环境总览
@@ -53,7 +53,7 @@ NODE_OPTIONS=--max-old-space-size=8192 NEXT_PUBLIC_BASE_URL=http://localhost:400
 
 - `NEXT_PUBLIC_BASE_URL` 必须指向本地后端 4001（不设则默认打 4000 容器，看不到本地改动）。解析见 `src/components/networking.tsx` 的 `resolveDefaultBase`。
 - Node 要求 `>=24.14.1`（当前 24.19.0）；`useTypeScriptCli` 默认关闭，类型检查走 `npm run typecheck`。
-- 登录凭证：`.env` 的 `UI_USERNAME` / `UI_PASSWORD`，或 `LITELLM_MASTER_KEY`。
+- 登录凭证：`.env` 的 `UI_USERNAME` / `UI_PASSWORD`，或 `AI_SECURITYGW_MASTER_KEY`。
 
 ### 2.3 停止
 
@@ -73,7 +73,7 @@ scripts/sync-ui.sh --no-build      # out/ 已是最新时
 scripts/sync-ui.sh --no-restart    # 只构建替换，不动后端
 ```
 
-验证：`curl -s http://localhost:4001/ui/login/ | grep -c Security Gateway`（应为 ≥1）。
+验证：`curl -s http://localhost:4001/ui/login/ | grep -c AI-SecurityGw`（应为 ≥1）。
 
 ## 3. 身份认证平台（Keycloak）
 
@@ -113,7 +113,7 @@ PYTHONPATH=. .venv/bin/python identity-platform/smoke.py --gateway-jwt
 
 - 后端：改 `litellm/proxy/**` → uvicorn 自动重启。
 - 前端：改 `ui/litellm-dashboard/src/**` → 浏览器热更新。
-- i18n：文案必须同步 `src/i18n/locales/en.json` 与 `zh.json`（key 路径一致）；品牌名集中在 `src/i18n/untranslated/productNames.ts`（当前 `Security Gateway`）。
+- i18n：文案必须同步 `src/i18n/locales/en.json` 与 `zh.json`（key 路径一致）；品牌名集中在 `src/i18n/untranslated/productNames.ts`（当前 `AI-SecurityGw`）。
 - 前端测试：`npm run test:unit`（含 i18n 对齐）；类型检查 `npm run typecheck`。
 - 后端测试：`pytest tests/unit/...`。
 - 身份平台：改 `realm.json` 仅首次导入生效，已有实例运行 `python identity-platform/apply-realm-settings.py --strict` 通过 Admin API 同步。
@@ -156,7 +156,7 @@ docker compose -f deploy/docker-compose.prod.yml up -d --no-deps --force-recreat
 
 ### 5.1.1 定价数据本地化与热重载
 
-定价数据（model cost map）**不访问外网**：`deploy/model_prices_and_context_window.json` 挂载进容器（compose 中 `LITELLM_MODEL_COST_MAP_PATH=/app/model_prices_and_context_window.json`），启动与重载都只读该文件。外部修改后热重载：
+定价数据（model cost map）**不访问外网**：`deploy/model_prices_and_context_window.json` 挂载进容器（compose 中 `AI_SECURITYGW_MODEL_COST_MAP_PATH=/app/model_prices_and_context_window.json`），启动与重载都只读该文件。外部修改后热重载：
 
 ```bash
 # 1) 编辑宿主机文件 deploy/model_prices_and_context_window.json（改价格/加模型）
@@ -165,7 +165,7 @@ curl -X POST http://localhost:4000/reload/model_cost_map -H "Authorization: Bear
 # 返回 {status: success, models_count, source_revision}；revision 变化即文件已重读
 ```
 
-说明：坏文件（JSON 非法）重载会失败并**保留当前定价数据**（fail-safe），修正文件后再重载即可。代码位于 `litellm/litellm_core_utils/get_model_cost_map.py`（`LITELLM_MODEL_COST_MAP_PATH` 优先级高于 `LITELLM_LOCAL_MODEL_COST_MAP`——后者会在首次联网失败后被 litellm 自动置 True，若路径分支顺序不当会被遮蔽）。
+说明：坏文件（JSON 非法）重载会失败并**保留当前定价数据**（fail-safe），修正文件后再重载即可。代码位于 `litellm/litellm_core_utils/get_model_cost_map.py`（`AI_SECURITYGW_MODEL_COST_MAP_PATH` 优先级高于 `AI_SECURITYGW_LOCAL_MODEL_COST_MAP`——后者会在首次联网失败后被 litellm 自动置 True，若路径分支顺序不当会被遮蔽）。
 
 ### 5.2 身份平台镜像
 

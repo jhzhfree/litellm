@@ -1,6 +1,6 @@
-# LiteLLM Health Check Client
+# AI-SecurityGw Health Check Client
 
-A health check tool for testing all configured models on a LiteLLM proxy. Tests each model with completion/embedding requests and reports health status, errors, and response times.
+A health check tool for testing all configured models on an AI-SecurityGw proxy. Tests each model with completion/embedding requests and reports health status, errors, and response times.
 
 ## Features
 
@@ -112,11 +112,11 @@ export LITELLM_CUSTOM_AUTH_HEADER="x-custom-auth-header"
 
 ### Environment Variables
 
-- `LITELLM_BASE_URL` (required): Base URL of the LiteLLM proxy
+- `LITELLM_BASE_URL` (required): Base URL of the AI-SecurityGw proxy
   - Example: `https://litellm.example.com`
 - `LITELLM_API_KEY` (required): API key for authentication
 - `LITELLM_CUSTOM_AUTH_HEADER` (optional): Custom header name for authentication
-  - Use this when your LiteLLM proxy uses a custom authentication header instead of the standard `Authorization` header
+  - Use this when your AI-SecurityGw proxy uses a custom authentication header instead of the standard `Authorization` header
   - Example: `x-custom-auth-header` (the API key will be sent as `Bearer <api_key>` in this header)
 - `LITELLM_MODELS_YAML` (optional): Path to YAML config file with model_list
   - If provided, reads models from YAML instead of fetching from API
@@ -313,4 +313,4 @@ spec:
 
 ## License
 
-Same as LiteLLM project.
+Same as AI-SecurityGw project.

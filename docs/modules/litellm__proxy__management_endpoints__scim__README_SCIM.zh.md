@@ -1,10 +1,10 @@
-# LiteLLM 代理的 SCIM v2 集成
+# AI安全网关 代理的 SCIM v2 集成
 
-本模块为 LiteLLM Proxy 提供 SCIM v2（System for Cross-domain Identity Management）端点，使身份提供商能够在 LiteLLM 生态系统中管理用户和团队（组）。
+本模块为 AI-SecurityGw 提供 SCIM v2（System for Cross-domain Identity Management）端点，使身份提供商能够在 AI安全网关 生态系统中管理用户和团队（组）。
 
 ## 概述
 
-SCIM 是一项开放标准，旨在简化跨不同系统的用户管理。此实现允许兼容的身份提供商（如 Okta、Azure AD、OneLogin 等）在 LiteLLM Proxy 中自动创建和撤销用户及组。
+SCIM 是一项开放标准，旨在简化跨不同系统的用户管理。此实现允许兼容的身份提供商（如 Okta、Azure AD、OneLogin 等）在 AI-SecurityGw 中自动创建和撤销用户及组。
 
 ## 端点
 
@@ -40,15 +40,15 @@ SCIM v2 API 遵循标准规范，基础 URL 如下：
 
 ### 用户
 
-- SCIM 用户 ID → LiteLLM `user_id`
-- SCIM 用户邮箱 → LiteLLM `user_email`
-- SCIM 用户所属组 → LiteLLM 用户-团队关系
+- SCIM 用户 ID → AI安全网关 `user_id`
+- SCIM 用户邮箱 → AI安全网关 `user_email`
+- SCIM 用户所属组 → AI安全网关 用户-团队关系
 
 ### 组
 
-- SCIM 组 ID → LiteLLM `team_id`
-- SCIM 组显示名称 → LiteLLM `team_alias`
-- SCIM 组成员 → LiteLLM 团队成员列表
+- SCIM 组 ID → AI安全网关 `team_id`
+- SCIM 组显示名称 → AI安全网关 `team_alias`
+- SCIM 组成员 → AI安全网关 团队成员列表
 
 ## 配置
 
@@ -58,7 +58,7 @@ SCIM v2 API 遵循标准规范，基础 URL 如下：
 https://your-litellm-proxy-url/scim/v2
 ```
 
-大多数身份提供商都需要认证。您应使用具有管理员权限的有效 LiteLLM API 密钥。
+大多数身份提供商都需要认证。您应使用具有管理员权限的有效 AI安全网关 API 密钥。
 
 ## 功能
 

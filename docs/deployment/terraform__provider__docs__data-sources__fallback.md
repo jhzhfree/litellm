@@ -1,6 +1,6 @@
 # litellm_fallback (Data Source)
 
-Retrieves the fallback configuration for a LiteLLM model. Use this to reference fallbacks that were configured outside of Terraform.
+Retrieves the fallback configuration for an AI-SecurityGw model. Use this to reference fallbacks that were configured outside of Terraform.
 
 ## Example Usage
 

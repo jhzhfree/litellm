@@ -8,7 +8,7 @@
 
 ```python
 rows = eventually(
-    lambda: read_rows('SELECT spend FROM "LiteLLM_SpendLogs" WHERE request_id=%s', (body["id"],)),
+    lambda: read_rows('SELECT spend FROM "AI-SecurityGw_SpendLogs" WHERE request_id=%s', (body["id"],)),
     lambda values: len(values) == 1,
     seconds=70,
 )

@@ -7,7 +7,7 @@
 ```mermaid
 sequenceDiagram
     participant Client
-    participant Proxy as LiteLLM Proxy
+    participant Proxy as AI-SecurityGw
     participant Provider as LLM Provider
 
     Client->>Proxy: POST /vertex_ai/v1/projects/.../generateContent
@@ -21,7 +21,7 @@ sequenceDiagram
 
     rect rgb(240, 240, 240)
         Note over Proxy: 2. Auth Header Replacement
-        Note over Proxy: LiteLLM key → provider credentials
+        Note over Proxy: AI安全网关 key → provider credentials
     end
 
     rect rgb(240, 240, 240)
@@ -51,7 +51,7 @@ sequenceDiagram
 ## 必要的转换
 
 - **URL 构造** —— 构建正确的提供商 URL（例如 Vertex AI、Bedrock 的区域端点）
-- **认证请求头替换** —— 将 LiteLLM 虚拟密钥换成实际的提供商凭据
+- **认证请求头替换** —— 将 AI安全网关 虚拟密钥换成实际的提供商凭据
 
 ## 额外操作
 

@@ -23,6 +23,7 @@ from pydantic import TypeAdapter
 from typing_extensions import ReadOnly, TypedDict
 
 import litellm
+from litellm._product_env import get_product_env
 from litellm.constants import (
     CREDENTIAL_FIELD_NAME_FRAGMENTS,
     CREDENTIAL_FIELD_NAME_WORDS,
@@ -85,10 +86,10 @@ def set_trace_id(trace_id: str) -> "contextvars.Token[str]":
 
 if set_verbose is True:
     logging.warning(
-        "`litellm.set_verbose` is deprecated. Please set `os.environ['LITELLM_LOG'] = 'DEBUG'` for debug logs."
+        "`litellm.set_verbose` is deprecated. Please set `os.environ['AI_SECURITYGW_LOG'] = 'DEBUG'` for debug logs."
     )
 
-_ENABLE_SECRET_REDACTION: Final = os.getenv("LITELLM_DISABLE_REDACT_SECRETS", "").lower() != "true"
+_ENABLE_SECRET_REDACTION: Final = get_product_env("AI_SECURITYGW_DISABLE_REDACT_SECRETS", "").lower() != "true"
 
 
 def redact_string(value: str) -> str:
@@ -349,11 +350,11 @@ def _parse_disabled_access_log_paths(raw: str) -> frozenset[str]:
 def _disabled_access_log_paths() -> frozenset[str]:
     """Read the variable per record so a value loaded later via proxy config
     environment_variables or dotenv is honored."""
-    return _parse_disabled_access_log_paths(os.getenv("LITELLM_DISABLE_ACCESS_LOG_PATHS", ""))
+    return _parse_disabled_access_log_paths(get_product_env("AI_SECURITYGW_DISABLE_ACCESS_LOG_PATHS", "") or "")
 
 
 class AccessLogPathFilter(logging.Filter):
-    """Drops uvicorn.access records for request paths listed in LITELLM_DISABLE_ACCESS_LOG_PATHS.
+    """Drops uvicorn.access records for request paths listed in AI_SECURITYGW_DISABLE_ACCESS_LOG_PATHS.
 
     uvicorn passes record.args as (client_addr, method, full_path, http_version, status_code).
     """
@@ -690,7 +691,7 @@ class CorrelationContextFilter(logging.Filter):
 _correlation_filter: Final = CorrelationContextFilter()
 
 
-_LOG_FORMAT_PREFIX: Final = "%(asctime)s - %(name)s:%(levelname)s"
+_LOG_FORMAT_PREFIX: Final = "%(asctime)s - AI-SecurityGw:%(levelname)s"
 _LOG_FORMAT_SUFFIX: Final = ": %(filename)s:%(lineno)s - %(message)s"
 _PLAIN_LOG_FORMAT: Final = _LOG_FORMAT_PREFIX + _LOG_FORMAT_SUFFIX
 _COLOR_LOG_FORMAT: Final = f"\033[92m{_LOG_FORMAT_PREFIX}\033[0m{_LOG_FORMAT_SUFFIX}"
@@ -772,7 +773,7 @@ def resolve_log_level(log_level: str) -> int:
 
 
 json_logs: Final = _parse_env_flag(os.getenv("JSON_LOGS"))
-suppress_startup_output: Final = _parse_env_flag(os.getenv("LITELLM_SUPPRESS_STARTUP_OUTPUT"))
+suppress_startup_output: Final = _parse_env_flag(get_product_env("AI_SECURITYGW_SUPPRESS_STARTUP_OUTPUT"))
 
 
 class StartupOutputSettings(TypedDict, total=False):
@@ -784,7 +785,7 @@ STARTUP_OUTPUT_SETTINGS: Final = TypeAdapter(StartupOutputSettings)
 
 
 # Create a handler for the logger (you may need to adapt this based on your needs)
-log_level: Final = os.getenv("LITELLM_LOG", "DEBUG")
+log_level: Final = get_product_env("AI_SECURITYGW_LOG", "DEBUG") or "DEBUG"
 numeric_level: Final[int] = resolve_log_level(log_level)
 handler: Final = LevelRoutingStreamHandler()
 handler.setLevel(numeric_level)
@@ -1282,7 +1283,7 @@ def _initialize_loggers_with_handler(handler: logging.Handler):
         lg.handlers.clear()  # remove any existing handlers
         lg.addHandler(handler)  # add JSON formatter handler
         lg.propagate = False  # prevent bubbling to parent/root
-    if (configured_level := os.getenv("LITELLM_LOG")) is not None:
+    if (configured_level := get_product_env("AI_SECURITYGW_LOG")) is not None:
         logging.getLogger().setLevel(resolve_log_level(configured_level))
 
 

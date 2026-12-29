@@ -2,7 +2,7 @@
 
 ## Boundary migration
 
-Keep domain composition here and execution mechanics in `litellm-host-python`. A helper does not belong in the runtime adapter merely because it uses PyO3. LiteLLM argument rules, provider defaults, public responses, public exception policy and cache or secret-manager compatibility remain product responsibilities
+Keep domain composition here and execution mechanics in `litellm-host-python`. A helper does not belong in the runtime adapter merely because it uses PyO3. AI-SecurityGw argument rules, provider defaults, public responses, public exception policy and cache or secret-manager compatibility remain product responsibilities
 
 The bridge supplies the Python lifecycle binding and public stream construction to the runtime adapter. Preserve the single inline coroutine driver. Removing the host's hardcoded import must not introduce another driver or a separate asyncio task for caller hooks
 
@@ -74,14 +74,14 @@ Rules for `litellm-rust/crates/python-bridge`.
 
 ## Responsibility
 
-`python-bridge` is the PyO3 boundary between Python LiteLLM and Rust transforms.
-Keep this crate thin. It exposes LiteLLM Rust APIs, assembles domain requests,
+`python-bridge` is the PyO3 boundary between Python AI-SecurityGw and Rust transforms.
+Keep this crate thin. It exposes AI-SecurityGw Rust APIs, assembles domain requests,
 maps domain errors to Python exceptions, and delegates generic conversion and
 GIL handling to `litellm-host-python`.
 
 ## Bridge Shape
 
-- Prefer one stable method per top-level LiteLLM route, for example
+- Prefer one stable method per top-level AI-SecurityGw route, for example
   `messages(...)`, calling the matching `litellm-inference-<fmt>` entrypoint.
 - Do not add one exported PyO3 function per provider helper unless there is a
   measured reason.

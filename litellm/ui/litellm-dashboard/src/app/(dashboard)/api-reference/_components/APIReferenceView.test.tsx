@@ -50,7 +50,7 @@ describe("APIReferenceView", () => {
     render(<APIReferenceView proxySettings={{ PROXY_BASE_URL: "https://proxy.litellm.test" }} />);
 
     expect(screen.getByText("OpenAI Compatible Proxy: API Reference")).toBeInTheDocument();
-    expect(screen.getByText(/Security Gateway is OpenAI Compatible/)).toBeInTheDocument();
+    expect(screen.getByText(/AI-SecurityGw is OpenAI Compatible/)).toBeInTheDocument();
     expect(screen.queryByRole("link", { name: /API Reference Docs/ })).not.toBeInTheDocument();
   });
 

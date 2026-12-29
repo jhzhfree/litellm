@@ -3,12 +3,12 @@
 page_title: "litellm_vector_store Data Source - terraform-provider-litellm"
 subcategory: ""
 description: |-
-  Retrieves information about an existing LiteLLM vector store.
+  Retrieves information about an existing AI-SecurityGw vector store.
 ---
 
 # litellm_vector_store（数据源）
 
-检索已有 LiteLLM 向量存储（vector store）的信息。借助该数据源，你可以引用在 Terraform 之外创建或在其他 Terraform 配置中创建的向量存储。
+检索已有 AI-SecurityGw 向量存储（vector store）的信息。借助该数据源，你可以引用在 Terraform 之外创建或在其他 Terraform 配置中创建的向量存储。
 
 ## 使用示例
 
@@ -114,8 +114,8 @@ output "vector_store_status" {
 * `custom_llm_provider` - 该向量存储的自定义 LLM 提供商。
 * `vector_store_description` - 向量存储的描述。
 * `vector_store_metadata` - 与向量存储关联的元数据映射。
-* `litellm_credential_name` - 所用 LiteLLM 凭据的名称。
-* `litellm_params` - 其他 LiteLLM 参数的映射。
+* `litellm_credential_name` - 所用 AI-SecurityGw 凭据的名称。
+* `litellm_params` - 其他 AI-SecurityGw 参数的映射。
 * `created_at` - 向量存储的创建时间戳。
 * `updated_at` - 向量存储最后一次更新的时间戳。
 
@@ -223,7 +223,7 @@ output "compliance_report" {
 
 ## 注意事项
 
-* 向量存储 ID 是由 LiteLLM 系统分配的唯一标识符。
+* 向量存储 ID 是由 AI-SecurityGw 系统分配的唯一标识符。
 * 如果指定的向量存储 ID 不存在，该数据源将失败。
-* 所有计算属性反映 LiteLLM 系统中向量存储的当前状态。
+* 所有计算属性反映 AI-SecurityGw 系统中向量存储的当前状态。
 * 使用该数据源可集成已有向量存储，或引用在 Terraform 之外创建的存储。

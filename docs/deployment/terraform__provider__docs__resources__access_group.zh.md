@@ -2,12 +2,12 @@
 page_title: "litellm_access_group Resource - terraform-provider-litellm"
 subcategory: ""
 description: |-
-  Manages a LiteLLM model access group.
+  Manages an AI-SecurityGw model access group.
 ---
 
 # litellm_access_group（资源）
 
-管理一个 LiteLLM 模型访问组。访问组将多个模型部署捆绑在一个名称下，以便可以一次性向密钥和团队授予对整个组的访问权限。
+管理一个 AI-SecurityGw 模型访问组。访问组将多个模型部署捆绑在一个名称下，以便可以一次性向密钥和团队授予对整个组的访问权限。
 
 ## 用法示例
 

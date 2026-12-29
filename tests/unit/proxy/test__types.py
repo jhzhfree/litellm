@@ -639,7 +639,7 @@ STDIO_SERVER_FIELDS = {"server_id": "stdio-1", "transport": "stdio", "command": 
 def test_a_stdio_mcp_server_is_refused_while_stdio_is_not_enabled(monkeypatch, request_model):
     monkeypatch.delenv("LITELLM_ENABLE_MCP_STDIO", raising=False)
 
-    with pytest.raises(ValidationError, match="LITELLM_ENABLE_MCP_STDIO=true"):
+    with pytest.raises(ValidationError, match="AI_SECURITYGW_ENABLE_MCP_STDIO=true"):
         request_model(**STDIO_SERVER_FIELDS)
 
 
@@ -656,7 +656,7 @@ def test_a_stdio_mcp_server_is_accepted_once_stdio_is_enabled(monkeypatch, reque
 def test_only_an_explicit_true_enables_stdio_mcp_servers(monkeypatch, request_model, flag):
     monkeypatch.setenv("LITELLM_ENABLE_MCP_STDIO", flag)
 
-    with pytest.raises(ValidationError, match="LITELLM_ENABLE_MCP_STDIO=true"):
+    with pytest.raises(ValidationError, match="AI_SECURITYGW_ENABLE_MCP_STDIO=true"):
         request_model(**STDIO_SERVER_FIELDS)
 
 

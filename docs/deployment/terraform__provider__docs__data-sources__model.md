@@ -3,7 +3,7 @@
 page_title: "litellm_model Data Source - terraform-provider-litellm"
 subcategory: ""
 description: |-
-  Retrieves information about a model deployment on the LiteLLM proxy.
+  Retrieves information about a model deployment on the AI-SecurityGw proxy.
 ---
 
 # litellm_model (Data Source)
@@ -26,7 +26,7 @@ output "gpt4o_provider" {
 
 The following arguments are supported:
 
-* `model_id` - (Required) LiteLLM model ID (the `x-litellm-model-id` response header value).
+* `model_id` - (Required) AI-SecurityGw model ID (the `x-litellm-model-id` response header value).
 
 ## Attributes Reference
 

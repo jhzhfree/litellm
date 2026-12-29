@@ -1,6 +1,6 @@
 # litellm_search_tool Resource
 
-Manages a search tool configuration on the LiteLLM proxy. Search tools connect the proxy's `/search` endpoints to an external search provider such as Tavily, Perplexity, or Exa.
+Manages a search tool configuration on the AI-SecurityGw proxy. Search tools connect the proxy's `/search` endpoints to an external search provider such as Tavily, Perplexity, or Exa.
 
 ## Example Usage
 
@@ -31,7 +31,7 @@ The following arguments are supported:
 
 In addition to all arguments above, the following attributes are exported:
 
-* `id` - The search tool ID assigned by LiteLLM.
+* `id` - The search tool ID assigned by AI-SecurityGw.
 * `created_at` - Timestamp when the search tool was created.
 * `updated_at` - Timestamp when the search tool was last updated.
 

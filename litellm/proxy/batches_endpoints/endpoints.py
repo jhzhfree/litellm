@@ -312,7 +312,7 @@ async def create_batch(
         )
         _raise_when_routing_headers_disagree(request, data.get("model"))
         verbose_proxy_logger.debug(
-            "Request received by LiteLLM:\n%s",
+            "Request received by AI-SecurityGw:\n%s",
             json.dumps(data, indent=4),
         )
         base_llm_response_processor: Final = ProxyBaseLLMRequestProcessing(data=data)

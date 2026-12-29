@@ -3,12 +3,12 @@
 page_title: "litellm_credential Resource - terraform-provider-litellm"
 subcategory: ""
 description: |-
-  Manages a LiteLLM credential for storing sensitive authentication information.
+  Manages an AI-SecurityGw credential for storing sensitive authentication information.
 ---
 
 # litellm_credential (Resource)
 
-Manages a LiteLLM credential for storing sensitive authentication information. Credentials can be used to securely store API keys, tokens, and other sensitive data that can be referenced by models and vector stores.
+Manages an AI-SecurityGw credential for storing sensitive authentication information. Credentials can be used to securely store API keys, tokens, and other sensitive data that can be referenced by models and vector stores.
 
 ## Example Usage
 

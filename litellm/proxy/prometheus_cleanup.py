@@ -60,7 +60,7 @@ def prepare_shared_directory(
     os.makedirs(directory, exist_ok=True)
     wipe_directory(directory)
     action: Final = "Using existing" if configured else "Auto-created"
-    print_startup_message(f"LiteLLM: {action} PROMETHEUS_MULTIPROC_DIR={directory}")
+    print_startup_message(f"AI-SecurityGw: {action} PROMETHEUS_MULTIPROC_DIR={directory}")
     return directory
 
 

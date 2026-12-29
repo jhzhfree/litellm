@@ -52,7 +52,7 @@ def _error_names_resource(error: Exception, resource_id: str) -> bool:
     return any(token.rstrip(".,:;)") == resource_id for token in tokens)
 
 
-CHECK_BATCH_COST_USER_AGENT = "LiteLLM Proxy/CheckBatchCost"
+CHECK_BATCH_COST_USER_AGENT = "AI-SecurityGw/CheckBatchCost"
 RECENT_BATCH_POLL_WINDOW: Final = timedelta(hours=48)
 GIVE_UP_POLLING_AFTER: Final = timedelta(days=2 * MANAGED_OBJECT_STALENESS_CUTOFF_DAYS)
 _FILE_OBJECT_ADAPTER: Final[TypeAdapter[dict[str, object]]] = TypeAdapter(dict[str, object])

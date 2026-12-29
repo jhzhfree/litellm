@@ -1,6 +1,6 @@
 # litellm_search_tools 数据源
 
-检索 LiteLLM proxy 上配置的搜索工具列表，来源包括数据库和 proxy 配置。
+检索 AI-SecurityGw proxy 上配置的搜索工具列表，来源包括数据库和 proxy 配置。
 
 ## 使用示例
 

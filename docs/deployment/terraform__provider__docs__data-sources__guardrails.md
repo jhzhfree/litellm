@@ -1,6 +1,6 @@
 # litellm_guardrails Data Source
 
-Retrieves the list of all guardrails configured on the LiteLLM proxy (from both config and DB). Sensitive `litellm_params` are not exposed.
+Retrieves the list of all guardrails configured on the AI-SecurityGw proxy (from both config and DB). Sensitive `litellm_params` are not exposed.
 
 ## Example Usage
 

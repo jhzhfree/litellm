@@ -115,10 +115,10 @@ class BaseEmailLogger(CustomLogger):
     DEFAULT_LITELLM_EMAIL = "notifications@alerts.litellm.ai"
     DEFAULT_SUPPORT_EMAIL = "support@berri.ai"
     DEFAULT_SUBJECT_TEMPLATES = {
-        EmailEvent.new_user_invitation: "Security Gateway: {event_message}",
-        EmailEvent.virtual_key_created: "Security Gateway: {event_message}",
-        EmailEvent.virtual_key_rotated: "Security Gateway: {event_message}",
-        EmailEvent.virtual_key_expiring: "Security Gateway: Virtual Key Expiring",
+        EmailEvent.new_user_invitation: "AI-SecurityGw: {event_message}",
+        EmailEvent.virtual_key_created: "AI-SecurityGw: {event_message}",
+        EmailEvent.virtual_key_rotated: "AI-SecurityGw: {event_message}",
+        EmailEvent.virtual_key_expiring: "AI-SecurityGw: Virtual Key Expiring",
     }
 
     def __init__(
@@ -867,12 +867,12 @@ class BaseEmailLogger(CustomLogger):
                 "key rotated subject template",
             )
         else:
-            subject_template = self.DEFAULT_SUBJECT_TEMPLATES.get(email_event, "Security Gateway: {event_message}")
+            subject_template = self.DEFAULT_SUBJECT_TEMPLATES.get(email_event, "AI-SecurityGw: {event_message}")
 
         subject = (
             subject_template.format(event_message=event_message)
             if event_message
-            else "Security Gateway Notification"
+            else "AI-SecurityGw Notification"
         )
 
         recipient_email: str | None = (
@@ -912,7 +912,7 @@ class BaseEmailLogger(CustomLogger):
             fields_str = ", ".join(unused_custom_fields)
             warning_msg = (
                 f"Email sent with default values instead of custom values for: {fields_str}. "
-                "This is an Enterprise feature. To use custom email fields, please upgrade to LiteLLM Enterprise. "
+                "This is an Enterprise feature. To use custom email fields, please upgrade to AI-SecurityGw Enterprise. "
                 "Schedule a meeting here: https://enterprise.litellm.ai/demo"
             )
             verbose_proxy_logger.warning(f"{warning_msg}")

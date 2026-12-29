@@ -1,6 +1,6 @@
 # litellm_prompts 数据源
 
-检索 LiteLLM 代理上配置的所有提示词列表。
+检索 AI-SecurityGw 代理上配置的所有提示词列表。
 
 ## 使用示例
 

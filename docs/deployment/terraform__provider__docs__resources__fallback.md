@@ -1,6 +1,6 @@
 # litellm_fallback Resource
 
-Manages a fallback configuration for a model in LiteLLM. Fallbacks are triggered when a call to the primary model fails after retries.
+Manages a fallback configuration for a model in AI-SecurityGw. Fallbacks are triggered when a call to the primary model fails after retries.
 
 ## Example Usage
 

@@ -1,15 +1,15 @@
 # Docker Development Guide
 
-This guide provides instructions for building and running the LiteLLM application using Docker and Docker Compose.
+This guide provides instructions for building and running the AI-SecurityGw application using Docker and Docker Compose.
 
-> **Just want to run LiteLLM?** This guide builds from source. To run the published
+> **Just want to run AI-SecurityGw?** This guide builds from source. To run the published
 > image instead, use `docker-compose.quickstart.yml` in this directory — the
 > two-service stack (gateway + Postgres) that the
 > [Docker quickstart](https://docs.litellm.ai/docs/proxy/docker_quick_start) documents:
 >
 > ```bash
 > curl -sSLO https://github.com/BerriAI/litellm/raw/main/docker/docker-compose.quickstart.yml
-> printf 'LITELLM_MASTER_KEY=sk-%s\nLITELLM_SALT_KEY=sk-%s\n' "$(openssl rand -hex 32)" "$(openssl rand -hex 32)" > .env
+> printf 'AI_SECURITYGW_MASTER_KEY=sk-%s\nLITELLM_SALT_KEY=sk-%s\n' "$(openssl rand -hex 32)" "$(openssl rand -hex 32)" > .env
 > docker compose -f docker-compose.quickstart.yml up -d
 > ```
 
@@ -24,19 +24,19 @@ To build and run the application, you will use the `docker-compose.yml` file loc
 
 ### 1. Set the Master Key
 
-The application requires a `LITELLM_MASTER_KEY` for signing and validating tokens. You must set this key as an environment variable before running the application.
+The application requires a `AI_SECURITYGW_MASTER_KEY` for signing and validating tokens. You must set this key as an environment variable before running the application.
 
 Create a `.env` file in the root of the project and add the following line:
 
 ```
-LITELLM_MASTER_KEY=your-secret-key
+AI_SECURITYGW_MASTER_KEY=your-secret-key
 ```
 
 Replace `your-secret-key` with a strong, randomly generated secret.
 
 ### 2. Build and Run the Containers
 
-Once you have set the `LITELLM_MASTER_KEY`, you can build and run the containers using the following command:
+Once you have set the `AI_SECURITYGW_MASTER_KEY`, you can build and run the containers using the following command:
 
 ```bash
 docker compose up -d --build
@@ -72,11 +72,11 @@ docker compose down
 
 ## Embedded LiteAdmin MCP
 
-Source builds containing embedded LiteAdmin MCP can serve it at `/admin/mcp` on the existing LiteLLM port. This capability is unreleased. Keep your existing database, master key, and proxy configuration, then add these settings to the serving container's environment:
+Source builds containing embedded LiteAdmin MCP can serve it at `/admin/mcp` on the existing AI-SecurityGw port. This capability is unreleased. Keep your existing database, master key, and proxy configuration, then add these settings to the serving container's environment:
 
 ```bash
 LITELLM_ENABLE_ADMIN_MCP=true
-LITELLM_LICENSE="your-enterprise-license"
+AI_SECURITYGW_LICENSE="your-enterprise-license"
 PROXY_BASE_URL=https://gateway.example.com
 ```
 
@@ -126,4 +126,4 @@ This command should succeed (showing engine versions) even with `--network none`
 ## Troubleshooting
 
 -   **`build_admin_ui.sh: not found`**: This error can occur if the Docker build context is not set correctly. Ensure that you are running the `docker-compose` command from the root of the project.
--   **`Master key is not initialized`**: This error means the `LITELLM_MASTER_KEY` environment variable is not set. Make sure you have created a `.env` file in the project root with the `LITELLM_MASTER_KEY` defined.
+-   **`Master key is not initialized`**: This error means the `AI_SECURITYGW_MASTER_KEY` environment variable is not set. Make sure you have created a `.env` file in the project root with the `AI_SECURITYGW_MASTER_KEY` defined.

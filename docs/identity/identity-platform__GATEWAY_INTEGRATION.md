@@ -40,7 +40,7 @@ Keycloak 应用使用 confidential service account，禁用密码授权和不需
 
 使用隔离的 Keycloak 和独立 PostgreSQL，另启动配有独立数据库和合法 JWT 功能授权的网关。网关配置须信任与 Octop 看到的完全相同的 issuer（本机 Compose 默认 `http://127.0.0.1:18080/realms/company`）、JWKS 和 audience `ai-governance-gateway`。网关启用 `enable_jwt_auth` 与 `strict_issuer_allowlist`。
 
-将隔离网关的管理密钥从测试密钥设施注入 `OCTOP_E2E_GATEWAY_ADMIN_KEY`，然后在 LiteLLM 根目录运行：
+将隔离网关的管理密钥从测试密钥设施注入 `OCTOP_E2E_GATEWAY_ADMIN_KEY`，然后在 AI-SecurityGw 根目录运行：
 
 ```bash
 python identity-platform/smoke.py \
@@ -162,7 +162,7 @@ python agentctl.py --platform "$platform" disable "$operation_id"
 
 ### 验收注册与停用
 
-在隔离环境中启动注册服务、Keycloak 与使用独立数据库的 LiteLLM 网关。网关启用 JWT 认证，允许工作负载访问 `GET /v1/agents`。向验收进程注入短期 `AGENTCTL_OPERATOR_TOKEN` 和用于读取绑定状态的 `OCTOP_E2E_GATEWAY_ADMIN_KEY`。
+在隔离环境中启动注册服务、Keycloak 与使用独立数据库的 AI-SecurityGw 网关。网关启用 JWT 认证，允许工作负载访问 `GET /v1/agents`。向验收进程注入短期 `AGENTCTL_OPERATOR_TOKEN` 和用于读取绑定状态的 `OCTOP_E2E_GATEWAY_ADMIN_KEY`。
 
 ```sh
 python smoke_agentctl.py \

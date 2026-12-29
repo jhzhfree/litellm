@@ -1,7 +1,7 @@
 """
-This file handles authentication for the LiteLLM Proxy.
+This file handles authentication for the AI-SecurityGw.
 
-it checks if the user passed a valid API Key to the LiteLLM Proxy
+it checks if the user passed a valid API Key to the AI-SecurityGw
 
 Returns a UserAPIKeyAuth object if the API key is valid
 

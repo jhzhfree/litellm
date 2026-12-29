@@ -381,7 +381,7 @@ async def chat_completion_pass_through_endpoint(
             data, user_api_key_dict, general_settings, proxy_logging_obj.get_proxy_hook("managed_files")
         )
 
-        verbose_proxy_logger.debug("Request received by LiteLLM:\n%s", data)
+        verbose_proxy_logger.debug("Request received by AI-SecurityGw:\n%s", data)
         data["model"] = (
             general_settings.get("completion_model", None)  # server default
             or user_model  # model name passed via cli args

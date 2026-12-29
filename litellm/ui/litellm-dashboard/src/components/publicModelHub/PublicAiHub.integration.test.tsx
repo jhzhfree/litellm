@@ -255,7 +255,7 @@ describe("PublicAiHub", () => {
     vi.mocked(fetch).mockResolvedValue(new Response(JSON.stringify(settings)));
     renderWithProviders(<PublicAiHub accessToken={null} />);
 
-    await waitFor(() => expect(screen.getByAltText("Security Gateway Brand")).toHaveAttribute("src", expected));
+    await waitFor(() => expect(screen.getByAltText("AI-SecurityGw Brand")).toHaveAttribute("src", expected));
   });
 
   it.each([
@@ -298,7 +298,7 @@ describe("PublicAiHub", () => {
     expect(screen.getByRole("tab", { name: "Model Hub" })).toHaveAttribute("aria-selected", "true");
     expect(screen.getByRole("tab", { name: "Skills Hub" })).toHaveAttribute("aria-selected", "false");
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: "Quick start with Security Gateway" }));
+    await user.click(screen.getByRole("button", { name: "Quick start with AI-SecurityGw" }));
     expect(screen.getByRole("textbox", { name: "Base URL" })).toHaveValue("https://gateway.example.com");
 
     await user.click(screen.getByRole("tab", { name: "Skills Hub" }));
@@ -368,7 +368,7 @@ describe("PublicAiHub", () => {
 
     await user.click(screen.getByRole("button", { name: "More navigation" }));
 
-    expect(await screen.findByRole("menuitem", { name: "Security Gateway on GitHub" })).toHaveAttribute(
+    expect(await screen.findByRole("menuitem", { name: "AI-SecurityGw on GitHub" })).toHaveAttribute(
       "href",
       "https://github.com/BerriAI/litellm",
     );
@@ -384,14 +384,14 @@ describe("PublicAiHub", () => {
     const user = userEvent.setup();
     renderWithProviders(<PublicAiHub accessToken={null} />);
 
-    await user.click(screen.getByRole("button", { name: "Quick start with Security Gateway" }));
+    await user.click(screen.getByRole("button", { name: "Quick start with AI-SecurityGw" }));
     await user.click(await screen.findByRole("button", { name: "Links" }));
 
     expect(await screen.findByRole("menuitem", { name: "Getting started" })).toHaveAttribute(
       "href",
       "https://docs.example.com",
     );
-    expect(screen.getByText("Security Gateway v1.90.0")).toBeInTheDocument();
+    expect(screen.getByText("AI-SecurityGw v1.90.0")).toBeInTheDocument();
   });
 
   it("keeps skills reachable when only the models call fails", async () => {

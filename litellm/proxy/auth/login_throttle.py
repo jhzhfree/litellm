@@ -132,7 +132,7 @@ def warn_source_login_limit_is_off() -> None:
 
 
 def declared_proxy_ranges(settings: Mapping[str, object]) -> tuple[str, ...] | None:
-    """What the operator says fronts LiteLLM: the proxy ranges, an empty tuple for none, None when unsaid.
+    """What the operator says fronts AI-SecurityGw: the proxy ranges, an empty tuple for none, None when unsaid.
 
     Only a declared topology makes the source address trustworthy enough to limit across usernames.
     An unset key, a value that is not a list of ranges, or a list with an entry that is not an address

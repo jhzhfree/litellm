@@ -1,4 +1,4 @@
-- Pure Python *data formats* in Rust, for state Python LiteLLM writes and Rust must read or write byte-compatibly
+- Pure Python *data formats* in Rust, for state Python AI-SecurityGw writes and Rust must read or write byte-compatibly
   - No PyO3, no live objects: truthiness, `__str__`, descriptors of real Python objects belong to `python-bridge`'s coercion layer
   - Format *choices* stay with callers: the `{timestamp, response}` envelope, diskcache modes, and the cache-key recipe live in the cache crates and only call into this crate
 - Intended users

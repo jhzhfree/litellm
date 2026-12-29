@@ -1,4 +1,4 @@
-# used for /metrics endpoint on LiteLLM Proxy
+# used for /metrics endpoint on AI-SecurityGw
 #### What this does ####
 #    On success, log events to Prometheus
 from __future__ import annotations
@@ -764,7 +764,7 @@ class PrometheusLogger(CustomLogger):
             # request latency metrics
             self.litellm_request_total_latency_metric = self._histogram_factory(
                 "litellm_request_total_latency_metric",
-                "End-to-end latency (seconds) for a request to LiteLLM Proxy Server, from the moment "
+                "End-to-end latency (seconds) for a request to AI-SecurityGw Server, from the moment "
                 "the request reached the proxy through the end of processing -- includes "
                 "authentication, pre-call hooks, the LLM API call, and post-call processing",
                 labelnames=self.get_labels_for_metric("litellm_request_total_latency_metric"),

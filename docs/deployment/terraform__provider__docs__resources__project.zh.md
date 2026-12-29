@@ -1,6 +1,6 @@
 # litellm_project 资源
 
-管理 LiteLLM 中的一个项目。项目在层级结构中位于团队和密钥之间，允许在团队内部进行细粒度的预算和模型访问控制
+管理 AI-SecurityGw 中的一个项目。项目在层级结构中位于团队和密钥之间，允许在团队内部进行细粒度的预算和模型访问控制
 
 ## 使用示例
 
@@ -55,7 +55,7 @@ resource "litellm_project" "ml_experiments" {
 
 除上述所有参数外，还导出以下属性：
 
-* `id` - LiteLLM 分配的项目 ID
+* `id` - AI-SecurityGw 分配的项目 ID
 * `spend` - 该项目的当前支出
 * `created_at` - 项目创建的时间戳
 * `updated_at` - 项目最后一次更新的时间戳

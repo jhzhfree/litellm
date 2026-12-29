@@ -504,7 +504,7 @@
         "title": "可选设置"
       },
       "litellm": {
-        "title": "LiteLLM 参数"
+        "title": "AI安全网关 参数"
       },
       "cost": {
         "title": "成本配置"
@@ -4475,12 +4475,12 @@
     },
     "promptCachingRequests": {
       "title": "提示词缓存请求",
-      "description": "包含已记录 LiteLLM 缓存注入或提供商缓存读写的请求。仅缓存命中不能证明存在 LiteLLM 注入，旧日志可能未记录该信息。",
+      "description": "包含已记录 AI安全网关 缓存注入或提供商缓存读写的请求。仅缓存命中不能证明存在 AI安全网关 缓存注入，旧日志可能未记录该信息。",
       "savingsNote": "净节省费用按日志用量及当前配置价格估算，并扣除缓存写入溢价。负数表示缓存增加了成本，暂无数据表示无法为该请求定价。",
       "filters": {
         "label": "提示词缓存请求筛选",
         "all": "全部缓存",
-        "injected": "LiteLLM 注入",
+        "injected": "AI安全网关 缓存注入",
         "hits": "缓存命中"
       },
       "selectDateRange": "选择日期范围以查看请求",
@@ -4491,7 +4491,7 @@
       "columns": {
         "request": "请求",
         "model": "模型",
-        "injection": "LiteLLM 注入",
+        "injection": "AI安全网关 缓存注入",
         "cacheReads": "缓存读取",
         "cacheWrites": "缓存写入",
         "actualCost": "实际成本",
@@ -6522,7 +6522,7 @@
     },
     "recommendation": {
       "sources": {
-        "modelCostMap": "LiteLLM 模型成本映射",
+        "modelCostMap": "AI安全网关 模型成本映射",
         "deploymentConfig": "部署配置"
       },
       "notProvided": "未提供",
@@ -7239,7 +7239,7 @@
       },
       "addDialog": {
         "title": "添加日志回调",
-        "docsLink": "LiteLLM 文档：日志记录",
+        "docsLink": "AI安全网关 文档：日志记录",
         "cancel": "取消",
         "submit": "添加回调",
         "submitting": "正在添加..."
@@ -7268,7 +7268,7 @@
     "emailSettings": {
       "gatewayUrl": "网关 URL",
       "title": "邮件服务器设置",
-      "docsLink": "LiteLLM 文档：邮件告警",
+      "docsLink": "AI安全网关 文档：邮件告警",
       "required": " 必填 * ",
       "help": {
         "proxyBaseUrl": "公开的 HTTP(S) 网关 URL。发送模型弃用邮件时必填，以便所有者查看其用量。",
@@ -8537,7 +8537,7 @@
     },
     "linksMenu": {
       "trigger": "链接",
-      "version": "LiteLLM v{{version}}"
+      "version": "AI安全网关 v{{version}}"
     },
     "baseUrlField": {
       "label": "基础 URL",
@@ -9010,7 +9010,7 @@
         "otherUpdates_other": "及其他 {{count}} 项更新"
       },
       "upgrade": {
-        "title": "LiteLLM v{{version}} 已发布",
+        "title": "AI安全网关 v{{version}} 已发布",
         "description": "{{summary}}。您当前的版本为 v{{current}}",
         "descriptionWithoutCounts": "您当前的版本为 v{{current}}",
         "link": "查看发行说明"
@@ -9039,7 +9039,7 @@
       "label": "社区链接",
       "joinSlack": "加入 Slack",
       "joinDiscord": "加入 Discord",
-      "github": "GitHub 上的 LiteLLM"
+      "github": "GitHub 上的 AI安全网关"
     },
     "dashboardResources": {
       "links": {
@@ -9064,8 +9064,8 @@
       "label": "社区链接",
       "slackLabel": "加入 Slack",
       "slackTooltip": "AI安全网关 Slack 社区",
-      "githubLabel": "GitHub 上的 LiteLLM",
-      "githubTooltip": "GitHub 上的 LiteLLM"
+      "githubLabel": "GitHub 上的 AI安全网关",
+      "githubTooltip": "GitHub 上的 AI安全网关"
     },
     "workerDropdown": {
       "trigger": "切换工作节点，当前：{{worker}}",
@@ -9720,7 +9720,7 @@
         "label": "已记录的总节省费用",
         "loading": "加载中…",
         "hint": "压缩 + 提示词缓存 + 自动路由",
-        "info": "旁边三张卡片所记录节省金额的总和，不包含没有估算值的自动路由请求。其中缓存部分仅计入 LiteLLM 注入带来的节省；客户端或提供商提供的缓存仅计入缓存卡片的总计。"
+        "info": "旁边三张卡片所记录节省金额的总和，不包含没有估算值的自动路由请求。其中缓存部分仅计入 AI安全网关 缓存注入带来的节省；客户端或提供商提供的缓存仅计入缓存卡片的总计。"
       },
       "compression": {
         "label": "压缩节省的费用",
@@ -9729,7 +9729,7 @@
       },
       "caching": {
         "label": "提示词缓存节省的费用",
-        "hint": "LiteLLM 注入",
+        "hint": "AI安全网关 缓存注入",
         "total": "总计",
         "info": "相比所有 Token 均按输入价格计费，缓存节省金额为缓存命中折扣减去提供商写入缓存收取的额外费用。主数值仅计入 AI安全网关 通过配置的注入点或自动提示词缓存插入断点带来的节省。旁边的总计还包含自带 cache_control 的请求，以及提供商隐式缓存产生的节省。当写入缓存多于复用缓存时，两者都可能为负，因此主数值不一定较小。"
       },
@@ -16359,7 +16359,7 @@
     },
     "modelViewToggle": {
       "publicModelName": "公开模型名称",
-      "litellmModelName": "LiteLLM 模型名称"
+      "litellmModelName": "AI安全网关 模型名称"
     },
     "userRecordLink": {
       "view": "查看用户记录"
@@ -16804,7 +16804,7 @@
         "tokens": "Token 数"
       },
       "topPublicModelNames": "热门公开模型名称",
-      "topLitellmModels": "热门 LiteLLM 模型",
+      "topLitellmModels": "热门 AI安全网关 模型",
       "spendOverview": "{{entity}}费用概览",
       "spendPerEntity": "各{{entity}}费用",
       "trackCostPer": "跟踪各{{entity}}的成本",
@@ -17387,7 +17387,7 @@
     "howSent": {
       "title": "发送方式与时间",
       "changesApply": "更改将从下一个时间窗口开始生效",
-      "offByDefault": "默认关闭。每个开关只会增加聚合计数，绝不包含提示词、响应、密钥、ID 或请求头的值。设置 LITELLM_TELEMETRY_DISABLED=true 可全部关闭"
+      "offByDefault": "默认关闭。每个开关只会增加聚合计数，绝不包含提示词、响应、密钥、ID 或请求头的值。设置 AI_SECURITYGW_TELEMETRY_DISABLED=true 可全部关闭"
     },
     "enterpriseDialog": {
       "premiumTitle": "联系您的企业版代表",
@@ -20026,8 +20026,8 @@
       "useInPassThroughHint": "允许在透传路由中使用这些凭据。<docs>了解更多</docs>",
       "kubernetesPodDiscovery": "Kubernetes Pod 发现",
       "kubernetesPodDiscoveryHint": "将 API Base 主机名视为 Kubernetes 无头服务：将其解析为就绪 Pod 的 IP，并将请求分散到这些 Pod 上。AI安全网关 必须运行在同一集群内。",
-      "litellmParams": "LiteLLM 参数",
-      "litellmParamsHint": "调用 litellm.completion() 时使用的可选 LiteLLM 参数。",
+      "litellmParams": "AI安全网关 参数",
+      "litellmParamsHint": "调用 litellm.completion() 时使用的可选 AI安全网关 参数。",
       "litellmParamsDocs": "传入 litellm 支持参数的 JSON <docs>litellm.completion() 调用</docs>",
       "modelInfo": "模型信息",
       "modelInfoHint": "可选的模型信息参数，调用 `/model/info` 接口时返回。",
@@ -20042,10 +20042,10 @@
       "publicNameUsage": "<strong>用法：</strong>您使用 <request/> 向 AI安全网关 代理发起 API 调用",
       "publicNameResult": "<strong>结果：</strong>AI安全网关 会将 <providerModel/> 发送给提供商",
       "publicModelName": "公开模型名称",
-      "litellmModelName": "LiteLLM 模型名称",
+      "litellmModelName": "AI安全网关 模型名称",
       "litellmModelNameTooltip": "AI安全网关 发送给 LLM API 的模型名称",
       "modelMappings": "模型映射",
-      "modelMappingsTooltip": "将公开模型名称映射到 LiteLLM 模型名称以实现负载均衡"
+      "modelMappingsTooltip": "将公开模型名称映射到 AI安全网关 模型名称以实现负载均衡"
     },
     "modelConnectionTest": {
       "thisModel": "此模型",
@@ -20067,7 +20067,7 @@
       "viewDocumentation": "查看文档"
     },
     "litellmModelName": {
-      "label": "LiteLLM 模型名称",
+      "label": "AI安全网关 模型名称",
       "hint": "AI安全网关 发送给 LLM API 的模型名称",
       "required": "请输入{{target}}。",
       "requiredDeploymentName": "部署名称",
@@ -20085,7 +20085,7 @@
     },
     "cacheControlSettings": {
       "label": "缓存控制注入点",
-      "tooltip": "指定 LiteLLM 注入缓存控制检查点的位置。可按角色应用到该角色的所有消息，或指定消息索引。",
+      "tooltip": "指定 AI安全网关 缓存注入缓存控制检查点的位置。可按角色应用到该角色的所有消息，或指定消息索引。",
       "locations": {
         "message": "消息"
       },
@@ -20499,7 +20499,7 @@
     "updated": "API 密钥已更新",
     "title": "更新 API 密钥",
     "description": "更新此模型的 API 密钥。仅发送新密钥，不改变部署配置的其他部分。",
-    "apiKeyOnlyWarning": "此处仅轮换 API 密钥。暂不支持使用 Azure AD 令牌、AWS 凭据或 Vertex 服务账号 JSON 认证的模型，请先在模型的 LiteLLM 参数中更新这些凭据。",
+    "apiKeyOnlyWarning": "此处仅轮换 API 密钥。暂不支持使用 Azure AD 令牌、AWS 凭据或 Vertex 服务账号 JSON 认证的模型，请先在模型的 AI安全网关 参数中更新这些凭据。",
     "newApiKey": "新 API 密钥",
     "newApiKeyPlaceholder": "输入新的 API 密钥",
     "cancel": "取消",
@@ -20621,7 +20621,7 @@
         "message": "确定要删除此模型吗？",
         "informationTitle": "模型信息",
         "modelName": "模型名称",
-        "litellmModelName": "LiteLLM 模型名称",
+        "litellmModelName": "AI安全网关 模型名称",
         "provider": "提供商",
         "createdBy": "创建人",
         "notSet": "未设置"
@@ -20672,9 +20672,9 @@
       "unknownProvider": "未知提供商",
       "information": {
         "publicModelName": "公开模型名称",
-        "litellmModelName": "LiteLLM 模型名称",
-        "copyLitellmModelName": "复制 LiteLLM 模型名称",
-        "litellmModelNameCopied": "已复制 LiteLLM 模型名称"
+        "litellmModelName": "AI安全网关 模型名称",
+        "copyLitellmModelName": "复制 AI安全网关 模型名称",
+        "litellmModelNameCopied": "已复制 AI安全网关 模型名称"
       },
       "credentialTypes": {
         "aboutAriaLabel": "关于凭据类型",
@@ -21175,8 +21175,8 @@
         "placeholder": "输入模型名称"
       },
       "litellmModelName": {
-        "label": "LiteLLM 模型名称",
-        "placeholder": "输入 LiteLLM 模型名称"
+        "label": "AI安全网关 模型名称",
+        "placeholder": "输入 AI安全网关 模型名称"
       },
       "inputCost": {
         "label": "输入成本（每百万 Token）",
@@ -21276,7 +21276,7 @@
         "label": "模型信息"
       },
       "litellmParams": {
-        "label": "LiteLLM 参数",
+        "label": "AI安全网关 参数",
         "hint": "模型请求的附加参数。上方已有专用字段的设置请在对应字段中编辑。在此处移除某个键即可删除其已保存的值。"
       },
       "team": {
@@ -21325,7 +21325,7 @@
     },
     "overview": {
       "provider": "提供商",
-      "litellmModel": "LiteLLM 模型",
+      "litellmModel": "AI安全网关 模型",
       "pricing": "定价"
     },
     "audit": {
@@ -21345,7 +21345,7 @@
       "resourceModel": "模型",
       "infoTitle": "模型信息",
       "modelName": "模型名称",
-      "litellmModelName": "LiteLLM 模型名称",
+      "litellmModelName": "AI安全网关 模型名称",
       "provider": "提供商",
       "createdBy": "创建人"
     },
@@ -21360,7 +21360,7 @@
     "toasts": {
       "storingCredential": "正在保存凭据…",
       "credentialStored": "凭据已保存",
-      "invalidLitellmParams": "LiteLLM 参数必须是有效的 JSON 对象",
+      "invalidLitellmParams": "AI安全网关 参数必须是有效的 JSON 对象",
       "invalidModelInfo": "模型信息中的 JSON 格式无效。",
       "updateSuccess": "模型设置已更新",
       "noComplexityTiers": "尚未配置复杂度层级，暂无可测试的内容。",
@@ -21413,7 +21413,7 @@
       "modelsLoaded": "已加载模型数：",
       "loadedFrom": "加载来源：",
       "attemptedUrl": "尝试访问的 URL：",
-      "envForced": "已通过 <code>LITELLM_LOCAL_MODEL_COST_MAP</code> 或 <code>LITELLM_OFFLINE_MODE</code> 强制使用本地模式",
+      "envForced": "已通过 <code>AI_SECURITYGW_LOCAL_MODEL_COST_MAP</code> 或 <code>AI_SECURITYGW_OFFLINE_MODE</code> 强制使用本地模式",
       "fallback": "已回退到本地：{{reason}}"
     },
     "schedule": {
@@ -22717,6 +22717,48 @@
       "deleted": "定价覆盖已删除",
       "deleteFailed": "删除定价覆盖失败",
       "invalidInput": "请填写有效的提供商、模型及非负价格"
+    }
+  },
+  "help": {
+    "nav": {
+      "title": "帮助中心"
+    },
+    "ui": {
+      "title": "AI安全网关 帮助中心",
+      "subtitle": "随 UI 镜像离线打包的运维与安全操作手册",
+      "backToDashboard": "返回工作台",
+      "searchLabel": "搜索帮助文档",
+      "searchPlaceholder": "搜索标题、摘要或正文，如 master key、XFF、MCP、预算",
+      "clearSearch": "清空搜索",
+      "categoryTitle": "文档分类",
+      "allCategories": "全部分类",
+      "roleTitle": "按角色筛选",
+      "articlesTitle": "文章列表",
+      "resultsCount": "共 {{count}} 篇文章",
+      "emptyTitle": "没有匹配的文章",
+      "emptyHint": "请尝试更换关键词、分类或角色筛选条件",
+      "resetFilters": "重置筛选",
+      "selectPrompt": "从左侧选择一篇文章开始阅读",
+      "roleLabel": "适用角色",
+      "contentsLabel": "内容",
+      "codeLabel": "配置 / 命令示例",
+      "offlineNote": "帮助内容随 UI 镜像一起打包，无需访问外网文档。",
+      "productNote": "AI安全网关 · 离线帮助中心"
+    },
+    "categories": {
+      "deployment": "安装部署",
+      "models": "模型接入",
+      "keysBudgets": "密钥与预算",
+      "auditLogs": "审计日志",
+      "mcp": "MCP",
+      "devicesAuth": "设备与授权",
+      "troubleshooting": "故障排查"
+    },
+    "roles": {
+      "all": "全部",
+      "ops": "运维管理员",
+      "security": "安全管理员",
+      "user": "普通用户"
     }
   }
 }

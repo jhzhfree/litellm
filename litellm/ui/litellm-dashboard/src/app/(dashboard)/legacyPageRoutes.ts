@@ -43,6 +43,7 @@ const LEGACY_PAGE_ROUTES: ReadonlyMap<string, string> = new Map(
     users: "users",
     teams: "teams",
     organizations: "organizations",
+    help: "help",
   }),
 );
 

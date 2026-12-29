@@ -4012,17 +4012,17 @@
     },
     "destinationText": {
       "every": "每 {{seconds}} 秒",
-      "http": "每个 worker 每 {{every}} 发送一份 JSON 报告，并在关闭时发送一次，通过 HTTP POST 发送至 AI_GATEWAY_TELEMETRY_ENDPOINT。发送失败将在下一个窗口重试",
+      "http": "每个 worker 每 {{every}} 发送一份 JSON 报告，并在关闭时发送一次，通过 HTTP POST 发送至 AI_SECURITYGW_TELEMETRY_ENDPOINT。发送失败将在下一个窗口重试",
       "localTable_one": "每个 worker 每 {{every}} 生成一份报告并在关闭时生成一次，存储在本代理的 Gateway_TelemetryReport 表中，保留 {{count}} 天。数据不会离开该代理。管理员可通过 GET /telemetry/reports 导出",
       "localTable_other": "每个 worker 每 {{every}} 生成一份报告并在关闭时生成一次，存储在本代理的 Gateway_TelemetryReport 表中，保留 {{count}} 天。数据不会离开该代理。管理员可通过 GET /telemetry/reports 导出",
       "none": "未选择目标，因此不会记录任何数据"
     },
     "destination": {
       "localTable": "本地表（本代理数据库中的 Gateway_TelemetryReport）",
-      "http": "HTTP（POST 至 AI_GATEWAY_TELEMETRY_ENDPOINT）",
+      "http": "HTTP（POST 至 AI_SECURITYGW_TELEMETRY_ENDPOINT）",
       "title": "目标",
       "missing": "遥测已开启但未选择目标，因此不会记录任何数据",
-      "setByEnvironment": "由 AI_GATEWAY_TELEMETRY_DESTINATION 设置"
+      "setByEnvironment": "由 AI_SECURITYGW_TELEMETRY_DESTINATION 设置"
     },
     "groupList": {
       "slicesBy": "切片维度：",
@@ -4044,7 +4044,7 @@
     "howSent": {
       "title": "发送方式与时机",
       "changesApply": "更改将从下一个窗口生效",
-      "offByDefault": "默认关闭。每个开关仅添加聚合统计值，绝不会包含提示词、响应、密钥、ID 或请求头值。AI_GATEWAY_TELEMETRY_DISABLED=true 可关闭全部遥测"
+      "offByDefault": "默认关闭。每个开关仅添加聚合统计值，绝不会包含提示词、响应、密钥、ID 或请求头值。AI_SECURITYGW_TELEMETRY_DISABLED=true 可关闭全部遥测"
     },
     "enterpriseDialog": {
       "premiumTitle": "联系您的企业代表",
@@ -14763,7 +14763,7 @@
       }
     },
     "stdioAvailability": {
-      "disabledMessage": "此代理已禁用 stdio MCP 服务器。请在代理上设置 AI_GATEWAY_ENABLE_MCP_STDIO=true 并重启以启用",
+      "disabledMessage": "此代理已禁用 stdio MCP 服务器。请在代理上设置 AI_SECURITYGW_ENABLE_MCP_STDIO=true 并重启以启用",
       "banner": {
         "title": "此代理已禁用 stdio",
         "description": "{{disabledMessage}}。在此之前，此服务器无法以 stdio 方式启动或保存。"
@@ -21146,7 +21146,7 @@
       "modelsLoaded": "已加载模型数：",
       "loadedFrom": "加载自：",
       "attemptedUrl": "尝试访问的 URL：",
-      "envForced": "通过 <code>AI_GATEWAY_LOCAL_MODEL_COST_MAP</code> 或 <code>AI_GATEWAY_OFFLINE_MODE</code> 强制使用本地模式",
+      "envForced": "通过 <code>AI_SECURITYGW_LOCAL_MODEL_COST_MAP</code> 或 <code>AI_SECURITYGW_OFFLINE_MODE</code> 强制使用本地模式",
       "fallback": "已回退到本地：{{reason}}"
     },
     "schedule": {
@@ -22717,6 +22717,48 @@
       "deleted": "定价覆盖已删除",
       "deleteFailed": "删除定价覆盖失败",
       "invalidInput": "请填写有效的提供商、模型及非负价格"
+    }
+  },
+  "help": {
+    "nav": {
+      "title": "帮助中心"
+    },
+    "ui": {
+      "title": "AI安全网关 帮助中心",
+      "subtitle": "随 UI 镜像离线打包的运维与安全操作手册",
+      "backToDashboard": "返回工作台",
+      "searchLabel": "搜索帮助文档",
+      "searchPlaceholder": "搜索标题、摘要或正文，如 master key、XFF、MCP、预算",
+      "clearSearch": "清空搜索",
+      "categoryTitle": "文档分类",
+      "allCategories": "全部分类",
+      "roleTitle": "按角色筛选",
+      "articlesTitle": "文章列表",
+      "resultsCount": "共 {{count}} 篇文章",
+      "emptyTitle": "没有匹配的文章",
+      "emptyHint": "请尝试更换关键词、分类或角色筛选条件",
+      "resetFilters": "重置筛选",
+      "selectPrompt": "从左侧选择一篇文章开始阅读",
+      "roleLabel": "适用角色",
+      "contentsLabel": "内容",
+      "codeLabel": "配置 / 命令示例",
+      "offlineNote": "帮助内容随 UI 镜像一起打包，无需访问外网文档。",
+      "productNote": "AI安全网关 · 离线帮助中心"
+    },
+    "categories": {
+      "deployment": "安装部署",
+      "models": "模型接入",
+      "keysBudgets": "密钥与预算",
+      "auditLogs": "审计日志",
+      "mcp": "MCP",
+      "devicesAuth": "设备与授权",
+      "troubleshooting": "故障排查"
+    },
+    "roles": {
+      "all": "全部",
+      "ops": "运维管理员",
+      "security": "安全管理员",
+      "user": "普通用户"
     }
   }
 }

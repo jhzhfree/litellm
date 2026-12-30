@@ -1748,6 +1748,7 @@ def _refresh_server(**overrides):
         token_endpoint_auth_method=None,
         upstream_resource=None,
         url="https://up.example.com/mcp",
+        proxy_url=None,
     )
     base.update(overrides)
     return SimpleNamespace(**base)

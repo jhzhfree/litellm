@@ -12,7 +12,9 @@ from litellm.types.mcp import (
     credential_redirect_hook,
     crosses_origin,
     has_header,
+    mcp_info_proxy_url,
     same_header,
+    validate_mcp_proxy_url,
     without_header,
 )
 
@@ -85,3 +87,49 @@ async def test_the_hook_drops_the_slot_only_once_the_origin_changes() -> None:
     foreign = httpx.Request("GET", "https://attacker.example.com/x", headers={"esb-oauth": "Bearer x"})
     await hook(foreign)
     assert "esb-oauth" not in foreign.headers
+
+
+@pytest.mark.parametrize(
+    ("value", "expected"),
+    [
+        (None, None),
+        ("", None),
+        ("   ", None),
+        ("http://127.0.0.1:7890", "http://127.0.0.1:7890"),
+        (" https://proxy.example.com:8443 ", "https://proxy.example.com:8443"),
+        ("socks5://127.0.0.1:1080", "socks5://127.0.0.1:1080"),
+        ("socks5h://127.0.0.1:1080", "socks5h://127.0.0.1:1080"),
+    ],
+)
+def test_validate_mcp_proxy_url_accepts_supported_schemes(value: object, expected: str | None) -> None:
+    assert validate_mcp_proxy_url(value) == expected
+
+
+@pytest.mark.parametrize("value", ["ftp://127.0.0.1:21", "127.0.0.1:7890", "http://", "socks5://", 123])
+def test_validate_mcp_proxy_url_rejects_unsupported_values(value: object) -> None:
+    with pytest.raises(ValueError):
+        validate_mcp_proxy_url(value)
+
+
+def test_mcp_info_proxy_url_reads_nested_metadata() -> None:
+    assert mcp_info_proxy_url({"proxy_url": "socks5://127.0.0.1:1080"}) == "socks5://127.0.0.1:1080"
+    assert mcp_info_proxy_url({}) is None
+    assert mcp_info_proxy_url(None) is None
+
+
+def test_mcp_server_model_rejects_invalid_proxy_url() -> None:
+    from pydantic import ValidationError
+
+    from litellm.types.mcp import MCPTransport
+    from litellm.types.mcp_server.mcp_server_manager import MCPServer
+
+    with pytest.raises(ValidationError):
+        MCPServer.model_validate(
+            {
+                "server_id": "bad-proxy",
+                "name": "bad_proxy",
+                "url": "https://example.com/mcp",
+                "transport": MCPTransport.http,
+                "mcp_info": {"proxy_url": "ftp://127.0.0.1:21"},
+            }
+        )

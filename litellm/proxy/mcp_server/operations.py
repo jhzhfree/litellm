@@ -140,6 +140,7 @@ from litellm.proxy.mcp_server.openapi_to_mcp_generator import (  # noqa: F401  #
     _request_resolved_auth_headers,  # pyright: ignore[reportPrivateUsage,reportUnusedImport]  # backwards-compatible package export
     request_auth_header,
     request_extra_headers,
+    request_proxy_url,
     request_resolved_auth_headers,
 )
 from litellm.proxy.mcp_server.result_conversion import (
@@ -2555,12 +2556,14 @@ async def _execute_mcp_tool(
         _auth_token: Final = request_auth_header.set(auth_header_value)
         _extra_token: Final = request_extra_headers.set(forwarded_headers)
         _resolved_token: Final = request_resolved_auth_headers.set(resolved_auth_headers)
+        _proxy_token: Final = request_proxy_url.set(mcp_server.proxy_url)
         try:
             response = await _handle_local_mcp_tool(name, arguments, wire_compat)
         finally:
             request_auth_header.reset(_auth_token)
             request_extra_headers.reset(_extra_token)
             request_resolved_auth_headers.reset(_resolved_token)
+            request_proxy_url.reset(_proxy_token)
 
     # Try managed MCP server tool (the name is bare; the prefix boundary was
     # already resolved above against this server's registered prefixes)

@@ -57,7 +57,7 @@ import OpenAPIFormSection, { OpenAPIKeyTool } from "./OpenAPIFormSection";
 import MCPLogoSelector from "./MCPLogoSelector";
 import EnvVarsSection from "./EnvVarsSection";
 import { isAdminRole } from "@/utils/roles";
-import { validateMCPServerUrl, validateMCPServerName } from "./utils";
+import { validateMCPServerUrl, validateMCPServerName, validateMCPProxyUrl } from "./utils";
 import { toast } from "@/lib/toast";
 import { useMcpOAuthFlow, type McpDcrCredentials } from "@/hooks/useMcpOAuthFlow";
 import { useTestMCPConnection } from "@/hooks/useTestMCPConnection";
@@ -216,6 +216,7 @@ const CreateMCPServer: React.FC<CreateMCPServerProps> = ({
         return null;
       }
       const staticHeaders = reduceStaticHeaders(values.static_headers);
+      const proxyUrl = typeof values.proxy_url === "string" ? values.proxy_url.trim() : "";
 
       return {
         server_id: undefined,
@@ -235,6 +236,7 @@ const CreateMCPServer: React.FC<CreateMCPServerProps> = ({
         authorization_url: values.authorization_url,
         token_url: values.token_url,
         registration_url: values.registration_url,
+        ...(proxyUrl ? { mcp_info: { proxy_url: proxyUrl } } : {}),
         mcp_access_groups: values.mcp_access_groups,
         static_headers: staticHeaders,
         command: values.command,
@@ -817,6 +819,29 @@ const CreateMCPServer: React.FC<CreateMCPServerProps> = ({
 
                   {/* BYOK toggle - only for OpenAPI */}
                   {transportType === TRANSPORT.OPENAPI && <OpenApiByokFields />}
+
+                  {(transportType === "http" || transportType === "sse" || transportType === TRANSPORT.OPENAPI) && (
+                    <MountedFormField
+                      label={
+                        <span className="text-sm font-medium text-foreground flex items-center">
+                          {t("mcpServers.createMcpServer.proxyUrl.label")}
+                          <SimpleTooltip content={t("mcpServers.createMcpServer.proxyUrl.tooltip")}>
+                            <Info className="ml-2 size-4 text-info hover:text-info/80 cursor-help" />
+                          </SimpleTooltip>
+                        </span>
+                      }
+                      name="proxy_url"
+                      rules={{ validate: { ...validatorRules({ validator: (_, value) => validateMCPProxyUrl(value, t) }) } }}
+                    >
+                      {(control) => (
+                        <Input
+                          {...textControl(control)}
+                          placeholder={t("mcpServers.createMcpServer.proxyUrl.placeholder")}
+                          className="rounded-lg border-border focus:border-info focus:ring-ring"
+                        />
+                      )}
+                    </MountedFormField>
+                  )}
 
                   <MountedFormField
                     label={

@@ -81,6 +81,27 @@ describe("AdvancedSettings", () => {
     });
   });
 
+  it("accepts an http or socks5 proxy URL and rejects other schemes", async () => {
+    renderAdvancedSettings();
+    act(() => {
+      fireEvent.click(screen.getByText("Advanced Settings"));
+    });
+
+    const proxyInput = await screen.findByLabelText("Outbound Proxy URL");
+    fireEvent.change(proxyInput, { target: { value: "ftp://127.0.0.1:21" } });
+    fireEvent.blur(proxyInput);
+
+    expect(await screen.findByText("Enter a valid http, https, socks5 or socks5h URL")).toBeInTheDocument();
+
+    fireEvent.change(proxyInput, { target: { value: "socks5://127.0.0.1:1080" } });
+    fireEvent.blur(proxyInput);
+
+    await waitFor(() => {
+      expect(screen.queryByText("Enter a valid http, https, socks5 or socks5h URL")).not.toBeInTheDocument();
+    });
+    expect(proxyInput).toHaveValue("socks5://127.0.0.1:1080");
+  });
+
   it("offers both cache write tiers once custom pricing is on", async () => {
     renderAdvancedSettings();
     act(() => {

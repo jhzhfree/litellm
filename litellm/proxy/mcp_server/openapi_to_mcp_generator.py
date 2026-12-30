@@ -189,6 +189,10 @@ _request_upstream_url: Final[contextvars.ContextVar[str | None]] = contextvars.C
     "_request_upstream_url", default=None
 )
 
+request_proxy_url: Final[contextvars.ContextVar[str | None]] = contextvars.ContextVar(
+    "_request_proxy_url", default=None
+)
+
 
 def _sanitize_path_parameter_value(param_value: object, param_name: str) -> str:
     """Ensure path params cannot introduce directory traversal."""
@@ -318,9 +322,15 @@ def _parse_openapi_spec(content: str | bytes) -> _OpenAPISpec:
             raise ValueError("Invalid YAML OpenAPI spec") from exc
 
 
-async def load_openapi_spec_async(filepath: str, *, max_bytes: int | None = None) -> _OpenAPISpec:
+async def load_openapi_spec_async(
+    filepath: str, *, max_bytes: int | None = None, proxy_url: str | None = None
+) -> _OpenAPISpec:
     if filepath.startswith("http://") or filepath.startswith("https://"):
-        client: Final = get_async_httpx_client(llm_provider=httpxSpecialProvider.MCP)
+        client: Final = (
+            get_async_httpx_client(llm_provider=httpxSpecialProvider.MCP, params={"proxy_url": proxy_url})
+            if proxy_url
+            else get_async_httpx_client(llm_provider=httpxSpecialProvider.MCP)
+        )
         r: Final[httpx.Response] = (
             await async_safe_get(client, filepath)
             if max_bytes is None
@@ -522,12 +532,23 @@ def _upstream_client() -> AsyncHTTPHandler:
     itself, so this arm installs the same hook the MCP client uses. Both variants come from the
     shared cache, so a guarded call reuses its connection pool like any other.
     """
-    if custom_credential_slot(request_resolved_auth_headers.get()) is None:
-        return get_async_httpx_client(llm_provider=httpxSpecialProvider.MCP)
-    return get_async_httpx_client(
-        llm_provider=httpxSpecialProvider.MCP,
-        params={"event_hooks": {"request": [_drop_credential_across_origin]}},
+    proxy_url: Final = request_proxy_url.get()
+    guard_hooks: Final = (
+        {"event_hooks": {"request": [_drop_credential_across_origin]}}
+        if custom_credential_slot(request_resolved_auth_headers.get()) is not None
+        else {}
     )
+    if proxy_url:
+        return get_async_httpx_client(
+            llm_provider=httpxSpecialProvider.MCP,
+            params={"proxy_url": proxy_url, **guard_hooks},
+        )
+    if guard_hooks:
+        return get_async_httpx_client(
+            llm_provider=httpxSpecialProvider.MCP,
+            params=guard_hooks,
+        )
+    return get_async_httpx_client(llm_provider=httpxSpecialProvider.MCP)
 
 
 def _merge_openapi_tool_request_headers(

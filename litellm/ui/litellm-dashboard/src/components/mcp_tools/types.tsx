@@ -346,6 +346,7 @@ export interface MCPInfo {
   mcp_server_cost_info?: MCPServerCostInfo | null;
   tool_allowlist_enforced?: boolean;
   ssl_verify?: boolean;
+  proxy_url?: string | null;
 }
 
 // Define the structure for a single MCP tool

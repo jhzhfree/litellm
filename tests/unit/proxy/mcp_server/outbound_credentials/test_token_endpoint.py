@@ -99,6 +99,22 @@ async def test_fetch_forwards_grant_params_and_client_secret():
 
 
 @pytest.mark.asyncio
+async def test_fetch_routes_through_proxy_when_configured():
+    client = _client(_resp())
+    with patch(_PATCH_TARGET, return_value=client) as get_client:
+        result = await TokenEndpointClient().fetch(
+            _ENDPOINT,
+            _CLIENT_ID,
+            {"grant_type": "g"},
+            ClientSecretAuth(client_secret=SecretStr("shhh")),
+            proxy_url="socks5://127.0.0.1:1080",
+        )
+
+    assert isinstance(result, Ok)
+    assert get_client.call_args.kwargs["params"] == {"proxy_url": "socks5://127.0.0.1:1080"}
+
+
+@pytest.mark.asyncio
 async def test_fetch_private_key_jwt_client_assertion():
     client = _client(_resp())
     with patch(_PATCH_TARGET, return_value=client):

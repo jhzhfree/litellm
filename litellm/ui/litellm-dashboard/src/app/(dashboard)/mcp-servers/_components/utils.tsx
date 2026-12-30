@@ -1,5 +1,6 @@
 import type { TFunction } from "i18next";
 import i18n from "@/i18n/i18n";
+import { isValidProxyUrl } from "@/utils/proxyUrl";
 import { MCPEnvVar, MCPEnvVarScope, type MCPServer } from "@/components/mcp_tools/types";
 
 export const getMCPNetworkAccess = (
@@ -85,6 +86,12 @@ export const validateMCPServerName = (value: string, t: TFunction = i18n.t.bind(
   return value && (value.includes("-") || value.includes(" "))
     ? Promise.reject(t("mcpServers.utils.validation.invalidServerName"))
     : Promise.resolve();
+};
+
+export const validateMCPProxyUrl = (value: string, t: TFunction = i18n.t.bind(i18n)) => {
+  return isValidProxyUrl(value)
+    ? Promise.resolve()
+    : Promise.reject(t("mcpServers.utils.validation.invalidProxyUrl"));
 };
 
 export const TOOL_DISPLAY_NAME_PATTERN = /^[a-zA-Z0-9_-]+$/;

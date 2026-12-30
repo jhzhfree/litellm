@@ -51,7 +51,7 @@ import IdJagFormFields from "./IdJagFormFields";
 import OAuthFormFields from "./OAuthFormFields";
 import MCPLogoSelector from "./MCPLogoSelector";
 import EnvVarsSection from "./EnvVarsSection";
-import { validateMCPServerUrl, validateMCPServerName, normalizeToolOverrideMap } from "./utils";
+import { validateMCPServerUrl, validateMCPServerName, validateMCPProxyUrl, normalizeToolOverrideMap } from "./utils";
 import { AUTH_TYPES_REQUIRING_AUTH_VALUE } from "./createServerPayload";
 import { EditServerFormValues, buildEditServerPayload, editPayloadErrorMessage } from "./editServerPayload";
 import { DUPLICATE_IDENTIFIER_MESSAGE_KEY, findDuplicateMcpServer, mcpSubmitErrorReason } from "./duplicateServerCheck";
@@ -229,6 +229,8 @@ const MCPServerEdit: React.FC<MCPServerEditProps> = ({
           }, {})
         : ({} as Record<string, string>);
 
+      const proxyUrl = typeof values.proxy_url === "string" ? values.proxy_url.trim() : "";
+
       return {
         server_id: mcpServer.server_id,
         server_name: values.server_name || mcpServer.server_name || mcpServer.alias,
@@ -244,6 +246,7 @@ const MCPServerEdit: React.FC<MCPServerEditProps> = ({
         authorization_url: values.authorization_url,
         token_url: values.token_url,
         registration_url: values.registration_url,
+        ...(proxyUrl ? { mcp_info: { proxy_url: proxyUrl } } : {}),
         mcp_access_groups: values.mcp_access_groups || mcpServer.mcp_access_groups,
         static_headers: staticHeaders,
         command: values.command,
@@ -914,6 +917,33 @@ const MCPServerEdit: React.FC<MCPServerEditProps> = ({
                   </MountedFormField>
                 )}
 
+                {!isStdioTransport && (
+                  <MountedFormField
+                    label={
+                      <span className="text-sm font-medium text-foreground flex items-center">
+                        {t("mcpServers.serverEdit.fields.proxyUrl")}
+                        <SimpleTooltip content={t("mcpServers.serverEdit.fields.proxyUrlTooltip")}>
+                          <Info className="ml-2 size-4 text-info hover:text-info/80 cursor-help" />
+                        </SimpleTooltip>
+                      </span>
+                    }
+                    name="proxy_url"
+                    rules={{
+                      validate: {
+                        ...validatorRules({ validator: (_, value) => validateMCPProxyUrl(value, t) }),
+                      },
+                    }}
+                  >
+                    {(control) => (
+                      <Input
+                        {...textControl(control)}
+                        placeholder={t("mcpServers.serverEdit.fields.proxyUrlPlaceholder")}
+                        className="rounded-lg border-border focus:border-info focus:ring-ring"
+                      />
+                    )}
+                  </MountedFormField>
+                )}
+
                 <MountedFormField
                   label={
                     <span className="text-sm font-medium text-foreground flex items-center">
@@ -1279,6 +1309,7 @@ const MCPServerEdit: React.FC<MCPServerEditProps> = ({
                       auth_type: currentAuthType ?? mcpServer.auth_type,
                       mcp_info: mcpServer.mcp_info,
                       skip_ssl_verification: mountedValues.skip_ssl_verification,
+                      proxy_url: mountedValues.proxy_url,
                       oauth_flow_type:
                         oauthFlowTypeValue ?? oauth2FlowToFormValue(mcpServer.oauth2_flow) ?? OAUTH_FLOW.INTERACTIVE,
                       static_headers: currentStaticHeaders ?? mcpServer.static_headers,

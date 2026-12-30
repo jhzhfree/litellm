@@ -476,3 +476,23 @@ it("sets or clears mcp_info.ssl_verify from the skip toggle without leaking it a
   expect(disabling.payload.mcp_info?.ssl_verify).toBeUndefined();
   expect(disabling.payload.mcp_info?.server_name).toBe("srv");
 });
+
+it("sets and clears mcp_info.proxy_url without leaking it as a top-level field", () => {
+  const setting = buildEditServerPayload(
+    { ...EDIT_FORM_VALUES, proxy_url: " http://127.0.0.1:7890 " },
+    { ...baseUi, mcpServer: { ...baseUi.mcpServer, mcp_info: { server_name: "srv", proxy_url: "socks5://old:1080" } } },
+  );
+  expect(setting.kind).toBe("ok");
+  if (setting.kind !== "ok") throw new Error("Expected valid MCP server payload");
+  expect(setting.payload.mcp_info).toMatchObject({ server_name: "srv", proxy_url: "http://127.0.0.1:7890" });
+  expect(setting.payload.proxy_url).toBeUndefined();
+
+  const clearing = buildEditServerPayload(
+    { ...EDIT_FORM_VALUES, proxy_url: "" },
+    { ...baseUi, mcpServer: { ...baseUi.mcpServer, mcp_info: { server_name: "srv", proxy_url: "http://127.0.0.1:7890" } } },
+  );
+  expect(clearing.kind).toBe("ok");
+  if (clearing.kind !== "ok") throw new Error("Expected valid MCP server payload");
+  expect(clearing.payload.mcp_info?.proxy_url).toBeUndefined();
+  expect(clearing.payload.mcp_info?.server_name).toBe("srv");
+});

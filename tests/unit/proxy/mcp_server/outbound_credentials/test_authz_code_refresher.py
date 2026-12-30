@@ -36,6 +36,7 @@ class _Server:
         self.upstream_resource = upstream_resource
         self.url = url
         self.server_id = server_id
+        self.proxy_url = None
 
     @property
     def effective_token_url(self):

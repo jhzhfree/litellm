@@ -102,7 +102,12 @@ def to_server_spec(server: MCPServer) -> ServerSpec | None:
         case None | MCPAuth.none:
             if server.is_oauth_passthrough:
                 return None  # passthrough is not migrated yet -> defer to v1
-            return ServerSpec(server_id=server.server_id, resource=resource, config=NoneConfig())
+            return ServerSpec(
+                server_id=server.server_id,
+                resource=resource,
+                config=NoneConfig(),
+                proxy_url=server.proxy_url,
+            )
         case MCPAuth.api_key:
             return _shared_key_spec(server, resource, "X-API-Key", "")
         case MCPAuth.bearer_token:
@@ -118,7 +123,12 @@ def to_server_spec(server: MCPServer) -> ServerSpec | None:
         case MCPAuth.oauth2_id_jag:
             return _id_jag_spec(server, resource)
         case MCPAuth.true_passthrough | MCPAuth.oauth_delegate:
-            return ServerSpec(server_id=server.server_id, resource=resource, config=PassthroughConfig())
+            return ServerSpec(
+                server_id=server.server_id,
+                resource=resource,
+                config=PassthroughConfig(),
+                proxy_url=server.proxy_url,
+            )
         case MCPAuth.oauth2_token_exchange:
             return _token_exchange_spec(server, resource)
         case MCPAuth.aws_sigv4:
@@ -140,6 +150,7 @@ def _oauth2_spec(server: MCPServer, resource: str) -> ServerSpec | None:
             server_id=server.server_id,
             resource=resource,
             config=AuthorizationCodeConfig(header_name=token_header(server)),
+            proxy_url=server.proxy_url,
         )
     return None
 
@@ -156,6 +167,7 @@ def _client_credentials_spec(server: MCPServer, resource: str) -> ServerSpec:
     return ServerSpec(
         server_id=server.server_id,
         resource=resource,
+        proxy_url=server.proxy_url,
         config=ClientCredentialsConfig(
             profile_id=server.auth_profile_id,
             header_name=token_header(server),
@@ -179,6 +191,7 @@ def _token_exchange_spec(server: MCPServer, resource: str) -> ServerSpec:
     return ServerSpec(
         server_id=server.server_id,
         resource=resource,
+        proxy_url=server.proxy_url,
         config=TokenExchangeConfig(
             header_name=token_header(server),
             profile=profile,
@@ -215,6 +228,7 @@ def _shared_key_spec(
     return ServerSpec(
         server_id=server.server_id,
         resource=resource,
+        proxy_url=server.proxy_url,
         config=ApiKeyConfig(
             header_name=server.upstream_token_header or header_name,
             value_prefix=value_prefix,
@@ -244,6 +258,7 @@ def _id_jag_spec(server: MCPServer, resource: str) -> ServerSpec | None:
     return ServerSpec(
         server_id=server.server_id,
         resource=resource,
+        proxy_url=server.proxy_url,
         config=IdJagConfig(
             header_name=token_header(server),
             org_token_endpoint=org_token_endpoint,

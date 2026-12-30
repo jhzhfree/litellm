@@ -13597,6 +13597,11 @@
         "label": "MCP Server URL",
         "required": "Please enter a server URL"
       },
+      "proxyUrl": {
+        "label": "Outbound Proxy URL",
+        "placeholder": "http://127.0.0.1:7890",
+        "tooltip": "Route requests for this MCP server through an HTTP or SOCKS5 proxy when it is not directly reachable. Leave empty to connect directly."
+      },
       "maxConcurrentRequests": {
         "label": "Max Concurrent Requests (optional)",
         "tooltip": "Maximum number of tool calls AI-SecurityGw will run against this server at the same time. Additional calls wait for a free slot. Leave blank for no limit.",
@@ -13655,6 +13660,9 @@
         "specUrl": "OpenAPI Spec URL",
         "specUrlTooltip": "URL to an OpenAPI specification (JSON or YAML). MCP tools will be automatically generated from the API endpoints defined in the spec.",
         "specUrlRequired": "Please enter an OpenAPI spec URL",
+        "proxyUrl": "Outbound Proxy URL",
+        "proxyUrlPlaceholder": "http://127.0.0.1:7890",
+        "proxyUrlTooltip": "Route requests for this MCP server through an HTTP or SOCKS5 proxy when it is not directly reachable. Leave empty to connect directly.",
         "maxConcurrentRequests": "Max Concurrent Requests (optional)",
         "maxConcurrentRequestsTooltip": "Maximum number of tool calls AI-SecurityGw will run against this server at the same time. Additional calls wait for a free slot. Leave blank for no limit.",
         "maxConcurrentRequestsPlaceholder": "e.g. 10",
@@ -14852,7 +14860,8 @@
       "validation": {
         "invalidUrl": "Please enter a valid URL (e.g., http://service-name.domain:1234/path or https://example.com)",
         "invalidServerName": "Cannot contain '-' (hyphen) or spaces. Please use '_' (underscore) instead.",
-        "invalidToolDisplayName": "Only letters, digits, underscores, and hyphens are allowed (no spaces)."
+        "invalidToolDisplayName": "Only letters, digits, underscores, and hyphens are allowed (no spaces).",
+        "invalidProxyUrl": "Enter a valid http, https, socks5 or socks5h URL"
       }
     },
     "serverCostDisplay": {

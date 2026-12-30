@@ -4249,7 +4249,7 @@ class TestPreviewOpenAPITools:
     async def test_preview_sanitizes_slash_in_operation_id(self, monkeypatch):
         import re
 
-        async def fake_load_spec(spec_path):  # noqa: ANN001
+        async def fake_load_spec(spec_path, *, proxy_url=None):  # noqa: ANN001
             return {
                 "paths": {
                     "/repos/{owner}/{repo}/actions/jobs/{job_id}/logs": {
@@ -4326,7 +4326,7 @@ class TestPreviewOpenAPITools:
             }
         }
 
-        async def fake_load_spec(spec_path):  # noqa: ANN001
+        async def fake_load_spec(spec_path, *, proxy_url=None):  # noqa: ANN001
             return spec
 
         monkeypatch.setattr(
@@ -5048,6 +5048,35 @@ async def test_preview_client_honors_per_server_ssl_verify(
 
     async def inspect_client(client: MCPClient) -> bool | None:
         return client.ssl_verify
+
+    assert await rest_endpoints._execute_with_mcp_client(payload, inspect_client) == expected
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    ("mcp_info", "expected"),
+    (
+        (None, None),
+        ({}, None),
+        ({"proxy_url": "http://127.0.0.1:7890"}, "http://127.0.0.1:7890"),
+        ({"proxy_url": "socks5://127.0.0.1:1080"}, "socks5://127.0.0.1:1080"),
+    ),
+)
+async def test_preview_client_honors_per_server_proxy_url(
+    mcp_info: dict[str, str] | None, expected: str | None
+) -> None:
+    from litellm.mcp_client.client import MCPClient
+
+    payload: Final = NewMCPServerRequest(
+        server_name="preview",
+        url="http://127.0.0.1:9/mcp",
+        transport="http",
+        auth_type=MCPAuth.none,
+        mcp_info=mcp_info,
+    )
+
+    async def inspect_client(client: MCPClient) -> str | None:
+        return client.proxy_url
 
     assert await rest_endpoints._execute_with_mcp_client(payload, inspect_client) == expected
 

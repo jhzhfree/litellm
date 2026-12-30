@@ -128,6 +128,7 @@ from litellm.types.mcp import (
     credential_redirect_hook,
     has_header,
     validate_mcp_protocol_transport,
+    validate_mcp_proxy_url,
     without_header,
 )
 
@@ -603,6 +604,7 @@ class MCPClient:
         protocol_version: MCPUpstreamProtocol = "auto",
         skip_tool_output_validation: bool = False,
         upstream_transport: httpx2.AsyncBaseTransport | None = None,
+        proxy_url: str | None = None,
     ):
         self.protocol_version: MCPUpstreamProtocol = TypeAdapter[MCPUpstreamProtocol](
             MCPUpstreamProtocol
@@ -623,6 +625,7 @@ class MCPClient:
         self.stdio_config: MCPStdioConfig | None = stdio_config
         self.extra_headers: dict[str, str] | None = extra_headers
         self.ssl_verify: VerifyTypes | None = ssl_verify
+        self.proxy_url: str | None = validate_mcp_proxy_url(proxy_url)
         self._aws_auth: httpx2.Auth | None = aws_auth
         # A pre-resolved httpx2.Auth (e.g. from the v2 credential resolver) attached to the
         # upstream client's auth= slot, taking precedence over the SigV4 aws_auth.
@@ -1114,6 +1117,7 @@ class MCPClient:
                 timeout=timeout,
                 auth=effective_auth,
                 verify=ssl_config,
+                proxy=self.proxy_url,
                 follow_redirects=True,
                 event_hooks=MappingProxyType(
                     {

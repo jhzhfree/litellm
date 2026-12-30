@@ -13597,6 +13597,11 @@
         "label": "MCP 服务器 URL",
         "required": "请输入服务器 URL"
       },
+      "proxyUrl": {
+        "label": "出站代理地址",
+        "placeholder": "http://127.0.0.1:7890",
+        "tooltip": "当无法直连时，通过 HTTP 或 SOCKS5 代理连接该 MCP 服务器，留空则直连。"
+      },
       "maxConcurrentRequests": {
         "label": "最大并发请求数（可选）",
         "tooltip": "AI安全网关 对此服务同时执行的工具调用数上限，超出的调用会等待空闲位置。留空表示不限制。",
@@ -13655,6 +13660,9 @@
         "specUrl": "OpenAPI 规范 URL",
         "specUrlTooltip": "OpenAPI 规范的 URL，支持 JSON 或 YAML。将根据规范中定义的 API 端点自动生成 MCP 工具。",
         "specUrlRequired": "请输入 OpenAPI 规范 URL",
+        "proxyUrl": "出站代理地址",
+        "proxyUrlPlaceholder": "http://127.0.0.1:7890",
+        "proxyUrlTooltip": "当无法直连时，通过 HTTP 或 SOCKS5 代理连接该 MCP 服务器，留空则直连。",
         "maxConcurrentRequests": "最大并发请求数（可选）",
         "maxConcurrentRequestsTooltip": "AI安全网关 对此服务同时执行的工具调用数上限，超出的调用会等待空闲位置。留空表示不限制。",
         "maxConcurrentRequestsPlaceholder": "例如 10",
@@ -14852,7 +14860,8 @@
       "validation": {
         "invalidUrl": "请输入有效的 URL，例如 http://service-name.domain:1234/path 或 https://example.com",
         "invalidServerName": "不能包含连字符或空格，请改用下划线。",
-        "invalidToolDisplayName": "仅允许字母、数字、下划线和连字符，不允许空格。"
+        "invalidToolDisplayName": "仅允许字母、数字、下划线和连字符，不允许空格。",
+        "invalidProxyUrl": "请输入有效的 http、https、socks5 或 socks5h 地址"
       }
     },
     "serverCostDisplay": {

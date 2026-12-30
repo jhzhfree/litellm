@@ -126,7 +126,12 @@ class MCPOAuth2TokenCache(InMemoryCache):
         Returns ``(access_token, ttl_seconds)`` where ttl accounts for the
         expiry buffer so the cache entry expires before the real token does.
         """
-        client: Final = get_async_httpx_client(llm_provider=httpxSpecialProvider.MCP)
+        proxy_url: Final = server.proxy_url
+        client: Final = (
+            get_async_httpx_client(llm_provider=httpxSpecialProvider.MCP, params={"proxy_url": proxy_url})
+            if proxy_url
+            else get_async_httpx_client(llm_provider=httpxSpecialProvider.MCP)
+        )
 
         token_url: Final = server.effective_token_url
         if not server.client_id or not server.client_secret or not token_url:

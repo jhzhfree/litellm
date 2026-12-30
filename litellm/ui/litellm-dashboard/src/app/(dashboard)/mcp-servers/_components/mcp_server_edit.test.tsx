@@ -351,6 +351,43 @@ describe("MCPServerEdit (delegate auth)", () => {
     expect(payload.delegate_auth_to_upstream).toBe(false);
   });
 
+  it("loads the saved outbound proxy URL and saves edits into mcp_info", async () => {
+    vi.mocked(networking.updateMCPServer).mockResolvedValue({ ...interactiveOAuthServer });
+
+    render(
+      <MCPServerEdit
+        mcpServer={{
+          ...interactiveOAuthServer,
+          auth_type: "none",
+          mcp_info: { server_name: "OAuthServer", proxy_url: "http://127.0.0.1:7890" },
+        }}
+        accessToken="access-token"
+        onCancel={vi.fn()}
+        onSuccess={vi.fn()}
+        availableAccessGroups={[]}
+      />,
+    );
+
+    const proxyInput = await screen.findByLabelText("Outbound Proxy URL");
+    expect(proxyInput).toHaveValue("http://127.0.0.1:7890");
+    await act(async () => {
+      fireEvent.change(proxyInput, { target: { value: "socks5://127.0.0.1:1080" } });
+    });
+
+    const saveButtons = screen.getAllByRole("button", { name: "Save Changes" });
+    await act(async () => {
+      fireEvent.click(saveButtons[0]);
+    });
+
+    await waitFor(() => {
+      expect(networking.updateMCPServer).toHaveBeenCalledTimes(1);
+    });
+
+    const [, payload] = vi.mocked(networking.updateMCPServer).mock.calls[0];
+    expect(payload.mcp_info).toMatchObject({ proxy_url: "socks5://127.0.0.1:1080" });
+    expect(payload.proxy_url).toBeUndefined();
+  });
+
   it("does not enable oauth_passthrough for an oauth2 server", async () => {
     vi.mocked(networking.updateMCPServer).mockResolvedValue({
       ...interactiveOAuthServer,

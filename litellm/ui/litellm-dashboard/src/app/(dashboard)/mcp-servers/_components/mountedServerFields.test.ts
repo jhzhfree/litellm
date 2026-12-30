@@ -241,13 +241,13 @@ const expectCreateSets = (
 
 describe("edit root: exact mounted set per auth configuration", () => {
   it("http + none", () => {
-    expectEditSets(HTTP_NONE, { root: [...ALWAYS, "url", "auth_type", "env_vars", ...PERMS], credentials: [] });
+    expectEditSets(HTTP_NONE, { root: [...ALWAYS, "url", "proxy_url", "auth_type", "env_vars", ...PERMS], credentials: [] });
   });
 
   it("http + api_key", () => {
     expectEditSets(
       { transport: "http", auth_type: "api_key" },
-      { root: [...ALWAYS, "url", "auth_type", "env_vars", ...PERMS], credentials: ["auth_value"] },
+      { root: [...ALWAYS, "url", "proxy_url", "auth_type", "env_vars", ...PERMS], credentials: ["auth_value"] },
     );
   });
 
@@ -258,6 +258,7 @@ describe("edit root: exact mounted set per auth configuration", () => {
         root: [
           ...ALWAYS,
           "url",
+          "proxy_url",
           "auth_type",
           "oauth_flow_type",
           "token_url",
@@ -284,6 +285,7 @@ describe("edit root: exact mounted set per auth configuration", () => {
         root: [
           ...ALWAYS,
           "url",
+          "proxy_url",
           "auth_type",
           "oauth_flow_type",
           "issuer",
@@ -315,6 +317,7 @@ describe("edit root: exact mounted set per auth configuration", () => {
         root: [
           ...ALWAYS,
           "url",
+          "proxy_url",
           "auth_type",
           "token_exchange_profile",
           "token_exchange_endpoint",
@@ -335,6 +338,7 @@ describe("edit root: exact mounted set per auth configuration", () => {
         root: [
           ...ALWAYS,
           "url",
+          "proxy_url",
           "auth_type",
           "token_exchange_profile",
           "token_exchange_endpoint",
@@ -353,6 +357,7 @@ describe("edit root: exact mounted set per auth configuration", () => {
         root: [
           ...ALWAYS,
           "url",
+          "proxy_url",
           "auth_type",
           "token_exchange_endpoint",
           "audience",
@@ -379,7 +384,7 @@ describe("edit root: exact mounted set per auth configuration", () => {
     expectEditSets(
       { transport: "http", auth_type: "true_passthrough" },
       {
-        root: [...ALWAYS, "url", "auth_type", "dcr_bridge", "env_vars", ...PERMS],
+        root: [...ALWAYS, "url", "proxy_url", "auth_type", "dcr_bridge", "env_vars", ...PERMS],
         credentials: ["client_id", "client_secret"],
       },
     );
@@ -388,7 +393,7 @@ describe("edit root: exact mounted set per auth configuration", () => {
   it("openapi + none", () => {
     expectEditSets(
       { transport: "openapi", auth_type: "none" },
-      { root: [...ALWAYS, "spec_path", "auth_type", "env_vars", ...PERMS], credentials: [] },
+      { root: [...ALWAYS, "spec_path", "proxy_url", "auth_type", "env_vars", ...PERMS], credentials: [] },
     );
   });
 });
@@ -397,7 +402,7 @@ describe("create root: exact mounted set per configuration", () => {
   it("http + none", () => {
     expectCreateSets(
       { transport: "http", auth_type: "none" },
-      { root: [...ALWAYS, "source_url", "url", "auth_type", "env_vars", ...PERMS], credentials: [] },
+      { root: [...ALWAYS, "source_url", "url", "proxy_url", "auth_type", "env_vars", ...PERMS], credentials: [] },
     );
   });
 
@@ -409,6 +414,7 @@ describe("create root: exact mounted set per configuration", () => {
           ...ALWAYS,
           "source_url",
           "spec_path",
+          "proxy_url",
           "is_byok",
           "byok_description",
           "byok_api_key_help_url",
@@ -440,6 +446,7 @@ describe("create root: exact mounted set per configuration", () => {
           ...ALWAYS,
           "source_url",
           "url",
+          "proxy_url",
           "auth_type",
           "oauth_flow_type",
           "issuer",
@@ -468,7 +475,7 @@ describe("create root: exact mounted set per configuration", () => {
     expectCreateSets(
       { transport: "http", auth_type: "oauth_delegate" },
       {
-        root: [...ALWAYS, "source_url", "url", "auth_type", "dcr_bridge", "env_vars", ...PERMS],
+        root: [...ALWAYS, "source_url", "url", "proxy_url", "auth_type", "dcr_bridge", "env_vars", ...PERMS],
         credentials: ["client_id", "client_secret"],
       },
     );

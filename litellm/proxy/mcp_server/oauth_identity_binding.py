@@ -13,6 +13,7 @@ import hmac
 import json
 from collections.abc import Awaitable, Callable, Mapping, Sequence
 from dataclasses import dataclass
+from functools import partial
 from typing import Final, Literal, Protocol, TypeAlias
 
 import jwt
@@ -97,12 +98,18 @@ class BindingValidator(Protocol):
     ) -> str | None: ...
 
 
-async def _fetch_issuer_jwks(binding: MCPOAuthIdentityBinding) -> Sequence[Mapping[str, object]]:
-    jwks_url: Final[str] = binding.jwks_url or await _discover_jwks_url(binding.issuer)
+async def _fetch_issuer_jwks(
+    binding: MCPOAuthIdentityBinding, *, proxy_url: str | None = None
+) -> Sequence[Mapping[str, object]]:
+    jwks_url: Final[str] = binding.jwks_url or await _discover_jwks_url(binding.issuer, proxy_url=proxy_url)
     cached: Final = await _jwks_cache.async_get_cache(jwks_url)
     if isinstance(cached, list):
         return cached
-    client: Final = get_async_httpx_client(llm_provider=httpxSpecialProvider.Oauth2Check)
+    client: Final = (
+        get_async_httpx_client(llm_provider=httpxSpecialProvider.Oauth2Check, params={"proxy_url": proxy_url})
+        if proxy_url
+        else get_async_httpx_client(llm_provider=httpxSpecialProvider.Oauth2Check)
+    )
     response: Final = await client.get(jwks_url)
     response.raise_for_status()
     document: Final = _DECODED_JSON.validate_python(response.json())
@@ -113,9 +120,13 @@ async def _fetch_issuer_jwks(binding: MCPOAuthIdentityBinding) -> Sequence[Mappi
     return keys
 
 
-async def _discover_jwks_url(issuer: str) -> str:
+async def _discover_jwks_url(issuer: str, *, proxy_url: str | None = None) -> str:
     discovery_url: Final = f"{issuer.rstrip('/')}/.well-known/openid-configuration"
-    client: Final = get_async_httpx_client(llm_provider=httpxSpecialProvider.Oauth2Check)
+    client: Final = (
+        get_async_httpx_client(llm_provider=httpxSpecialProvider.Oauth2Check, params={"proxy_url": proxy_url})
+        if proxy_url
+        else get_async_httpx_client(llm_provider=httpxSpecialProvider.Oauth2Check)
+    )
     response: Final = await client.get(discovery_url)
     response.raise_for_status()
     metadata: Final = _DECODED_JSON.validate_python(response.json())
@@ -390,6 +401,12 @@ async def enforce_oauth_identity_binding(
     binding: Final = server.oauth_identity_binding
     if binding is None or binding.mode not in ("audit", "enforce"):
         return
+    proxy_url: Final = server.proxy_url
+    effective_jwks_fetcher: Final[JwksFetcher] = (
+        partial(_fetch_issuer_jwks, proxy_url=proxy_url)
+        if jwks_fetcher is _fetch_issuer_jwks and proxy_url
+        else jwks_fetcher
+    )
     rejection: Final = await _evaluate_binding(
         binding=binding,
         token_response=token_response,
@@ -397,7 +414,7 @@ async def enforce_oauth_identity_binding(
         grant_type=grant_type,
         server_id=server.server_id,
         refresh_ownership=refresh_ownership,
-        jwks_fetcher=jwks_fetcher,
+        jwks_fetcher=effective_jwks_fetcher,
         caller_principal_loader=caller_principal_loader,
         stored_refresh_token_loader=stored_refresh_token_loader,
         expected_nonce=expected_nonce,

@@ -220,6 +220,7 @@ async def prepare_upstream_client(
             protocol_version=protocol_version,
             resolved_auth=auth,
             upstream_transport=upstream_transport,
+            proxy_url=server.proxy_url,
         )
     transport: Final[MCPTransportType] = server.transport or MCPTransport.sse
     server_spec: Final = None if transport == MCPTransport.stdio else to_server_spec_fail_closed(server)
@@ -281,6 +282,7 @@ async def prepare_upstream_client(
                 skip_tool_output_validation=server.skip_tool_output_validation,
                 ssl_verify=server.ssl_verify,
                 upstream_transport=upstream_transport,
+                proxy_url=server.proxy_url,
                 auth_type=server.auth_type,
                 timeout=timeout,
                 extra_headers=resolved_headers,
@@ -326,6 +328,7 @@ async def prepare_upstream_client(
             skip_tool_output_validation=server.skip_tool_output_validation,
             ssl_verify=server.ssl_verify,
             upstream_transport=upstream_transport,
+            proxy_url=server.proxy_url,
             auth_type=server.auth_type,
             auth_value=auth_value,
             auth_header_name=auth_header_name,

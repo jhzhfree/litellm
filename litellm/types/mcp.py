@@ -71,6 +71,29 @@ def validate_mcp_protocol_transport(protocol_version: MCPUpstreamProtocol, trans
         raise ValueError("Modern MCP requires HTTP or stdio transport")
 
 
+_MCP_PROXY_SCHEMES: Final = frozenset({"http", "https", "socks5", "socks5h"})
+
+
+def validate_mcp_proxy_url(value: object) -> str | None:
+    if value is None:
+        return None
+    if not isinstance(value, str):
+        raise ValueError("proxy_url must be a string")
+    stripped: Final = value.strip()
+    if not stripped:
+        return None
+    parsed: Final = urlsplit(stripped)
+    if parsed.scheme not in _MCP_PROXY_SCHEMES or not parsed.hostname:
+        raise ValueError(f"Invalid proxy_url {stripped!r}, expected an http, https, socks5 or socks5h URL")
+    return stripped
+
+
+def mcp_info_proxy_url(mcp_info: Mapping[str, object] | None) -> str | None:
+    if not mcp_info:
+        return None
+    return validate_mcp_proxy_url(mcp_info.get("proxy_url"))
+
+
 MCPAdvertisedVersion: TypeAlias = MCPLegacyVersion | Literal["2026-07-28"]
 MCPAdvertisedVersions: TypeAlias = Annotated[tuple[MCPAdvertisedVersion, ...], Field(min_length=1)]
 MCPDisableableCapability: TypeAlias = Literal["prompts", "resources"]

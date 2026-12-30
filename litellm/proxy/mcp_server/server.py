@@ -2150,7 +2150,9 @@ if MCP_AVAILABLE:
                             )
                         },
                     )
-                upstream_status, upstream_www_authenticate = await _probe_upstream_auth(server.url or "", "")
+                upstream_status, upstream_www_authenticate = await _probe_upstream_auth(
+                    server.url or "", "", proxy_url=server.proxy_url
+                )
                 if upstream_status == 401 and upstream_www_authenticate:
                     raise HTTPException(
                         status_code=401,
@@ -2190,6 +2192,8 @@ if MCP_AVAILABLE:
         url: str,
         auth_header: str,
         timeout: float = 5.0,
+        *,
+        proxy_url: str | None = None,
     ) -> tuple[int, str | None]:
         """JSON-RPC initialize-probe the upstream URL to check whether the token is accepted.
 
@@ -2204,7 +2208,7 @@ if MCP_AVAILABLE:
         """
         client: Final = get_async_httpx_client(
             llm_provider=httpxSpecialProvider.MCP,
-            params={"timeout": timeout},
+            params=({"timeout": timeout, "proxy_url": proxy_url} if proxy_url else {"timeout": timeout}),
         )
         probe_payload: Final = {
             "jsonrpc": "2.0",
@@ -2330,7 +2334,10 @@ if MCP_AVAILABLE:
             return
 
         probe_results: Final = await asyncio.gather(
-            *[_probe_upstream_auth(srv.url or "", auth_header) for srv, auth_header, _ in probe_targets]
+            *[
+                _probe_upstream_auth(srv.url or "", auth_header, proxy_url=srv.proxy_url)
+                for srv, auth_header, _ in probe_targets
+            ]
         )
         for (_srv, _, challenge_server_name), (probe_status, _) in zip(probe_targets, probe_results):
             if probe_status == 401:

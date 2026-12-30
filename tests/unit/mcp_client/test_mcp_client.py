@@ -4102,3 +4102,52 @@ async def test_stdio_session_that_cancels_itself_keeps_its_cancellation_message(
         await _await_stdio_session(session_whose_cleanup_times_out())
 
     assert cancellation.value.args == (SESSION_CLEANUP_TIMEOUT_MESSAGE,)
+
+
+def test_mcp_client_validates_proxy_url():
+    from litellm.mcp_client.client import MCPClient
+
+    client = MCPClient(
+        server_url="https://mcp-server.example.com/mcp",
+        transport_type=MCPTransport.http,
+        proxy_url=" socks5h://127.0.0.1:1080 ",
+    )
+    assert client.proxy_url == "socks5h://127.0.0.1:1080"
+
+    with pytest.raises(ValueError):
+        MCPClient(
+            server_url="https://mcp-server.example.com/mcp",
+            transport_type=MCPTransport.http,
+            proxy_url="ftp://127.0.0.1:21",
+        )
+
+
+@pytest.mark.asyncio
+async def test_mcp_client_factory_routes_requests_through_configured_proxy():
+    from litellm.mcp_client.client import MCPClient
+
+    seen: asyncio.Future[bytes] = asyncio.get_running_loop().create_future()
+
+    async def handle(reader: asyncio.StreamReader, writer: asyncio.StreamWriter) -> None:
+        seen.set_result(await reader.readline())
+        writer.write(b"HTTP/1.1 200 OK\r\nContent-Length: 2\r\n\r\nok")
+        await writer.drain()
+        writer.close()
+
+    proxy = await asyncio.start_server(handle, "127.0.0.1", 0)
+    sockets = proxy.sockets
+    assert sockets
+    port = int(sockets[0].getsockname()[1])
+    try:
+        client = MCPClient(
+            server_url="http://upstream.invalid/mcp",
+            transport_type=MCPTransport.http,
+            proxy_url=f"http://127.0.0.1:{port}",
+        )
+        async with client._create_httpx_client_factory()() as http:
+            response = await http.get("http://upstream.invalid/mcp")
+        assert response.status_code == 200
+        assert b"upstream.invalid" in await seen
+    finally:
+        proxy.close()
+        await proxy.wait_closed()

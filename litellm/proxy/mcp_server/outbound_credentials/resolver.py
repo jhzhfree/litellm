@@ -172,7 +172,7 @@ class UpstreamCredentialProvider:
             case PassthroughConfig():
                 return self._passthrough(subject)
             case ClientCredentialsConfig() as config:
-                return await self._client_credentials(server.server_id, config)
+                return await self._client_credentials(server.server_id, config, proxy_url=server.proxy_url)
             case TokenExchangeConfig() as config:
                 return await self._token_exchange(subject, server, config)
             case IdJagConfig() as config:
@@ -329,6 +329,7 @@ class UpstreamCredentialProvider:
                 config.client_id,
                 leg1_params,
                 config.client_auth,
+                proxy_url=server.proxy_url,
             ):
                 case Error(err):
                     return Error(err)
@@ -342,6 +343,7 @@ class UpstreamCredentialProvider:
                         config.resource_client.client_id,
                         leg2_params,
                         config.resource_client.client_auth,
+                        proxy_url=server.proxy_url,
                     )
 
         match await self._exchanged_tokens.get_or_compute(slot, _exchange, fingerprint=fingerprint):
@@ -376,7 +378,7 @@ class UpstreamCredentialProvider:
                 return Ok(PerUserOAuthBearerAuth(token.access_token, refresh_now, config))
 
     async def _client_credentials(
-        self, server_id: str, config: ClientCredentialsConfig
+        self, server_id: str, config: ClientCredentialsConfig, *, proxy_url: str | None = None
     ) -> Result[httpx2.Auth, CredError]:
         """The M2M arm: resolve a cached (or freshly minted) gateway token; no user context.
 
@@ -385,9 +387,11 @@ class UpstreamCredentialProvider:
         ``refetch``, so an upstream 401 is retried exactly once with a freshly minted token (the
         contract's invalid-token recovery); a second 401 surfaces the upstream's own error.
         """
-        match await self._client_credentials_source.get(server_id, config):
+        match await self._client_credentials_source.get(server_id, config, proxy_url=proxy_url):
             case Ok(token):
-                refetch: Final = partial(self._client_credentials_source.refetch, server_id, config)
+                refetch: Final = partial(
+                    self._client_credentials_source.refetch, server_id, config, proxy_url=proxy_url
+                )
                 return Ok(ClientCredentialsBearerAuth(token.access_token, refetch, config, granted_scopes=token.scopes))
             case Error(err):
                 return Error(err)

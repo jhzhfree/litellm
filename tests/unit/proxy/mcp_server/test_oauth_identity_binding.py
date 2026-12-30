@@ -112,6 +112,65 @@ async def test_fetch_issuer_jwks_fetches_and_caches_keys():
 
 
 @pytest.mark.asyncio
+async def test_fetch_issuer_jwks_routes_through_proxy_when_configured():
+    binding: Final = _server(jwks_url="https://idp.example.com/jwks-proxy").oauth_identity_binding
+    assert binding is not None
+    response: Final = MagicMock()
+    response.json.return_value = {"keys": [_PUBLIC_JWK]}
+    client: Final = MagicMock()
+    client.get = AsyncMock(return_value=response)
+
+    with patch(  # test-quality-ok: no HTTP dependency injection seam exists for JWKS fetching
+        "litellm.proxy.mcp_server.oauth_identity_binding.get_async_httpx_client",
+        return_value=client,
+    ) as get_client:
+        keys: Final = await _fetch_issuer_jwks(binding, proxy_url="socks5://127.0.0.1:1080")
+
+    assert keys == [_PUBLIC_JWK]
+    assert get_client.call_args.kwargs["params"] == {"proxy_url": "socks5://127.0.0.1:1080"}
+
+
+@pytest.mark.asyncio
+async def test_enforce_identity_binding_fetches_jwks_through_server_proxy():
+    server: Final = MCPServer(
+        server_id="srv-proxy",
+        name="srv-proxy",
+        url="https://mcp.example.com",
+        transport=MCPTransport.http,
+        auth_type=MCPAuth.oauth2,
+        mcp_info={"proxy_url": "http://127.0.0.1:7890"},
+        oauth_identity_binding=MCPOAuthIdentityBinding(
+            mode="enforce",
+            issuer=ISSUER,
+            audiences=[AUDIENCE],
+            jwks_url="https://idp.example.com/jwks-enforce-proxy",
+        ),
+    )
+    response: Final = MagicMock()
+    response.json.return_value = {"keys": [_PUBLIC_JWK]}
+    client: Final = MagicMock()
+    client.get = AsyncMock(return_value=response)
+    token: Final = _sign_id_token({"email": "alice@example.com", "email_verified": True})
+
+    with patch(  # test-quality-ok: no HTTP dependency injection seam exists for JWKS fetching
+        "litellm.proxy.mcp_server.oauth_identity_binding.get_async_httpx_client",
+        return_value=client,
+    ) as get_client:
+        result: Final = await enforce_oauth_identity_binding(
+            server=server,
+            token_response={"access_token": "at", "id_token": token},
+            litellm_user_id="user-a",
+            grant_type="authorization_code",
+            expected_nonce="test-nonce",
+            refresh_ownership=None,
+            caller_principal_loader=_caller_loader("alice@example.com"),
+        )
+
+    assert result is not None
+    assert get_client.call_args.kwargs["params"] == {"proxy_url": "http://127.0.0.1:7890"}
+
+
+@pytest.mark.asyncio
 async def test_fetch_issuer_jwks_rejects_malformed_document():
     binding: Final = _server(jwks_url="https://idp.example.com/jwks-invalid").oauth_identity_binding
     assert binding is not None

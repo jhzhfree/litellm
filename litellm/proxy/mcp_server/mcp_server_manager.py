@@ -246,6 +246,7 @@ from litellm.types.mcp import (
     MCPAuth,
     MCPTokenEndpointAuthMethod,
     MCPUpstreamProtocol,
+    mcp_info_proxy_url,
     without_header,
 )
 from litellm.types.mcp_server.mcp_server_manager import (
@@ -1058,7 +1059,12 @@ async def _mcp_server_reachability(
         return "unknown", "Server reachability requires an HTTP URL without embedded credentials"
 
     async def probe() -> None:
-        handler: Final = get_async_httpx_client(llm_provider="mcp_reachability")
+        proxy_url: Final = server.proxy_url
+        handler: Final = (
+            get_async_httpx_client(llm_provider="mcp_reachability", params={"proxy_url": proxy_url})
+            if proxy_url
+            else get_async_httpx_client(llm_provider="mcp_reachability")
+        )
         async with handler.client.stream(
             "GET",
             url,
@@ -1081,7 +1087,7 @@ async def _mcp_server_reachability(
 
 
 async def _openapi_spec_health(
-    spec_path: str, *, timeout: float
+    spec_path: str, *, timeout: float, proxy_url: str | None = None
 ) -> tuple[Literal["healthy", "unhealthy", "unknown"], str | None]:
     """Check specification availability, not upstream operations or user credentials."""
     from litellm.llms.custom_httpx.http_handler import HTTPResponseLimitError
@@ -1090,7 +1096,9 @@ async def _openapi_spec_health(
     if not spec_path.startswith(("http://", "https://")):
         return "unknown", "OpenAPI servers have no protocol-level health probe"
     try:
-        await asyncio.wait_for(load_openapi_spec_async(spec_path, max_bytes=10 * 1024 * 1024), timeout=timeout)
+        await asyncio.wait_for(
+            load_openapi_spec_async(spec_path, max_bytes=10 * 1024 * 1024, proxy_url=proxy_url), timeout=timeout
+        )
     except asyncio.TimeoutError:
         return "unhealthy", f"OpenAPI specification check timed out after {timeout} seconds"
     except HTTPStatusError as exc:
@@ -1103,9 +1111,12 @@ async def _openapi_spec_health(
 
 
 class _OpenAPIHealthProbe:
-    def __init__(self, spec_path: str, clock: Callable[[], float] = time.monotonic) -> None:
+    def __init__(
+        self, spec_path: str, clock: Callable[[], float] = time.monotonic, proxy_url: str | None = None
+    ) -> None:
         self.spec_path = spec_path
         self.clock = clock
+        self.proxy_url = proxy_url
         self.lock = asyncio.Lock()
         self.checked_at = float("-inf")
         self.result: tuple[Literal["healthy", "unhealthy", "unknown"], str | None, datetime.datetime] | None = None
@@ -1115,7 +1126,9 @@ class _OpenAPIHealthProbe:
             if self.result is not None and self.clock() - self.checked_at < 30.0:
                 return self.result
             try:
-                status, error = await _openapi_spec_health(self.spec_path, timeout=MCP_HEALTH_CHECK_TIMEOUT)
+                status, error = await _openapi_spec_health(
+                    self.spec_path, timeout=MCP_HEALTH_CHECK_TIMEOUT, proxy_url=self.proxy_url
+                )
             except asyncio.CancelledError:
                 return (
                     "unknown",
@@ -2257,7 +2270,11 @@ class MCPServerManager:
         self._upstream_sessions: dict[_UpstreamSessionKey, PersistentMCPSession] = {}  # mutable-ok: session registry
         self._retiring_upstream_sessions: list[tuple[str, PersistentMCPSession]] = []  # mutable-ok: session registry
         self._live_gateway_sessions: frozenset[str] = frozenset()
-        self._openapi_health_probes: Callable[[str], _OpenAPIHealthProbe] = lru_cache(maxsize=128)(_OpenAPIHealthProbe)
+        @lru_cache(maxsize=128)
+        def _openapi_health_probe(spec_path: str, proxy_url: str | None = None) -> _OpenAPIHealthProbe:
+            return _OpenAPIHealthProbe(spec_path, proxy_url=proxy_url)
+
+        self._openapi_health_probes: Callable[[str, str | None], _OpenAPIHealthProbe] = _openapi_health_probe
         self.config_mcp_servers: dict[str, MCPServer] = {}
         self._lens_fallback: BuiltinLensServer | None = None
         """
@@ -2359,12 +2376,13 @@ class MCPServerManager:
             manual_token_url=manual_token_url,
         )
         metadata: Final = await (
-            self._fetch_issuer_anchored_oauth_metadata(manual_issuer, server.url)
+            self._fetch_issuer_anchored_oauth_metadata(manual_issuer, server.url, proxy_url=server.proxy_url)
             if use_issuer_anchor and manual_issuer is not None
             else self._descovery_metadata(
                 server_url=server.url or "",
                 allow_origin_fallback=is_discovery_auth_type,
                 warn_when_no_metadata=warn_on_empty_discovery,
+                proxy_url=server.proxy_url,
             )
         )
         if use_issuer_anchor:
@@ -2919,15 +2937,19 @@ class MCPServerManager:
                 manual_token_url=manual_token_url,
             )
             discovery_deferred = should_discover and not self._oauth_discovery_on_startup
+            proxy_url: Final = mcp_info_proxy_url(mcp_info)
             if not should_discover or discovery_deferred:
                 mcp_oauth_metadata = None
             elif use_issuer_anchor and manual_issuer is not None:
-                mcp_oauth_metadata = await self._fetch_issuer_anchored_oauth_metadata(manual_issuer, server_url)
+                mcp_oauth_metadata = await self._fetch_issuer_anchored_oauth_metadata(
+                    manual_issuer, server_url, proxy_url=proxy_url
+                )
             else:
                 mcp_oauth_metadata = await self._descovery_metadata(
                     server_url=server_url,
                     allow_origin_fallback=is_discovery_auth_type,
                     warn_when_no_metadata=warn_on_empty_discovery,
+                    proxy_url=proxy_url,
                 )
 
             if use_issuer_anchor:
@@ -3186,7 +3208,7 @@ class MCPServerManager:
 
         try:
             # Load OpenAPI spec (async to avoid "called from within a running event loop")
-            spec: Final = await load_openapi_spec_async(spec_path)
+            spec: Final = await load_openapi_spec_async(spec_path, proxy_url=server.proxy_url)
 
             # Use base_url from config if provided, otherwise extract from spec
             if not base_url:
@@ -3417,15 +3439,19 @@ class MCPServerManager:
             (is_discovery_auth_type and not has_all_upstream_oauth_fields) or obo_needs_discovery
         )
         discovery_deferred: Final = needs_discovery and not self._oauth_discovery_on_startup
+        proxy_url: Final = mcp_info_proxy_url(mcp_server.mcp_info)
         if not needs_discovery or discovery_deferred:
             mcp_oauth_metadata: MCPOAuthMetadata | None = None
         elif use_issuer_anchor and manual_issuer is not None:
-            mcp_oauth_metadata = await self._fetch_issuer_anchored_oauth_metadata(manual_issuer, server_url)
+            mcp_oauth_metadata = await self._fetch_issuer_anchored_oauth_metadata(
+                manual_issuer, server_url, proxy_url=proxy_url
+            )
         else:
             mcp_oauth_metadata = await self._descovery_metadata(
                 server_url=server_url,
                 allow_origin_fallback=is_discovery_auth_type,
                 warn_when_no_metadata=warn_on_empty_discovery,
+                proxy_url=proxy_url,
             )
         if use_issuer_anchor:
             return mcp_oauth_metadata, discovery_deferred
@@ -5571,10 +5597,16 @@ class MCPServerManager:
             and base_port == target_port
         )
 
-    async def _fetch_oauth_discovery_url(self, url: str, server_url: str) -> httpx.Response:
+    async def _fetch_oauth_discovery_url(
+        self, url: str, server_url: str, *, proxy_url: str | None = None
+    ) -> httpx.Response:
         client: Final = get_async_httpx_client(
             llm_provider=httpxSpecialProvider.MCP,
-            params={"timeout": MCP_METADATA_TIMEOUT},
+            params=(
+                {"timeout": MCP_METADATA_TIMEOUT, "proxy_url": proxy_url}
+                if proxy_url
+                else {"timeout": MCP_METADATA_TIMEOUT}
+            ),
         )
         if self._is_same_authority_metadata_url(url, server_url):
             # Same-authority URLs may point at administrator-configured
@@ -5590,6 +5622,7 @@ class MCPServerManager:
         *,
         allow_origin_fallback: bool = True,
         warn_when_no_metadata: bool = False,
+        proxy_url: str | None = None,
     ) -> MCPOAuthMetadata | None:
         """Discover OAuth metadata by following RFC 9728 (protected resource metadata discovery).
 
@@ -5605,7 +5638,7 @@ class MCPServerManager:
         scopes are not a fault there.
         """
         metadata, attempts = await self._discover_metadata_recording_attempts(
-            server_url, allow_origin_fallback=allow_origin_fallback
+            server_url, allow_origin_fallback=allow_origin_fallback, proxy_url=proxy_url
         )
         if metadata is None and warn_when_no_metadata:
             verbose_logger.warning(
@@ -5622,20 +5655,27 @@ class MCPServerManager:
         server_url: str,
         *,
         allow_origin_fallback: bool,
+        proxy_url: str | None = None,
     ) -> tuple[MCPOAuthMetadata | None, tuple[str, ...]]:
         origin: Final = redact_mcp_resource_url(server_url) or "<unparseable url>"
         try:
             client: Final = get_async_httpx_client(
                 llm_provider=httpxSpecialProvider.MCP,
-                params={"timeout": MCP_METADATA_TIMEOUT},
+                params=(
+                    {"timeout": MCP_METADATA_TIMEOUT, "proxy_url": proxy_url}
+                    if proxy_url
+                    else {"timeout": MCP_METADATA_TIMEOUT}
+                ),
             )
             response: Final = await client.get(server_url)
             response.raise_for_status()
             (
                 authorization_servers,
                 resource_scopes,
-            ) = await self._attempt_well_known_discovery(server_url)
-            metadata: Final = await self._fetch_authorization_server_metadata(authorization_servers, server_url)
+            ) = await self._attempt_well_known_discovery(server_url, proxy_url=proxy_url)
+            metadata: Final = await self._fetch_authorization_server_metadata(
+                authorization_servers, server_url, proxy_url=proxy_url
+            )
             if metadata is None and not resource_scopes and authorization_servers and response.status_code == 200:
                 verbose_logger.warning(
                     "MCP OAuth discovery for %s received 200 OK without RFC 9728 challenge and no discoverable authorization metadata.",
@@ -5660,7 +5700,9 @@ class MCPServerManager:
                 metadata.scopes = resource_scopes
             return metadata, attempts
         except HTTPStatusError as exc:
-            return await self._discover_after_status_error(server_url, exc, allow_origin_fallback=allow_origin_fallback)
+            return await self._discover_after_status_error(
+                server_url, exc, allow_origin_fallback=allow_origin_fallback, proxy_url=proxy_url
+            )
         except Exception as exc:  # pragma: no cover - network/transient issues
             verbose_logger.debug("MCP OAuth discovery failed for %s: %s", server_url, exc)
             return None, (f"GET {origin}: {type(exc).__name__}: {_sanitized_error_text(exc)}",)
@@ -5671,6 +5713,7 @@ class MCPServerManager:
         exc: HTTPStatusError,
         *,
         allow_origin_fallback: bool,
+        proxy_url: str | None = None,
     ) -> tuple[MCPOAuthMetadata | None, tuple[str, ...]]:
         origin: Final = redact_mcp_resource_url(server_url) or "<unparseable url>"
         verbose_logger.debug(
@@ -5696,7 +5739,9 @@ class MCPServerManager:
             (
                 authorization_servers,
                 resource_scopes,
-            ) = await self._fetch_oauth_metadata_from_resource(resource_metadata_url, server_url)
+            ) = await self._fetch_oauth_metadata_from_resource(
+                resource_metadata_url, server_url, proxy_url=proxy_url
+            )
             lookup_attempt = (
                 None
                 if authorization_servers
@@ -5706,7 +5751,7 @@ class MCPServerManager:
             (
                 authorization_servers,
                 resource_scopes,
-            ) = await self._attempt_well_known_discovery(server_url)
+            ) = await self._attempt_well_known_discovery(server_url, proxy_url=proxy_url)
             lookup_attempt = (
                 None
                 if authorization_servers
@@ -5726,7 +5771,9 @@ class MCPServerManager:
 
         fallback_attempt = None
         if authorization_servers:
-            metadata = await self._fetch_authorization_server_metadata(authorization_servers, server_url)
+            metadata = await self._fetch_authorization_server_metadata(
+                authorization_servers, server_url, proxy_url=proxy_url
+            )
             if metadata is not None and used_origin_fallback:
                 metadata.from_origin_fallback = True
             if metadata is None:
@@ -5767,13 +5814,15 @@ class MCPServerManager:
         return resource_metadata_url, scopes
 
     async def _fetch_oauth_metadata_from_resource(
-        self, resource_metadata_url: str, server_url: str
+        self, resource_metadata_url: str, server_url: str, *, proxy_url: str | None = None
     ) -> tuple[list[str], list[str] | None]:
         if not resource_metadata_url:
             return [], None
 
         try:
-            response: Final = await self._fetch_oauth_discovery_url(resource_metadata_url, server_url)
+            response: Final = await self._fetch_oauth_discovery_url(
+                resource_metadata_url, server_url, proxy_url=proxy_url
+            )
             response.raise_for_status()
             decoded: Final = _UNTYPED_VALUE.validate_python(response.json())
         except SSRFError as exc:
@@ -5805,7 +5854,9 @@ class MCPServerManager:
 
         return authorization_servers, scopes
 
-    async def _attempt_well_known_discovery(self, server_url: str) -> tuple[list[str], list[str] | None]:
+    async def _attempt_well_known_discovery(
+        self, server_url: str, *, proxy_url: str | None = None
+    ) -> tuple[list[str], list[str] | None]:
         try:
             parsed: Final = urlparse(server_url)
         except Exception:
@@ -5827,23 +5878,25 @@ class MCPServerManager:
             (
                 authorization_servers,
                 scopes,
-            ) = await self._fetch_oauth_metadata_from_resource(url, server_url)
+            ) = await self._fetch_oauth_metadata_from_resource(url, server_url, proxy_url=proxy_url)
             if authorization_servers:
                 return authorization_servers, scopes
 
         return [], None
 
     async def _fetch_authorization_server_metadata(
-        self, authorization_servers: list[str], server_url: str
+        self, authorization_servers: list[str], server_url: str, *, proxy_url: str | None = None
     ) -> MCPOAuthMetadata | None:
         for issuer in authorization_servers:
-            metadata = await self._fetch_single_authorization_server_metadata(issuer, server_url)
+            metadata = await self._fetch_single_authorization_server_metadata(
+                issuer, server_url, proxy_url=proxy_url
+            )
             if metadata is not None:
                 return metadata
         return None
 
     async def _fetch_issuer_anchored_oauth_metadata(
-        self, issuer: str, server_url: str | None
+        self, issuer: str, server_url: str | None, *, proxy_url: str | None = None
     ) -> MCPOAuthMetadata | None:
         """RFC 8414 issuer-anchored discovery for the OAuth endpoints, with resource-driven scopes.
 
@@ -5861,7 +5914,9 @@ class MCPServerManager:
         are fetched separately and used; the resource can influence only the requested scope, which
         the authorization server and user consent bound (RFC 6749 §3.3), never the token endpoint.
         """
-        metadata: Final = await self._fetch_single_authorization_server_metadata(issuer, issuer, require_issuer=issuer)
+        metadata: Final = await self._fetch_single_authorization_server_metadata(
+            issuer, issuer, require_issuer=issuer, proxy_url=proxy_url
+        )
         if metadata is None:
             verbose_logger.warning(
                 "MCP OAuth issuer-anchored discovery for issuer %s yielded no metadata whose issuer "
@@ -5870,13 +5925,20 @@ class MCPServerManager:
             )
             return None
         resource_metadata: Final = (
-            await self._descovery_metadata(server_url, allow_origin_fallback=False) if server_url else None
+            await self._descovery_metadata(server_url, allow_origin_fallback=False, proxy_url=proxy_url)
+            if server_url
+            else None
         )
         resource_scopes: Final = resource_metadata.scopes if resource_metadata else None
         return metadata.model_copy(update={"scopes": resource_scopes})
 
     async def _fetch_single_authorization_server_metadata(
-        self, issuer_url: str, server_url: str, require_issuer: str | None = None
+        self,
+        issuer_url: str,
+        server_url: str,
+        require_issuer: str | None = None,
+        *,
+        proxy_url: str | None = None,
     ) -> MCPOAuthMetadata | None:
         try:
             parsed: Final = urlparse(issuer_url)
@@ -5900,7 +5962,7 @@ class MCPServerManager:
 
         for url in candidate_urls:
             try:
-                response = await self._fetch_oauth_discovery_url(url, server_url)
+                response = await self._fetch_oauth_discovery_url(url, server_url, proxy_url=proxy_url)
                 response.raise_for_status()
                 decoded = _UNTYPED_VALUE.validate_python(response.json())
             except SSRFError as exc:
@@ -7673,12 +7735,14 @@ class MCPServerManager:
                 from litellm.proxy.mcp_server.openapi_to_mcp_generator import (
                     request_auth_header,
                     request_extra_headers,
+                    request_proxy_url,
                     request_resolved_auth_headers,
                 )
 
                 auth_token: Final = request_auth_header.set(auth_header_value)
                 extra_token: Final = request_extra_headers.set(forwarded_headers)
                 resolved_token: Final = request_resolved_auth_headers.set(resolved_auth_headers)
+                proxy_token: Final = request_proxy_url.set(mcp_server.proxy_url)
                 try:
                     async with self._limit_outbound_concurrency(mcp_server):
                         return await self._call_openapi_tool_handler(mcp_server, name, arguments, wire_compat)
@@ -7686,6 +7750,7 @@ class MCPServerManager:
                     request_auth_header.reset(auth_token)
                     request_extra_headers.reset(extra_token)
                     request_resolved_auth_headers.reset(resolved_token)
+                    request_proxy_url.reset(proxy_token)
 
             tasks.append(asyncio.create_task(_call_openapi_via_handler()))
         else:
@@ -8088,7 +8153,9 @@ class MCPServerManager:
             )
 
         if server.spec_path:
-            spec_status, spec_error, spec_checked_at = await self._openapi_health_probes(server.spec_path).check()
+            spec_status, spec_error, spec_checked_at = await self._openapi_health_probes(
+                server.spec_path, server.proxy_url
+            ).check()
             return self.build_mcp_server_table(server).model_copy(
                 update=MappingProxyType(
                     {

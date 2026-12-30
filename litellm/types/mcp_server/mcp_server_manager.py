@@ -24,8 +24,10 @@ from litellm.types.mcp import (
     MCPTokenEndpointAuthMethod,
     MCPTransportType,
     MCPUpstreamProtocol,
+    mcp_info_proxy_url,
     normalize_upstream_header_name,
     validate_mcp_protocol_transport,
+    validate_mcp_proxy_url,
 )
 from litellm.types.mcp_server.auth_profile import MCPAuthProfiles
 
@@ -50,6 +52,8 @@ def _validate_mcp_protocol_metadata(value: dict[str, object]) -> dict[str, objec
         _TOOLS_LIST_CACHE_TTL_SECONDS.validate_python(value["tools_list_cache_ttl_seconds"], strict=True)
     if "ssl_verify" in value:
         TypeAdapter[bool](bool).validate_python(value["ssl_verify"], strict=True)
+    if "proxy_url" in value:
+        validate_mcp_proxy_url(value["proxy_url"])
     return value
 
 
@@ -411,6 +415,10 @@ class MCPServer(LiteLLMBaseModel):
     @property
     def ssl_verify(self) -> Literal[False] | None:
         return False if (self.mcp_info or {}).get("ssl_verify") is False else None
+
+    @property
+    def proxy_url(self) -> str | None:
+        return mcp_info_proxy_url(self.mcp_info)
 
     @model_validator(mode="after")
     def resolve_protocol_version(self) -> Self:

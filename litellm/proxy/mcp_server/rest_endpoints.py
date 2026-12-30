@@ -76,7 +76,7 @@ from litellm.proxy.common_utils.http_parsing_utils import (  # noqa: F401  # leg
     _safe_get_request_headers,  # pyright: ignore[reportPrivateUsage,reportUnusedImport]  # backwards-compatible package export
     safe_get_request_headers,
 )
-from litellm.types.mcp import MCPAuth
+from litellm.types.mcp import MCPAuth, mcp_info_proxy_url
 from litellm.types.utils import CallTypes, StandardLoggingMCPToolCall
 
 
@@ -1814,7 +1814,7 @@ if MCP_AVAILABLE:
                 "message": _connection_error_message(e, request.url, effective_timeout),
             }
 
-    async def _preview_openapi_tools(spec_path: str) -> dict[str, object]:
+    async def _preview_openapi_tools(spec_path: str, proxy_url: str | None = None) -> dict[str, object]:
         """Generate tool previews from an OpenAPI spec without creating a server."""
         from litellm.proxy.mcp_server.openapi_to_mcp_generator import (
             OPENAPI_TOOL_NAME_MAX_LEN,
@@ -1825,7 +1825,7 @@ if MCP_AVAILABLE:
         )
 
         try:
-            spec: Final = await load_openapi_spec_async(spec_path)
+            spec: Final = await load_openapi_spec_async(spec_path, proxy_url=proxy_url)
             paths: Final = spec.get("paths", {})
             components: Final = spec.get("components", {})
             tools: Final[list[dict[str, object]]] = []
@@ -1931,7 +1931,9 @@ if MCP_AVAILABLE:
 
         # For OpenAPI spec servers, generate tools from the spec directly
         if staged.request.spec_path:
-            return await _preview_openapi_tools(staged.request.spec_path)
+            return await _preview_openapi_tools(
+                staged.request.spec_path, mcp_info_proxy_url(staged.request.mcp_info)
+            )
 
         async def _list_tools_operation(client: MCPClient):
             # Bound the whole pagination walk: without this the preview is limited only by the

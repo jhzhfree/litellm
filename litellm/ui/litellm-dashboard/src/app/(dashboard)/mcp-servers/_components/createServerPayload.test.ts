@@ -319,4 +319,13 @@ describe("buildCreateServerPayload mcp_info", () => {
     expect((skipped.mcp_info as Record<string, unknown>).ssl_verify).toBe(false);
     expect(skipped.skip_ssl_verification).toBeUndefined();
   });
+
+  it("stores a trimmed proxy_url in mcp_info only when set", () => {
+    const defaultPayload = payloadOf(build({ auth_type: "none" }));
+    expect((defaultPayload.mcp_info as Record<string, unknown>).proxy_url).toBeUndefined();
+
+    const proxied = payloadOf(build({ auth_type: "none", proxy_url: " socks5h://127.0.0.1:1080 " }));
+    expect((proxied.mcp_info as Record<string, unknown>).proxy_url).toBe("socks5h://127.0.0.1:1080");
+    expect(proxied.proxy_url).toBeUndefined();
+  });
 });

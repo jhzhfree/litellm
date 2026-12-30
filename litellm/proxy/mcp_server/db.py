@@ -2410,7 +2410,12 @@ async def refresh_user_oauth_token(
             "refresh_token": refresh_token,
             **token_request.body,
         }
-        async_client: Final = get_async_httpx_client(llm_provider=httpxSpecialProvider.Oauth2Check)
+        proxy_url: Final = server.proxy_url
+        async_client: Final = (
+            get_async_httpx_client(llm_provider=httpxSpecialProvider.Oauth2Check, params={"proxy_url": proxy_url})
+            if proxy_url
+            else get_async_httpx_client(llm_provider=httpxSpecialProvider.Oauth2Check)
+        )
         response: Final = await async_client.post(
             token_url,
             headers={"Accept": "application/json", **token_request.headers},

@@ -1523,7 +1523,12 @@ async def exchange_token_with_server(
             refresh_ownership=refresh_ownership,
         )
 
-    async_client: Final = get_async_httpx_client(llm_provider=httpxSpecialProvider.Oauth2Check)
+    proxy_url: Final = resolved_server.proxy_url
+    async_client: Final = (
+        get_async_httpx_client(llm_provider=httpxSpecialProvider.Oauth2Check, params={"proxy_url": proxy_url})
+        if proxy_url
+        else get_async_httpx_client(llm_provider=httpxSpecialProvider.Oauth2Check)
+    )
     try:
         response: Final = await async_client.post(
             token_url,
@@ -2144,6 +2149,7 @@ async def _post_dcr_registration(
     registration_url: str,
     register_data: Mapping[str, object],
     server_id: str,
+    proxy_url: str | None = None,
 ) -> httpx.Response:
     """POST an RFC 7591 registration to the upstream and return its response, relaying a classified
     upstream rejection instead of a generic 500 and failing loud on an absent response."""
@@ -2151,7 +2157,11 @@ async def _post_dcr_registration(
         "Content-Type": "application/json",
         "Accept": "application/json",
     }
-    async_client: Final = get_async_httpx_client(llm_provider=httpxSpecialProvider.Oauth2Register)
+    async_client: Final = (
+        get_async_httpx_client(llm_provider=httpxSpecialProvider.Oauth2Register, params={"proxy_url": proxy_url})
+        if proxy_url
+        else get_async_httpx_client(llm_provider=httpxSpecialProvider.Oauth2Register)
+    )
     try:
         response: Final = await async_client.post(
             registration_url,
@@ -2218,6 +2228,7 @@ async def mint_ephemeral_dcr_client(request: Request, mcp_server: MCPServer) -> 
             registration_url=registration_url,
             register_data=register_data,
             server_id=mcp_server.server_id,
+            proxy_url=mcp_server.proxy_url,
         )
         try:
             registration: Final = _DcrClientRegistration.model_validate_json(response.text)
@@ -2406,6 +2417,7 @@ async def register_client_with_server(
         registration_url=registration_url,
         register_data=register_data,
         server_id=resolved_server.server_id,
+        proxy_url=resolved_server.proxy_url,
     )
 
     token_response: Final = _DECODED_JSON.validate_python(response.json())
@@ -3042,7 +3054,12 @@ async def fetch_upstream_oauth_protected_resource(
         if upstream.path and upstream.path not in ("", "/"):
             candidates.append(f"{host_base}/.well-known/oauth-protected-resource{upstream.path.rstrip('/')}")
 
-        async_client: Final = get_async_httpx_client(llm_provider=httpxSpecialProvider.Oauth2Check)
+        proxy_url: Final = mcp_server.proxy_url
+        async_client: Final = (
+            get_async_httpx_client(llm_provider=httpxSpecialProvider.Oauth2Check, params={"proxy_url": proxy_url})
+            if proxy_url
+            else get_async_httpx_client(llm_provider=httpxSpecialProvider.Oauth2Check)
+        )
 
         network_errors: Final[list[Exception]] = []
         for candidate in candidates:

@@ -80,6 +80,8 @@ class TokenEndpointClient:
         client_id: str,
         grant_params: Mapping[str, str],
         client_auth: ClientAuth,
+        *,
+        proxy_url: str | None = None,
     ) -> Result[ExchangedToken, CredError]:
         try:
             data: Final = {**grant_params, **_client_auth_params(endpoint, client_id, client_auth)}
@@ -92,7 +94,7 @@ class TokenEndpointClient:
                 )
             )
         try:
-            raw: Final = await _post_form(endpoint, data)
+            raw: Final = await _post_form(endpoint, data, proxy_url=proxy_url)
         except httpx.HTTPStatusError as exc:
             verbose_proxy_logger.warning(
                 "MCP token endpoint %s failed with status %s", endpoint, exc.response.status_code
@@ -236,14 +238,20 @@ def _cache_ttl_seconds(expires_in: int | None) -> int:
     )
 
 
-async def _post_form(endpoint: str, data: dict[str, str]) -> object:
+async def _post_form(endpoint: str, data: dict[str, str], *, proxy_url: str | None = None) -> object:
     # litellm's httpx handler and httpx.Response are only partially typed; the token endpoint
     # returns a JSON object that `_TokenEndpointResponse` validates, so the untyped boundary is
     # contained here. A non-2xx raises `httpx.HTTPStatusError`, an unreachable endpoint raises
     # `httpx.RequestError` (or litellm's `Timeout`, which the handler substitutes for
     # `httpx.TimeoutException`), and a non-JSON body raises `json.JSONDecodeError`; `fetch` maps
     # each to a CredError.
-    client = get_async_httpx_client(llm_provider=httpxSpecialProvider.MCP)  # pyright: ignore[reportUnknownVariableType]  # litellm http handler is untyped
+    client = (  # pyright: ignore[reportUnknownVariableType]  # litellm http handler is untyped
+        get_async_httpx_client(
+            llm_provider=httpxSpecialProvider.MCP, params={"proxy_url": proxy_url}
+        )  # pyright: ignore[reportUnknownVariableType]  # litellm http handler is untyped
+        if proxy_url
+        else get_async_httpx_client(llm_provider=httpxSpecialProvider.MCP)  # pyright: ignore[reportUnknownVariableType]  # litellm http handler is untyped
+    )
     response = await client.post(endpoint, data=data)  # pyright: ignore[reportUnknownMemberType,reportUnknownVariableType]  # litellm http handler is untyped
     response.raise_for_status()
     return response.json()  # pyright: ignore[reportAny]  # untyped JSON; validated by _TokenEndpointResponse in fetch

@@ -108,7 +108,7 @@ async def _persist_credential(
 
 
 async def _post_token_endpoint(
-    url: str, form: dict[str, str], headers: dict[str, str]
+    url: str, form: dict[str, str], headers: dict[str, str], proxy_url: str | None = None
 ) -> AuthorizationCodeTokenSuccess | AuthorizationCodeTokenDenied | AuthorizationCodeTokenUnreachable:
     from litellm.llms.custom_httpx.http_handler import (  # noqa: PLC0415
         get_async_httpx_client,  # pyright: ignore
@@ -118,7 +118,11 @@ async def _post_token_endpoint(
     provider: Final = httpxSpecialProvider.Oauth2Check
     request_headers: Final = {"Accept": "application/json", **headers}
     try:
-        client: Final = get_async_httpx_client(llm_provider=provider)  # pyright: ignore
+        client: Final = (  # pyright: ignore
+            get_async_httpx_client(llm_provider=provider, params={"proxy_url": proxy_url})
+            if proxy_url
+            else get_async_httpx_client(llm_provider=provider)  # pyright: ignore
+        )
         response: Final = await client.post(url, headers=request_headers, data=form)  # pyright: ignore
         response.raise_for_status()  # pyright: ignore
     except httpx.HTTPStatusError as exc:
@@ -263,7 +267,11 @@ def _build_per_user_oauth_token_store(
 ) -> tuple[CachedOAuthTokenStore, bool]:
     backend, coordinator, uses_redis = _runtime_backend_and_coordinator()
     refresher: Final = AuthorizationCodeRefresher(
-        server_lookup, _post_token_endpoint, _persist_credential, revoke=_revoke_credential
+        server_lookup,
+        _post_token_endpoint,
+        _persist_credential,
+        proxy_token_endpoint=_post_token_endpoint,
+        revoke=_revoke_credential,
     )
     refreshing: Final = RefreshingTokenStore(
         V2PerUserTokenStore(partial(_read_bound_credential, server_lookup)), refresher, coordinator=coordinator

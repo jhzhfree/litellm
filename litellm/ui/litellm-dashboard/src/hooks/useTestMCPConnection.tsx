@@ -140,7 +140,7 @@ export const useTestMCPConnection = ({
       const baseMcpInfo = Object.fromEntries(
         Object.entries(
           formValues.mcp_info && typeof formValues.mcp_info === "object" ? formValues.mcp_info : {},
-        ).filter(([key]) => key !== "ssl_verify"),
+        ).filter(([key]) => key !== "ssl_verify" && key !== "proxy_url"),
       );
 
       const mcpServerConfig: MCPServerConfig = {
@@ -156,6 +156,9 @@ export const useTestMCPConnection = ({
         mcp_info: {
           ...baseMcpInfo,
           ...(formValues.skip_ssl_verification === true ? { ssl_verify: false } : {}),
+          ...(typeof formValues.proxy_url === "string" && formValues.proxy_url.trim() !== ""
+            ? { proxy_url: formValues.proxy_url.trim() }
+            : {}),
         },
         static_headers: staticHeaders,
       };
@@ -224,6 +227,7 @@ export const useTestMCPConnection = ({
     oauthAccessToken,
     canFetchTools,
     formValues.skip_ssl_verification,
+    formValues.proxy_url,
     staticHeadersKey,
     credentialsKey,
   ]);

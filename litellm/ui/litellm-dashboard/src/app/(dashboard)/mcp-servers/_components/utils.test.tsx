@@ -6,6 +6,7 @@ import {
   getMCPNetworkAccess,
   validateMCPServerUrl,
   validateMCPServerName,
+  validateMCPProxyUrl,
   normalizeToolOverrideMap,
 } from "./utils";
 
@@ -101,6 +102,19 @@ describe("validateMCPServerName", () => {
 
   it("should reject names containing spaces", async () => {
     await expect(validateMCPServerName("my server")).rejects.toBeDefined();
+  });
+});
+
+describe("validateMCPProxyUrl", () => {
+  it("accepts empty, http and socks5 proxy URLs", async () => {
+    for (const value of ["", "http://127.0.0.1:7890", "https://proxy.example:8443", "socks5://127.0.0.1:1080", "socks5h://127.0.0.1:1080"]) {
+      await expect(validateMCPProxyUrl(value)).resolves.toBeUndefined();
+    }
+  });
+
+  it("rejects unsupported proxy schemes", async () => {
+    await expect(validateMCPProxyUrl("ftp://127.0.0.1:21")).rejects.toBeDefined();
+    await expect(validateMCPProxyUrl("127.0.0.1:7890")).rejects.toBeDefined();
   });
 });
 

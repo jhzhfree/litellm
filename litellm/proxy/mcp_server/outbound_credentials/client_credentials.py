@@ -89,13 +89,16 @@ TokenEndpointOutcome = Annotated[
 ]
 
 M2MTokenEndpointPost = Callable[[str, "dict[str, str]", "dict[str, str]"], Awaitable[TokenEndpointOutcome]]
+M2MProxyTokenEndpointPost = Callable[
+    [str, "dict[str, str]", "dict[str, str]", "str | None"], Awaitable[TokenEndpointOutcome]
+]
 
 
 _TOKEN_BODY_ADAPTER: Final[TypeAdapter[dict[str, object]]] = TypeAdapter(dict[str, object])
 
 
 async def post_client_credentials_grant(
-    url: str, form: dict[str, str], headers: dict[str, str]
+    url: str, form: dict[str, str], headers: dict[str, str], *, proxy_url: str | None = None
 ) -> TokenEndpointOutcome:
     """POST the grant to the token endpoint and classify the transport outcome.
 
@@ -113,7 +116,11 @@ async def post_client_credentials_grant(
     from litellm.types.llms.custom_http import httpxSpecialProvider  # noqa: PLC0415  # deferred with the handler import
 
     try:
-        client: Final = get_async_httpx_client(llm_provider=httpxSpecialProvider.Oauth2Check)
+        client: Final = (
+            get_async_httpx_client(llm_provider=httpxSpecialProvider.Oauth2Check, params={"proxy_url": proxy_url})
+            if proxy_url
+            else get_async_httpx_client(llm_provider=httpxSpecialProvider.Oauth2Check)
+        )
         response: Final = await client.post(  # pyright: ignore[reportUnknownMemberType]  # handler params are coarsely typed
             url, headers={"Accept": "application/json", **headers}, data=form
         )
@@ -186,6 +193,7 @@ class ClientCredentialsTokenSource:
         self,
         post: M2MTokenEndpointPost = post_client_credentials_grant,
         *,
+        post_with_proxy: M2MProxyTokenEndpointPost = post_client_credentials_grant,
         backend: TokenCacheBackend | None = None,
         default_ttl_seconds: float = 300.0,
         expiry_skew_seconds: float = 60.0,
@@ -194,6 +202,7 @@ class ClientCredentialsTokenSource:
         clock: Callable[[], float] = time.time,
     ) -> None:
         self._post = post
+        self._post_with_proxy = post_with_proxy
         self._backend: TokenCacheBackend = backend or InMemoryTokenCacheBackend(clock=clock)
         self._default_ttl_seconds = default_ttl_seconds
         self._expiry_skew_seconds = expiry_skew_seconds
@@ -205,7 +214,9 @@ class ClientCredentialsTokenSource:
         """Holders and waiters keep this lock alive until the last request leaves."""
         return self._locks.setdefault((server_id, identity_key), asyncio.Lock())
 
-    async def get(self, server_id: str, config: ClientCredentialsConfig) -> Result[OAuthToken, CredError]:
+    async def get(
+        self, server_id: str, config: ClientCredentialsConfig, *, proxy_url: str | None = None
+    ) -> Result[OAuthToken, CredError]:
         match _prepare_grant(config):
             case Error(err):
                 return Error(err)
@@ -217,13 +228,15 @@ class ClientCredentialsTokenSource:
                     cached = await self._backend.get(grant.identity_key, server_id)
                     if cached is not None:
                         return Ok(cached)
-                    return await self._fetch_and_cache(server_id, grant)
+                    return await self._fetch_and_cache(server_id, grant, proxy_url=proxy_url)
 
     async def refetch(
         self,
         server_id: str,
         config: ClientCredentialsConfig,
         failed_access_token: str,
+        *,
+        proxy_url: str | None = None,
     ) -> str | None:
         """Replace a token the upstream just 401'd; returns the fresh bearer value or ``None``.
 
@@ -241,14 +254,20 @@ class ClientCredentialsTokenSource:
                     if cached is not None and cached.access_token != failed_access_token:
                         return cached.access_token
                     await self._backend.delete(grant.identity_key, server_id)
-                    match await self._fetch_and_cache(server_id, grant):
+                    match await self._fetch_and_cache(server_id, grant, proxy_url=proxy_url):
                         case Ok(token):
                             return token.access_token
                         case Error(_):
                             return None
 
-    async def _fetch_and_cache(self, server_id: str, grant: _PreparedGrant) -> Result[OAuthToken, CredError]:
-        outcome: Final = await self._post(grant.token_url, grant.form, grant.headers)
+    async def _fetch_and_cache(
+        self, server_id: str, grant: _PreparedGrant, *, proxy_url: str | None = None
+    ) -> Result[OAuthToken, CredError]:
+        outcome: Final = (
+            await self._post_with_proxy(grant.token_url, grant.form, grant.headers, proxy_url)
+            if proxy_url
+            else await self._post(grant.token_url, grant.form, grant.headers)
+        )
         match outcome:
             case TokenEndpointUnreachable():
                 return Error(CredError.of_upstream_unavailable(f"OAuth2 token endpoint unreachable: {outcome.detail}"))

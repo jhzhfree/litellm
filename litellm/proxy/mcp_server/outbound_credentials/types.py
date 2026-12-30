@@ -503,6 +503,7 @@ class ServerSpec(LiteLLMBaseModel):
     server_id: str
     resource: str  # RFC 8707 audience URI this upstream's tokens are bound to
     config: AuthConfig
+    proxy_url: str | None = None
 
     @property
     def auth_spec_kind(self) -> AuthSpecKind:

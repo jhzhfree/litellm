@@ -63,6 +63,9 @@ AuthorizationCodeTokenOutcome: TypeAlias = (
     AuthorizationCodeTokenSuccess | AuthorizationCodeTokenDenied | AuthorizationCodeTokenUnreachable
 )
 TokenEndpointPost: TypeAlias = Callable[[str, dict[str, str], dict[str, str]], Awaitable[AuthorizationCodeTokenOutcome]]
+ProxyTokenEndpointPost: TypeAlias = Callable[
+    [str, dict[str, str], dict[str, str], str | None], Awaitable[AuthorizationCodeTokenOutcome]
+]
 
 
 class CredentialPersist(Protocol):
@@ -118,12 +121,14 @@ class AuthorizationCodeRefresher:
         token_endpoint: TokenEndpointPost,
         persist: CredentialPersist,
         *,
+        proxy_token_endpoint: ProxyTokenEndpointPost | None = None,
         revoke: CredentialRevoker | None = None,
         clock: Callable[[], float] = time.time,
         identity_validator: BindingValidator = enforce_oauth_identity_binding,
     ) -> None:
         self._server_lookup = server_lookup
         self._token_endpoint = token_endpoint
+        self._proxy_token_endpoint = proxy_token_endpoint
         self._persist = persist
         self._revoke = revoke
         self._clock = clock
@@ -174,7 +179,12 @@ class AuthorizationCodeRefresher:
             "refresh_token": token.refresh_token,
             **token_request.body,
         }
-        outcome: Final = await self._token_endpoint(token_url, form, token_request.headers)
+        proxy_url: Final = server.proxy_url
+        outcome: Final = (
+            await self._proxy_token_endpoint(token_url, form, token_request.headers, proxy_url)
+            if proxy_url and self._proxy_token_endpoint is not None
+            else await self._token_endpoint(token_url, form, token_request.headers)
+        )
         match outcome:
             case AuthorizationCodeTokenUnreachable():
                 return Error(

@@ -98,6 +98,8 @@ class _FakeTokenEndpoint:
         client_id: str,
         grant_params: Mapping[str, str],
         client_auth: ClientAuth,
+        *,
+        proxy_url=None,
     ) -> Result[ExchangedToken, CredError]:
         self.calls.append((endpoint, client_id, dict(grant_params)))
         self.auths.append(client_auth)
@@ -511,11 +513,11 @@ class _FakeM2MSource:
         self.gets: list[str] = []
         self.refetches: list[tuple[str, str]] = []
 
-    async def get(self, server_id: str, config):
+    async def get(self, server_id: str, config, *, proxy_url=None):
         self.gets.append(server_id)
         return self._result
 
-    async def refetch(self, server_id: str, config, failed_access_token: str):
+    async def refetch(self, server_id: str, config, failed_access_token: str, *, proxy_url=None):
         self.refetches.append((server_id, failed_access_token))
         return "fresh-m2m"
 
@@ -1057,7 +1059,7 @@ class _CountingTokenEndpoint:
     def __init__(self) -> None:
         self._n = 0
 
-    async def fetch(self, endpoint, client_id, grant_params, client_auth):
+    async def fetch(self, endpoint, client_id, grant_params, client_auth, *, proxy_url=None):
         await asyncio.sleep(0)
         self._n += 1
         return Ok(ExchangedToken(access_token=f"tok-{self._n}", expires_in=3600))

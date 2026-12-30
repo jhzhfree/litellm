@@ -78,6 +78,9 @@ _NON_ACCESS_ISSUED_TOKEN_TYPES: Final = frozenset(
 # second dict is the form body; the third is the client-auth headers (HTTP Basic for
 # client_secret_basic, empty for client_secret_post).
 ExchangeHttpPost = Callable[[str, "dict[str, str]", "dict[str, str]"], Awaitable["dict[str, object] | None"]]
+ProxyExchangeHttpPost = Callable[
+    [str, "dict[str, str]", "dict[str, str]", "str | None"], Awaitable["dict[str, object] | None"]
+]
 
 
 class SubjectTokenRejected(Exception):
@@ -233,6 +236,7 @@ class OboTokenExchanger:
         self,
         http_post: ExchangeHttpPost,
         *,
+        proxy_http_post: ProxyExchangeHttpPost | None = None,
         cache: TokenCacheBackend | None = None,
         coordinator: RefreshCoordinator[OAuthToken | None] | None = None,
         clock: Callable[[], float] = time.time,
@@ -241,6 +245,7 @@ class OboTokenExchanger:
         expiry_buffer_seconds: float = _EXPIRY_BUFFER_SECONDS,
     ) -> None:
         self._http_post = http_post
+        self._proxy_http_post = proxy_http_post
         self._cache: TokenCacheBackend = cache or InMemoryTokenCacheBackend(clock=clock)
         self._coordinator: RefreshCoordinator[OAuthToken | None] = coordinator or InProcessRefreshCoordinator()
         self._clock = clock
@@ -300,7 +305,12 @@ class OboTokenExchanger:
             verbose_logger.debug(
                 "Exchanging token for MCP server %s at %s (audience=%s)", server_id, endpoint, config.audience
             )
-            body: Final = await self._http_post(endpoint, form, client_auth.headers)
+            proxy_url: Final = server.proxy_url
+            body: Final = (
+                await self._proxy_http_post(endpoint, form, client_auth.headers, proxy_url)
+                if proxy_url and self._proxy_http_post is not None
+                else await self._http_post(endpoint, form, client_auth.headers)
+            )
             if body is None:
                 return None
             token: Final = self._token_from_body(body)

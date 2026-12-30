@@ -22735,7 +22735,6 @@
     "ui": {
       "title": "AI-SecurityGw Help Center",
       "subtitle": "Offline operations and security guide bundled with the UI image",
-      "backToDashboard": "Back to dashboard",
       "searchLabel": "Search help articles",
       "searchPlaceholder": "Search titles, summaries or body text, e.g. master key, XFF, MCP, budget",
       "clearSearch": "Clear search",

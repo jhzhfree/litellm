@@ -22735,7 +22735,6 @@
     "ui": {
       "title": "AI安全网关 帮助中心",
       "subtitle": "随 UI 镜像离线打包的运维与安全操作手册",
-      "backToDashboard": "返回工作台",
       "searchLabel": "搜索帮助文档",
       "searchPlaceholder": "搜索标题、摘要或正文，如 master key、XFF、MCP、预算",
       "clearSearch": "清空搜索",

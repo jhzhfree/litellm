@@ -62,9 +62,12 @@ describe("DashboardHeader breadcrumb", () => {
     expect(screen.getByText("Home")).toBeInTheDocument();
   });
 
-  it("links the help center from the header instead of showing a language selector", () => {
+  it("links the help center from the header in a new tab instead of showing a language selector", () => {
     renderDashboardHeader();
-    expect(screen.getByRole("link", { name: "Help Center" })).toHaveAttribute("href", "/ui/help");
+    const helpLink = screen.getByRole("link", { name: "Help Center" });
+    expect(helpLink).toHaveAttribute("href", "/ui/help");
+    expect(helpLink).toHaveAttribute("target", "_blank");
+    expect(helpLink).toHaveAttribute("rel", "noopener noreferrer");
     expect(screen.queryByRole("combobox", { name: /Language/ })).not.toBeInTheDocument();
   });
 

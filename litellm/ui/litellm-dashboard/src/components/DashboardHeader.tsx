@@ -57,7 +57,7 @@ export function DashboardHeaderActions({ workspace = "gateway", deploymentHealth
         role="link"
         aria-label={helpLabel}
         title={helpLabel}
-        render={<Link href={uiHref("help")} />}
+        render={<Link href={uiHref("help")} target="_blank" rel="noopener noreferrer" />}
         variant="ghost"
         size="icon-sm"
         className="text-muted-foreground"

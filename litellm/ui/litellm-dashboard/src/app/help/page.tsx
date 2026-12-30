@@ -3,7 +3,6 @@
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
-  ArrowLeft,
   BookOpen,
   ChevronRight,
   Layers,
@@ -31,7 +30,6 @@ import {
   type LocalizedText,
 } from "@/components/help/helpContent";
 import { cn } from "@/lib/cva.config";
-import { uiHref } from "@/utils/uiHref";
 
 const ROLE_FILTERS: readonly HelpRoleFilter[] = ["all", "ops", "security", "user"];
 const ROLE_LABEL_KEYS: Record<HelpRoleFilter, "help.roles.all" | "help.roles.ops" | "help.roles.security" | "help.roles.user"> = {
@@ -105,13 +103,6 @@ export default function HelpPage() {
               <p className="text-sm text-muted-foreground">{t("help.ui.subtitle")}</p>
             </div>
           </div>
-          <a
-            href={uiHref("home")}
-            className="inline-flex h-9 items-center gap-2 rounded-md border border-border bg-background px-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-          >
-            <ArrowLeft className="size-4" />
-            {t("help.ui.backToDashboard")}
-          </a>
         </div>
       </header>
 

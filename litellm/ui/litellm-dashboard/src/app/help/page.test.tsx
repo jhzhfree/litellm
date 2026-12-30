@@ -20,6 +20,7 @@ describe("offline help center", () => {
 
     expect(screen.getByRole("heading", { level: 1, name: "AI安全网关 帮助中心" })).toBeInTheDocument();
     expect(screen.getByText("共 14 篇文章")).toBeInTheDocument();
+    expect(screen.queryByRole("link")).not.toBeInTheDocument();
 
     const categories = screen.getByRole("complementary", { name: "文档分类" });
     for (const name of ["安装部署", "模型接入", "密钥与预算", "审计日志", "MCP", "设备与授权", "故障排查"]) {

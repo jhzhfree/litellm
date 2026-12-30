@@ -25,7 +25,7 @@ import {
   useLogFilterLogic,
 } from "./useLogFilterLogic";
 import { useLogDetailRouting } from "./logDetailRouting";
-import { toLogQueryDate } from "./RequestLogTimeZone";
+import { logWallToMs, toLogQueryDate } from "./RequestLogTimeZone";
 import { LogDetailsDrawer } from "../detail";
 import {
   defaultLogsTimeRange,
@@ -121,7 +121,7 @@ export default function RequestLogsPanel({ accessToken, token, userRole, userID,
 
   // Follow the table's own last fetch so a live-tail refresh carries the filter
   // window with it; before the first fetch, fall back to the stored end time.
-  const windowEndBound = getLogsWindowEndBound(logsQuery.dataUpdatedAt || Date.parse(endTime));
+  const windowEndBound = getLogsWindowEndBound(logsQuery.dataUpdatedAt || logWallToMs(endTime));
   const logsWindow = useMemo(
     () => formatLogsWindow(startTime, endTime, isCustomDate, windowEndBound),
     [startTime, endTime, isCustomDate, windowEndBound],

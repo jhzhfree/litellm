@@ -8,7 +8,7 @@ import i18n from "@/i18n/i18n";
 
 afterEach(() => vi.unstubAllEnvs());
 
-it("uses one fixed Asia/Shanghai wall time for custom inputs and converts it to UTC for the query", () => {
+it("uses one fixed Asia/Shanghai wall time for custom inputs and queries it without conversion", () => {
   vi.stubEnv("TZ", "America/Chicago");
   const onQuery = vi.fn();
   const initialRange: LogsTimeRange = {
@@ -38,7 +38,7 @@ it("uses one fixed Asia/Shanghai wall time for custom inputs and converts it to 
   expect(screen.getByLabelText(endLabel)).toHaveValue("2026-12-05T03:00");
 
   fireEvent.change(screen.getByLabelText(startLabel), { target: { value: "2026-03-08T02:30" } });
-  expect(onQuery).toHaveBeenLastCalledWith({ start_date: "2026-03-07 18:30:00", end_date: "2026-12-04 19:00:00" });
+  expect(onQuery).toHaveBeenLastCalledWith({ start_date: "2026-03-08 02:30:00", end_date: "2026-12-05 03:00:00" });
   expect(screen.getByLabelText(startLabel)).toHaveValue("2026-03-08T02:30");
   expect(onQuery).toHaveBeenCalledTimes(1);
 });

@@ -14,6 +14,7 @@ import { cn } from "@/lib/cva.config";
 import {
   LOG_TIME_ZONE_WALL_FORMAT,
   toLogWallTime,
+  toLogWallTimeFromMs,
 } from "./RequestLogTimeZone";
 import { QUICK_SELECT_OPTIONS } from "../constants";
 import { getTimeRangeDisplay } from "./timeRange";
@@ -27,14 +28,17 @@ export interface LogsTimeRange {
   interval: { value: number; unit: string };
 }
 
-const relativeTimeRange = (interval: LogsTimeRange["interval"]): LogsTimeRange => ({
-  startTime: moment()
-    .subtract(interval.value, interval.unit as moment.unitOfTime.DurationConstructor)
-    .format(DATETIME_LOCAL_FORMAT),
-  endTime: moment().format(DATETIME_LOCAL_FORMAT),
-  isCustomDate: false,
-  interval,
-});
+const relativeTimeRange = (interval: LogsTimeRange["interval"]): LogsTimeRange => {
+  const endMs = Date.now();
+  const startMs =
+    endMs - moment.duration(interval.value, interval.unit as moment.unitOfTime.DurationConstructor).asMilliseconds();
+  return {
+    startTime: toLogWallTimeFromMs(startMs, DATETIME_LOCAL_FORMAT),
+    endTime: toLogWallTimeFromMs(endMs, DATETIME_LOCAL_FORMAT),
+    isCustomDate: false,
+    interval,
+  };
+};
 
 export const defaultLogsTimeRange = (): LogsTimeRange => relativeTimeRange({ value: 24, unit: "hours" });
 

@@ -9,7 +9,7 @@ import { fetchAllTeams } from "../../key_team_helpers/filter_helpers";
 import { teamListScopeUserId } from "../../../utils/roles";
 import { defaultPageSize } from "../../constants";
 import { LOGS_SORT_FIELD_MAP, type LogEntry, type LogsSortField } from "../types";
-import { LOG_QUERY_DATE_FORMAT, toLogQueryDate } from "./RequestLogTimeZone";
+import { LOG_QUERY_DATE_FORMAT, toLogQueryDate, toLogWallTimeFromMs } from "./RequestLogTimeZone";
 
 export interface PaginatedResponse {
   data: LogEntry[];
@@ -73,7 +73,7 @@ export const formatLogsWindow = (
   presetEndMs: number = Date.now(),
 ): LogsWindow => ({
   start_date: toLogQueryDate(startTime),
-  end_date: isCustomDate ? toLogQueryDate(endTime) : moment(presetEndMs).format(LOG_QUERY_DATE_FORMAT),
+  end_date: isCustomDate ? toLogQueryDate(endTime) : toLogWallTimeFromMs(presetEndMs, LOG_QUERY_DATE_FORMAT),
 });
 
 export const LOGS_WINDOW_TICK_MS = 60000;

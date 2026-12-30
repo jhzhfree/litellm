@@ -338,6 +338,13 @@ describe("formatLogsWindow", () => {
 
     expect(w.end_date > "2020-01-01 00:00:00").toBe(true);
   });
+
+  it("formats the preset end bound in Asia/Shanghai wall time", () => {
+    const endMs = Date.UTC(2026, 11, 30, 1, 35, 29);
+    const w = formatLogsWindow("2026-12-29T09:35:29", "2026-12-29T09:35:29", false, endMs);
+
+    expect(w).toEqual({ start_date: "2026-12-29 09:35:29", end_date: "2026-12-30 09:35:29" });
+  });
 });
 
 describe("getLogsWindowEndBound", () => {

@@ -88,6 +88,51 @@ describe("guardrail_garden_data logos", () => {
   });
 });
 
+describe("content filter presets", () => {
+  it("maps every content filter card to a fresh guardrail preset and no orphans remain", () => {
+    expect(LITELLM_CONTENT_FILTER_CARDS.length).toBeGreaterThan(0);
+    for (const card of LITELLM_CONTENT_FILTER_CARDS) {
+      const preset = GUARDRAIL_PRESETS[card.id];
+      expect(preset, `card ${card.id}`).toBeDefined();
+      expect(preset.defaultOn, `card ${card.id}`).toBe(false);
+      if (card.id !== "block_code_execution") {
+        expect(preset.provider, `card ${card.id}`).toBe("LitellmContentFilter");
+      }
+    }
+    const contentFilterPresetIds = Object.keys(GUARDRAIL_PRESETS).filter(
+      (id) => id.startsWith("cf_") || id === "block_code_execution",
+    );
+    expect(new Set(contentFilterPresetIds)).toEqual(new Set(LITELLM_CONTENT_FILTER_CARDS.map((card) => card.id)));
+  });
+
+  it("only keeps Chinese-capable content filter cards in the catalog", () => {
+    const ids = new Set(LITELLM_CONTENT_FILTER_CARDS.map((card) => card.id));
+    expect(ids.has("cf_cn_discrimination")).toBe(true);
+    expect(ids.has("cf_cn_illegal_activity")).toBe(true);
+    expect(ids.has("cf_cn_rights_infringement")).toBe(true);
+    expect(ids.has("cf_cn_core_values")).toBe(true);
+    expect(ids.has("cf_prompt_injection_zh")).toBe(true);
+    expect(ids.has("cf_denied_financial_zh")).toBe(true);
+    for (const removed of [
+      "cf_denied_financial",
+      "cf_denied_legal",
+      "cf_denied_medical",
+      "cf_bias_gender",
+      "cf_bias_racial",
+      "cf_bias_religious",
+      "cf_bias_sexual_orientation",
+      "cf_prompt_injection_jailbreak",
+      "cf_prompt_injection_data_exfil",
+      "cf_prompt_injection_sql",
+      "cf_prompt_injection_malicious_code",
+      "cf_prompt_injection_system_prompt",
+      "cf_toxic_abuse",
+    ]) {
+      expect(ids.has(removed), `removed card ${removed}`).toBe(false);
+    }
+  });
+});
+
 describe("decision model presets", () => {
   it("opens each decision model card as a pre_call Decision Model guardrail scoped to its provider", () => {
     const expectedProviders: Record<string, string> = {

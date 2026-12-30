@@ -40,7 +40,9 @@ interface BlockedWord {
 interface ContentCategory {
   name: string;
   display_name: string;
+  display_name_zh?: string;
   description: string;
+  description_zh?: string;
   default_action: string;
 }
 

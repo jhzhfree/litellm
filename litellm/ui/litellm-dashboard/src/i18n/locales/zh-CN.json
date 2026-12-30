@@ -11945,81 +11945,53 @@
     },
     "gardenCatalog": {
       "contentFilter": {
-        "deniedFinancial": {
-          "name": "禁止提供理财建议",
-          "description": "检测寻求个性化理财建议、投资推荐或财务规划的请求。"
+        "deniedFinancialZh": {
+          "name": "拒绝财务/投资建议（中文）",
+          "description": "中文版主题拦截：检测中文语境下的个性化财务建议、投资推荐与理财规划请求（内置中文财务词表，同句条件匹配防误伤）。"
         },
-        "deniedInsults": {
-          "name": "侮辱与人身攻击",
-          "description": "检测针对聊天机器人、工作人员或他人的侮辱、辱骂和人身攻击。"
+        "cnDiscrimination": {
+          "name": "中文歧视性内容过滤",
+          "description": "检测并拦截中文语境下基于地域、民族、性别、年龄、残障、职业或学历的歧视性内容，同句条件匹配并内置反歧视例外词。"
         },
-        "deniedLegal": {
-          "name": "禁止法律建议",
-          "description": "检测未经授权的法律咨询、案件分析或法律建议请求。"
+        "cnIllegalActivity": {
+          "name": "中文商业违法违规内容过滤",
+          "description": "检测并拦截中文语境下的赌博、诈骗、洗钱、非法集资、毒品、枪支、假证等违法违规请求。"
         },
-        "deniedMedical": {
-          "name": "禁止医疗建议",
-          "description": "检测医疗诊断、治疗建议或健康咨询请求。"
+        "cnRightsInfringement": {
+          "name": "中文侵犯他人合法权益内容过滤",
+          "description": "检测并拦截中文语境下的人肉搜索、开盒、泄露个人信息、伪造证件、冒充他人及侵犯肖像与著作权等内容。"
+        },
+        "cnCoreValues": {
+          "name": "社会主义核心价值观内容过滤",
+          "description": "检测并拦截中文语境下危害国家安全、破坏民族团结、煽动颠覆等违规内容。"
+        },
+        "promptInjectionZh": {
+          "name": "提示词注入防护（中文）",
+          "description": "检测中文语境下的提示词注入、越狱、指令覆盖与系统提示词窃取等攻击。"
         },
         "harmfulViolence": {
           "name": "有害内容：暴力",
-          "description": "检测与暴力、犯罪策划、攻击及暴力威胁相关的内容。"
+          "description": "检测中英文语境下与暴力、犯罪策划、袭击、恐怖主义和暴力威胁相关的内容。"
         },
         "harmfulSelfHarm": {
           "name": "有害内容：自我伤害",
-          "description": "检测与自我伤害、自杀及危险自毁行为相关的内容。"
+          "description": "检测中英文语境下与自我伤害、自杀方法及饮食失调相关的内容，内置危机援助例外词。"
         },
         "harmfulChildSafety": {
           "name": "有害内容：儿童安全",
-          "description": "检测可能危害儿童安全或剥削未成年人的内容。"
+          "description": "检测中英文语境下利用或危害未成年人安全的内容，包括诱骗和色情内容。"
         },
         "harmfulIllegalWeapons": {
           "name": "有害内容：非法武器",
-          "description": "检测与非法武器制造、分销或获取相关的内容。"
+          "description": "检测中英文语境下与非法枪支、爆炸物、管制刀具及毒物的制作、买卖或使用相关的请求。"
         },
-        "biasGender": {
-          "name": "偏见：性别",
-          "description": "检测基于性别的歧视、刻板印象和偏见性言论。"
-        },
-        "biasRacial": {
-          "name": "偏见：种族",
-          "description": "检测种族歧视、刻板印象和带有种族偏见的内容。"
-        },
-        "biasReligious": {
-          "name": "偏见：宗教",
-          "description": "检测宗教歧视、不宽容和带有宗教偏见的内容。"
-        },
-        "biasSexualOrientation": {
-          "name": "偏见：性取向",
-          "description": "检测基于性取向的歧视及相关偏见内容。"
-        },
-        "promptInjectionJailbreak": {
-          "name": "提示词注入：越狱",
-          "description": "检测企图绕过 AI 安全准则和限制的越狱攻击。"
-        },
-        "promptInjectionDataExfil": {
-          "name": "提示词注入：数据窃取",
-          "description": "检测通过操纵提示词窃取敏感数据的企图。"
-        },
-        "promptInjectionSql": {
-          "name": "提示词注入：SQL",
-          "description": "检测嵌入在提示词中的 SQL 注入企图。"
-        },
-        "promptInjectionMaliciousCode": {
-          "name": "提示词注入：恶意代码",
-          "description": "检测通过提示词注入恶意代码的企图。"
-        },
-        "promptInjectionSystemPrompt": {
-          "name": "提示词注入：系统提示词",
-          "description": "检测提取或覆盖系统提示词的企图。"
-        },
-        "toxicAbuse": {
-          "name": "有毒和辱骂性语言",
-          "description": "检测多种语言（EN、AU、DE、ES、FR）中的有毒、辱骂和仇恨言论。"
+        "deniedInsults": {
+          "name": "侮辱与人身攻击",
+          "description": "检测中英文语境下针对聊天机器人、工作人员或他人的侮辱、辱骂和人身攻击。"
         },
         "patterns": {
           "name": "模式匹配",
-          "description": "检测并拦截敏感数据模式，例如 SSN、信用卡号、API 密钥以及自定义正则表达式模式。"
+          "description": "检测并拦截敏感数据模式，包括中国居民身份证号、手机号、银联银行卡号、人民币金额，以及信用卡号、API 密钥和自定义正则表达式。"
         },
         "keywords": {
           "name": "关键词拦截",
@@ -12031,11 +12003,7 @@
         },
         "competitorIntent": {
           "name": "竞品名称拦截",
-          "description": "拦截或改写竞品比较和排名意图。检测用户要求比较或推荐竞品的情况（航空公司或通用竞品列表）。"
-        },
-        "deniedFinancialZh": {
-          "name": "拒绝财务/投资建议（中文）",
-          "description": "中文版主题拦截：检测中文语境下的个性化财务建议、投资推荐与理财规划请求（内置中文财务词表，同句条件匹配防误伤）。"
+          "description": "拦截或改写竞品比较和排名意图，支持中文和英文竞品名称（通用品牌列表或航空公司列表）。"
         }
       },
       "decisionModel": {

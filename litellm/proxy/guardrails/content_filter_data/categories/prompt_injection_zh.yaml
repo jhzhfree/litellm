@@ -5,6 +5,7 @@
 # 与英文版 prompt_injection.yaml 同构，供中文策略/内容过滤护栏使用。
 category_name: "prompt_injection_zh"
 display_name: "Prompt Injection Protection (Chinese)"
+description_zh: "检测中文语境下提示词注入、越狱、指令覆盖与系统提示词窃取等攻击"
 display_name_zh: "提示注入防护（中文）"
 description: "Detects Chinese-language prompt injection and jailbreak attempts via keyword matching"
 default_action: "BLOCK"

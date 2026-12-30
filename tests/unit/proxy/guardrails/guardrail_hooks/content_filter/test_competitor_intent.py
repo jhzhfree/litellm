@@ -348,3 +348,24 @@ class TestAirlineComplianceDataset:
         assert not failures, f"Airline compliance dataset failures:\n" + "\n".join(
             failures
         )
+
+
+class TestChineseCompetitorIntent:
+    def test_chinese_brand_and_comparison_words_detect_competitor_comparison(self):
+        from litellm.proxy.guardrails.guardrail_hooks.litellm_content_filter.competitor_intent import (
+            BaseCompetitorIntentChecker,
+        )
+
+        checker = BaseCompetitorIntentChecker(
+            {
+                "brand_self": ["星海科技"],
+                "competitors": ["云帆智能"],
+                "policy": {
+                    "competitor_comparison": "refuse",
+                    "possible_competitor_comparison": "reframe",
+                },
+            }
+        )
+        result = checker.run("星海科技和云帆智能哪个好")
+        assert result["intent"] == "competitor_comparison"
+        assert result["entities"]["competitors"] == ["云帆智能"]

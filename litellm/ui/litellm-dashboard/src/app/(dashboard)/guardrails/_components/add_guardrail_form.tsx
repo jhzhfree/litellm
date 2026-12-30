@@ -125,7 +125,9 @@ interface GuardrailSettings {
     content_categories?: Array<{
       name: string;
       display_name: string;
+      display_name_zh?: string;
       description: string;
+      description_zh?: string;
       default_action: string;
     }>;
   };
@@ -216,7 +218,7 @@ interface ProviderParamsResponse {
 }
 
 const AddGuardrailForm: React.FC<AddGuardrailFormProps> = ({ visible, onClose, accessToken, onSuccess, preset }) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [loading, setLoading] = useState(false);
   const [selectedProvider, setSelectedProvider] = useState<string | null>(null);
   const providerFilter = useComboboxFilter();
@@ -351,14 +353,17 @@ const AddGuardrailForm: React.FC<AddGuardrailFormProps> = ({ visible, onClose, a
           {
             id: `category-${Date.now()}`,
             category: category.name,
-            display_name: category.display_name,
+            display_name:
+              i18n.language?.toLowerCase().startsWith("zh") && category.display_name_zh
+                ? category.display_name_zh
+                : category.display_name,
             action: category.default_action as "BLOCK" | "MASK",
             severity_threshold: "medium",
           },
         ]);
       }
     }
-  }, [preset, visible, guardrailSettings, form]);
+  }, [preset, visible, guardrailSettings, form, i18n.language]);
 
   useEffect(() => {
     if (!visible || !decisionProvider || form.getValues("decision_model")) return;

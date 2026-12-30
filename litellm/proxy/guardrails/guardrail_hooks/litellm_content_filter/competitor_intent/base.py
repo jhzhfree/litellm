@@ -35,6 +35,8 @@ def normalize(text: str) -> str:
 
 def word_boundary_match(text: str, token: str) -> bool:
     """True if token appears as a word in text."""
+    if not token.isascii():
+        return token in text
     return bool(re.search(r"\b" + re.escape(token) + r"\b", text))
 
 
@@ -116,15 +118,31 @@ class BaseCompetitorIntentChecker:
                 "alternative",
                 "recommend",
                 "ranked",
+                "哪个好",
+                "哪个更好",
+                "选哪个",
+                "值不值得",
+                "对比",
+                "比较",
+                "相比",
+                "推荐",
+                "排行",
+                "排名",
+                "替代",
+                "不如",
             ]
         )
         self._domain_words: list[str] = [s.lower().strip() for s in (config.get("domain_words") or []) if s]
 
     def _classify_ambiguous(self, text: str, token: str) -> tuple[str, float]:
         """
-        Override in subclasses for industry-specific logic. Base: treat as non-competitor.
+        Override in subclasses for industry-specific logic. Base: unambiguous
+        competitor tokens resolve to COMPETITOR; ambiguous ones default to
+        non-competitor.
         """
-        return "OTHER_MEANING", 0.5
+        if token in self._ambiguous or token in self._other_meaning_tokens:
+            return "OTHER_MEANING", 0.5
+        return "COMPETITOR", 0.85
 
     def _find_matches(self, text: str) -> list[tuple[str, str, bool]]:
         """Find competitor matches; mark ambiguous (also in other-meaning set)."""
@@ -160,9 +178,9 @@ class BaseCompetitorIntentChecker:
 
         matches: Final = self._find_matches(text)
         if not matches:
-            has_comparison = any(re.search(r"\b" + re.escape(w) + r"\b", normalized) for w in self._comparison_words)
+            has_comparison = any(word_boundary_match(normalized, w) for w in self._comparison_words)
             has_domain: Final = self._domain_words and any(
-                re.search(r"\b" + re.escape(w) + r"\b", normalized) for w in self._domain_words
+                word_boundary_match(normalized, w) for w in self._domain_words
             )
             if has_comparison and has_domain:
                 evidence.append(
@@ -232,7 +250,7 @@ class BaseCompetitorIntentChecker:
                 "evidence": evidence,
             }
 
-        has_comparison = any(re.search(r"\b" + re.escape(w) + r"\b", normalized) for w in self._comparison_words)
+        has_comparison = any(word_boundary_match(normalized, w) for w in self._comparison_words)
         if has_comparison:
             evidence.append({"type": "signal", "key": "comparison", "match": "comparison language"})
         confidence: Final = 0.75 if has_comparison else 0.55

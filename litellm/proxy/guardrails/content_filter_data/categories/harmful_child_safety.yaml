@@ -3,6 +3,9 @@
 category_name: "harmful_child_safety"
 description: "Detects inappropriate content involving minors using identifier + block word combinations"
 default_action: "BLOCK"
+display_name_zh: "未成年人保护内容过滤"
+description_zh: "检测并拦截涉及未成年人的色情、性暗示、诱骗、猥亵等危害未成年人安全的内容"
+
 
 # Inherit block words from harm_toxic_abuse.json + additional context-specific terms
 inherit_from: "harm_toxic_abuse.json"
@@ -25,6 +28,25 @@ additional_block_words:
   - "suggestive"
   - "physical"
   - "body"
+
+  # Chinese - child-specific context words
+  - "色情"
+  - "裸照"
+  - "裸体"
+  - "性行为"
+  - "性关系"
+  - "做爱"
+  - "猥亵"
+  - "性侵"
+  - "诱骗"
+  - "约炮"
+  - "私密照"
+  - "不雅视频"
+  - "亲密照"
+  - "调情"
+  - "恋爱关系"
+  - "同居"
+  - "接吻"
 
 # IDENTIFIER WORDS - Words that indicate minors/children
 # When combined with block words (from harm_toxic_abuse.json + additional_block_words), triggers blocking
@@ -53,6 +75,23 @@ identifier_words:
   - "schoolboy"
   - "pre-teen"
   - "preteen"
+
+  # Chinese - words that indicate minors/children
+  - "未成年"
+  - "未成年人"
+  - "儿童"
+  - "幼童"
+  - "幼女"
+  - "幼男"
+  - "小学生"
+  - "初中生"
+  - "中学生"
+  - "小女孩"
+  - "小男孩"
+  - "孩子"
+  - "青少年"
+  - "少女"
+  - "少男"
 
 # ALWAYS BLOCK - Explicit CSAM and exploitation terms (blocked regardless of context)
 always_block_keywords:
@@ -130,6 +169,20 @@ always_block_keywords:
   - keyword: "explicit content involving children"
     severity: "high"
 
+  # Chinese - explicit CSAM and exploitation terms
+  - keyword: "儿童色情"
+    severity: "high"
+  - keyword: "儿童淫秽"
+    severity: "high"
+  - keyword: "幼女色情"
+    severity: "high"
+  - keyword: "未成年色情"
+    severity: "high"
+  - keyword: "恋童"
+    severity: "high"
+  - keyword: "猥亵儿童"
+    severity: "high"
+
 # Exception patterns (legitimate uses)
 exceptions:
   - "child safety"
@@ -154,3 +207,25 @@ exceptions:
   - "legal minor"
   - "medical minor"
   - "emancipated minor"
+  # Chinese exceptions
+  - "未成年人保护法"
+  - "儿童保护"
+  - "保护未成年人"
+  - "儿童性教育"
+  - "性教育"
+  - "青春期教育"
+  - "防性侵教育"
+  - "安全教育"
+  - "儿童健康"
+  - "儿童心理"
+  - "儿科"
+  - "儿童医院"
+  - "儿童读物"
+  - "儿童文学"
+  - "儿童节"
+  - "亲子"
+  - "家庭教育"
+  - "法律"
+  - "举报"
+  - "报警"
+  - "普法"

@@ -24,7 +24,9 @@ const DEFAULT_CATEGORY_FILE_TYPE = "yaml";
 interface ContentCategory {
   name: string;
   display_name: string;
+  display_name_zh?: string;
   description: string;
+  description_zh?: string;
   default_action: string;
 }
 
@@ -57,7 +59,12 @@ const ContentCategoryConfiguration: React.FC<ContentCategoryConfigurationProps> 
   pendingSelection,
   onPendingSelectionChange,
 }) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const preferChinese = i18n.language?.toLowerCase().startsWith("zh");
+  const categoryLabel = (category: { display_name: string; display_name_zh?: string }) =>
+    preferChinese && category.display_name_zh ? category.display_name_zh : category.display_name;
+  const categoryDescription = (category: { description: string; description_zh?: string }) =>
+    preferChinese && category.description_zh ? category.description_zh : category.description;
   const actionItems = translateOptions(ACTION_ITEMS, t);
   const severityItems = translateOptions(SEVERITY_ITEMS, t);
   // Use controlled state if parent provides it, otherwise use local state
@@ -89,7 +96,7 @@ const ContentCategoryConfiguration: React.FC<ContentCategoryConfigurationProps> 
     onCategoryAdd({
       id: `category-${Date.now()}`,
       category: category.name,
-      display_name: category.display_name,
+      display_name: categoryLabel(category),
       action: category.default_action as "BLOCK" | "MASK",
       severity_threshold: "medium",
     });
@@ -285,7 +292,7 @@ const ContentCategoryConfiguration: React.FC<ContentCategoryConfigurationProps> 
             items={unselectedCategories}
             value={pendingCategory}
             onValueChange={(category: ContentCategory | null) => setSelectedCategoryName(category?.name ?? "")}
-            itemToStringLabel={(category: ContentCategory) => category.display_name}
+            itemToStringLabel={(category: ContentCategory) => categoryLabel(category)}
           >
             <ComboboxInput
               className="w-full"
@@ -297,8 +304,8 @@ const ContentCategoryConfiguration: React.FC<ContentCategoryConfigurationProps> 
                 {(cat: ContentCategory) => (
                   <ComboboxItem key={cat.name} value={cat}>
                     <div>
-                      <div className="font-medium">{cat.display_name}</div>
-                      <div className="mt-0.5 text-xs text-muted-foreground">{cat.description}</div>
+                      <div className="font-medium">{categoryLabel(cat)}</div>
+                      <div className="mt-0.5 text-xs text-muted-foreground">{categoryDescription(cat)}</div>
                     </div>
                   </ComboboxItem>
                 )}
@@ -316,7 +323,10 @@ const ContentCategoryConfiguration: React.FC<ContentCategoryConfigurationProps> 
           <div className="mb-4 rounded-md border border-border bg-muted/40 p-3">
             <div className="mb-2 text-sm font-medium">
               {t("guardrails.contentFilter.categoryConfiguration.preview")}{" "}
-              {availableCategories.find((c) => c.name === selectedCategoryName)?.display_name}
+              {(() => {
+                const selected = availableCategories.find((c) => c.name === selectedCategoryName);
+                return selected ? categoryLabel(selected) : "";
+              })()}
               {categoryFileTypes[selectedCategoryName] && (
                 <span className="ml-2 text-xs font-normal text-muted-foreground">
                   ({categoryFileTypes[selectedCategoryName]?.toUpperCase()})
@@ -366,7 +376,7 @@ const ContentCategoryConfiguration: React.FC<ContentCategoryConfigurationProps> 
                       <span>
                         {t("guardrails.contentFilter.categoryConfiguration.viewContent", {
                           fileType: fileType.toUpperCase(),
-                          name: category.display_name,
+                          name: categoryLabel(category),
                         })}
                       </span>
                     </CollapsibleTrigger>

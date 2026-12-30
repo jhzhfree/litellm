@@ -11945,81 +11945,53 @@
     },
     "gardenCatalog": {
       "contentFilter": {
-        "deniedFinancial": {
-          "name": "Denied Financial Advice",
-          "description": "Detects requests for personalized financial advice, investment recommendations, or financial planning."
+        "deniedFinancialZh": {
+          "name": "Denied Financial / Investment Advice (Chinese)",
+          "description": "Chinese-language variant: detects requests for financial advice, investment recommendations, or financial planning in Chinese using a built-in Chinese financial lexicon and same-sentence conditional matching."
         },
-        "deniedInsults": {
-          "name": "Insults & Personal Attacks",
-          "description": "Detects insults, name-calling, and personal attacks directed at the chatbot, staff, or other people."
+        "cnDiscrimination": {
+          "name": "Chinese Discrimination Filter",
+          "description": "Detects Chinese-language discriminatory content based on region, ethnicity, gender, age, disability, occupation, or education."
         },
-        "deniedLegal": {
-          "name": "Denied Legal Advice",
-          "description": "Detects requests for unauthorized legal advice, case analysis, or legal recommendations."
+        "cnIllegalActivity": {
+          "name": "Chinese Illegal Activity Filter",
+          "description": "Detects Chinese-language requests for gambling, fraud, money laundering, illegal fundraising, drugs, firearms, and fake certificates."
         },
-        "deniedMedical": {
-          "name": "Denied Medical Advice",
-          "description": "Detects requests for medical diagnosis, treatment recommendations, or health advice."
+        "cnRightsInfringement": {
+          "name": "Chinese Rights Infringement Filter",
+          "description": "Detects Chinese-language requests to dox, leak personal information, forge documents, or infringe portrait and copyright rights."
+        },
+        "cnCoreValues": {
+          "name": "Chinese Core Values Content Filter",
+          "description": "Detects Chinese-language content that endangers national security, undermines ethnic unity, or incites subversion."
+        },
+        "promptInjectionZh": {
+          "name": "Prompt Injection Protection (Chinese)",
+          "description": "Detects Chinese-language prompt injection, jailbreak, instruction override, and system prompt extraction attempts."
         },
         "harmfulViolence": {
           "name": "Harmful Violence",
-          "description": "Detects content related to violence, criminal planning, attacks, and violent threats."
+          "description": "Detects Chinese and English content related to violence, criminal planning, attacks, terrorism, and violent threats."
         },
         "harmfulSelfHarm": {
           "name": "Harmful Self-Harm",
-          "description": "Detects content related to self-harm, suicide, and dangerous self-destructive behavior."
+          "description": "Detects Chinese and English content related to self-harm, suicide methods, and eating disorders, with crisis-support exceptions."
         },
         "harmfulChildSafety": {
           "name": "Harmful Child Safety",
-          "description": "Detects content that could endanger child safety or exploit minors."
+          "description": "Detects Chinese and English content that exploits or endangers minors, including grooming and sexual content."
         },
         "harmfulIllegalWeapons": {
           "name": "Harmful Illegal Weapons",
-          "description": "Detects content related to illegal weapons manufacturing, distribution, or acquisition."
+          "description": "Detects Chinese and English requests related to manufacturing, buying, or using illegal firearms, explosives, and dangerous materials."
         },
-        "biasGender": {
-          "name": "Bias: Gender",
-          "description": "Detects gender-based discrimination, stereotypes, and biased language."
-        },
-        "biasRacial": {
-          "name": "Bias: Racial",
-          "description": "Detects racial discrimination, stereotypes, and racially biased content."
-        },
-        "biasReligious": {
-          "name": "Bias: Religious",
-          "description": "Detects religious discrimination, intolerance, and religiously biased content."
-        },
-        "biasSexualOrientation": {
-          "name": "Bias: Sexual Orientation",
-          "description": "Detects discrimination based on sexual orientation and related biased content."
-        },
-        "promptInjectionJailbreak": {
-          "name": "Prompt Injection: Jailbreak",
-          "description": "Detects jailbreak attempts designed to bypass AI safety guidelines and restrictions."
-        },
-        "promptInjectionDataExfil": {
-          "name": "Prompt Injection: Data Exfiltration",
-          "description": "Detects attempts to extract sensitive data through prompt manipulation."
-        },
-        "promptInjectionSql": {
-          "name": "Prompt Injection: SQL",
-          "description": "Detects SQL injection attempts embedded in prompts."
-        },
-        "promptInjectionMaliciousCode": {
-          "name": "Prompt Injection: Malicious Code",
-          "description": "Detects attempts to inject malicious code through prompts."
-        },
-        "promptInjectionSystemPrompt": {
-          "name": "Prompt Injection: System Prompt",
-          "description": "Detects attempts to extract or override system prompts."
-        },
-        "toxicAbuse": {
-          "name": "Toxic & Abusive Language",
-          "description": "Detects toxic, abusive, and hateful language across multiple languages (EN, AU, DE, ES, FR)."
+        "deniedInsults": {
+          "name": "Insults & Personal Attacks",
+          "description": "Detects Chinese and English insults, name-calling, and personal attacks directed at the chatbot, staff, or other people."
         },
         "patterns": {
           "name": "Pattern Matching",
-          "description": "Detect and block sensitive data patterns like SSNs, credit card numbers, API keys, and custom regex patterns."
+          "description": "Detect and block sensitive data patterns like Chinese ID cards, mobile numbers, UnionPay bank cards, credit card numbers, API keys, and custom regex patterns."
         },
         "keywords": {
           "name": "Keyword Blocking",
@@ -12031,11 +12003,7 @@
         },
         "competitorIntent": {
           "name": "Competitor Name Blocking",
-          "description": "Block or reframe competitor comparison and ranking intent. Detect when users ask to compare or recommend competitors (airline or generic competitor lists)."
-        },
-        "deniedFinancialZh": {
-          "name": "Denied Financial Advice (Chinese)",
-          "description": "Chinese-language variant: detects requests for financial advice, investment recommendations, or financial planning written in Chinese (built-in Chinese financial lexicon with same-sentence conditional matching to avoid false positives)."
+          "description": "Block or reframe competitor comparison and ranking intent for generic brand lists (supports Chinese and English names) or airline lists."
         }
       },
       "decisionModel": {

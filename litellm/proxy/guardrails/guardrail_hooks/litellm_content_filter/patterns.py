@@ -38,7 +38,9 @@ class _PatternsFile(TypedDict):
 class _CategoryFileSummary(TypedDict, total=False):
     category_name: ReadOnly[str]
     display_name: ReadOnly[str]
+    display_name_zh: ReadOnly[str]
     description: ReadOnly[str]
+    description_zh: ReadOnly[str]
     default_action: ReadOnly[str]
 
 
@@ -193,7 +195,9 @@ def _category_entry(categories_dir: str, filename: str) -> dict[str, str] | None
             "name": category_data["category_name"],
             "display_name": category_data.get("display_name")
             or category_data["category_name"].replace("_", " ").title(),
+            "display_name_zh": category_data.get("display_name_zh", ""),
             "description": category_data.get("description", ""),
+            "description_zh": category_data.get("description_zh", ""),
             "default_action": category_data.get("default_action", "BLOCK"),
         }
     if filename.endswith(".json"):
@@ -202,14 +206,18 @@ def _category_entry(categories_dir: str, filename: str) -> dict[str, str] | None
             return {
                 "name": category_name,
                 "display_name": "Harmful Toxic Abuse",
+                "display_name_zh": "",
                 "description": "Detects harmful, toxic, or abusive language and content",
+                "description_zh": "",
                 "default_action": "BLOCK",
             }
         display_name: Final = category_name.replace("_", " ").title()
         return {
             "name": category_name,
             "display_name": display_name,
+            "display_name_zh": "",
             "description": f"Content category: {display_name}",
+            "description_zh": "",
             "default_action": "BLOCK",
         }
     return None

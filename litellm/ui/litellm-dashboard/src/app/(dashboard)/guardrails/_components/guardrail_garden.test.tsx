@@ -123,7 +123,7 @@ describe("GuardrailGarden", () => {
     [false, "AI"],
   ])("should keep litellm cards searchable when SI terminology is %s", (useSi) => {
     uiConfig.data = { use_si_terminology: useSi };
-    const card = ALL_CARDS.find((c) => c.description.startsWith("Detects requests for personalized financial advice"));
+    const card = ALL_CARDS.find((c) => c.id === "cf_denied_financial_zh");
     expect(card).toBeDefined();
     render(
       <TerminologyProvider>
@@ -132,7 +132,7 @@ describe("GuardrailGarden", () => {
     );
 
     fireEvent.change(screen.getByPlaceholderText("Search guardrails"), {
-      target: { value: "personalized financial advice" },
+      target: { value: "financial advice" },
     });
 
     expect(screen.getByText(card!.name)).toBeInTheDocument();

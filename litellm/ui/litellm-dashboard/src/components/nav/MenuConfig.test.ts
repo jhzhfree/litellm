@@ -67,6 +67,12 @@ describe("nav regions", () => {
     expect(regionForRoute(menuGroups, "settings")).toBe("system-management");
   });
 
+  it("keeps organization management visible under access management when enterprise features are off", () => {
+    const groups = visibleMenuGroups(menuGroups, { ...adminContext, enterpriseEnabled: false });
+    const accessItems = groups.find((group) => group.groupLabel === "access-management")?.items ?? [];
+    expect(accessItems.some((item) => item.key === "organizations")).toBe(true);
+  });
+
   it("adds the cockpit main-console link only for admins when a cockpit URL is configured", () => {
     const cockpitUrl = "http://127.0.0.1:4002";
     const adminGroups = visibleMenuGroups(menuGroups, adminContext, cockpitUrl);

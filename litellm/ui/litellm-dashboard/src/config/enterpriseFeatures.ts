@@ -4,7 +4,6 @@
 export const ENTERPRISE_NAV_KEYS: ReadonlySet<string> = new Set([
   "model-insights", // Model Leaderboard
   "experimental", // Experimental group incl. prompts/API playground
-  "organizations", // 企业版组织管理
   "projects", // Beta 模块
   "telemetry", // 遥测
 ]);

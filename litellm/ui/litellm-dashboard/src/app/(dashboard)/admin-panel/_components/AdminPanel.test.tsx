@@ -7,10 +7,6 @@ vi.mock("@/components/Settings/AdminSettings/SSOSettings/SSOSettings", () => ({
   default: () => <div>SSO Settings</div>,
 }));
 
-vi.mock("@/components/Settings/AdminSettings/UISettings/UISettings", () => ({
-  default: () => <div>UI Settings</div>,
-}));
-
 vi.mock("@/components/SCIM", () => ({
   default: () => <div>SCIM Config</div>,
 }));
@@ -38,12 +34,14 @@ describe("AdminPanel", () => {
   });
 
   describe("Tabs", () => {
-    it("renders the remaining tabs without Security Settings", () => {
+    it("renders the remaining tabs without Security Settings, UI Settings or secret managers", () => {
       render(<AdminPanel />);
       expect(screen.getByRole("tab", { name: /sso settings/i })).toBeInTheDocument();
       expect(screen.queryByRole("tab", { name: /security settings/i })).not.toBeInTheDocument();
       expect(screen.getByRole("tab", { name: /scim/i })).toBeInTheDocument();
-      expect(screen.getByRole("tab", { name: /ui settings/i })).toBeInTheDocument();
+      expect(screen.queryByRole("tab", { name: /ui settings/i })).not.toBeInTheDocument();
+      expect(screen.queryByRole("tab", { name: /hashicorp vault/i })).not.toBeInTheDocument();
+      expect(screen.queryByRole("tab", { name: /cyberark conjur/i })).not.toBeInTheDocument();
     });
 
     it("should display SCIM content when SCIM tab is clicked", async () => {

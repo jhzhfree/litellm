@@ -21,7 +21,6 @@ import {
   Dashboard,
   LayoutGrid,
   Network,
-  Palette,
   PiggyBank,
   PlayCircle,
   Route,
@@ -476,13 +475,6 @@ export const menuGroups: MenuGroup[] = [
             page: "admin-panel",
             label: "shell.nav.items.adminSettings",
             icon: <SettingsIcon {...ICON} />,
-            roles: all_admin_roles,
-          },
-          {
-            key: "ui-theme",
-            page: "ui-theme",
-            label: "shell.nav.items.uiTheme",
-            icon: <Palette {...ICON} />,
             roles: all_admin_roles,
           },
           {

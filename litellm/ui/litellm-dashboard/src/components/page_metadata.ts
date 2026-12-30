@@ -38,7 +38,6 @@ export const pageDescriptions: Record<string, ParseKeys> = {
   "transform-request": "shell.pageDescriptions.transformRequest",
   "cost-tracking": "shell.pageDescriptions.costTracking",
   "model-pricing": "shell.pageDescriptions.modelPricing",
-  "ui-theme": "shell.pageDescriptions.uiTheme",
   "tag-management": "shell.pageDescriptions.tagManagement",
   prompts: "shell.pageDescriptions.prompts",
   skills: "shell.pageDescriptions.skills",

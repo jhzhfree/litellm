@@ -34,7 +34,7 @@ const makeTemplate = (overrides: any = {}) => ({
   iconColor: "text-success",
   iconBg: "bg-success/10",
   guardrails: ["guardrail-a"],
-  tags: [],
+  tags: ["China"],
   complexity: "Low" as const,
   ...overrides,
 });
@@ -95,8 +95,8 @@ describe("PolicyTemplates", () => {
 
   it("should render tag filter checkboxes for unique tags across all templates", async () => {
     const templates = [
-      makeTemplate({ tags: ["compliance"] }),
-      makeTemplate({ id: "tpl-2", tags: ["compliance", "security"] }),
+      makeTemplate({ tags: ["China", "compliance"] }),
+      makeTemplate({ id: "tpl-2", tags: ["China", "compliance", "security"] }),
     ];
     vi.mocked(networking.getPolicyTemplates).mockResolvedValue(templates);
     renderWithProviders(<PolicyTemplates {...defaultProps} />);
@@ -104,10 +104,29 @@ describe("PolicyTemplates", () => {
     expect(screen.getByRole("checkbox", { name: /security/i })).toBeInTheDocument();
   });
 
+  it("should hide non-China templates and drop categories that only contain non-China templates", async () => {
+    const templates = [
+      makeTemplate({ id: "cn-1", title: "China Template", tags: ["China", "PII Protection"] }),
+      makeTemplate({
+        id: "global-1",
+        title: "Foreign Template",
+        tags: ["EU", "Regulatory", "PII Protection"],
+      }),
+    ];
+    vi.mocked(networking.getPolicyTemplates).mockResolvedValue(templates);
+    renderWithProviders(<PolicyTemplates {...defaultProps} />);
+    expect(await screen.findByText("China Template")).toBeInTheDocument();
+    expect(screen.queryByText("Foreign Template")).not.toBeInTheDocument();
+    expect(screen.getByRole("checkbox", { name: /China/i })).toBeInTheDocument();
+    expect(screen.getByRole("checkbox", { name: /PII Protection/i })).toBeInTheDocument();
+    expect(screen.queryByRole("checkbox", { name: /EU/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole("checkbox", { name: /Regulatory/i })).not.toBeInTheDocument();
+  });
+
   it("should filter to only matching templates when a tag is selected", async () => {
     const templates = [
-      makeTemplate({ id: "tpl-1", title: "Compliance Template", tags: ["compliance"] }),
-      makeTemplate({ id: "tpl-2", title: "Security Template", tags: ["security"] }),
+      makeTemplate({ id: "tpl-1", title: "Compliance Template", tags: ["China", "compliance"] }),
+      makeTemplate({ id: "tpl-2", title: "Security Template", tags: ["China", "security"] }),
     ];
     vi.mocked(networking.getPolicyTemplates).mockResolvedValue(templates);
     const user = userEvent.setup();
@@ -120,8 +139,8 @@ describe("PolicyTemplates", () => {
 
   it("should show 'No templates match' when selected tags exclude all templates", async () => {
     const templates = [
-      makeTemplate({ id: "tpl-1", title: "Alpha Template", tags: ["alpha"] }),
-      makeTemplate({ id: "tpl-2", title: "Beta Template", tags: ["beta"] }),
+      makeTemplate({ id: "tpl-1", title: "Alpha Template", tags: ["China", "alpha"] }),
+      makeTemplate({ id: "tpl-2", title: "Beta Template", tags: ["China", "beta"] }),
     ];
     vi.mocked(networking.getPolicyTemplates).mockResolvedValue(templates);
     const user = userEvent.setup();
@@ -134,8 +153,8 @@ describe("PolicyTemplates", () => {
 
   it("should restore all templates when 'Clear all' is clicked", async () => {
     const templates = [
-      makeTemplate({ id: "tpl-1", title: "Alpha Template", tags: ["alpha"] }),
-      makeTemplate({ id: "tpl-2", title: "Beta Template", tags: ["beta"] }),
+      makeTemplate({ id: "tpl-1", title: "Alpha Template", tags: ["China", "alpha"] }),
+      makeTemplate({ id: "tpl-2", title: "Beta Template", tags: ["China", "beta"] }),
     ];
     vi.mocked(networking.getPolicyTemplates).mockResolvedValue(templates);
     const user = userEvent.setup();

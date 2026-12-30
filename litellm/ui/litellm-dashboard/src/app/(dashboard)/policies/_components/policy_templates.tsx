@@ -33,6 +33,11 @@ const templateName = (t: TFunction, id: string, fallback: string): string =>
 const templateDescription = (t: TFunction, id: string, fallback: string): string =>
   t(`policies.templateCatalog.templates.${id}.description`, { defaultValue: fallback });
 
+const CHINA_TEMPLATE_TAG = "China";
+
+const isChinaPolicyTemplate = (template: any): boolean =>
+  Array.isArray(template?.tags) && template.tags.includes(CHINA_TEMPLATE_TAG);
+
 const templateTag = (t: TFunction, tag: string): string =>
   t(`policies.templateCatalog.tags.${tag}`, { defaultValue: tag });
 
@@ -174,8 +179,9 @@ const PolicyTemplates: React.FC<PolicyTemplatesProps> = ({
       setIsLoading(true);
       try {
         const data = await getPolicyTemplates(accessToken);
-        setTemplates(data);
-        onTemplatesLoaded?.(data);
+        const chinaTemplates = data.filter(isChinaPolicyTemplate);
+        setTemplates(chinaTemplates);
+        onTemplatesLoaded?.(chinaTemplates);
       } catch (error) {
         console.error("Error fetching policy templates:", error);
         toast.error(t("policies.templates.fetchFailed"));

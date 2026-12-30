@@ -62,9 +62,10 @@ describe("DashboardHeader breadcrumb", () => {
     expect(screen.getByText("Home")).toBeInTheDocument();
   });
 
-  it("exposes the language selector in the header", () => {
+  it("links the help center from the header instead of showing a language selector", () => {
     renderDashboardHeader();
-    expect(screen.getByRole("combobox", { name: /Language/ })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Help Center" })).toHaveAttribute("href", "/ui/help");
+    expect(screen.queryByRole("combobox", { name: /Language/ })).not.toBeInTheDocument();
   });
 
   it("keeps the scoped key search available", () => {

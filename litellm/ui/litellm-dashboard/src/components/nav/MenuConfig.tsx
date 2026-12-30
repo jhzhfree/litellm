@@ -8,7 +8,6 @@ import {
   BarChart3,
   Bell,
   Blocks,
-  BookOpen,
   Bot,
   Building2,
   Boxes,
@@ -209,12 +208,6 @@ export const menuGroups: MenuGroup[] = [
             <Trans i18nKey="shell.nav.items.modelLeaderboard" /> <BetaBadge />
           </span>
         ),
-      },
-      {
-        key: "help",
-        page: "help",
-        label: "help.nav.title",
-        icon: <BookOpen {...ICON} />,
       },
     ],
   },

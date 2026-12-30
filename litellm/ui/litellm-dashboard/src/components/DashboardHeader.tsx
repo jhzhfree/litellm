@@ -1,16 +1,20 @@
 "use client";
 
 import type { ReactNode } from "react";
+import Link from "next/link";
+import { CircleHelp } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import ThemeToggle from "@/components/ThemeToggle/ThemeToggle";
-import LanguageField from "@/components/SidebarAccountMenu/LanguageField";
 import { usePathname } from "next/navigation";
 import { useTerminology } from "@/contexts/TerminologyContext";
 import { getBreadcrumb } from "@/components/LeftNav";
 import { CommandPaletteTrigger } from "@/components/CommandPalette/CommandPaletteTrigger";
 import WorkerDropdown from "@/components/Navbar/WorkerDropdown/WorkerDropdown";
+import { Button } from "@/components/ui/button";
 import { useWorker } from "@/hooks/useWorker";
 import { clearTokenCookies } from "@/utils/cookieUtils";
 import { clearStoredReturnUrl, getLoginUrl } from "@/utils/returnUrlUtils";
+import { uiHref } from "@/utils/uiHref";
 
 type DashboardHeaderActionsProps = {
   workspace?: "gateway" | "chat";
@@ -18,6 +22,8 @@ type DashboardHeaderActionsProps = {
 };
 
 export function DashboardHeaderActions({ workspace = "gateway", deploymentHealth }: DashboardHeaderActionsProps) {
+  const { t } = useTranslation();
+  const helpLabel = t("help.nav.title");
   const { isControlPlane, selectedWorker } = useWorker();
   const showWorkerSelector = workspace === "gateway" && isControlPlane && selectedWorker !== null;
   const handleWorkerSwitch = (workerId: string) => {
@@ -46,7 +52,18 @@ export function DashboardHeaderActions({ workspace = "gateway", deploymentHealth
           </div>
         </>
       )}
-      <LanguageField variant="compact" />
+      <Button
+        nativeButton={false}
+        role="link"
+        aria-label={helpLabel}
+        title={helpLabel}
+        render={<Link href={uiHref("help")} />}
+        variant="ghost"
+        size="icon-sm"
+        className="text-muted-foreground"
+      >
+        <CircleHelp />
+      </Button>
       <ThemeToggle />
       {deploymentHealth}
     </div>

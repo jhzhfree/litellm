@@ -109,39 +109,8 @@ services:
       interval: 15s
       timeout: 5s
       retries: 5
-  cockpit:
-    image: ${COCKPIT_IMAGE:-${REGISTRY_HOST:?Set REGISTRY_HOST}/ai-gw/cockpit:${IMAGE_TAG:-2}}
-    container_name: ai-securitygw-cockpit
-    environment:
-      TZ: Asia/Shanghai
-      COCKPIT_PORT: ${COCKPIT_PORT:-4002}
-      COCKPIT_HOST: 0.0.0.0
-      COCKPIT_DATA_DIR: /data/cockpit
-      COCKPIT_CORE_URL: ${COCKPIT_CORE_URL:-http://core:4000}
-      COCKPIT_INTERNAL_TOKEN: ${COCKPIT_INTERNAL_TOKEN:-}
-      COCKPIT_ADMIN_ROLE: ${COCKPIT_ADMIN_ROLE:-admin}
-      JWT_PUBLIC_KEY_URL: ${JWT_PUBLIC_KEY_URL:-}
-      JWT_ISSUER: ${JWT_ISSUER:-}
-      JWT_AUDIENCE: ${JWT_AUDIENCE:-}
-    volumes:
-    - cockpit_data:/data/cockpit
-    depends_on:
-      core:
-        condition: service_healthy
-    ports:
-    - ${COCKPIT_BIND_HOST:-127.0.0.1}:${COCKPIT_PORT:-4002}:${COCKPIT_PORT:-4002}
-    restart: unless-stopped
-    healthcheck:
-      test:
-      - CMD-SHELL
-      - python3 -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:${COCKPIT_PORT:-4002}/healthz')"
-      interval: 15s
-      timeout: 5s
-      retries: 5
 volumes:
   postgres_data:
     name: ai_securitygw_postgres_data
   prometheus_data:
     name: ai_securitygw_prometheus_data
-  cockpit_data:
-    name: ai_securitygw_cockpit_data

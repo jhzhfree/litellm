@@ -2,8 +2,7 @@
 
 > [!IMPORTANT]
 > 此内容由社区维护，如遇错误请提交 issue。
-> 我们建议使用 [Docker or Kubernetes for production deployments](https://docs.litellm.ai/docs/proxy/prod)
-
+> 我们建议使用 Docker or Kubernetes for production deployments
 ## Prerequisites
 
 - Kubernetes 1.21+
@@ -55,8 +54,7 @@
 | `pdb.labels`                | 要添加到 PDB 的其他元数据标签                                                                                                                                                                                                             | `{}`                      |
 
 | `billingMetrics.enabled`    | 启用企业可计费请求计量。需要企业许可证。                                                                                                                                                                                                 | `false`                   |
-| `billingMetrics.endpoint`   | 可计费请求计数器推送到的收集器。                                                                                                                                                                                                          | `https://telemetry.litellm.ai` |
-| `billingMetrics.tokenUrl`   | Cognito OAuth2 客户端凭据词元端点。                                                                                                                                                                                                         | `https://litellm-prod.auth.us-west-1.amazoncognito.com/oauth2/token` |
+| `billingMetrics.endpoint`   | 可计费请求计数器推送到的收集器。                                                                                                                                                                                                          | ` || `billingMetrics.tokenUrl`   | Cognito OAuth2 客户端凭据词元端点。                                                                                                                                                                                                         | `https://litellm-prod.auth.us-west-1.amazoncognito.com/oauth2/token` |
 | `billingMetrics.secretName` | 包含 `client-id` 和 `client-secret` 键的现有 Secret 名称。                                                                                                                                                                                | `litellm-billing-metrics` |
 | `billingMetrics.exportIntervalMs` | 计数器推送频率，单位为毫秒。未设置时 Proxy 默认使用 `60000`。                                                                                                                                                                    | `""`                      |
 

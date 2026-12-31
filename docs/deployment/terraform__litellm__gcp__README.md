@@ -178,8 +178,7 @@ you need a pinned version, edit `local.gateway_extra_secret_kv` in
 
 ### OpenTelemetry v2
 
-OTel v2 (https://docs.litellm.ai/docs/observability/opentelemetry_v2) is
-opt-in and gated entirely on `otel_endpoint`. Empty (default) and nothing
+OTel v2  isopt-in and gated entirely on `otel_endpoint`. Empty (default) and nothing
 OTel-related lands in the container env. Set it and both gateway and
 backend gain `LITELLM_OTEL_V2=true` plus the `OTEL_*` block, with
 `OTEL_SERVICE_NAME` stamped per component (`${tenant}-litellm-${env}-gateway`
@@ -216,8 +215,7 @@ secret through the sensitive Terraform variable. The client secret is stored
 in Secret Manager and injected into both gateway and backend services
 
 ```hcl
-billing_metrics_endpoint = "https://telemetry.litellm.ai/v1/metrics"
-billing_metrics_client_id = "cognito-client-id"
+billing_metrics_endpoint = ""billing_metrics_client_id = "cognito-client-id"
 billing_metrics_token_url = "https://litellm-prod.auth.us-west-1.amazoncognito.com/oauth2/token"
 ```
 
@@ -249,8 +247,7 @@ Secret Manager that scrapes `localhost:<port>/metrics` every 30s and writes to
 Cloud Monitoring as `prometheus.googleapis.com/...` metrics. Enabling it grants
 the runtime service account `roles/monitoring.metricWriter` and
 `roles/logging.logWriter` on the project. Needs `gateway_image` v1.101.0 or
-newer. See [Prometheus metrics](https://docs.litellm.ai/docs/proxy/prometheus)
-for the metrics themselves
+newer. See Prometheus metricsfor the metrics themselves
 
 ```hcl
 gateway_metrics_port = 4001

@@ -931,7 +931,7 @@ async def test_get_marketplace():
 
     body: Final = json.loads(response.body.decode())
 
-    assert body["name"] == "litellm"
+    assert body["name"] == "ai-securitygw"
     assert "plugins" in body
 
     our_plugin: Final = next((p for p in body["plugins"] if p["name"] == plugin_name), None)
@@ -980,8 +980,8 @@ async def test_register_plugin_git_subdir():
 
 def test_marketplace_response_round_trips_installation_preference():
     catalog: Final = {
-        "name": "litellm",
-        "owner": {"name": "LiteLLM", "email": "support@litellm.ai"},
+        "name": "ai-securitygw",
+        "owner": {"name": "AI-SecurityGw"},
         "plugins": [
             {
                 "name": "auto",
@@ -1000,8 +1000,8 @@ def test_marketplace_response_round_trips_installation_preference():
 
 def test_marketplace_response_rejects_unknown_installation_preference():
     catalog: Final = {
-        "name": "litellm",
-        "owner": {"name": "LiteLLM", "email": "support@litellm.ai"},
+        "name": "ai-securitygw",
+        "owner": {"name": "AI-SecurityGw"},
         "plugins": [
             {
                 "name": "auto",

@@ -4,8 +4,7 @@
 
 ## 真实来源
 
-本目录（[BerriAI/litellm](https://github.com/BerriAI/litellm) 中的 `terraform/provider/`）是该 provider 的真实来源。[BerriAI/terraform-provider-litellm](https://github.com/BerriAI/terraform-provider-litellm) 只是一个供公共 Terraform Registry 拉取的轻量发布镜像；请勿在那里提交 PR。变更都落在这里，由 CI 构建 provider、运行测试，并根据代理生成的 OpenAPI schema（`tools/endpointaudit/`）静态审计 provider 调用的每个端点，因此 provider 不会悄悄与 AI-SecurityGw API 脱节。同样的审计还会反向作为覆盖率关卡运行：schema 中的每个管理端点都必须被某个资源或数据源覆盖，或者在 `tools/endpointaudit/coverage_allowlist.txt` 中有记录在案条目，过时的白名单条目会导致 CI 失败。发布时会将本目录镜像到拆分仓库并打标签，从而触发那里的 goreleaser 工作流（参见 `RELEASING.md`）
-
+本目录（BerriAI/litellm 中的 `terraform/provider/`）是该 provider 的真实来源。[BerriAI/terraform-provider-litellm](https://github.com/BerriAI/terraform-provider-litellm) 只是一个供公共 Terraform Registry 拉取的轻量发布镜像；请勿在那里提交 PR。变更都落在这里，由 CI 构建 provider、运行测试，并根据代理生成的 OpenAPI schema（`tools/endpointaudit/`）静态审计 provider 调用的每个端点，因此 provider 不会悄悄与 AI-SecurityGw API 脱节。同样的审计还会反向作为覆盖率关卡运行：schema 中的每个管理端点都必须被某个资源或数据源覆盖，或者在 `tools/endpointaudit/coverage_allowlist.txt` 中有记录在案条目，过时的白名单条目会导致 CI 失败。发布时会将本目录镜像到拆分仓库并打标签，从而触发那里的 goreleaser 工作流（参见 `RELEASING.md`）
 ## 版本管理
 
 provider 版本**就是 AI-SecurityGw 版本**。每次 AI-SecurityGw 发布（dev、rc 和 stable）都会以与代理相同的版本发布 provider，并基于同一提交构建，因此 provider 的 `1.99.0` 就是随代理 `1.99.0` 一起发布并针对该代理 API 审计过的版本。请将 provider 固定到你所运行代理的版本线：

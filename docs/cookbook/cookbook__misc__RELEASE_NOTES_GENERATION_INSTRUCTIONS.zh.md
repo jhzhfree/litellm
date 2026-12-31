@@ -11,8 +11,7 @@
 
 ### 解析暂存 PR
 
-GitHub 发布页面（例如 `https://github.com/BerriAI/litellm/releases/tag/v1.83.3-stable`）**不会**直接列出真正的变更日志。"What's Changed" 部分包含的是**暂存 PR**，每个暂存 PR 都打包了许多单独的提交/PR。例如：
-
+GitHub 发布页面（例如 `"What's Changed" 部分包含的是**暂存 PR**，每个暂存 PR 都打包了许多单独的提交/PR。例如：
 - `Litellm oss staging 03 14 2026 by @RheagalFire in #23686`
 - `Litellm ryan march 16 by @ryan-crabbe in #23822`
 
@@ -289,8 +288,7 @@ hide_table_of_contents: false
 
 **格式：**
 - 使用一致的 markdown 格式
-- 包含 PR 链接：`[PR #XXXXX](https://github.com/BerriAI/litellm/pull/XXXXX)`
-- 配置示例使用代码块
+- 包含 PR 链接：`PR #XXXXX`- 配置示例使用代码块
 - 加粗重要术语和章节标题
 
 **警告/说明：**
@@ -480,8 +478,7 @@ This release has a known issue...
 ```json
 "provider_slug": {
   "display_name": "Provider Name (`provider_slug`)",
-  "url": "https://docs.litellm.ai/docs/providers/provider_slug",
-  "endpoints": {
+  "url": "",  "endpoints": {
     "chat_completions": true,
     "messages": true,
     "responses": true,

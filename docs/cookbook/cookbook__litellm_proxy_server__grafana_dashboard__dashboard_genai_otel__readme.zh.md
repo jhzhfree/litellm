@@ -28,8 +28,7 @@ callback_settings:
         - gen_ai.framework
 ```
 
-完整设置请参阅 [Grafana Cloud](https://docs.litellm.ai/docs/observability/grafana_cloud)，指标参考请参阅 [OpenTelemetry v2](https://docs.litellm.ai/docs/observability/opentelemetry_v2#metrics)。
-
+完整设置请参阅 Grafana Cloud，指标参考请参阅 OpenTelemetry v2。
 ## 关于 Grafana 的 AI 可观测性集成
 
 Grafana Cloud 附带了预构建的 GenAI 仪表板，查询的是相同的这些指标名称，因此看起来可以开箱即用地替代本仪表板。但事实并非如此：其二十二个面板中有二十个按 `telemetry_sdk_name="openlit"` 过滤，而 LiteLLM 不带这个标签，也无法配置为添加该标签，所以那些面板始终为空。

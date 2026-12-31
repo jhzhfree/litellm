@@ -1,7 +1,6 @@
 # `litellm.batch_completion`、`litellm.batch_completion_models`、`litellm.batch_completion_models_all_responses` 的实现
 
-文档：https://docs.litellm.ai/docs/completion/batching
-
+文档：
 
 LiteLLM Python SDK 允许你：
 

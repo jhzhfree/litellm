@@ -21,4 +21,4 @@ A compact view of proxy request rate, failures, latency and the top remaining-re
 
 
 ### Pre-Requisites
-- Setup LiteLLM Proxy Prometheus Metrics https://docs.litellm.ai/docs/proxy/prometheus
+- Setup LiteLLM Proxy Prometheus Metrics

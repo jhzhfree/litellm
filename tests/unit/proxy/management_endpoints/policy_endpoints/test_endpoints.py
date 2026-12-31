@@ -384,10 +384,9 @@ async def test_list_policies_reports_each_loaded_policy_with_its_resolved_guardr
     assert list(response.policies) == list(expected_policies)
 
 
-@pytest.mark.parametrize("flag", ["LITELLM_OFFLINE_MODE", "LITELLM_LOCAL_POLICY_TEMPLATES"])
 @pytest.mark.asyncio
-async def test_policy_templates_serve_the_bundled_copy_without_fetching(monkeypatch: pytest.MonkeyPatch, flag: str):
-    monkeypatch.setenv(flag, "true")
+async def test_policy_templates_serve_the_bundled_copy_without_fetching(monkeypatch: pytest.MonkeyPatch):
+    monkeypatch.delenv("LITELLM_POLICY_TEMPLATES_PATH", raising=False)
     bundled = json.loads((Path(litellm.__file__).parent / "policy_templates_backup.json").read_text(encoding="utf-8"))
 
     with patch(

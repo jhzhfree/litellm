@@ -194,7 +194,7 @@ it("keeps an external archive as a link while retaining stored download history"
   expect(screen.getByRole("link")).toHaveAttribute("target", "_blank");
   expect(screen.queryByRole("button", { name: "Download ZIP" })).not.toBeInTheDocument();
   fireEvent.click(screen.getByRole("tab", { name: "How to Use" }));
-  expect(screen.getByText("/plugin install my-skill@litellm")).toBeInTheDocument();
+  expect(screen.getByText("/plugin install my-skill@ai-securitygw")).toBeInTheDocument();
   skillRequestMock.mockResolvedValueOnce(Response.json(page([event])));
   fireEvent.click(screen.getByRole("tab", { name: "Downloads" }));
   expect(await screen.findByRole("cell", { name: event.user_email })).toBeInTheDocument();

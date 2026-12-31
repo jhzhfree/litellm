@@ -1045,7 +1045,7 @@ class _PROXY_VirtualKeyModelMaxBudgetLimiter(RouterBudgetLimiting):
             model_max_budget=user_api_key_dict.model_max_budget,
             model=model,
             exceeded_message=(
-                f"LiteLLM Virtual Key: {user_api_key_dict.token}, key_alias: {user_api_key_dict.key_alias}, "
+                f"AI-SecurityGw Virtual Key: {user_api_key_dict.token}, key_alias: {user_api_key_dict.key_alias}, "
                 f"exceeded budget for model={model}"
             ),
         )

@@ -10011,7 +10011,6 @@
       "models": "Models",
       "integrations": "Integrations",
       "workspace": "Workspace",
-      "shareFeedback": "Share feedback",
       "organizationLogo": "Organization logo",
       "settings": "Settings",
       "signOut": "Sign out",
@@ -13344,8 +13343,8 @@
       "total": "Total"
     },
     "unpricedNote": {
-      "message_one": "{{value}} unit with no known price is left out of the cost. <githubLink>Request pricing on GitHub</githubLink>",
-      "message_other": "{{value}} units with no known price are left out of the cost. <githubLink>Request pricing on GitHub</githubLink>"
+      "message_one": "{{value}} unit with no known price is left out of the cost.",
+      "message_other": "{{value}} units with no known price are left out of the cost."
     }
   },
   "mcpServers": {
@@ -21496,7 +21495,7 @@
         "sensitiveHeaders": "Note: Sensitive headers are not shown.",
         "copy": "Copy to clipboard"
       },
-      "fileIssue": "Found an error? File an issue <issues>here</issues>.",
+      "fileIssue": "Found an error? Contact your AI-SecurityGw administrator.",
       "toasts": {
         "invalidJson": "Invalid JSON in request body",
         "noAccessToken": "No access token found",

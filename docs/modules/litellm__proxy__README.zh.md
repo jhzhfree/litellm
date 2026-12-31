@@ -29,8 +29,7 @@ response = client.chat.completions.create(model="gpt-3.5-turbo", messages = [
 print(response)
 ```
 
-[**查看如何调用 Huggingface、Bedrock、TogetherAI、Anthropic 等**](https://docs.litellm.ai/docs/simple_proxy)
-
+**查看如何调用 Huggingface、Bedrock、TogetherAI、Anthropic 等**
 
 ---
 

@@ -1,8 +1,8 @@
 import React from "react";
 import { Trans } from "react-i18next";
-import { pricingIssueUrl, totalUnits, type UsageUnits } from "./usageUnits";
+import { totalUnits, type UsageUnits } from "./usageUnits";
 
-export function UnpricedNote({ unpriced, provider }: { unpriced: UsageUnits; provider?: string }) {
+export function UnpricedNote({ unpriced }: { unpriced: UsageUnits }) {
   const total = totalUnits(unpriced);
   if (total === 0) return null;
   return (
@@ -11,16 +11,6 @@ export function UnpricedNote({ unpriced, provider }: { unpriced: UsageUnits; pro
         i18nKey="guardrailsMonitor.unpricedNote.message"
         count={total}
         values={{ value: total.toLocaleString() }}
-        components={{
-          githubLink: (
-            <a
-              href={pricingIssueUrl(unpriced, provider)}
-              target="_blank"
-              rel="noreferrer"
-              className="underline underline-offset-2"
-            />
-          ),
-        }}
       />
     </p>
   );

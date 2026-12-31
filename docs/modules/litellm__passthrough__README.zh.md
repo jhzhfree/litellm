@@ -93,8 +93,7 @@ curl -X POST http://localhost:4000/vllm/classify \
 
 # 如何为透传添加提供商
 
-以 [VLLMModelInfo](https://github.com/BerriAI/litellm/blob/main/litellm/llms/vllm/common_utils.py) 为例。
-
+以 VLLMModelInfo 为例。
 1. 继承 BaseModelInfo
 
 ```python

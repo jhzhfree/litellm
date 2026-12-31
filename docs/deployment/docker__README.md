@@ -5,11 +5,9 @@ This guide provides instructions for building and running the AI-SecurityGw appl
 > **Just want to run AI-SecurityGw?** This guide builds from source. To run the published
 > image instead, use `docker-compose.quickstart.yml` in this directory — the
 > two-service stack (gateway + Postgres) that the
-> [Docker quickstart](https://docs.litellm.ai/docs/proxy/docker_quick_start) documents:
->
+> Docker quickstart documents:>
 > ```bash
-> curl -sSLO https://github.com/BerriAI/litellm/raw/main/docker/docker-compose.quickstart.yml
-> printf 'AI_SECURITYGW_MASTER_KEY=sk-%s\nLITELLM_SALT_KEY=sk-%s\n' "$(openssl rand -hex 32)" "$(openssl rand -hex 32)" > .env
+> curl -sSLO> printf 'AI_SECURITYGW_MASTER_KEY=sk-%s\nLITELLM_SALT_KEY=sk-%s\n' "$(openssl rand -hex 32)" "$(openssl rand -hex 32)" > .env
 > docker compose -f docker-compose.quickstart.yml up -d
 > ```
 
@@ -94,8 +92,7 @@ With native key authentication, connect with a personal proxy-admin bearer key. 
 
 Embedded responses default to `full`; selecting `LITELLM_ADMIN_RESPONSE_VIEW=compact` requires subsequent saved-result reads to reach the same worker process, including within a multi-worker pod
 
-See the [LiteAdmin MCP guide](https://docs.litellm.ai/docs/proxy/liteadmin_mcp#run-liteadmin-mcp-inside-litellm) for client configuration, tool restrictions, and verification
-
+See the LiteAdmin MCP guide for client configuration, tool restrictions, and verification
 ## Hardened / Offline Testing
 
 To ensure changes are safe for non-root, read-only root filesystems and restricted egress, always validate with the hardened compose file:

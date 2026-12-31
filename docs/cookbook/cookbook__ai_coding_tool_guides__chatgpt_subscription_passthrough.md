@@ -6,8 +6,7 @@ An administrator adds a `chatgpt/` model using the usual model configuration. No
 
 ## Add a model to the proxy
 
-Reuse your existing proxy. If you need one, follow the [proxy quickstart](https://docs.litellm.ai/docs/proxy/docker_quick_start). Merge this entry into its model list and restart the proxy:
-
+Reuse your existing proxy. If you need one, follow the proxy quickstart. Merge this entry into its model list and restart the proxy:
 ```yaml
 model_list:
   - model_name: gpt-6-luna

@@ -1,56 +1,9 @@
 <h1 align="center">
-        🚅 AI-SecurityGw
+        AI-SecurityGw
     </h1>
-    <p align="center">
-        <p align="center">AI-SecurityGw AI Gateway
-        </p>
-        <p align="center">Open Source AI Gateway for 100+ LLMs. Self-hosted. Enterprise-ready. Call any LLM in OpenAI format.</p>
-        <p align="center">
-        <a href="https://render.com/deploy?repo=https://github.com/BerriAI/litellm" target="_blank" rel="nofollow"><img src="https://render.com/images/deploy-to-render-button.svg" alt="Deploy to Render" height="40"></a>
-        <a href="https://railway.com/deploy/RhvhdC?referralCode=7mRv9K&utm_medium=integration&utm_source=template&utm_campaign=generic"><img src="https://railway.com/button.svg" alt="Deploy on Railway" height="40"></a>
-        <a href="https://console.aws.amazon.com/cloudshell/home" target="_blank" rel="nofollow"><img src="./.github/deploy-on-aws.png" alt="Deploy on AWS" height="40"></a>
-        <a href="https://ssh.cloud.google.com/cloudshell/editor?cloudshell_git_repo=https%3A%2F%2Fgithub.com%2FBerriAI%2Fterraform-google-litellm&cloudshell_git_branch=v1.105.0&cloudshell_workspace=examples%2Fdefault&cloudshell_tutorial=TUTORIAL.md&cloudshell_image=gcr.io/ds-artifacts-cloudshell/deploystack_custom_image&shellonly=true" target="_blank" rel="nofollow"><img src="./.github/deploy-on-gcp.png" alt="Deploy on GCP" height="40"></a>
-        </p>
-    </p>
-<h4 align="center"><a href="https://docs.litellm.ai/docs/simple_proxy" target="_blank">AI-SecurityGw Server (AI Gateway)</a> | <a href="https://docs.litellm.ai/docs/enterprise#hosted-litellm-proxy" target="_blank"> Hosted Proxy</a> | <a href="https://litellm.ai/enterprise"target="_blank">Enterprise Tier</a> | <a href="https://www.litellm.ai/ai-gateway" target="_blank">Website</a></h4>
-<h4 align="center">
-    <a href="https://pypi.org/project/litellm/" target="_blank">
-        <img src="https://img.shields.io/pypi/v/litellm.svg" alt="PyPI Version">
-    </a>
-    <a href="https://github.com/BerriAI/litellm" target="_blank">
-        <img src="https://img.shields.io/github/stars/BerriAI/litellm.svg?style=social" alt="GitHub Stars">
-    </a>
-    <a href="https://www.ycombinator.com/companies/berriai">
-        <img src="https://img.shields.io/badge/Y%20Combinator-W23-orange?style=flat-square" alt="Y Combinator W23">
-    </a>
-    <a href="https://wa.link/huol9n">
-        <img src="https://img.shields.io/static/v1?label=Chat%20on&message=WhatsApp&color=success&logo=WhatsApp&style=flat-square" alt="Whatsapp">
-    </a>
-    <a href="https://discord.gg/wuPM9dRgDw">
-        <img src="https://img.shields.io/static/v1?label=Chat%20on&message=Discord&color=blue&logo=Discord&style=flat-square" alt="Discord">
-    </a>
-    <a href="https://www.litellm.ai/support">
-        <img src="https://img.shields.io/static/v1?label=Chat%20on&message=Slack&color=black&logo=Slack&style=flat-square" alt="Slack">
-    </a>
-    <a href="https://codspeed.io/BerriAI/litellm?utm_source=badge">
-        <img src="https://img.shields.io/endpoint?url=https://codspeed.io/badge.json" alt="CodSpeed"/>
-    </a>
-</h4>
+    <p align="center">AI-SecurityGw AI Gateway</p>
+    <p align="center">Self-hosted enterprise AI gateway with unified OpenAI-compatible access, governance, guardrails and audit logging.</p>
 
-<img alt="AI-SecurityGw AI Gateway" src="https://github.com/user-attachments/assets/c5ee0412-6fb5-4fb6-ab5b-bafae4209ca6" />
-
----
-
-## What is AI-SecurityGw
-
-AI-SecurityGw is an open source AI Gateway that gives you a single, unified interface to call 100+ LLM providers — OpenAI, Anthropic, Gemini, Bedrock, Azure, and more — using the OpenAI format.
-
-Use it as a **Python SDK** for direct library integration, or deploy the **AI Gateway (Proxy Server)** as a centralized service for your team or organization.
-
-[**Jump to AI-SecurityGw (LLM Gateway) Docs**](https://docs.litellm.ai/docs/simple_proxy) <br>
-[**Jump to Supported LLM Providers**](https://docs.litellm.ai/docs/providers)
-
----
 
 ## Why AI-SecurityGw
 
@@ -59,8 +12,7 @@ Managing LLM calls across providers gets complicated fast — different SDKs, au
 - **Unified API** — one interface for 100+ LLMs, no provider-specific SDK juggling
 - **Drop-in OpenAI compatibility** — swap providers without rewriting your code
 - **Production-ready gateway** — virtual keys, spend tracking, guardrails, load balancing, and an admin dashboard out of the box
-- **8ms P95 latency** at 1k RPS ([benchmarks](https://docs.litellm.ai/docs/benchmarks))
-
+- **8ms P95 latency** at 1k RPS (benchmarks)
 ### OSS Adopters
 
 <table>
@@ -82,8 +34,7 @@ Managing LLM calls across providers gets complicated fast — different SDKs, au
 <details open>
 <summary><b>LLMs</b> - Call 100+ LLMs (Python SDK + AI Gateway)</summary>
 
-[**All Supported Endpoints**](https://docs.litellm.ai/docs/supported_endpoints) - `/chat/completions`, `/responses`, `/embeddings`, `/images`, `/audio`, `/batches`, `/rerank`, `/a2a`, `/messages` and more.
-
+**All Supported Endpoints** - `/chat/completions`, `/responses`, `/embeddings`, `/images`, `/audio`, `/batches`, `/rerank`, `/a2a`, `/messages` and more.
 ### Python SDK
 
 ```shell
@@ -124,8 +75,7 @@ response = completion(model="anthropic/claude-sonnet-4-20250514", messages=[{"ro
 
 ### AI Gateway (Proxy Server)
 
-[**Getting Started - E2E Tutorial**](https://docs.litellm.ai/docs/proxy/docker_quick_start) - Setup virtual keys, make your first request
-
+**Getting Started - E2E Tutorial** - Setup virtual keys, make your first request
 ```shell
 uv tool install 'litellm[proxy]'
 litellm --model gpt-4o
@@ -148,8 +98,7 @@ response = client.chat.completions.create(
 
 ### Python SDK
 
-[**Docs: Autorouter SDK**](https://docs.litellm.ai/docs/autorouter_sdk)
-
+**Docs: Autorouter SDK**
 Install with `uv add litellm` and set `OPENAI_API_KEY` for the models below.
 
 ```python
@@ -178,8 +127,7 @@ print(response.model, response.choices[0].message.content)
 
 ### AI Gateway (Proxy Server)
 
-[**Create an Auto Router**](https://docs.litellm.ai/docs/auto_router/setup), then call its model name. Replace `auto` and the URL below with yours, and set `AI_SECURITYGW_API_KEY` to your virtual key.
-
+**Create an Auto Router**, then call its model name. Replace `auto` and the URL below with yours, and set `AI_SECURITYGW_API_KEY` to your virtual key.
 ```shell
 curl http://localhost:4000/v1/chat/completions \
   -H "Authorization: Bearer $AI_SECURITYGW_API_KEY" \
@@ -192,8 +140,7 @@ curl http://localhost:4000/v1/chat/completions \
 <details>
 <summary><b>A2A</b> - Invoke A2A Agents (Python SDK + AI Gateway)</summary>
 
-[**Supported Providers**](https://docs.litellm.ai/docs/a2a#add-a2a-agents) - LangGraph, Vertex AI Agent Engine, Azure AI Foundry, Bedrock AgentCore, Pydantic AI
-
+**Supported Providers** - LangGraph, Vertex AI Agent Engine, Azure AI Foundry, Bedrock AgentCore, Pydantic AI
 ### Python SDK - A2A Protocol
 
 ```python
@@ -218,8 +165,7 @@ response = await client.send_message(request)
 
 ### AI Gateway (Proxy Server)
 
-**Step 1.** [Add your Agent to the AI Gateway](https://docs.litellm.ai/docs/a2a#adding-your-agent) — set `protocolVersion` to `1.0` or `0.3` per agent
-
+**Step 1.** Add your Agent to the AI Gateway — set `protocolVersion` to `1.0` or `0.3` per agent
 **Step 2.** Call Agent via A2A SDK (requires `a2a-sdk>=1.1.0`)
 
 ```python
@@ -255,8 +201,7 @@ async with httpx.AsyncClient(headers=headers, timeout=60.0) as http_client:
             print("".join(getattr(p, "text", "") or "" for p in populated[0][1].parts))
 ```
 
-[**Docs: A2A Agent Gateway**](https://docs.litellm.ai/docs/a2a)
-
+**Docs: A2A Agent Gateway**
 </details>
 
 <details>
@@ -289,8 +234,7 @@ async with stdio_client(server_params) as (read, write):
 
 ### AI Gateway - MCP Gateway
 
-**Step 1.** [Add your MCP Server to the AI Gateway](https://docs.litellm.ai/docs/mcp#adding-your-mcp)
-
+**Step 1.** Add your MCP Server to the AI Gateway
 **Step 2.** Call MCP tools via `/chat/completions`
 
 ```bash
@@ -326,8 +270,7 @@ curl -X POST 'http://0.0.0.0:4000/v1/chat/completions' \
 
 For MCP OAuth, an upstream may advertise dynamic client registration but refuse requests with HTTP 401 or 403. If the provider requires a pre-registered OAuth app, configure its `credentials.client_id` and, when required, `credentials.client_secret` on the MCP server. This skips dynamic registration in the gateway sign-in flow. The provider must approve the app for MCP access; reaching its authorization page does not establish that login or tool calls will succeed
 
-[**Docs: MCP Gateway**](https://docs.litellm.ai/docs/mcp)
-
+**Docs: MCP Gateway**
 </details>
 
 <details>
@@ -351,134 +294,16 @@ print(result.text, result.cost, [f.path for f in result.files])
 
 Set `AI_SECURITYGW_PROXY_API_BASE` and `AI_SECURITYGW_PROXY_API_KEY` and every model call the agent makes goes through your AI Gateway, tagged `harness,claude_code`. Drop the `litellm_proxy/` prefix to call a provider directly. Install `starlette uvicorn` plus the agent's CLI (`claude`, `codex`, `opencode` or `pi`), or `deepagents langchain-litellm` for Deep Agents.
 
-[**Docs: Agent Harnesses**](https://docs.litellm.ai/docs/harness)
-
+**Docs: Agent Harnesses**
 </details>
 
-### Supported Providers ([Website Supported Models](https://models.litellm.ai/) | [Docs](https://docs.litellm.ai/docs/providers))
-
+### Supported Providers (Website Supported Models | Docs)
 | Provider                                                                            | `/chat/completions` | `/messages` | `/responses` | `/embeddings` | `/image/generations` | `/audio/transcriptions` | `/audio/speech` | `/moderations` | `/batches` | `/rerank` |
 |-------------------------------------------------------------------------------------|---------------------|-------------|--------------|---------------|----------------------|-------------------------|-----------------|----------------|-----------|-----------|
-| [Abliteration (`abliteration`)](https://docs.litellm.ai/docs/providers/abliteration) | ✅ |  |  |  |  |  |  |  |  |  |
-| [AI/ML API (`aiml`)](https://docs.litellm.ai/docs/providers/aiml) | ✅ | ✅ | ✅ | ✅ | ✅ |  |  |  |  |  |
-| [AI21 (`ai21`)](https://docs.litellm.ai/docs/providers/ai21) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |
-| [AI21 Chat (`ai21_chat`)](https://docs.litellm.ai/docs/providers/ai21) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |
-| [Aleph Alpha](https://docs.litellm.ai/docs/providers/aleph_alpha) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |
-| [Amazon Nova](https://docs.litellm.ai/docs/providers/amazon_nova) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |
-| [Anthropic (`anthropic`)](https://docs.litellm.ai/docs/providers/anthropic) | ✅ | ✅ | ✅ |  |  |  |  |  | ✅ |  |
-| [Anthropic Text (`anthropic_text`)](https://docs.litellm.ai/docs/providers/anthropic) | ✅ | ✅ | ✅ |  |  |  |  |  | ✅ |  |
-| [Anyscale](https://docs.litellm.ai/docs/providers/anyscale) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |
-| [AssemblyAI (`assemblyai`)](https://docs.litellm.ai/docs/pass_through/assembly_ai) | ✅ | ✅ | ✅ |  |  | ✅ |  |  |  |  |
-| [Auto Router (`auto_router`)](https://docs.litellm.ai/docs/proxy/auto_routing) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |
-| [AWS - Bedrock (`bedrock`)](https://docs.litellm.ai/docs/providers/bedrock) | ✅ | ✅ | ✅ | ✅ |  |  |  |  |  | ✅ |
-| [AWS - Sagemaker (`sagemaker`)](https://docs.litellm.ai/docs/providers/aws_sagemaker) | ✅ | ✅ | ✅ | ✅ |  |  |  |  |  |  |
-| [Azure (`azure`)](https://docs.litellm.ai/docs/providers/azure) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |  |
-| [Azure AI (`azure_ai`)](https://docs.litellm.ai/docs/providers/azure_ai) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |  |
-| [Azure Text (`azure_text`)](https://docs.litellm.ai/docs/providers/azure) | ✅ | ✅ | ✅ |  |  | ✅ | ✅ | ✅ | ✅ |  |
-| [Baseten (`baseten`)](https://docs.litellm.ai/docs/providers/baseten) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |
-| [Bytez (`bytez`)](https://docs.litellm.ai/docs/providers/bytez) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |
-| [Cerebras (`cerebras`)](https://docs.litellm.ai/docs/providers/cerebras) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |
-| [Clarifai (`clarifai`)](https://docs.litellm.ai/docs/providers/clarifai) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |
-| [CLF AI Gateway (`clf_ai_gateway`)](https://docs.litellm.ai/docs/providers/clf_ai_gateway) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |
-| [Cloudflare AI Workers (`cloudflare`)](https://docs.litellm.ai/docs/providers/cloudflare_workers) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |
-| [Codestral (`codestral`)](https://docs.litellm.ai/docs/providers/codestral) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |
-| [Cognition (`cognition`)](https://docs.litellm.ai/docs/providers/cognition) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |
-| [Cohere (`cohere`)](https://docs.litellm.ai/docs/providers/cohere) | ✅ | ✅ | ✅ | ✅ |  |  |  |  |  | ✅ |
-| [Cohere Chat (`cohere_chat`)](https://docs.litellm.ai/docs/providers/cohere) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |
-| [CometAPI (`cometapi`)](https://docs.litellm.ai/docs/providers/cometapi) | ✅ | ✅ | ✅ | ✅ |  |  |  |  |  |  |
-| [CompactifAI (`compactifai`)](https://docs.litellm.ai/docs/providers/compactifai) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |
-| [CoralBricks (`coralbricks`)](https://docs.litellm.ai/docs/providers/coralbricks) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |
-| [Custom (`custom`)](https://docs.litellm.ai/docs/providers/custom_llm_server) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |
-| [Custom OpenAI (`custom_openai`)](https://docs.litellm.ai/docs/providers/openai_compatible) | ✅ | ✅ | ✅ |  |  | ✅ | ✅ | ✅ | ✅ |  |
-| [Dashscope (`dashscope`)](https://docs.litellm.ai/docs/providers/dashscope) | ✅ | ✅ | ✅ | ✅ |  |  |  |  |  | ✅ |
-| [Databricks (`databricks`)](https://docs.litellm.ai/docs/providers/databricks) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |
-| [DataRobot (`datarobot`)](https://docs.litellm.ai/docs/providers/datarobot) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |
-| [Deepgram (`deepgram`)](https://docs.litellm.ai/docs/providers/deepgram) | ✅ | ✅ | ✅ |  |  | ✅ |  |  |  |  |
-| [DeepInfra (`deepinfra`)](https://docs.litellm.ai/docs/providers/deepinfra) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |
-| [Deepseek (`deepseek`)](https://docs.litellm.ai/docs/providers/deepseek) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |
-| [Eden AI (`edenai`)](https://docs.litellm.ai/docs/providers/edenai) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |  |  |  |
-| [ElevenLabs (`elevenlabs`)](https://docs.litellm.ai/docs/providers/elevenlabs) | ✅ | ✅ | ✅ |  |  | ✅ | ✅ |  |  |  |
-| [EmpirioLabs AI (`empiriolabs`)](https://docs.litellm.ai/docs/providers/empiriolabs) | ✅ |  | ✅ |  |  |  |  |  |  |  |
-| [Empower (`empower`)](https://docs.litellm.ai/docs/providers/empower) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |
-| [eu/jev Decisions API (`eu_jev`)](https://docs.litellm.ai/docs/pass_through/eu_jev) |  |  |  |  |  |  |  |  |  |  |
-| [Fal AI (`fal_ai`)](https://docs.litellm.ai/docs/providers/fal_ai) | ✅ | ✅ | ✅ |  | ✅ |  |  |  |  |  |
-| [Featherless AI (`featherless_ai`)](https://docs.litellm.ai/docs/providers/featherless_ai) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |
-| [Fireworks AI (`fireworks_ai`)](https://docs.litellm.ai/docs/providers/fireworks_ai) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |
-| [FriendliAI (`friendliai`)](https://docs.litellm.ai/docs/providers/friendliai) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |
-| [Galadriel (`galadriel`)](https://docs.litellm.ai/docs/providers/galadriel) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |
-| [GitHub Copilot (`github_copilot`)](https://docs.litellm.ai/docs/providers/github_copilot) | ✅ | ✅ | ✅ | ✅ |  |  |  |  |  |  |
-| [GitHub Models (`github`)](https://docs.litellm.ai/docs/providers/github) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |
-| [Google - PaLM](https://docs.litellm.ai/docs/providers/palm) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |
-| [Google - Vertex AI (`vertex_ai`)](https://docs.litellm.ai/docs/providers/vertex) | ✅ | ✅ | ✅ | ✅ | ✅ |  |  |  |  |  |
-| [Google AI Studio - Gemini (`gemini`)](https://docs.litellm.ai/docs/providers/gemini) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |
-| [GradientAI (`gradient_ai`)](https://docs.litellm.ai/docs/providers/gradient_ai) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |
-| [Groq AI (`groq`)](https://docs.litellm.ai/docs/providers/groq) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |
-| [Heroku (`heroku`)](https://docs.litellm.ai/docs/providers/heroku) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |
-| [Hosted VLLM (`hosted_vllm`)](https://docs.litellm.ai/docs/providers/vllm) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |
-| [Huggingface (`huggingface`)](https://docs.litellm.ai/docs/providers/huggingface) | ✅ | ✅ | ✅ | ✅ |  |  |  |  |  | ✅ |
-| [Hyperbolic (`hyperbolic`)](https://docs.litellm.ai/docs/providers/hyperbolic) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |
-| [IBM - Watsonx.ai (`watsonx`)](https://docs.litellm.ai/docs/providers/watsonx) | ✅ | ✅ | ✅ | ✅ |  |  |  |  |  |  |
-| [Infinity (`infinity`)](https://docs.litellm.ai/docs/providers/infinity) |  |  |  | ✅ |  |  |  |  |  |  |
-| [Jina AI (`jina_ai`)](https://docs.litellm.ai/docs/providers/jina_ai) |  |  |  | ✅ |  |  |  |  |  |  |
-| [Lambda AI (`lambda_ai`)](https://docs.litellm.ai/docs/providers/lambda_ai) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |
-| [Lemonade (`lemonade`)](https://docs.litellm.ai/docs/providers/lemonade) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |
-| [AI-SecurityGw (`litellm_proxy`)](https://docs.litellm.ai/docs/providers/litellm_proxy) | ✅ | ✅ | ✅ | ✅ | ✅ |  |  |  |  |  |
-| [Llamafile (`llamafile`)](https://docs.litellm.ai/docs/providers/llamafile) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |
-| [LM Studio (`lm_studio`)](https://docs.litellm.ai/docs/providers/lm_studio) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |
-| [Maritalk (`maritalk`)](https://docs.litellm.ai/docs/providers/maritalk) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |
-| [Meta - Llama API (`meta_llama`)](https://docs.litellm.ai/docs/providers/meta_llama) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |
-| [Mistral AI API (`mistral`)](https://docs.litellm.ai/docs/providers/mistral) | ✅ | ✅ | ✅ | ✅ |  |  |  |  |  |  |
-| [ModelScope (`modelscope`)](https://docs.litellm.ai/docs/providers/modelscope) | ✅ | ✅ | ✅ |  | ✅ |  |  |  |  |  |
-| [Moonshot (`moonshot`)](https://docs.litellm.ai/docs/providers/moonshot) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |
-| [Morph (`morph`)](https://docs.litellm.ai/docs/providers/morph) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |
-| [Nace (`nace`)](https://console.nace.ai/docs/drex) |  |  |  |  |  |  |  |  |  |  |
-| [Nebius AI Studio (`nebius`)](https://docs.litellm.ai/docs/providers/nebius) | ✅ | ✅ | ✅ | ✅ |  |  |  |  |  |  |
-| [NLP Cloud (`nlp_cloud`)](https://docs.litellm.ai/docs/providers/nlp_cloud) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |
-| [Novita AI (`novita`)](https://novita.ai/models/llm?utm_source=github_litellm&utm_medium=github_readme&utm_campaign=github_link) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |
-| [Nscale (`nscale`)](https://docs.litellm.ai/docs/providers/nscale) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |
-| [Nvidia NIM (`nvidia_nim`)](https://docs.litellm.ai/docs/providers/nvidia_nim) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |
-| [OCI (`oci`)](https://docs.litellm.ai/docs/providers/oci) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |
-| [Ollama (`ollama`)](https://docs.litellm.ai/docs/providers/ollama) | ✅ | ✅ | ✅ | ✅ |  |  |  |  |  |  |
-| [Ollama Chat (`ollama_chat`)](https://docs.litellm.ai/docs/providers/ollama) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |
-| [Oobabooga (`oobabooga`)](https://docs.litellm.ai/docs/providers/openai_compatible) | ✅ | ✅ | ✅ |  |  | ✅ | ✅ | ✅ | ✅ |  |
-| [OpenAI (`openai`)](https://docs.litellm.ai/docs/providers/openai) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |  |
-| [OpenAI-like (`openai_like`)](https://docs.litellm.ai/docs/providers/openai_compatible) |  |  |  | ✅ |  |  |  |  |  |  |
-| [OpenRouter (`openrouter`)](https://docs.litellm.ai/docs/providers/openrouter) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |
-| [OVHCloud AI Endpoints (`ovhcloud`)](https://docs.litellm.ai/docs/providers/ovhcloud) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |
-| [Parallel AI (`parallel_ai`)](https://docs.litellm.ai/docs/search/parallel_ai) |  |  |  |  |  |  |  |  |  |  |
-| [Perplexity AI (`perplexity`)](https://docs.litellm.ai/docs/providers/perplexity) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |
-| [Petals (`petals`)](https://docs.litellm.ai/docs/providers/petals) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |
-| [Pinstripes (`pinstripes`)](https://docs.litellm.ai/docs/providers/pinstripes) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |
-| [Predibase (`predibase`)](https://docs.litellm.ai/docs/providers/predibase) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |
-| [Qianwen AI Platform (`qwen_ai_platform`)](https://docs.litellm.ai/docs/providers/qwencloud) | ✅ | ✅ | ✅ | ✅ | ✅ |  |  |  |  | ✅ |
-| [QwenCloud (`qwencloud`)](https://docs.litellm.ai/docs/providers/qwencloud) | ✅ | ✅ | ✅ | ✅ | ✅ |  |  |  |  | ✅ |
-| [Recraft (`recraft`)](https://docs.litellm.ai/docs/providers/recraft) |  |  |  |  | ✅ |  |  |  |  |  |
-| [Replicate (`replicate`)](https://docs.litellm.ai/docs/providers/replicate) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |
-| [Sagemaker Chat (`sagemaker_chat`)](https://docs.litellm.ai/docs/providers/aws_sagemaker) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |
-| [Sail (`sail`)](https://docs.litellm.ai/docs/providers/sail) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |
-| [Sambanova (`sambanova`)](https://docs.litellm.ai/docs/providers/sambanova) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |
-| [ScaleDown (`scaledown`)](https://docs.litellm.ai/docs/providers/scaledown) | ✅ |  |  |  |  |  |  |  |  |  |
-| [Snowflake (`snowflake`)](https://docs.litellm.ai/docs/providers/snowflake) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |
-| [Strands Decider (`strands_decider`)](https://docs.litellm.ai/docs/providers) |  |  |  |  |  |  |  |  |  |  |
-| [Text Completion Codestral (`text-completion-codestral`)](https://docs.litellm.ai/docs/providers/codestral) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |
-| [Text Completion OpenAI (`text-completion-openai`)](https://docs.litellm.ai/docs/providers/text_completion_openai) | ✅ | ✅ | ✅ |  |  | ✅ | ✅ | ✅ | ✅ |  |
-| [Together AI (`together_ai`)](https://docs.litellm.ai/docs/providers/togetherai) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |
-| [Topaz (`topaz`)](https://docs.litellm.ai/docs/providers/topaz) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |
-| [Triton (`triton`)](https://docs.litellm.ai/docs/providers/triton-inference-server) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |
-| [Typesafe Decisions API (`typesafe`)](https://docs.litellm.ai/docs/providers) |  |  |  |  |  |  |  |  |  |  |
-| [V0 (`v0`)](https://docs.litellm.ai/docs/providers/v0) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |
-| [Vercel AI Gateway (`vercel_ai_gateway`)](https://docs.litellm.ai/docs/providers/vercel_ai_gateway) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |
-| [VLLM (`vllm`)](https://docs.litellm.ai/docs/providers/vllm) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |
-| [Volcengine (`volcengine`)](https://docs.litellm.ai/docs/providers/volcano) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |
-| [VoyageAI by MongoDB (`voyage`)](https://docs.litellm.ai/docs/providers/voyage) |  |  |  | ✅ |  |  |  |  |  |  |
-| [WandB Inference (`wandb`)](https://docs.litellm.ai/docs/providers/wandb_inference) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |
-| [Watsonx Text (`watsonx_text`)](https://docs.litellm.ai/docs/providers/watsonx) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |
-| [xAI (`xai`)](https://docs.litellm.ai/docs/providers/xai) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |
-| [Xinference (`xinference`)](https://docs.litellm.ai/docs/providers/xinference) |  |  |  | ✅ |  |  |  |  |  |  |
-| [ZeroGPU (`zerogpu`)](https://docs.litellm.ai/docs/providers/zerogpu) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |
-
-[**Read the Docs**](https://docs.litellm.ai/docs/)
-
+| Abliteration (`abliteration`) | ✅ |  |  |  |  |  |  |  |  |  || AI/ML API (`aiml`) | ✅ | ✅ | ✅ | ✅ | ✅ |  |  |  |  |  || AI21 (`ai21`) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  || AI21 Chat (`ai21_chat`) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  || Aleph Alpha | ✅ | ✅ | ✅ |  |  |  |  |  |  |  || Amazon Nova | ✅ | ✅ | ✅ |  |  |  |  |  |  |  || Anthropic (`anthropic`) | ✅ | ✅ | ✅ |  |  |  |  |  | ✅ |  || Anthropic Text (`anthropic_text`) | ✅ | ✅ | ✅ |  |  |  |  |  | ✅ |  || Anyscale | ✅ | ✅ | ✅ |  |  |  |  |  |  |  || AssemblyAI (`assemblyai`) | ✅ | ✅ | ✅ |  |  | ✅ |  |  |  |  || Auto Router (`auto_router`) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  || AWS - Bedrock (`bedrock`) | ✅ | ✅ | ✅ | ✅ |  |  |  |  |  | ✅ || AWS - Sagemaker (`sagemaker`) | ✅ | ✅ | ✅ | ✅ |  |  |  |  |  |  || Azure (`azure`) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |  || Azure AI (`azure_ai`) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |  || Azure Text (`azure_text`) | ✅ | ✅ | ✅ |  |  | ✅ | ✅ | ✅ | ✅ |  || Baseten (`baseten`) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  || Bytez (`bytez`) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  || Cerebras (`cerebras`) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  || Clarifai (`clarifai`) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  || CLF AI Gateway (`clf_ai_gateway`) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  || Cloudflare AI Workers (`cloudflare`) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  || Codestral (`codestral`) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  || Cognition (`cognition`) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  || Cohere (`cohere`) | ✅ | ✅ | ✅ | ✅ |  |  |  |  |  | ✅ || Cohere Chat (`cohere_chat`) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  || CometAPI (`cometapi`) | ✅ | ✅ | ✅ | ✅ |  |  |  |  |  |  || CompactifAI (`compactifai`) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  || CoralBricks (`coralbricks`) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  || Custom (`custom`) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  || Custom OpenAI (`custom_openai`) | ✅ | ✅ | ✅ |  |  | ✅ | ✅ | ✅ | ✅ |  || Dashscope (`dashscope`) | ✅ | ✅ | ✅ | ✅ |  |  |  |  |  | ✅ || Databricks (`databricks`) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  || DataRobot (`datarobot`) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  || Deepgram (`deepgram`) | ✅ | ✅ | ✅ |  |  | ✅ |  |  |  |  || DeepInfra (`deepinfra`) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  || Deepseek (`deepseek`) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  || Eden AI (`edenai`) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |  |  |  || ElevenLabs (`elevenlabs`) | ✅ | ✅ | ✅ |  |  | ✅ | ✅ |  |  |  || EmpirioLabs AI (`empiriolabs`) | ✅ |  | ✅ |  |  |  |  |  |  |  || Empower (`empower`) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  || eu/jev Decisions API (`eu_jev`) |  |  |  |  |  |  |  |  |  |  || Fal AI (`fal_ai`) | ✅ | ✅ | ✅ |  | ✅ |  |  |  |  |  || Featherless AI (`featherless_ai`) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  || Fireworks AI (`fireworks_ai`) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  || FriendliAI (`friendliai`) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  || Galadriel (`galadriel`) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  || GitHub Copilot (`github_copilot`) | ✅ | ✅ | ✅ | ✅ |  |  |  |  |  |  || GitHub Models (`github`) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  || Google - PaLM | ✅ | ✅ | ✅ |  |  |  |  |  |  |  || Google - Vertex AI (`vertex_ai`) | ✅ | ✅ | ✅ | ✅ | ✅ |  |  |  |  |  || Google AI Studio - Gemini (`gemini`) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  || GradientAI (`gradient_ai`) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  || Groq AI (`groq`) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  || Heroku (`heroku`) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  || Hosted VLLM (`hosted_vllm`) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  || Huggingface (`huggingface`) | ✅ | ✅ | ✅ | ✅ |  |  |  |  |  | ✅ || Hyperbolic (`hyperbolic`) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  || IBM - Watsonx.ai (`watsonx`) | ✅ | ✅ | ✅ | ✅ |  |  |  |  |  |  || Infinity (`infinity`) |  |  |  | ✅ |  |  |  |  |  |  || Jina AI (`jina_ai`) |  |  |  | ✅ |  |  |  |  |  |  || Lambda AI (`lambda_ai`) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  || Lemonade (`lemonade`) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  || AI-SecurityGw (`litellm_proxy`) | ✅ | ✅ | ✅ | ✅ | ✅ |  |  |  |  |  || Llamafile (`llamafile`) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  || LM Studio (`lm_studio`) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  || Maritalk (`maritalk`) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  || Meta - Llama API (`meta_llama`) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  || Mistral AI API (`mistral`) | ✅ | ✅ | ✅ | ✅ |  |  |  |  |  |  || ModelScope (`modelscope`) | ✅ | ✅ | ✅ |  | ✅ |  |  |  |  |  || Moonshot (`moonshot`) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  || Morph (`morph`) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  || [Nace (`nace`)](https://console.nace.ai/docs/drex) |  |  |  |  |  |  |  |  |  |  |
+| Nebius AI Studio (`nebius`) | ✅ | ✅ | ✅ | ✅ |  |  |  |  |  |  || NLP Cloud (`nlp_cloud`) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  || [Novita AI (`novita`)](https://novita.ai/models/llm?utm_source=github_litellm&utm_medium=github_readme&utm_campaign=github_link) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |
+| Nscale (`nscale`) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  || Nvidia NIM (`nvidia_nim`) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  || OCI (`oci`) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  || Ollama (`ollama`) | ✅ | ✅ | ✅ | ✅ |  |  |  |  |  |  || Ollama Chat (`ollama_chat`) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  || Oobabooga (`oobabooga`) | ✅ | ✅ | ✅ |  |  | ✅ | ✅ | ✅ | ✅ |  || OpenAI (`openai`) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |  || OpenAI-like (`openai_like`) |  |  |  | ✅ |  |  |  |  |  |  || OpenRouter (`openrouter`) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  || OVHCloud AI Endpoints (`ovhcloud`) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  || Parallel AI (`parallel_ai`) |  |  |  |  |  |  |  |  |  |  || Perplexity AI (`perplexity`) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  || Petals (`petals`) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  || Pinstripes (`pinstripes`) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  || Predibase (`predibase`) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  || Qianwen AI Platform (`qwen_ai_platform`) | ✅ | ✅ | ✅ | ✅ | ✅ |  |  |  |  | ✅ || QwenCloud (`qwencloud`) | ✅ | ✅ | ✅ | ✅ | ✅ |  |  |  |  | ✅ || Recraft (`recraft`) |  |  |  |  | ✅ |  |  |  |  |  || Replicate (`replicate`) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  || Sagemaker Chat (`sagemaker_chat`) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  || Sail (`sail`) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  || Sambanova (`sambanova`) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  || ScaleDown (`scaledown`) | ✅ |  |  |  |  |  |  |  |  |  || Snowflake (`snowflake`) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  || Strands Decider (`strands_decider`) |  |  |  |  |  |  |  |  |  |  || Text Completion Codestral (`text-completion-codestral`) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  || Text Completion OpenAI (`text-completion-openai`) | ✅ | ✅ | ✅ |  |  | ✅ | ✅ | ✅ | ✅ |  || Together AI (`together_ai`) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  || Topaz (`topaz`) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  || Triton (`triton`) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  || Typesafe Decisions API (`typesafe`) |  |  |  |  |  |  |  |  |  |  || V0 (`v0`) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  || Vercel AI Gateway (`vercel_ai_gateway`) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  || VLLM (`vllm`) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  || Volcengine (`volcengine`) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  || VoyageAI by MongoDB (`voyage`) |  |  |  | ✅ |  |  |  |  |  |  || WandB Inference (`wandb`) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  || Watsonx Text (`watsonx_text`) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  || xAI (`xai`) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  || Xinference (`xinference`) |  |  |  | ✅ |  |  |  |  |  |  || ZeroGPU (`zerogpu`) | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |
+**Read the Docs**
 ---
 
 ## Get Started
@@ -489,9 +314,7 @@ You can use AI-SecurityGw through either the Proxy Server or Python SDK. Both gi
 <thead>
 <tr>
 <th style={{width: '14%'}}></th>
-<th style={{width: '43%'}}><strong><a href="https://docs.litellm.ai/docs/simple_proxy">AI-SecurityGw AI Gateway</a></strong></th>
-<th style={{width: '43%'}}><strong><a href="https://docs.litellm.ai/docs/python_sdk">AI-SecurityGw Python SDK</a></strong></th>
-</tr>
+<th style={{width: '43%'}}><strong></strong></th><th style={{width: '43%'}}><strong></strong></th></tr>
 </thead>
 <tbody>
 <tr>
@@ -507,15 +330,12 @@ You can use AI-SecurityGw through either the Proxy Server or Python SDK. Both gi
 <tr>
 <td style={{width: '14%'}}><strong>Key Features</strong></td>
 <td style={{width: '43%'}}>Centralized API gateway with authentication and authorization, multi-tenant cost tracking and spend management per project/user, per-project customization (logging, guardrails, caching), virtual keys for secure access control, admin dashboard UI for monitoring and management</td>
-<td style={{width: '43%'}}>Direct Python library integration in your codebase, Router with retry/fallback logic across multiple deployments (e.g. Azure/OpenAI) - <a href="https://docs.litellm.ai/docs/routing">Router</a>, application-level load balancing and cost tracking, exception handling with OpenAI-compatible errors, observability callbacks (Lunary, MLflow, Langfuse, etc.)</td>
-</tr>
+<td style={{width: '43%'}}>Direct Python library integration in your codebase, Router with retry/fallback logic across multiple deployments (e.g. Azure/OpenAI) -, application-level load balancing and cost tracking, exception handling with OpenAI-compatible errors, observability callbacks (Lunary, MLflow, Langfuse, etc.)</td></tr>
 </tbody>
 </table>
 
-**Stable Release:** Use docker images with the `-stable` tag. These have undergone 12 hour load tests, before being published. [More information about the release cycle here](https://docs.litellm.ai/docs/proxy/release_cycle)
-
-Support for more providers. Missing a provider or LLM Platform, raise a [feature request](https://github.com/BerriAI/litellm/issues/new?assignees=&labels=enhancement&projects=&template=feature_request.yml&title=%5BFeature%5D%3A+).
-
+**Stable Release:** Use docker images with the `-stable` tag. These have undergone 12 hour load tests, before being published. More information about the release cycle here
+Support for more providers. Missing a provider or LLM Platform, raise a feature request.
 ### Deploy on AWS or GCP with Terraform
 
 Run the AI-SecurityGw proxy as a production-ready componentized stack (gateway, backend, UI on separate services; managed Postgres + Redis + object store) using the published Terraform modules. Both modules are on the [public Terraform Registry](https://registry.terraform.io/namespaces/BerriAI) — no auth needed.
@@ -525,14 +345,12 @@ Run the AI-SecurityGw proxy as a production-ready componentized stack (gateway, 
 [![Launch in AWS CloudShell](https://img.shields.io/badge/Launch-AWS_CloudShell-FF9900?logo=amazon-aws&logoColor=white)](https://console.aws.amazon.com/cloudshell/home) — opens an in-browser shell, already authenticated to your AWS account. Once inside, run:
 
 ```bash
-git clone https://github.com/BerriAI/litellm.git
-cd litellm/terraform/litellm/aws/examples/default
+git clonecd litellm/terraform/litellm/aws/examples/default
 cp terraform.tfvars.example terraform.tfvars   # edit region/tenant/env
 terraform init && terraform apply
 ```
 
-[Module page →](https://registry.terraform.io/modules/BerriAI/litellm/aws/latest)
-
+Module page →
 Or call the module from your own root config:
 
 ```hcl
@@ -573,16 +391,14 @@ terraform init
 terraform apply
 ```
 
-Provider API keys live in AWS Secrets Manager; reference ARNs via `gateway_extra_secrets`. Full input list and architecture diagram on the [registry page](https://registry.terraform.io/modules/BerriAI/litellm/aws/latest?tab=inputs).
-
+Provider API keys live in AWS Secrets Manager; reference ARNs via `gateway_extra_secrets`. Full input list and architecture diagram on the registry page.
 #### GCP — Cloud Run + Cloud SQL + Memorystore + HTTPS LB
 
 [![Open in Cloud Shell](https://gstatic.com/cloudssh/images/open-btn.png)](https://ssh.cloud.google.com/cloudshell/editor?cloudshell_git_repo=https%3A%2F%2Fgithub.com%2FBerriAI%2Fterraform-google-litellm&cloudshell_git_branch=v1.105.0&cloudshell_workspace=examples%2Fdefault&cloudshell_tutorial=TUTORIAL.md&cloudshell_image=gcr.io/ds-artifacts-cloudshell/deploystack_custom_image&shellonly=true)
 
 Real 1-click. Opens Cloud Shell, clones the [terraform-google-litellm](https://github.com/BerriAI/terraform-google-litellm) module mirror at the latest stable release (a small download instead of the full litellm repo), and walks you through `terraform apply` via a built-in [DeployStack tutorial](../../terraform/litellm/gcp/examples/default/TUTORIAL.md). Pick the project, the tutorial sets up the Artifact Registry remote repo, writes `terraform.tfvars` from your answers, and runs apply
 
-[Module page →](https://registry.terraform.io/modules/BerriAI/litellm/google/latest)
-
+Module page →
 To call the module from your own config instead, Cloud Run can't pull from `ghcr.io` directly, so first set up a one-time Artifact Registry remote repo backed by GHCR:
 
 ```bash
@@ -637,8 +453,7 @@ terraform init
 terraform apply
 ```
 
-Provider API keys live in Secret Manager; reference resource IDs (e.g. `projects/my-gcp-project/secrets/openai-api-key`) via `gateway_extra_secrets`. Full input list and architecture diagram on the [registry page](https://registry.terraform.io/modules/BerriAI/litellm/google/latest?tab=inputs).
-
+Provider API keys live in Secret Manager; reference resource IDs (e.g. `projects/my-gcp-project/secrets/openai-api-key`) via `gateway_extra_secrets`. Full input list and architecture diagram on the registry page.
 #### Both stacks include
 
 - The full componentized split (gateway / backend / UI as independent services)
@@ -665,16 +480,14 @@ The Terraform modules live at [`terraform/litellm/aws/`](../../terraform/litellm
 
 ### Verify Docker Image Signatures
 
-All AI-SecurityGw Docker images published to GHCR are signed with [cosign](https://docs.sigstore.dev/cosign/overview/). Releases are signed with the key introduced in [commit `e82a3c6`](https://github.com/BerriAI/litellm/commit/e82a3c646908ba0a6ee0beddc4310d7a6cac4065).
-
+All AI-SecurityGw Docker images published to GHCR are signed with [cosign](https://docs.sigstore.dev/cosign/overview/). Releases are signed with the key introduced in commit `e82a3c6`.
 **Verify using the pinned commit hash (recommended):**
 
 A commit hash is cryptographically immutable, so this is the strongest way to ensure you are using the published signing key:
 
 ```bash
 cosign verify \
-  --key https://raw.githubusercontent.com/BerriAI/litellm/e82a3c646908ba0a6ee0beddc4310d7a6cac4065/cosign.pub \
-  ghcr.io/berriai/litellm:<release-tag>
+  --key  \  ghcr.io/berriai/litellm:<release-tag>
 ```
 
 **Verify using a release tag (convenience):**
@@ -683,8 +496,7 @@ Tags are protected in this repository and resolve to the same key. This option i
 
 ```bash
 cosign verify \
-  --key https://raw.githubusercontent.com/BerriAI/litellm/<release-tag>/cosign.pub \
-  ghcr.io/berriai/litellm:<release-tag>
+  --key >/cosign.pub \  ghcr.io/berriai/litellm:<release-tag>
 ```
 
 Replace `<release-tag>` with the version you are deploying (e.g. `v1.83.0-stable`).
@@ -694,12 +506,9 @@ Replace `<release-tag>` with the version you are deploying (e.g. `v1.83.0-stable
 # Enterprise
 For companies that need better security, user management and professional support
 
-[Get an Enterprise License](https://litellm.ai/enterprise)
-[Talk to founders](https://enterprise.litellm.ai/demo)
-
+Get an Enterprise LicenseTalk to founders
 This covers:
-- ✅ **Features under the [AI-SecurityGw Commercial License](https://docs.litellm.ai/docs/enterprise):**
-- ✅ **Feature Prioritization**
+- ✅ **Features under the AI-SecurityGw Commercial License:**- ✅ **Feature Prioritization**
 - ✅ **Custom Integrations**
 - ✅ **Professional Support - Dedicated discord + slack**
 - ✅ **Custom SLAs**
@@ -709,15 +518,13 @@ This covers:
 
 We welcome contributions to AI-SecurityGw! Whether you're fixing bugs, adding features, or improving documentation, we appreciate your help.
 
-If you want to work closely with our team, check out [AI-SecurityGw OSS Champions](https://www.litellm.ai/champions), our program for trusted OSS contributors with their own Slack channel and a voice in the roadmap
-
+If you want to work closely with our team, check out AI-SecurityGw OSS Champions, our program for trusted OSS contributors with their own Slack channel and a voice in the roadmap
 ## Quick Start for Contributors
 
 This requires uv to be installed.
 
 ```bash
-git clone https://github.com/BerriAI/litellm.git
-cd litellm
+git clonecd litellm
 make install-dev    # Install development dependencies
 make format         # Format your code
 make lint           # Run all linting checks
@@ -726,8 +533,6 @@ make format-check   # Check formatting only
 ```
 
 For detailed contributing guidelines, see [CONTRIBUTING.md](../../CONTRIBUTING.md).
-
-> **📖 Contributing to documentation?** The AI-SecurityGw docs have moved to a separate repository: [BerriAI/litellm-docs](https://github.com/BerriAI/litellm-docs). Please open doc PRs there. Docs are served at [docs.litellm.ai](https://docs.litellm.ai).
 
 ## Code Quality / Linting
 
@@ -741,26 +546,3 @@ Our automated checks include:
 
 
 All these checks must pass before your PR can be merged.
-
-
-# Support / talk with founders
-
-- [Schedule Demo 👋](https://calendly.com/d/4mp-gd3-k5k/berriai-1-1-onboarding-litellm-hosted-version)
-- [Community Discord 💭](https://discord.gg/wuPM9dRgDw)
-- [Community Slack 💭](https://www.litellm.ai/support)
-- Our emails ✉️ ishaan@berri.ai / krrish@berri.ai
-
-# Contributors
-
-<!-- ALL-CONTRIBUTORS-LIST:START - Do not remove or modify this section -->
-<!-- prettier-ignore-start -->
-<!-- markdownlint-disable -->
-
-<!-- markdownlint-restore -->
-<!-- prettier-ignore-end -->
-
-<!-- ALL-CONTRIBUTORS-LIST:END -->
-
-<a href="https://github.com/BerriAI/litellm/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=BerriAI/litellm" />
-</a>

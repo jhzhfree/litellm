@@ -8,4 +8,4 @@
 
 ## 前置条件
 
-网关上的 Prometheus 指标：https://docs.litellm.ai/docs/proxy/prometheus
+网关上的 Prometheus 指标：

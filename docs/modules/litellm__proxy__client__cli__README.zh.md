@@ -506,8 +506,7 @@ pi 完全忽略基础 URL 环境变量，因此 `lite pi` 目前虽不在 `lite 
 
 `lite login` 铸造的令牌是短期的、按会话的智能体凭据，不是托管的虚拟密钥。它的范围限于你所认证的用户和团队，继承该用户和团队的模型和预算，并在代理上像同一团队的虚拟密钥一样被强制执行（护栏、路由、日志、支出）。支出计入共享的团队和用户预算，因此运行多个智能体（或多次登录）不会给每个会话各自独立的预算；它们都消耗同一份团队/用户额度。没有单独的每会话上限，因此持续的智能体使用不会被限制在一个很小的聊天会话限额内。
 
-该凭据按设计是短期的（默认 24h，可通过 `LITELLM_CLI_JWT_EXPIRATION_HOURS` 配置）；再次运行 `lite login` 可刷新它，这也会重新读取你最新的团队和用户设置。它不会出现在 Keys UI 中，也无法在会话中途轮换或撤销。`lite auth print-token`（可用作 Claude Code 的 `apiKeyHelper`）在最初的 24 小时内打印它而不向代理询问，若你在客户端设置了 `LITELLM_CLI_JWT_EXPIRATION_HOURS` 则按该时长。之后，`print-token` 和 `lite whoami` 会询问代理是否仍接受该令牌，一旦代理拒绝，`print-token` 就会失败。没有静默续期，因此长时间运行的会话需要在代理的令牌有效期每次耗尽时重新 `lite login`。如果代理的令牌有效期少于 24 小时，请在客户端设置相同的 `LITELLM_CLI_JWT_EXPIRATION_HOURS`，使 `print-token` 在令牌耗尽后停止打印。`lite up` 仍会在令牌比该客户端窗口更旧时启动新的登录。它将令牌作为静态密钥复制到 Claude Code 的设置中且从不续期，因此新登录给 Claude Code 的是代理的完整令牌有效期，而不是旧令牌的剩余时间。`lite claude`、`lite codex`、`lite opencode` 和 `lite pi` 在默认部署上都可使用它；不需要 `EXPERIMENTAL_UI_LOGIN`。`lite login --pkce` 是重新登录的例外：它通过系统浏览器使用 OAuth 授权码和 PKCE 登录，并将刷新令牌与密钥一起存储，因此每条 `lite` 命令和 `lite auth print-token` 都会在密钥即将过期前自行续期，`lite whoami` 显示当前密钥的到期时间，`lite logout` 会在代理上撤销刷新令牌（它需要代理服务器提供 `/.well-known/litellm-cli-auth`；参见[使用 PKCE 的浏览器登录](https://docs.litellm.ai/docs/proxy/cli_sso#browser-sign-in-with-pkce)）。当续期被拒绝时，例如在另一个凭据副本上运行了 `lite logout` 之后，命令会在 stderr 打印原因，并在密钥耗尽后告诉你要再次运行 `lite login --pkce`。只有持有者能通过 `lite logout` 提前结束 `--pkce` 会话；管理员没有对应按钮，但每次续期都会重新读取代理上的用户，因此停用用户或将其移出团队会使下一次续期失败，密钥会在 `LITELLM_CLI_JWT_EXPIRATION_HOURS` 内耗尽。在有多个 worker 或副本的代理上，配置 Redis（`litellm_settings.cache` 配合 Redis `cache_params`，或 `general_settings.coordination_redis`），使刷新令牌保持一次性且 `lite logout` 在每个 worker 上生效；没有 Redis 时每个 worker 各自保存记录。如果你需要一个长期、可轮换且出现在 Keys UI 中的密钥，请在仪表板中创建一个专用虚拟密钥，并通过 `--api-key` 或 `LITELLM_PROXY_API_KEY` 传入
-
+该凭据按设计是短期的（默认 24h，可通过 `LITELLM_CLI_JWT_EXPIRATION_HOURS` 配置）；再次运行 `lite login` 可刷新它，这也会重新读取你最新的团队和用户设置。它不会出现在 Keys UI 中，也无法在会话中途轮换或撤销。`lite auth print-token`（可用作 Claude Code 的 `apiKeyHelper`）在最初的 24 小时内打印它而不向代理询问，若你在客户端设置了 `LITELLM_CLI_JWT_EXPIRATION_HOURS` 则按该时长。之后，`print-token` 和 `lite whoami` 会询问代理是否仍接受该令牌，一旦代理拒绝，`print-token` 就会失败。没有静默续期，因此长时间运行的会话需要在代理的令牌有效期每次耗尽时重新 `lite login`。如果代理的令牌有效期少于 24 小时，请在客户端设置相同的 `LITELLM_CLI_JWT_EXPIRATION_HOURS`，使 `print-token` 在令牌耗尽后停止打印。`lite up` 仍会在令牌比该客户端窗口更旧时启动新的登录。它将令牌作为静态密钥复制到 Claude Code 的设置中且从不续期，因此新登录给 Claude Code 的是代理的完整令牌有效期，而不是旧令牌的剩余时间。`lite claude`、`lite codex`、`lite opencode` 和 `lite pi` 在默认部署上都可使用它；不需要 `EXPERIMENTAL_UI_LOGIN`。`lite login --pkce` 是重新登录的例外：它通过系统浏览器使用 OAuth 授权码和 PKCE 登录，并将刷新令牌与密钥一起存储，因此每条 `lite` 命令和 `lite auth print-token` 都会在密钥即将过期前自行续期，`lite whoami` 显示当前密钥的到期时间，`lite logout` 会在代理上撤销刷新令牌（它需要代理服务器提供 `/.well-known/litellm-cli-auth`；参见使用 PKCE 的浏览器登录）。当续期被拒绝时，例如在另一个凭据副本上运行了 `lite logout` 之后，命令会在 stderr 打印原因，并在密钥耗尽后告诉你要再次运行 `lite login --pkce`。只有持有者能通过 `lite logout` 提前结束 `--pkce` 会话；管理员没有对应按钮，但每次续期都会重新读取代理上的用户，因此停用用户或将其移出团队会使下一次续期失败，密钥会在 `LITELLM_CLI_JWT_EXPIRATION_HOURS` 内耗尽。在有多个 worker 或副本的代理上，配置 Redis（`litellm_settings.cache` 配合 Redis `cache_params`，或 `general_settings.coordination_redis`），使刷新令牌保持一次性且 `lite logout` 在每个 worker 上生效；没有 Redis 时每个 worker 各自保存记录。如果你需要一个长期、可轮换且出现在 Keys UI 中的密钥，请在仪表板中创建一个专用虚拟密钥，并通过 `--api-key` 或 `LITELLM_PROXY_API_KEY` 传入
 ### 让每个 Claude Code 会话都通过代理
 
 `lite claude` 只包装单次调用，而 `lite up` 更进一步：它修改 `~/.claude/settings.json`（Claude Code 自身的配置文件），使之后启动的每个 Claude Code 会话——从任何终端、直接用 `claude` 正常启动、无需包装器——都通过你的 AI AI-SecurityGw 代理路由。它在这些键缺失时将 `env.ANTHROPIC_BASE_URL` 设为代理 URL、`env.ENABLE_TOOL_SEARCH` 设为 `true`、`env.CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY` 设为 `1`，将它解析出的密钥（你新执行的 `lite login` 或显式的 `--api-key`）作为静态令牌写入 `env.ANTHROPIC_AUTH_TOKEN`，清除任何游离的 `ANTHROPIC_API_KEY` 或 `apiKeyHelper`，使没有任何东西与该令牌冲突，并保持文件中其他所有设置不变。它会在修改前备份原文件。这里不会写入 `apiKeyHelper`：否则 Claude Code 会在每次凭据刷新时派生 `lite`（及其 keychain 检查），因此改为复制密钥，且 `lite up` 停止时会恢复文件
@@ -579,8 +578,7 @@ Codex 撤销回执保存在已解析配置文件旁边的私有 `.litellm` 目�
 `lite configure claude` 用长期虚拟密钥、固定模型和撤销记录持久地接好 Claude Code，`lite unconfigure claude` 会恢复原状：
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/BerriAI/litellm/main/scripts/install.sh | sh
-lite --base-url https://your-proxy.example.com configure claude --api-key sk-... --model claude-auto
+curl -fsSL  | shlite --base-url https://your-proxy.example.com configure claude --api-key sk-... --model claude-auto
 claude
 ```
 
@@ -615,14 +613,12 @@ Claude Opus 5 ██████████████████████
 `lite autoroute start` 在本地构建并运行一次性 litellm 代理，因此与本 CLI 的其余部分不同，它需要代理服务器运行时，而不仅是轻量的 `litellm[cli]` 客户端。用一条 curl 命令安装 `litellm[proxy]`（它也附带 `lite` 命令）——无需现有 Python 工具链，若缺少 `uv` 会自动引导：
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/BerriAI/litellm/main/scripts/install.sh | sh
-```
+curl -fsSL  | sh```
 
 要对未发布的分支或提交而非最新 PyPI 版本进行 QA，设置 `LITELLM_CLI_REF`：
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/BerriAI/litellm/<branch-or-commit>/scripts/install.sh | \
-  LITELLM_CLI_REF=<branch-or-commit> sh
+curl -fsSL >/scripts/install.sh | \  LITELLM_CLI_REF=<branch-or-commit> sh
 ```
 
 轻量的 `scripts/install-cli.sh` 只安装 `litellm[cli]`，足以运行 `lite login`、`lite claude` 和 `lite up`，但不足以运行 `lite autoroute start`；针对 `litellm[cli]` 安装运行它会快速失败，并提示安装代理运行时

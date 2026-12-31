@@ -110,7 +110,7 @@ async def test_an_error_without_a_litellm_type_is_retried_but_not_stamped(
     assert isinstance(error, ValueError)
     assert getattr(error, "num_retries", None) is None
     assert getattr(error, "max_retries", None) is None
-    assert "LiteLLM Retried" not in str(error)
+    assert "AI-SecurityGw Retried" not in str(error)
 
 
 @pytest.mark.asyncio

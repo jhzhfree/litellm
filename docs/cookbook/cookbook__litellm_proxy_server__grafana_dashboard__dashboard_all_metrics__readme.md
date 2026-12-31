@@ -8,4 +8,4 @@ The first eleven rows and the project model rate limits row need only `callbacks
 
 ## Pre-requisites
 
-Prometheus metrics on the proxy: https://docs.litellm.ai/docs/proxy/prometheus
+Prometheus metrics on the proxy:

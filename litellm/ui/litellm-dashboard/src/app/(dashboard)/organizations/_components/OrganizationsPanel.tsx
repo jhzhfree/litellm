@@ -112,14 +112,7 @@ const OrganizationsPanel: React.FC<OrganizationsPanelProps> = ({ userRole, acces
             <Trans
               i18nKey="organizations.panel.enterpriseNotice"
               components={{
-                pricing: (
-                  <a
-                    href="https://www.litellm.ai/#pricing"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-primary underline-offset-4 hover:underline"
-                  />
-                ),
+                pricing: <span className="text-foreground" />,
               }}
             />
           </PageHeaderDescription>

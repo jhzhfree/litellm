@@ -295,6 +295,5 @@ model_list:
 
 ## 其他资源
 
-- [LiteLLM Documentation](https://docs.litellm.ai/)
-- [Claude Code Documentation](https://docs.anthropic.com/en/docs/claude-code/overview)
+- LiteLLM Documentation- [Claude Code Documentation](https://docs.anthropic.com/en/docs/claude-code/overview)
 - [Anthropic's LiteLLM Configuration Guide](https://docs.anthropic.com/en/docs/claude-code/llm-gateway#litellm-configuration)

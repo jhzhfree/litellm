@@ -119,8 +119,7 @@ every `PrismaClient` CRUD call site passes a literal `table_name` and a static s
 in the unit tests holds that line. A raw statement no producer wraps is
 named by `_TrackedPrismaEngine` itself from the Prisma payload (`postgres.select
 LiteLLM_UserTable` for `query_raw`, `postgres.set statement_timeout`, `postgres.ping`
-for the health probes), see https://github.com/BerriAI/litellm/pull/44240. The verb
-lands on `db.operation.name`, the table on `db.collection.name` and `"{VERB} {table}"`
+for the health probes), see  The verblands on `db.operation.name`, the table on `db.collection.name` and `"{VERB} {table}"`
 on `db.query.summary`. Every other non-Redis service keeps `"{service} {call_type}"`
 (`"reset_budget_job reset_budget"`): one scheme, `{service}.{verb} {target}`
 when the method maps to a verb and `{service} {call_type}` otherwise, and never a

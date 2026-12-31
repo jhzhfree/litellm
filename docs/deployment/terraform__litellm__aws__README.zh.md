@@ -130,8 +130,7 @@ aws secretsmanager create-secret \
 
 ### 可观测性（OpenTelemetry v2）
 
-OTel v2（https://docs.litellm.ai/docs/observability/opentelemetry_v2）是可选启用的，并且完全由 `otel_endpoint` 控制。为空（默认）时不会向容器环境添加任何 OTel 相关内容。设置后，网关和后端都会获得 `LITELLM_OTEL_V2=true` 以及 `OTEL_*` 配置块，并按组件打上 `OTEL_SERVICE_NAME`（`${tenant}-litellm-${env}-gateway` 和 `-backend`），使 span 带有正确链路段的标签。在 `gateway_extra_env` / `backend_extra_env` 中设置的任何 `OTEL_*` 键都会覆盖该服务的默认值。
-
+OTel v2（ `otel_endpoint` 控制。为空（默认）时不会向容器环境添加任何 OTel 相关内容。设置后，网关和后端都会获得 `LITELLM_OTEL_V2=true` 以及 `OTEL_*` 配置块，并按组件打上 `OTEL_SERVICE_NAME`（`${tenant}-litellm-${env}-gateway` 和 `-backend`），使 span 带有正确链路段的标签。在 `gateway_extra_env` / `backend_extra_env` 中设置的任何 `OTEL_*` 键都会覆盖该服务的默认值。
 ```hcl
 otel_endpoint         = "http://otel-collector.internal:4318"
 otel_exporter         = "otlp_http"   # otlp_grpc, console
@@ -153,8 +152,7 @@ otel_headers_secret_arn = "arn:aws:secretsmanager:us-west-2:111122223333:secret:
 需要许可证的请求计量使用 Cognito bearer 认证。将端点、客户端 ID 和令牌 URL 设置为普通值，并通过敏感 Terraform 变量提供客户端密钥。客户端密钥存储在 Secrets Manager 中，并注入网关和后端任务
 
 ```hcl
-billing_metrics_endpoint = "https://telemetry.litellm.ai/v1/metrics"
-billing_metrics_client_id = "cognito-client-id"
+billing_metrics_endpoint = ""billing_metrics_client_id = "cognito-client-id"
 billing_metrics_token_url = "https://litellm-prod.auth.us-west-1.amazoncognito.com/oauth2/token"
 ```
 
@@ -166,8 +164,7 @@ export TF_VAR_billing_metrics_client_secret="cognito-client-secret"
 
 ### Prometheus 指标 sidecar
 
-`gateway_metrics_port` 会向网关任务添加一个 `metrics` sidecar（`python -m litellm.proxy.prometheus_metrics_server`），它通过共享的任务卷聚合各 worker 的样本，因此抓取永远不会落在推理 worker 上。ALB 永远不会路由到该端口，任务安全组也仅对 `gateway_metrics_scrape_cidrs` 开放它。需要 v1.101.0 或更高版本的 `gateway_image`。有关指标本身，参见 [Prometheus metrics](https://docs.litellm.ai/docs/proxy/prometheus)。
-
+`gateway_metrics_port` 会向网关任务添加一个 `metrics` sidecar（`python -m litellm.proxy.prometheus_metrics_server`），它通过共享的任务卷聚合各 worker 的样本，因此抓取永远不会落在推理 worker 上。ALB 永远不会路由到该端口，任务安全组也仅对 `gateway_metrics_scrape_cidrs` 开放它。需要 v1.101.0 或更高版本的 `gateway_image`。有关指标本身，参见 Prometheus metrics。
 ```hcl
 gateway_metrics_port         = 4001
 gateway_metrics_scrape_cidrs = ["10.0.0.0/16"]

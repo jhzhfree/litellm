@@ -275,5 +275,4 @@ except litellm.exceptions.APIError as e:
 ## 支持
 
 如有问题或疑问：
-- GitHub Issues：https://github.com/BerriAI/litellm/issues
-- Discord：https://discord.gg/wuPM9dRgDw
+- GitHub Issues：- Discord：https://discord.gg/wuPM9dRgDw

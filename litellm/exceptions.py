@@ -7,7 +7,7 @@
 #
 #  Thank you users! We ❤️ you! - Krrish & Ishaan
 
-## LiteLLM versions of the OpenAI Exception Types
+## AI-SecurityGw versions of the OpenAI Exception Types
 
 import datetime
 import enum
@@ -47,10 +47,10 @@ class RateLimitErrorCategory(str, enum.Enum):
     """The upstream LLM provider returned a rate-limit response on a batch endpoint."""
 
     LITELLM_RATE_LIMIT = "litellm_rate_limit"
-    """LiteLLM's own rate limiter (key/team/user/model RPM/TPM, budget, parallel-requests, etc.) blocked the request."""
+    """AI-SecurityGw's own rate limiter (key/team/user/model RPM/TPM, budget, parallel-requests, etc.) blocked the request."""
 
     LITELLM_BATCH_RATE_LIMIT = "litellm_batch_rate_limit"
-    """LiteLLM's own batch rate limiter (token/request budget across a batch input file) blocked the request."""
+    """AI-SecurityGw's own batch rate limiter (token/request budget across a batch input file) blocked the request."""
 
 
 class RateLimitType(str, enum.Enum):
@@ -165,7 +165,7 @@ def error_response_without_credentials(status_code: int, upstream: object, fallb
     return response
 
 
-_PROVIDER_REPLY_FALLBACK_URL: Final = "https://docs.litellm.ai/docs"
+_PROVIDER_REPLY_FALLBACK_URL: Final = "https://ai-securitygw.local"
 _RESPONSE_ATTRIBUTE: Final = "response"
 _HTTP_ERROR_STATUSES: Final = frozenset(range(400, 600))
 
@@ -205,7 +205,7 @@ def _get_minimal_error_response() -> httpx.Response:
     if _MINIMAL_ERROR_RESPONSE is None:
         _MINIMAL_ERROR_RESPONSE = httpx.Response(
             status_code=400,
-            request=httpx.Request(method="GET", url="https://litellm.ai"),
+            request=httpx.Request(method="GET", url="https://ai-securitygw.local"),
         )
     return _MINIMAL_ERROR_RESPONSE
 
@@ -231,7 +231,7 @@ class AuthenticationError(openai.AuthenticationError):
         self.num_retries = num_retries
         self.response = response or httpx.Response(
             status_code=self.status_code,
-            request=httpx.Request(method="GET", url="https://litellm.ai"),  # mock request object
+            request=httpx.Request(method="GET", url="https://ai-securitygw.local"),  # mock request object
         )
         super().__init__(
             self.message, response=self.response, body=body
@@ -240,17 +240,17 @@ class AuthenticationError(openai.AuthenticationError):
     def __str__(self):
         _message = self.message
         if self.num_retries:
-            _message += f" LiteLLM Retried: {self.num_retries} times"
+            _message += f" AI-SecurityGw Retried: {self.num_retries} times"
         if self.max_retries:
-            _message += f", LiteLLM Max Retries: {self.max_retries}"
+            _message += f", AI-SecurityGw Max Retries: {self.max_retries}"
         return _message
 
     def __repr__(self):
         _message = self.message
         if self.num_retries:
-            _message += f" LiteLLM Retried: {self.num_retries} times"
+            _message += f" AI-SecurityGw Retried: {self.num_retries} times"
         if self.max_retries:
-            _message += f", LiteLLM Max Retries: {self.max_retries}"
+            _message += f", AI-SecurityGw Max Retries: {self.max_retries}"
         return _message
 
 
@@ -286,7 +286,7 @@ class NotFoundError(openai.NotFoundError):
         self.num_retries = num_retries
         self.response = response or httpx.Response(
             status_code=self.status_code,
-            request=httpx.Request(method="GET", url="https://litellm.ai"),  # mock request object
+            request=httpx.Request(method="GET", url="https://ai-securitygw.local"),  # mock request object
         )
         super().__init__(
             self.message, response=self.response, body=body
@@ -295,17 +295,17 @@ class NotFoundError(openai.NotFoundError):
     def __str__(self):
         _message = self.message
         if self.num_retries:
-            _message += f" LiteLLM Retried: {self.num_retries} times"
+            _message += f" AI-SecurityGw Retried: {self.num_retries} times"
         if self.max_retries:
-            _message += f", LiteLLM Max Retries: {self.max_retries}"
+            _message += f", AI-SecurityGw Max Retries: {self.max_retries}"
         return _message
 
     def __repr__(self):
         _message = self.message
         if self.num_retries:
-            _message += f" LiteLLM Retried: {self.num_retries} times"
+            _message += f" AI-SecurityGw Retried: {self.num_retries} times"
         if self.max_retries:
-            _message += f", LiteLLM Max Retries: {self.max_retries}"
+            _message += f", AI-SecurityGw Max Retries: {self.max_retries}"
         return _message
 
 
@@ -339,17 +339,17 @@ class BadRequestError(openai.BadRequestError):
     def __str__(self):
         _message = self.message
         if self.num_retries:
-            _message += f" LiteLLM Retried: {self.num_retries} times"
+            _message += f" AI-SecurityGw Retried: {self.num_retries} times"
         if self.max_retries:
-            _message += f", LiteLLM Max Retries: {self.max_retries}"
+            _message += f", AI-SecurityGw Max Retries: {self.max_retries}"
         return _message
 
     def __repr__(self):
         _message = self.message
         if self.num_retries:
-            _message += f" LiteLLM Retried: {self.num_retries} times"
+            _message += f" AI-SecurityGw Retried: {self.num_retries} times"
         if self.max_retries:
-            _message += f", LiteLLM Max Retries: {self.max_retries}"
+            _message += f", AI-SecurityGw Max Retries: {self.max_retries}"
         return _message
 
 
@@ -464,17 +464,17 @@ class UnprocessableEntityError(openai.UnprocessableEntityError):
     def __str__(self):
         _message = self.message
         if self.num_retries:
-            _message += f" LiteLLM Retried: {self.num_retries} times"
+            _message += f" AI-SecurityGw Retried: {self.num_retries} times"
         if self.max_retries:
-            _message += f", LiteLLM Max Retries: {self.max_retries}"
+            _message += f", AI-SecurityGw Max Retries: {self.max_retries}"
         return _message
 
     def __repr__(self):
         _message = self.message
         if self.num_retries:
-            _message += f" LiteLLM Retried: {self.num_retries} times"
+            _message += f" AI-SecurityGw Retried: {self.num_retries} times"
         if self.max_retries:
-            _message += f", LiteLLM Max Retries: {self.max_retries}"
+            _message += f", AI-SecurityGw Max Retries: {self.max_retries}"
         return _message
 
 
@@ -513,17 +513,17 @@ class Timeout(openai.APITimeoutError):
     def __str__(self):
         _message = self.message
         if self.num_retries:
-            _message += f" LiteLLM Retried: {self.num_retries} times"
+            _message += f" AI-SecurityGw Retried: {self.num_retries} times"
         if self.max_retries:
-            _message += f", LiteLLM Max Retries: {self.max_retries}"
+            _message += f", AI-SecurityGw Max Retries: {self.max_retries}"
         return _message
 
     def __repr__(self):
         _message = self.message
         if self.num_retries:
-            _message += f" LiteLLM Retried: {self.num_retries} times"
+            _message += f" AI-SecurityGw Retried: {self.num_retries} times"
         if self.max_retries:
-            _message += f", LiteLLM Max Retries: {self.max_retries}"
+            _message += f", AI-SecurityGw Max Retries: {self.max_retries}"
         return _message
 
 
@@ -553,17 +553,17 @@ class PermissionDeniedError(openai.PermissionDeniedError):
     def __str__(self):
         _message = self.message
         if self.num_retries:
-            _message += f" LiteLLM Retried: {self.num_retries} times"
+            _message += f" AI-SecurityGw Retried: {self.num_retries} times"
         if self.max_retries:
-            _message += f", LiteLLM Max Retries: {self.max_retries}"
+            _message += f", AI-SecurityGw Max Retries: {self.max_retries}"
         return _message
 
     def __repr__(self):
         _message = self.message
         if self.num_retries:
-            _message += f" LiteLLM Retried: {self.num_retries} times"
+            _message += f" AI-SecurityGw Retried: {self.num_retries} times"
         if self.max_retries:
-            _message += f", LiteLLM Max Retries: {self.max_retries}"
+            _message += f", AI-SecurityGw Max Retries: {self.max_retries}"
         return _message
 
 
@@ -641,17 +641,17 @@ class RateLimitError(openai.RateLimitError):
     def __str__(self):
         _message = self.message
         if self.num_retries:
-            _message += f" LiteLLM Retried: {self.num_retries} times"
+            _message += f" AI-SecurityGw Retried: {self.num_retries} times"
         if self.max_retries:
-            _message += f", LiteLLM Max Retries: {self.max_retries}"
+            _message += f", AI-SecurityGw Max Retries: {self.max_retries}"
         return _message
 
     def __repr__(self):
         _message = self.message
         if self.num_retries:
-            _message += f" LiteLLM Retried: {self.num_retries} times"
+            _message += f" AI-SecurityGw Retried: {self.num_retries} times"
         if self.max_retries:
-            _message += f", LiteLLM Max Retries: {self.max_retries}"
+            _message += f", AI-SecurityGw Max Retries: {self.max_retries}"
         return _message
 
 
@@ -709,17 +709,17 @@ class ContextWindowExceededError(BadRequestError):
     def __str__(self):
         _message = self.message
         if self.num_retries:
-            _message += f" LiteLLM Retried: {self.num_retries} times"
+            _message += f" AI-SecurityGw Retried: {self.num_retries} times"
         if self.max_retries:
-            _message += f", LiteLLM Max Retries: {self.max_retries}"
+            _message += f", AI-SecurityGw Max Retries: {self.max_retries}"
         return _message
 
     def __repr__(self):
         _message = self.message
         if self.num_retries:
-            _message += f" LiteLLM Retried: {self.num_retries} times"
+            _message += f" AI-SecurityGw Retried: {self.num_retries} times"
         if self.max_retries:
-            _message += f", LiteLLM Max Retries: {self.max_retries}"
+            _message += f", AI-SecurityGw Max Retries: {self.max_retries}"
         return _message
 
 
@@ -738,7 +738,7 @@ class PaymentRequiredError(BadRequestError):
             if response_is_valid
             else httpx.Response(
                 status_code=402,
-                request=httpx.Request(method="GET", url="https://litellm.ai"),
+                request=httpx.Request(method="GET", url="https://ai-securitygw.local"),
             )
         )
         super().__init__(
@@ -754,15 +754,15 @@ class PaymentRequiredError(BadRequestError):
     def __str__(self) -> str:
         return (
             self.message
-            + (f" LiteLLM Retried: {self.num_retries} times" if self.num_retries else "")
-            + (f", LiteLLM Max Retries: {self.max_retries}" if self.max_retries else "")
+            + (f" AI-SecurityGw Retried: {self.num_retries} times" if self.num_retries else "")
+            + (f", AI-SecurityGw Max Retries: {self.max_retries}" if self.max_retries else "")
         )
 
     def __repr__(self) -> str:
         return (
             self.message
-            + (f" LiteLLM Retried: {self.num_retries} times" if self.num_retries else "")
-            + (f", LiteLLM Max Retries: {self.max_retries}" if self.max_retries else "")
+            + (f" AI-SecurityGw Retried: {self.num_retries} times" if self.num_retries else "")
+            + (f", AI-SecurityGw Max Retries: {self.max_retries}" if self.max_retries else "")
         )
 
 
@@ -795,17 +795,17 @@ class RejectedRequestError(BadRequestError):
     def __str__(self):
         _message = self.message
         if self.num_retries:
-            _message += f" LiteLLM Retried: {self.num_retries} times"
+            _message += f" AI-SecurityGw Retried: {self.num_retries} times"
         if self.max_retries:
-            _message += f", LiteLLM Max Retries: {self.max_retries}"
+            _message += f", AI-SecurityGw Max Retries: {self.max_retries}"
         return _message
 
     def __repr__(self):
         _message = self.message
         if self.num_retries:
-            _message += f" LiteLLM Retried: {self.num_retries} times"
+            _message += f" AI-SecurityGw Retried: {self.num_retries} times"
         if self.max_retries:
-            _message += f", LiteLLM Max Retries: {self.max_retries}"
+            _message += f", AI-SecurityGw Max Retries: {self.max_retries}"
         return _message
 
 
@@ -848,9 +848,9 @@ class ContentPolicyViolationError(BadRequestError):
         """
         _message = self.message
         if self.num_retries:
-            _message += f" LiteLLM Retried: {self.num_retries} times"
+            _message += f" AI-SecurityGw Retried: {self.num_retries} times"
         if self.max_retries:
-            _message += f", LiteLLM Max Retries: {self.max_retries}"
+            _message += f", AI-SecurityGw Max Retries: {self.max_retries}"
         return _message
 
 
@@ -880,17 +880,17 @@ class ServiceUnavailableError(openai.APIStatusError):
     def __str__(self):
         _message = self.message
         if self.num_retries:
-            _message += f" LiteLLM Retried: {self.num_retries} times"
+            _message += f" AI-SecurityGw Retried: {self.num_retries} times"
         if self.max_retries:
-            _message += f", LiteLLM Max Retries: {self.max_retries}"
+            _message += f", AI-SecurityGw Max Retries: {self.max_retries}"
         return _message
 
     def __repr__(self):
         _message = self.message
         if self.num_retries:
-            _message += f" LiteLLM Retried: {self.num_retries} times"
+            _message += f" AI-SecurityGw Retried: {self.num_retries} times"
         if self.max_retries:
-            _message += f", LiteLLM Max Retries: {self.max_retries}"
+            _message += f", AI-SecurityGw Max Retries: {self.max_retries}"
         return _message
 
 
@@ -925,17 +925,17 @@ class BadGatewayError(openai.APIStatusError):
     def __str__(self):
         _message = self.message
         if self.num_retries:
-            _message += f" LiteLLM Retried: {self.num_retries} times"
+            _message += f" AI-SecurityGw Retried: {self.num_retries} times"
         if self.max_retries:
-            _message += f", LiteLLM Max Retries: {self.max_retries}"
+            _message += f", AI-SecurityGw Max Retries: {self.max_retries}"
         return _message
 
     def __repr__(self):
         _message = self.message
         if self.num_retries:
-            _message += f" LiteLLM Retried: {self.num_retries} times"
+            _message += f" AI-SecurityGw Retried: {self.num_retries} times"
         if self.max_retries:
-            _message += f", LiteLLM Max Retries: {self.max_retries}"
+            _message += f", AI-SecurityGw Max Retries: {self.max_retries}"
         return _message
 
 
@@ -975,17 +975,17 @@ class InternalServerError(openai.InternalServerError):
     def __str__(self):
         _message = self.message
         if self.num_retries:
-            _message += f" LiteLLM Retried: {self.num_retries} times"
+            _message += f" AI-SecurityGw Retried: {self.num_retries} times"
         if self.max_retries:
-            _message += f", LiteLLM Max Retries: {self.max_retries}"
+            _message += f", AI-SecurityGw Max Retries: {self.max_retries}"
         return _message
 
     def __repr__(self):
         _message = self.message
         if self.num_retries:
-            _message += f" LiteLLM Retried: {self.num_retries} times"
+            _message += f" AI-SecurityGw Retried: {self.num_retries} times"
         if self.max_retries:
-            _message += f", LiteLLM Max Retries: {self.max_retries}"
+            _message += f", AI-SecurityGw Max Retries: {self.max_retries}"
         return _message
 
 
@@ -1020,17 +1020,17 @@ class APIError(openai.APIError):
     def __str__(self):
         _message = self.message
         if self.num_retries:
-            _message += f" LiteLLM Retried: {self.num_retries} times"
+            _message += f" AI-SecurityGw Retried: {self.num_retries} times"
         if self.max_retries:
-            _message += f", LiteLLM Max Retries: {self.max_retries}"
+            _message += f", AI-SecurityGw Max Retries: {self.max_retries}"
         return _message
 
     def __repr__(self):
         _message = self.message
         if self.num_retries:
-            _message += f" LiteLLM Retried: {self.num_retries} times"
+            _message += f" AI-SecurityGw Retried: {self.num_retries} times"
         if self.max_retries:
-            _message += f", LiteLLM Max Retries: {self.max_retries}"
+            _message += f", AI-SecurityGw Max Retries: {self.max_retries}"
         return _message
 
 
@@ -1064,17 +1064,17 @@ class APIConnectionError(openai.APIConnectionError):
     def __str__(self):
         _message = self.message
         if self.num_retries:
-            _message += f" LiteLLM Retried: {self.num_retries} times"
+            _message += f" AI-SecurityGw Retried: {self.num_retries} times"
         if self.max_retries:
-            _message += f", LiteLLM Max Retries: {self.max_retries}"
+            _message += f", AI-SecurityGw Max Retries: {self.max_retries}"
         return _message
 
     def __repr__(self):
         _message = self.message
         if self.num_retries:
-            _message += f" LiteLLM Retried: {self.num_retries} times"
+            _message += f" AI-SecurityGw Retried: {self.num_retries} times"
         if self.max_retries:
-            _message += f", LiteLLM Max Retries: {self.max_retries}"
+            _message += f", AI-SecurityGw Max Retries: {self.max_retries}"
         return _message
 
 
@@ -1109,17 +1109,17 @@ class APIResponseValidationError(openai.APIResponseValidationError):
     def __str__(self):
         _message = self.message
         if self.num_retries:
-            _message += f" LiteLLM Retried: {self.num_retries} times"
+            _message += f" AI-SecurityGw Retried: {self.num_retries} times"
         if self.max_retries:
-            _message += f", LiteLLM Max Retries: {self.max_retries}"
+            _message += f", AI-SecurityGw Max Retries: {self.max_retries}"
         return _message
 
     def __repr__(self):
         _message = self.message
         if self.num_retries:
-            _message += f" LiteLLM Retried: {self.num_retries} times"
+            _message += f" AI-SecurityGw Retried: {self.num_retries} times"
         if self.max_retries:
-            _message += f", LiteLLM Max Retries: {self.max_retries}"
+            _message += f", AI-SecurityGw Max Retries: {self.max_retries}"
         return _message
 
 
@@ -1238,7 +1238,7 @@ class InvalidRequestError(openai.BadRequestError):
         self.llm_provider = llm_provider
         self.response = httpx.Response(
             status_code=400,
-            request=httpx.Request(method="GET", url="https://litellm.ai"),  # mock request object
+            request=httpx.Request(method="GET", url="https://ai-securitygw.local"),  # mock request object
         )
         super().__init__(
             message=self.message,
@@ -1416,9 +1416,9 @@ class MidStreamFallbackError(ServiceUnavailableError):
     def __str__(self):
         _message = self.message
         if self.num_retries:
-            _message += f" LiteLLM Retried: {self.num_retries} times"
+            _message += f" AI-SecurityGw Retried: {self.num_retries} times"
         if self.max_retries:
-            _message += f", LiteLLM Max Retries: {self.max_retries}"
+            _message += f", AI-SecurityGw Max Retries: {self.max_retries}"
         if self.original_exception:
             _message += f" Original exception: {type(self.original_exception).__name__}: {self.original_exception}"
         return _message

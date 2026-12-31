@@ -33,8 +33,7 @@ Streaming cases store `expected_litellm_message` and `expected_litellm_usage`. M
 
 Usage requires nonnegative integer counts, positive prompt and completion counts, and `total_tokens == prompt_tokens + completion_tokens`. The complete normalized usage must equal the independently expected counters, including cached and reasoning tokens and derived text/cache details. Missing, changed or unexpected counters fail. Only null optional fields, the explicitly listed provider metadata/duplicate counters and computed `cost` are excluded. Thus a wrong prompt count with an adjusted total still fails
 
-The raw stream check assembles tool names and argument fragments by index. The SDK check separately uses `OpenAI.chat.completions.stream()` without removing reasoning fields. All 52 SDK checks run, including the seven Haiku rows. [LIT-9653](https://linear.app/litellm-ai/issue/LIT-9653) was fixed in [#46611](https://github.com/BerriAI/litellm/pull/46611), so there are no Haiku skips
-
+The raw stream check assembles tool names and argument fragments by index. The SDK check separately uses `OpenAI.chat.completions.stream` without removing reasoning fields. All 52 SDK checks run, including the seven Haiku rows. [LIT-9653](https://linear.app/litellm-ai/issue/LIT-9653) was fixed in #46611, so there are no Haiku skips
 ## Recorded upstreams
 
 The cases use `TranslationTestCase` and `StreamingTranslationTestCase`, shared client and provider templates, and the translation runner. Existing model bases stay unchanged and agent scenarios use `dataclasses.replace`. Models without a base have one in `chat_completions/bases/`. The three tier tuples in `case.py` group those cases without a second capture format or JSON loader

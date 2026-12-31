@@ -4,8 +4,7 @@
     <p align="center">
         <p align="center">Benchmark LLMs response, cost and response time</p>
         <p>LLM vs Cost per input + output token ($)</p>
-        <img width="806" alt="Screenshot 2023-11-13 at 2 51 06 PM" src="https://github.com/BerriAI/litellm/assets/29436595/6d1bed71-d062-40b8-a113-28359672636a">
-    </p>
+        <img width="806" alt="Screenshot 2023-11-13 at 2 51 06 PM" src="">    </p>
         <a href="https://docs.google.com/spreadsheets/d/1mvPbP02OLFgc-5-Ubn1KxGuQQdbMyG1jhMSWxAldWy4/edit?usp=sharing">
                Bar Graph Excel Sheet here
         </a>
@@ -108,8 +107,7 @@
 
 ## Setup:
 ```
-git clone https://github.com/BerriAI/litellm
-```
+git clone```
 cd to `benchmark` dir
 ```
 cd litellm/cookbook/benchmark
@@ -123,8 +121,7 @@ pip install litellm click tqdm tabulate termcolor
 ### Configuration
 In `benchmark/benchmark.py` select your LLMs, LLM API Key and questions
 
-Supported LLMs: https://docs.litellm.ai/docs/providers
-
+Supported LLMs:
 ```python
 # Define the list of models to benchmark
 models = ['gpt-3.5-turbo', 'togethercomputer/llama-2-70b-chat', 'claude-2']
@@ -178,4 +175,4 @@ Benchmark Results for 'When will BerriAI IPO?':
 ```
 
 ## Support
-**🤝 Schedule a 1-on-1 Session:** Book a [1-on-1 session](https://enterprise.litellm.ai/demo) with Krrish and Ishaan, the founders, to discuss any issues, provide feedback, or explore how we can improve LiteLLM for you.
+**🤝 Schedule a 1-on-1 Session:** Book a 1-on-1 session with Krrish and Ishaan, the founders, to discuss any issues, provide feedback, or explore how we can improve LiteLLM for you.

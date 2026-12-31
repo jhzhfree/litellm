@@ -6,21 +6,13 @@ import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 
-import { useDisableShowPrompts } from "@/app/(dashboard)/hooks/useDisableShowPrompts";
 import { useThemeToggle } from "@/components/ThemeToggle/ThemeToggle";
 import { Button } from "@/components/ui/button";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
 import { Kbd } from "@/components/ui/kbd";
 import { useTheme as useBranding } from "@/contexts/ThemeContext";
 import { uiHref } from "@/utils/uiHref";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
 
-import { catalogTypography } from "./fonts";
 import blueLogo from "./images/litellm-primary-blue.svg";
 
 const SEARCH_SHORTCUTS = "Meta+K Control+K";
@@ -37,13 +29,11 @@ export function CatalogNavbar({
   const { t } = useTranslation();
   const { label: themeLabel, toggleTheme } = useThemeToggle();
   const { logoUrl, logoUrlDark } = useBranding();
-  const hideCommunity = useDisableShowPrompts();
   const inputRef = useRef<HTMLInputElement>(null);
   const iconButton =
     "grid size-[34px] place-items-center rounded-md border bg-transparent p-0 text-base leading-[1.6] font-normal text-foreground shadow-none hover:border-foreground hover:bg-accent focus-visible:border-border focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground focus-visible:ring-0 active:not-aria-[haspopup]:translate-y-0 aria-expanded:bg-transparent dark:bg-transparent dark:hover:bg-accent [&_svg]:size-[19px]";
   const navTab =
     "flex cursor-pointer items-center border-b-2 border-b-transparent text-[13px] leading-[1.6] font-normal whitespace-nowrap text-muted-foreground hover:border-b-primary hover:text-primary data-active:border-b-primary data-active:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 max-[640px]:min-h-11";
-  const menuItem = "cursor-pointer rounded-none px-3 py-2.5 text-[13px] leading-[1.6] font-normal hover:bg-accent";
 
   useEffect(() => {
     const focusSearch = (event: KeyboardEvent) => {
@@ -177,43 +167,6 @@ export function CatalogNavbar({
               <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
             </svg>
           </Button>
-          <DropdownMenu>
-            <DropdownMenuTrigger
-              render={
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="icon"
-                  className={`${iconButton} pb-2.5 text-[25px] leading-none tracking-[1px]`}
-                  aria-label={t("publicModelHub.catalog.moreNavigation")}
-                />
-              }
-            >
-              <span aria-hidden="true">···</span>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent
-              align="end"
-              sideOffset={11}
-              className={`${catalogTypography} min-w-[210px] rounded-lg border border-border bg-card p-2 shadow-[0_12px_30px_rgb(0_0_0/16%)] ring-0`}
-            >
-              {!hideCommunity && (
-                <>
-                  <DropdownMenuItem
-                    className={menuItem}
-                    render={<a href="https://github.com/BerriAI/litellm" target="_blank" rel="noopener noreferrer" />}
-                  >
-                    {t("shell.communityButtons.githubLabel")}
-                  </DropdownMenuItem>
-                  <DropdownMenuItem
-                    className={menuItem}
-                    render={<a href="https://www.litellm.ai/support" target="_blank" rel="noopener noreferrer" />}
-                  >
-                    {t("shell.communityButtons.slackLabel")}
-                  </DropdownMenuItem>
-                </>
-              )}
-            </DropdownMenuContent>
-          </DropdownMenu>
         </div>
       </div>
     </header>

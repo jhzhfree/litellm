@@ -28,8 +28,7 @@ callback_settings:
         - gen_ai.framework
 ```
 
-See [Grafana Cloud](https://docs.litellm.ai/docs/observability/grafana_cloud) for the full setup, and [OpenTelemetry v2](https://docs.litellm.ai/docs/observability/opentelemetry_v2#metrics) for the metric reference.
-
+See Grafana Cloud for the full setup, and OpenTelemetry v2 for the metric reference.
 ## Note on Grafana's AI Observability integration
 
 Grafana Cloud ships prebuilt GenAI dashboards that query these same metric names, so they look like a drop-in alternative to this one. They are not: twenty of their twenty-two panels filter on `telemetry_sdk_name="openlit"`, a label LiteLLM does not carry and cannot be configured to add, so those panels stay empty.

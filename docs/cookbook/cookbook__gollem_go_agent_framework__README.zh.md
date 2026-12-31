@@ -115,5 +115,4 @@ export LITELLM_PROXY_URL="http://localhost:4000"
 
 - [gollem GitHub](https://github.com/fugue-labs/gollem)
 - [gollem API Reference](https://pkg.go.dev/github.com/fugue-labs/gollem/core)
-- [LiteLLM Proxy Docs](https://docs.litellm.ai/docs/simple_proxy)
-- [LiteLLM Supported Models](https://docs.litellm.ai/docs/providers)
+- LiteLLM Proxy Docs- LiteLLM Supported Models

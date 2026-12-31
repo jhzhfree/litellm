@@ -94,11 +94,11 @@ describe("SkillDetail marketplace setup", () => {
     mockUseMarketplaceRequiresKey.mockReturnValue(true);
     renderSetupTab();
     expect(screen.queryByText(/\/plugin marketplace add/)).not.toBeInTheDocument();
-    expect(screen.getByText(/"Authorization": "Bearer <your-litellm-key>"/)).toBeInTheDocument();
+    expect(screen.getByText(/"Authorization": "Bearer <your-gateway-key>"/)).toBeInTheDocument();
     expect(screen.getByText(/"extraKnownMarketplaces"/)).toHaveTextContent(
       '"url": "https://gateway.example.test/proxy/claude-code/marketplace.json"',
     );
-    expect(screen.getByText("/plugin marketplace remove litellm")).toBeInTheDocument();
+    expect(screen.getByText("/plugin marketplace remove ai-securitygw")).toBeInTheDocument();
     expect(screen.getByText(/uninstalls the plugins you installed from it/)).toBeInTheDocument();
   });
 });

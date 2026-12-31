@@ -271,4 +271,4 @@ terraform import litellm_vector_store.example "vector-store-id"
 * Some providers may require additional setup outside of Terraform (e.g., creating Knowledge Bases in AWS Bedrock, Vector Stores in OpenAI).
 * Ensure your vector store provider is properly configured and accessible from your AI-SecurityGw instance.
 * Only the officially supported providers listed above are guaranteed to work with AI-SecurityGw's vector store integration.
-* For the most up-to-date list of supported providers, refer to the [AI-SecurityGw documentation](https://docs.litellm.ai/docs/completion/knowledgebase).
+* For the most up-to-date list of supported providers, refer to the AI-SecurityGw documentation.

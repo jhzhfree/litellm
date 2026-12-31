@@ -57,11 +57,11 @@ function dashboard() {
 
 const dialogName = "Your gateway’s 2026, wrapped.";
 const announcementName = "See your 2026 Wrapped";
-const homeCardName = "LiteLLM Wrapped";
+const homeCardName = "AI-SecurityGw Wrapped";
 const homeCardButton = async () =>
   within(await screen.findByRole("region", { name: homeCardName })).getByRole("button", { name: "Open Wrapped" });
 
-describe("LiteLLM Wrapped", () => {
+describe("AI-SecurityGw Wrapped", () => {
   beforeEach(() => {
     localStorage.clear();
     testQueryClient.clear();
@@ -84,7 +84,7 @@ describe("LiteLLM Wrapped", () => {
     expect(announcement.getByRole("button", { name: "Mark as read" })).toBeInTheDocument();
     await user.click(announcement.getByRole("button", { name: announcementName }));
     const dialog = await screen.findByRole("dialog", { name: dialogName });
-    expect(within(dialog).getByRole("img", { name: "LiteLLM", exact: true })).toBeVisible();
+    expect(within(dialog).getByRole("img", { name: "AI-SecurityGw", exact: true })).toBeVisible();
     expect(within(dialog).getByText("My 2026")).toBeInTheDocument();
     expect(within(dialog).getByText("Top model", { exact: true })).toBeVisible();
     expect(within(dialog).queryByText("Request growth")).not.toBeInTheDocument();
@@ -210,7 +210,7 @@ describe("LiteLLM Wrapped", () => {
     expect(dialog.getByRole("button", { name: "Download PNG" })).toBeVisible();
     const linkedIn = dialog.getByRole("link", { name: "Share on LinkedIn" });
     const x = dialog.getByRole("link", { name: "Share on X" });
-    const caption = "My 2026 LiteLLM Wrapped: 825 requests and 8.2K tokens. https://www.litellm.ai/";
+    const caption = "My 2026 AI-SecurityGw Wrapped: 825 requests and 8.2K tokens.";
     expect(dialog.getByRole("button", { name: "Tokens", pressed: true })).toBeVisible();
     expect(dialog.getByText("8.2K")).toBeVisible();
     expect(dialog.queryByText("$120")).not.toBeInTheDocument();
@@ -225,7 +225,7 @@ describe("LiteLLM Wrapped", () => {
     );
 
     await user.click(dialog.getByRole("button", { name: "Spend", exact: true }));
-    const spendCaption = "My 2026 LiteLLM Wrapped: 825 requests and $120 in spend. https://www.litellm.ai/";
+    const spendCaption = "My 2026 AI-SecurityGw Wrapped: 825 requests and $120 in spend.";
     expect(dialog.getByRole("button", { name: "Spend", pressed: true })).toBeVisible();
     expect(dialog.getByText("$120")).toBeVisible();
     expect(dialog.queryByText("8.2K")).not.toBeInTheDocument();

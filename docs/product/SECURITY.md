@@ -13,8 +13,7 @@ To subscribe, visit [https://berriai.github.io/security-announce-signup/](https:
 
 We value the security community's role in protecting our systems and users. To report a security vulnerability:
 
-- File a private vulnerability report on GitHub: [Report a vulnerability](https://github.com/BerriAI/litellm/security/advisories/new)
-- Include steps to reproduce the issue
+- File a private vulnerability report on GitHub: Report a vulnerability- Include steps to reproduce the issue
 - Include a video or screen recording demonstrating the full exploit against a live AI-SecurityGw instance, from initial access through to impact. A terminal recording (for example asciinema) is fine for CLI-only exploits.
 - Provide any relevant additional information
 
@@ -66,8 +65,7 @@ To qualify for a bounty, reports must include clear reproduction steps, a reprod
 ### Self-hosted Instances AI-SecurityGw
 
 - **No data or telemetry is stored on AI-SecurityGw Servers when you self host**
-- For installation and configuration, see: [Self-hosting guided](https://docs.litellm.ai/docs/proxy/deploy)
-- **Telemetry** We run no telemetry when you self host AI-SecurityGw
+- For installation and configuration, see: Self-hosting guided- **Telemetry** We run no telemetry when you self host AI-SecurityGw
 
 ### AI-SecurityGw Cloud
 

@@ -945,7 +945,7 @@ class RedisCache(BaseCache):
             end_time = time.time()
             _duration = end_time - start_time
             log_redis_failure(
-                verbose_logger, logging.ERROR, "LiteLLM Redis Caching: increment_cache() - Got exception from REDIS", e
+                verbose_logger, logging.ERROR, "AI-SecurityGw Redis Caching: increment_cache() - Got exception from REDIS", e
             )
             raise e
 
@@ -1135,7 +1135,7 @@ class RedisCache(BaseCache):
 
         if key is None:
             verbose_logger.debug(
-                "LiteLLM Redis Caching: async set() skipped — key is None, value=%r",
+                "AI-SecurityGw Redis Caching: async set() skipped — key is None, value=%r",
                 value,
             )
             return None
@@ -1159,7 +1159,7 @@ class RedisCache(BaseCache):
                 )
             )
             log_redis_failure(
-                verbose_logger, logging.ERROR, "LiteLLM Redis Caching: async set() - Got exception from REDIS", e
+                verbose_logger, logging.ERROR, "AI-SecurityGw Redis Caching: async set() - Got exception from REDIS", e
             )
             raise e
 
@@ -1208,7 +1208,7 @@ class RedisCache(BaseCache):
                 )
             )
             log_redis_failure(
-                verbose_logger, logging.ERROR, "LiteLLM Redis Caching: async set() - Got exception from REDIS", e
+                verbose_logger, logging.ERROR, "AI-SecurityGw Redis Caching: async set() - Got exception from REDIS", e
             )
             _record_swallowed_redis_failure(self._health, e)
 
@@ -1301,7 +1301,7 @@ class RedisCache(BaseCache):
             log_redis_failure(
                 verbose_logger,
                 logging.ERROR,
-                "LiteLLM Redis Caching: async set_cache_pipeline() - Got exception from REDIS",
+                "AI-SecurityGw Redis Caching: async set_cache_pipeline() - Got exception from REDIS",
                 e,
             )
             _record_swallowed_redis_failure(self._health, e)
@@ -1346,7 +1346,7 @@ class RedisCache(BaseCache):
             log_redis_failure(
                 verbose_logger,
                 logging.ERROR,
-                "LiteLLM Redis Caching: async_set_cache_pipeline_with_ttls() - Got exception from REDIS",
+                "AI-SecurityGw Redis Caching: async_set_cache_pipeline_with_ttls() - Got exception from REDIS",
                 e,
             )
             _record_swallowed_redis_failure(self._health, e)
@@ -1394,7 +1394,7 @@ class RedisCache(BaseCache):
             )
             # NON blocking - notify users Redis is throwing an exception
             log_redis_failure(
-                verbose_logger, logging.ERROR, "LiteLLM Redis Caching: async set() - Got exception from REDIS", e
+                verbose_logger, logging.ERROR, "AI-SecurityGw Redis Caching: async set() - Got exception from REDIS", e
             )
             raise e
 
@@ -1435,7 +1435,7 @@ class RedisCache(BaseCache):
             log_redis_failure(
                 verbose_logger,
                 logging.ERROR,
-                "LiteLLM Redis Caching: async set_cache_sadd() - Got exception from REDIS",
+                "AI-SecurityGw Redis Caching: async set_cache_sadd() - Got exception from REDIS",
                 e,
             )
             _record_swallowed_redis_failure(self._health, e)
@@ -1534,7 +1534,7 @@ class RedisCache(BaseCache):
             log_redis_failure(
                 verbose_logger,
                 logging.ERROR,
-                "LiteLLM Redis Caching: async async_increment() - Got exception from REDIS",
+                "AI-SecurityGw Redis Caching: async async_increment() - Got exception from REDIS",
                 e,
             )
             raise e
@@ -1935,7 +1935,7 @@ class RedisCache(BaseCache):
                 call_type="sync_ping",
                 caller=_get_call_stack_info(),
             )
-            verbose_logger.error("LiteLLM Redis Cache PING: - Got exception from REDIS : %s", e)
+            verbose_logger.error("AI-SecurityGw Redis Cache PING: - Got exception from REDIS : %s", e)
             raise e
 
     async def ping(self) -> bool:
@@ -1970,7 +1970,7 @@ class RedisCache(BaseCache):
                     caller=_get_call_stack_info(),
                 )
             )
-            verbose_logger.error("LiteLLM Redis Cache PING: - Got exception from REDIS : %s", e)
+            verbose_logger.error("AI-SecurityGw Redis Cache PING: - Got exception from REDIS : %s", e)
             raise e
 
     @_redis_circuit_breaker_guard
@@ -2146,7 +2146,7 @@ class RedisCache(BaseCache):
             log_redis_failure(
                 verbose_logger,
                 logging.ERROR,
-                "LiteLLM Redis Caching: async increment_pipeline() - Got exception from REDIS",
+                "AI-SecurityGw Redis Caching: async increment_pipeline() - Got exception from REDIS",
                 e,
             )
             raise e
@@ -2234,7 +2234,7 @@ class RedisCache(BaseCache):
                     caller=_get_call_stack_info(),
                 )
             )
-            log_redis_failure(verbose_logger, logging.ERROR, "LiteLLM Redis Cache RPUSH: - Got exception from REDIS", e)
+            log_redis_failure(verbose_logger, logging.ERROR, "AI-SecurityGw Redis Cache RPUSH: - Got exception from REDIS", e)
             raise e
 
     @_redis_circuit_breaker_guard
@@ -2280,7 +2280,7 @@ class RedisCache(BaseCache):
                 )
             )
             log_redis_failure(
-                verbose_logger, logging.ERROR, "LiteLLM Redis Cache RPUSH+LTRIM: - Got exception from REDIS", e
+                verbose_logger, logging.ERROR, "AI-SecurityGw Redis Cache RPUSH+LTRIM: - Got exception from REDIS", e
             )
             raise e
 
@@ -2354,7 +2354,7 @@ class RedisCache(BaseCache):
             log_redis_failure(
                 verbose_logger,
                 logging.ERROR,
-                "LiteLLM Redis Caching: async_rpush_pipeline() - Got exception from REDIS",
+                "AI-SecurityGw Redis Caching: async_rpush_pipeline() - Got exception from REDIS",
                 e,
             )
             raise e
@@ -2434,7 +2434,7 @@ class RedisCache(BaseCache):
                     caller=_get_call_stack_info(),
                 )
             )
-            log_redis_failure(verbose_logger, logging.ERROR, "LiteLLM Redis Cache LPOP: - Got exception from REDIS", e)
+            log_redis_failure(verbose_logger, logging.ERROR, "AI-SecurityGw Redis Cache LPOP: - Got exception from REDIS", e)
             raise e
 
     async def _pipeline_lpop_helper(
@@ -2550,7 +2550,7 @@ class RedisCache(BaseCache):
             log_redis_failure(
                 verbose_logger,
                 logging.ERROR,
-                "LiteLLM Redis Caching: async_lpop_pipeline() - Got exception from REDIS",
+                "AI-SecurityGw Redis Caching: async_lpop_pipeline() - Got exception from REDIS",
                 e,
             )
             raise e

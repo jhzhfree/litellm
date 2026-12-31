@@ -252,7 +252,7 @@ async def test_exhausted_retries_stamp_num_retries_and_max_retries_on_the_final_
 
     assert getattr(error, "num_retries", None) == num_retries
     assert getattr(error, "max_retries", None) == num_retries
-    assert f"LiteLLM Retried: {num_retries} times" in str(error)
+    assert f"AI-SecurityGw Retried: {num_retries} times" in str(error)
 
 
 @pytest.mark.asyncio

@@ -177,8 +177,7 @@ Message 1:
 
 - [IBM FMS Guardrails 文档](https://github.com/foundation-model-stack/fms-guardrails-orchestr8)
 - [检测器 API Gist](https://gist.github.com/RobGeada/fa886a6c723f06dee6becb583566d748)
-- [LiteLLM Guardrails 文档](https://docs.litellm.ai/docs/proxy/guardrails)
-
+- LiteLLM Guardrails 文档
 ## 环境变量
 
 - `IBM_GUARDRAILS_AUTH_TOKEN`：当配置中未指定时使用的默认授权令牌

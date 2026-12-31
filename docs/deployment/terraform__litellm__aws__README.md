@@ -176,8 +176,7 @@ aws secretsmanager create-secret \
 
 ### Observability (OpenTelemetry v2)
 
-OTel v2 (https://docs.litellm.ai/docs/observability/opentelemetry_v2) is
-opt-in and gated entirely on `otel_endpoint`. Empty (default) and nothing
+OTel v2  isopt-in and gated entirely on `otel_endpoint`. Empty (default) and nothing
 OTel-related is added to the container env. Set it and both gateway and
 backend gain `LITELLM_OTEL_V2=true` plus the `OTEL_*` block, with
 `OTEL_SERVICE_NAME` stamped per component (`${tenant}-litellm-${env}-gateway`
@@ -218,8 +217,7 @@ secret through the sensitive Terraform variable. The client secret is stored
 in Secrets Manager and injected into both gateway and backend tasks
 
 ```hcl
-billing_metrics_endpoint = "https://telemetry.litellm.ai/v1/metrics"
-billing_metrics_client_id = "cognito-client-id"
+billing_metrics_endpoint = ""billing_metrics_client_id = "cognito-client-id"
 billing_metrics_token_url = "https://litellm-prod.auth.us-west-1.amazoncognito.com/oauth2/token"
 ```
 
@@ -240,8 +238,7 @@ aggregates the workers' samples over a shared task volume, so a scrape never
 runs on an inference worker. The ALB never routes to that port and the tasks
 security group only opens it to `gateway_metrics_scrape_cidrs`. Needs
 `gateway_image` v1.101.0 or newer. See
-[Prometheus metrics](https://docs.litellm.ai/docs/proxy/prometheus) for the
-metrics themselves.
+Prometheus metrics for themetrics themselves.
 
 ```hcl
 gateway_metrics_port         = 4001

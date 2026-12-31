@@ -13,8 +13,7 @@ AI-SecurityGw 维护一个面向所有人的安全公告邮件列表。对于我
 
 我们重视安全社区在保护我们的系统和用户方面所发挥的作用。要报告安全漏洞：
 
-- 在 GitHub 上提交私密漏洞报告：[Report a vulnerability](https://github.com/BerriAI/litellm/security/advisories/new)
-- 包含复现问题的步骤
+- 在 GitHub 上提交私密漏洞报告：Report a vulnerability- 包含复现问题的步骤
 - 包含一段视频或屏幕录制，演示针对一个运行中的 AI-SecurityGw 实例的完整利用过程，从初始访问到产生影响。仅限 CLI 的利用可以使用终端录制（例如 asciinema）。
 - 提供任何相关的其他信息
 
@@ -66,8 +65,7 @@ AI-SecurityGw 维护一个面向所有人的安全公告邮件列表。对于我
 ### 自托管 AI-SecurityGw 实例
 
 - **当你自托管时，AI-SecurityGw 服务器不会存储任何数据或遥测信息**
-- 有关安装和配置，请参见：[Self-hosting guided](https://docs.litellm.ai/docs/proxy/deploy)
-- **遥测** 当你自托管 AI-SecurityGw 时，我们不运行任何遥测
+- 有关安装和配置，请参见：Self-hosting guided- **遥测** 当你自托管 AI-SecurityGw 时，我们不运行任何遥测
 
 ### AI-SecurityGw Cloud
 

@@ -44,4 +44,4 @@ cache_id = budget_alert_class.get_id(user_info)  # Returns user_id
 
 ## 延伸阅读
 
-- [在 LiteLLM 代理（网关）上设置告警的文档](https://docs.litellm.ai/docs/proxy/alerting)
+- 在 LiteLLM 代理（网关）上设置告警的文档

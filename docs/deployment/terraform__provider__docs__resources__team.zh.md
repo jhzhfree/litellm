@@ -130,8 +130,7 @@ resource "litellm_team" "engineering" {
 
 * `metadata` -（可选）与团队关联的字符串元数据键值对映射。`tags` 和 `soft_budget_alerting_emails` 由代理存储在 metadata 下，但通过下面各自的属性管理，而不是通过这个映射。
 
-* `tags` -（可选）应用到团队的标签列表，用于[支出跟踪](https://docs.litellm.ai/docs/proxy/enterprise#tracking-spend-for-custom-tags)和[基于标签的路由](https://docs.litellm.ai/docs/proxy/tag_routing)。
-
+* `tags` -（可选）应用到团队的标签列表，用于支出跟踪和基于标签的路由。
 * `blocked` -（可选）团队是否被阻止发起请求。默认为 `false`。
 
 * `tpm_limit` -（可选）团队范围的每分钟词元数限制。
@@ -168,8 +167,7 @@ resource "litellm_team" "engineering" {
 
 * `team_member_key_duration` -（可选）团队成员创建的密钥的生命周期（例如 `1d`、`1w`）。
 
-* `team_member_model_max_budget` -（可选）应用到每个团队成员的按模型预算的 JSON 字符串，例如 `jsonencode({"claude-opus" = {budget_limit = 400, time_period = "1d"}})`。每个模型映射到一个对象，包含 `budget_limit`（或 `max_budget`）和 `time_period`（或 `budget_duration`）。代理会拒绝团队预算中的 `tpm_limit` 和 `rpm_limit`，因此提供商会在 plan 阶段拒绝它们。达到某模型上限的成员只会被阻止调用该模型，仍可继续调用团队的其他模型，直到 `team_member_budget` 耗尽。该 key 与请求中的模型名称进行匹配，因此对于路由器别名，上限作用于别名，而不是路由器选择的模型。移除该属性可清除所有按模型的成员预算。需要代理上具备 AI-SecurityGw Enterprise 许可证，并且代理包含 [#43887](https://github.com/BerriAI/litellm/pull/43887)。较旧的代理（包括 v1.105.0 和 v1.106.0-rc.1）会接受该字段但静默丢弃，因此每次 plan 都会显示差异。
-
+* `team_member_model_max_budget` -（可选）应用到每个团队成员的按模型预算的 JSON 字符串，例如 `jsonencode({"claude-opus" = {budget_limit = 400, time_period = "1d"}})`。每个模型映射到一个对象，包含 `budget_limit`（或 `max_budget`）和 `time_period`（或 `budget_duration`）。代理会拒绝团队预算中的 `tpm_limit` 和 `rpm_limit`，因此提供商会在 plan 阶段拒绝它们。达到某模型上限的成员只会被阻止调用该模型，仍可继续调用团队的其他模型，直到 `team_member_budget` 耗尽。该 key 与请求中的模型名称进行匹配，因此对于路由器别名，上限作用于别名，而不是路由器选择的模型。移除该属性可清除所有按模型的成员预算。需要代理上具备 AI-SecurityGw Enterprise 许可证，并且代理包含 #43887。较旧的代理（包括 v1.105.0 和 v1.106.0-rc.1）会接受该字段但静默丢弃，因此每次 plan 都会显示差异。
 * `model_rpm_limit` -（可选）模型名称到该模型每分钟请求数限制的映射。
 
 * `model_tpm_limit` -（可选）模型名称到该模型每分钟词元数限制的映射。

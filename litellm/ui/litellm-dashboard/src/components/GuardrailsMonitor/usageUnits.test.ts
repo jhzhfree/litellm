@@ -1,16 +1,21 @@
-import { describe, expect, it } from "vitest";
+// @vitest-environment jsdom
+import { beforeEach, describe, expect, it } from "vitest";
+import { writeStoredCurrency } from "@/lib/currency";
 import {
   counterLabel,
   counterMathRow,
   formatCost,
   formatUnitPrice,
-  pricingIssueUrl,
   totalUnits,
   unitPrice,
   unitsMathRows,
   unpricedSummary,
   type CounterMath,
 } from "./usageUnits";
+
+beforeEach(() => {
+  writeStoredCurrency("USD");
+});
 
 const counterOf = (counter: string, units: number, unpriced: number, cost: number | null): CounterMath => ({
   counter,
@@ -135,22 +140,5 @@ describe("unitsMathRows", () => {
       { label: "Content Policy", parts: ["2"], note: null },
       { label: "Word Policy", parts: ["1,200"], note: null },
     ]);
-  });
-});
-
-describe("pricingIssueUrl", () => {
-  it("prefills the feature request with the provider and the unpriced counters", () => {
-    const url = new URL(pricingIssueUrl({ text_records: 5, someFutureCounter: 7 }, "azure/prompt_shield"));
-
-    expect(url.pathname).toBe("/BerriAI/litellm/issues/new");
-    expect(url.searchParams.get("template")).toBe("feature_request.yml");
-    expect(url.searchParams.get("title")).toBe("[Feature]: add azure/prompt_shield guardrail pricing to the cost map");
-    expect(url.searchParams.get("the-feature")).toContain("text_records, someFutureCounter");
-  });
-
-  it("stays generic when no provider is known", () => {
-    const url = new URL(pricingIssueUrl({ text_records: 5 }));
-
-    expect(url.searchParams.get("title")).toBe("[Feature]: add guardrail pricing to the cost map");
   });
 });

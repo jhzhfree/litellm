@@ -6,8 +6,7 @@
 
 ## 向代理添加模型
 
-复用你现有的代理。如果还没有代理，请遵循 [proxy quickstart](https://docs.litellm.ai/docs/proxy/docker_quick_start)。将此条目合并到其模型列表中并重启代理：
-
+复用你现有的代理。如果还没有代理，请遵循 proxy quickstart。将此条目合并到其模型列表中并重启代理：
 ```yaml
 model_list:
   - model_name: gpt-6-luna

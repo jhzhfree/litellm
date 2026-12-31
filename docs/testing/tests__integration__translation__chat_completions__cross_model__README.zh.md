@@ -33,8 +33,7 @@
 
 用量要求为非负整数计数，提示和补全计数为正数，并满足 `total_tokens == prompt_tokens + completion_tokens`。完整归一化用量必须等于独立期望的计数器，包括缓存词元、推理词元以及派生的文本/缓存明细。缺失、变化或意外的计数器都会导致失败。仅排除为 null 的可选字段、明确列出的提供商元数据/重复计数器以及计算得到的 `cost`。因此，即使调整总数，错误的提示计数仍会失败。
 
-原始流检查按索引组装工具名称和参数片段。SDK 检查单独使用 `OpenAI.chat.completions.stream()`，且不移除推理字段。全部 52 项 SDK 检查都会运行，包括 7 个 Haiku 行。[LIT-9653](https://linear.app/litellm-ai/issue/LIT-9653) 已在 [#46611](https://github.com/BerriAI/litellm/pull/46611) 中修复，因此不再跳过 Haiku。
-
+原始流检查按索引组装工具名称和参数片段。SDK 检查单独使用 `OpenAI.chat.completions.stream`，且不移除推理字段。全部 52 项 SDK 检查都会运行，包括 7 个 Haiku 行。[LIT-9653](https://linear.app/litellm-ai/issue/LIT-9653) 已在 #46611 中修复，因此不再跳过 Haiku。
 ## Recorded upstreams
 
 这些用例使用 `TranslationTestCase` 和 `StreamingTranslationTestCase`、共享客户端和提供商模板，以及翻译运行器。现有模型基础保持不变，Agent 场景使用 `dataclasses.replace`。没有基础的模型会在 `chat_completions/bases/` 中创建一个。`case.py` 中的三个层级元组对这些用例进行分组，无需第二种捕获格式或 JSON 加载器。

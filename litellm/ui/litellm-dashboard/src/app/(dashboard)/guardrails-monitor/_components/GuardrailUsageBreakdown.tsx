@@ -125,7 +125,7 @@ const CostMath = ({ counters, detail }: { counters: CounterRow[]; detail: Guardr
     >
       <MathTable rows={counters.map((counter) => counterMathRow(counter, t))} total={formatCost(detail.cost)} />
       <p className="text-xs text-muted-foreground">{t("guardrailsMonitor.usageBreakdown.costMath.explanation")}</p>
-      <UnpricedNote unpriced={detail.untracked_usage_units} provider={detail.provider} />
+      <UnpricedNote unpriced={detail.untracked_usage_units} />
     </CalcPopover>
   );
 };

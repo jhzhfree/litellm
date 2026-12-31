@@ -74,14 +74,7 @@ export function ProjectsPage() {
             <Trans
               i18nKey="projects.page.enterpriseNotice"
               components={{
-                pricing: (
-                  <a
-                    href="https://www.litellm.ai/#pricing"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-primary underline-offset-4 hover:underline"
-                  />
-                ),
+                pricing: <span className="text-foreground" />,
               }}
             />
           </p>

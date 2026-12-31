@@ -4,8 +4,7 @@
     <p align="center">
         <p align="center">对 LLM 的响应、成本和响应时间进行基准测试</p>
         <p>LLM 对比 每个输入+输出词元的成本（$）</p>
-        <img width="806" alt="Screenshot 2023-11-13 at 2 51 06 PM" src="https://github.com/BerriAI/litellm/assets/29436595/6d1bed71-d062-40b8-a113-28359672636a">
-    </p>
+        <img width="806" alt="Screenshot 2023-11-13 at 2 51 06 PM" src="">    </p>
         <a href="https://docs.google.com/spreadsheets/d/1mvPbP02OLFgc-5-Ubn1KxGuQQdbMyG1jhMSWxAldWy4/edit?usp=sharing">
                条形图 Excel 表格在此
         </a>
@@ -108,8 +107,7 @@
 
 ## 设置：
 ```
-git clone https://github.com/BerriAI/litellm
-```
+git clone```
 进入 `benchmark` 目录
 ```
 cd litellm/cookbook/benchmark
@@ -123,8 +121,7 @@ pip install litellm click tqdm tabulate termcolor
 ### 配置
 在 `benchmark/benchmark.py` 中选择你的 LLM、LLM API 密钥和问题
 
-支持的 LLM：https://docs.litellm.ai/docs/providers
-
+支持的 LLM：
 ```python
 # Define the list of models to benchmark
 models = ['gpt-3.5-turbo', 'togethercomputer/llama-2-70b-chat', 'claude-2']
@@ -178,4 +175,4 @@ Benchmark Results for 'When will BerriAI IPO?':
 ```
 
 ## 支持
-**🤝 安排 1 对 1 交流：** 与创始人 Krrish 和 Ishaan 预约一次[一对一交流](https://enterprise.litellm.ai/demo)，讨论任何问题、提供反馈，或探讨我们如何为你改进 LiteLLM。
+**🤝 安排 1 对 1 交流：** 与创始人 Krrish 和 Ishaan 预约一次一对一交流，讨论任何问题、提供反馈，或探讨我们如何为你改进 LiteLLM。

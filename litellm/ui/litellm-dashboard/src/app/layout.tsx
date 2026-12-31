@@ -27,7 +27,7 @@ export default function RootLayout({
   return (
     // next-themes stamps the theme class on <html> before paint, which the exported markup
     // cannot predict; suppressHydrationWarning confines that mismatch to this element.
-    <html lang="en" suppressHydrationWarning>
+    <html lang="zh" suppressHydrationWarning>
       <body className="font-sans">
         <ProductContractBoundary />
         <I18nProvider>

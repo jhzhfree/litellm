@@ -21,4 +21,4 @@ proxy 能够发出的每一个 `litellm_*` Prometheus 指标族（134 个族，9
 
 
 ### 前置条件
-- 设置 LiteLLM Proxy Prometheus 指标 https://docs.litellm.ai/docs/proxy/prometheus
+- 设置 LiteLLM Proxy Prometheus 指标

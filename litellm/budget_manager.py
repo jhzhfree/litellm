@@ -142,7 +142,7 @@ class BudgetManager:
             completion_cost: Final = litellm.completion_cost(completion_response=completion_obj)
             return completion_cost, subscript(completion_obj, "model")
         raise ValueError(
-            "Either a chat completion object or the text response needs to be passed in. Learn more - https://docs.litellm.ai/docs/budget_manager"
+            "Either a chat completion object or the text response needs to be passed in. See the offline help center (/help)."
         )
 
     def update_cost(

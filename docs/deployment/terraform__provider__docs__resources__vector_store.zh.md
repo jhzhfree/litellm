@@ -271,4 +271,4 @@ terraform import litellm_vector_store.example "vector-store-id"
 * 某些提供商可能需要在 Terraform 之外进行额外设置（例如在 AWS Bedrock 中创建 Knowledge Bases、在 OpenAI 中创建 Vector Stores）。
 * 请确保你的向量存储提供商配置正确，并且可以从你的 AI-SecurityGw 实例访问。
 * 只有上面列出的官方支持的提供商才能保证与 AI-SecurityGw 的向量存储集成一起工作。
-* 要获取最新的受支持提供商列表，请参阅 [AI-SecurityGw 文档](https://docs.litellm.ai/docs/completion/knowledgebase)。
+* 要获取最新的受支持提供商列表，请参阅 AI-SecurityGw 文档。

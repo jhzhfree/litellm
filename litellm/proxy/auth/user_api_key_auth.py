@@ -4049,7 +4049,7 @@ def get_api_key_from_custom_header(request: Request, custom_litellm_key_header_n
         )
     else:
         verbose_proxy_logger.exception(
-            "No LiteLLM Virtual Key pass. Please set header=%s: Bearer <api_key>", custom_litellm_key_header_name
+            "No AI-SecurityGw Virtual Key pass. Please set header=%s: Bearer <api_key>", custom_litellm_key_header_name
         )
     return api_key
 

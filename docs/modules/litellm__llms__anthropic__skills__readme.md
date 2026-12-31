@@ -275,5 +275,4 @@ To add support for Skills API to a new provider:
 ## Support
 
 For issues or questions:
-- GitHub Issues: https://github.com/BerriAI/litellm/issues
-- Discord: https://discord.gg/wuPM9dRgDw
+- GitHub Issues:- Discord: https://discord.gg/wuPM9dRgDw

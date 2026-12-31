@@ -303,7 +303,7 @@ tools = [{"name": "WebSearch", ...}]
 1. Logger 检测到 WebSearch tool_use
 2. 从路由中查找搜索提供商
 3. 执行 `litellm.asearch(query="what is litellm", search_provider="perplexity")`
-4. 获得结果：`"Title: LiteLLM Docs\nURL: docs.litellm.ai\n..."`
+4. 获得结果：`"Title: Example Docs\nURL: docs.example.com\n..."`
 
 ### 后续请求（内部）
 ```python

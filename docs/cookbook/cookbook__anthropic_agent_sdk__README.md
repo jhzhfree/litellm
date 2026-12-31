@@ -145,6 +145,5 @@ Note: Don't add `/anthropic` to the base URL - LiteLLM handles the routing autom
 
 ## Learn More
 
-- [LiteLLM Docs](https://docs.litellm.ai/)
-- [Claude Agent SDK](https://github.com/anthropics/anthropic-agent-sdk)
-- [LiteLLM Proxy Guide](https://docs.litellm.ai/docs/proxy/quick_start)
+- LiteLLM Docs- [Claude Agent SDK](https://github.com/anthropics/anthropic-agent-sdk)
+- LiteLLM Proxy Guide

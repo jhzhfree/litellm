@@ -83,8 +83,7 @@ Refresh parity cassettes through the API's recording command. Generic VCR writer
 
 Legacy JSON fixtures remain readable. Migrated cassettes mark reconstructed requests as `python_replay`; fresh
 recordings use `recorded`. The metadata extensions follow the filesystem cassette layout proposed in
-[PR #39338](https://github.com/BerriAI/litellm/pull/39338), without depending on its unmerged persistence backend
-
+PR #39338, without depending on its unmerged persistence backend
 ## References
 
 - [Hypothesis documentation](https://hypothesis.readthedocs.io/en/latest/)

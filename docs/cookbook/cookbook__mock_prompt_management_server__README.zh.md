@@ -1,7 +1,6 @@
 # 模拟提示词管理服务器
 
-这是 [LiteLLM 通用提示词管理 API](https://docs.litellm.ai/docs/adding_provider/generic_prompt_management_api) 的一个参考实现。
-
+这是 LiteLLM 通用提示词管理 API 的一个参考实现。
 这个 FastAPI 服务器演示了如何构建一个与 LiteLLM 集成的提示词管理 API，而无需向 LiteLLM 仓库提交 PR。
 
 ## 快速开始
@@ -283,10 +282,7 @@ async def get_prompt(
 
 ## 相关文档
 
-- [通用提示词管理 API 文档](https://docs.litellm.ai/docs/adding_provider/generic_prompt_management_api)
-- [LiteLLM 提示词管理](https://docs.litellm.ai/docs/proxy/prompt_management)
-- [通用护栏 API](https://docs.litellm.ai/docs/adding_provider/generic_guardrail_api)
-
+- 通用提示词管理 API 文档- LiteLLM 提示词管理- 通用护栏 API
 ## 有问题？
 
-这是 LiteLLM 通用提示词管理 API 的参考实现。如有问题或疑问，请在 [LiteLLM GitHub 仓库](https://github.com/BerriAI/litellm)中提出 issue。
+这是 LiteLLM 通用提示词管理 API 的参考实现。如有问题或疑问，请在 LiteLLM GitHub 仓库中提出 issue。

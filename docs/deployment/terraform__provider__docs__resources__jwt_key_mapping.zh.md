@@ -12,8 +12,7 @@ general_settings:
     unregistered_jwt_client_behavior: "fallback_team_mapping"
 ```
 
-关于该功能的代理侧内容，请参阅 [JWT to virtual key mapping](https://docs.litellm.ai/docs/proxy/jwt_key_mapping)
-
+关于该功能的代理侧内容，请参阅 JWT to virtual key mapping
 ## 示例用法
 
 被映射的虚拟密钥必须已经存在，并且其值必须为 Terraform 所知，因此它来自变量或密钥管理器，而不是 `litellm_key` 资源。`litellm_key` 故意将其生成的 `key` 设为只写，以避免在状态中存储原始 API 密钥，因此在这里引用它不仅仅是读回 null：Terraform 的只写强制检查会把 `key = litellm_key.foo.key` 变成在 `terraform plan` 时的静态 `Missing required argument` 错误，在任何 API 调用之前，在所有 apply 顺序下都会发生，包括两个资源一起创建的首次 apply：

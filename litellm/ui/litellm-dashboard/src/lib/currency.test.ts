@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   currencySymbol,
+  DEFAULT_CURRENCY,
   formatAmount,
   formatMoney,
   isCurrencyCode,
@@ -11,6 +12,10 @@ import {
 } from "./currency";
 
 describe("currency helpers", () => {
+  it("defaults to CNY for the Chinese product unless explicitly set to USD", () => {
+    expect(DEFAULT_CURRENCY).toBe(process.env.NEXT_PUBLIC_DEFAULT_CURRENCY === "USD" ? "USD" : "CNY");
+  });
+
   it("recognises supported currencies only", () => {
     expect(isCurrencyCode("USD")).toBe(true);
     expect(isCurrencyCode("CNY")).toBe(true);

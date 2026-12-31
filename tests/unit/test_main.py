@@ -6385,7 +6385,7 @@ async def test_retrying() -> None:
             "make_openai_chat_completion_request",
             side_effect=throw_retryable_error,
         ) as mock_request,
-        pytest.raises(litellm.InternalServerError, match="LiteLLM Retried: 10 times"),
+        pytest.raises(litellm.InternalServerError, match="AI-SecurityGw Retried: 10 times"),
     ):
         await litellm.acompletion(
             model="gpt-4o-mini",

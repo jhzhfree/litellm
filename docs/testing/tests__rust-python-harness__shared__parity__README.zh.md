@@ -65,8 +65,7 @@ fixture 使用 VCR 的 YAML `version: 1` 格式，带有有序的请求/响应 `
 
 请通过 API 的录制命令刷新一致性卡带。通用的 VCR 写入器不会保留 SDK 元数据
 
-旧版 JSON fixture 仍可读。已迁移的卡带将重构的请求标记为 `python_replay`；新录制的则标记为 `recorded`。元数据扩展遵循 [PR #39338](https://github.com/BerriAI/litellm/pull/39338) 中提出的文件系统卡带布局，但不依赖其尚未合并的持久化后端
-
+旧版 JSON fixture 仍可读。已迁移的卡带将重构的请求标记为 `python_replay`；新录制的则标记为 `recorded`。元数据扩展遵循 PR #39338 中提出的文件系统卡带布局，但不依赖其尚未合并的持久化后端
 ## 参考资料
 
 - [Hypothesis 文档](https://hypothesis.readthedocs.io/en/latest/)

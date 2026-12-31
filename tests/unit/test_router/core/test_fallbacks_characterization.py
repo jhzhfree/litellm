@@ -327,7 +327,7 @@ async def test_a_fallback_group_spends_its_own_retries(make_core: MakeCore, host
         await complete(core)
 
     assert host.deployments_called("acompletion") == ["a", "a", "b", "b"]
-    assert str(raised.value) == "litellm.RateLimitError: slow down LiteLLM Retried: 1 times, LiteLLM Max Retries: 1"
+    assert str(raised.value) == "litellm.RateLimitError: slow down AI-SecurityGw Retried: 1 times, AI-SecurityGw Max Retries: 1"
 
 
 @pytest.mark.asyncio

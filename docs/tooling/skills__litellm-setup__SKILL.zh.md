@@ -52,8 +52,7 @@ uv --version; docker info --format '{{.ServerVersion}}'; docker compose version;
 仓库的 quickstart 会在 Docker 中启动网关、Postgres 和 Admin UI，仅监听本机，并在该文件夹中放入一个 `litellm-gateway` 命令，可用来停止、启动、更新或移除它们。没有终端时它不会询问任何问题。它会将主密钥、salt 密钥和数据库密码写入自己的 `.env`，绝不打印它们。下载它，然后用步骤 1 中的文件夹和端口运行它。网关就绪后它会返回：
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/BerriAI/litellm/main/scripts/quickstart.sh -o quickstart.sh
-LITELLM_DIR="$PWD/litellm-gateway" LITELLM_PORT=4000 sh quickstart.sh --yes
+curl -fsSL  -o quickstart.shLITELLM_DIR="$PWD/litellm-gateway" LITELLM_PORT=4000 sh quickstart.sh --yes
 cd litellm-gateway
 ```
 
@@ -99,8 +98,7 @@ grep -q '^AI_SECURITYGW_MASTER_KEY=.' .env || printf 'AI_SECURITYGW_MASTER_KEY=s
 在成本映射中确认每个模型当前的 AI-SecurityGw 名称，而不要依赖记忆，因为模型名称很快就会过时。下面的命令会按 `config.yaml` 接受的形式打印最后指定的那个提供商（`openai`、`anthropic`、`gemini`、`azure`、`bedrock`、`vertex_ai` 等）的 chat 模型，并在前面加上提供商名。它按前缀匹配，因此 `bedrock` 也会列出较新的 Bedrock 模型，`vertex_ai` 会列出所有 Vertex 系列。对于 Ollama，请改用 `ollama list` 中的模型：
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json | python3 -c '
-import json, sys
+curl -fsSL  | python3 -c 'import json, sys
 for name, row in json.load(sys.stdin).items():
     provider = str(row.get("litellm_provider", "")) if isinstance(row, dict) else ""
     if provider.startswith(sys.argv[1]) and row.get("mode") == "chat":
@@ -122,8 +120,7 @@ general_settings:
   master_key: os.environ/AI_SECURITYGW_MASTER_KEY
 ```
 
-每个模型添加一条。在 Azure 上，请用户给出每个部署的名称及其运行的模型。用 `azure/<deployment name>` 作为 `model`，因为 Azure 按部署路由，查找得到的名称只有在部署同名时才有效；并在该条目中添加 `model_info:`，其中 `base_model: azure/<model it runs>`，因为 AI-SecurityGw 按该名称对每次调用计价。需要不止一个密钥的提供商（如 Azure 或 Bedrock）会在 https://docs.litellm.ai/docs/providers 下各自的页面列出其 `litellm_params`。同样通过 `os.environ/NAME` 让每个密钥指向 `.env`
-
+每个模型添加一条。在 Azure 上，请用户给出每个部署的名称及其运行的模型。用 `azure/<deployment name>` 作为 `model`，因为 Azure 按部署路由，查找得到的名称只有在部署同名时才有效；并在该条目中添加 `model_info:`，其中 `base_model: azure/<model it runs>`，因为 AI-SecurityGw 按该名称对每次调用计价。需要不止一个密钥的提供商（如 Azure 或 Bedrock）会在  下各自的页面列出其 `litellm_params`。同样通过 `os.environ/NAME` 让每个密钥指向 `.env`
 ## 6. 使用自己 Postgres 的 uv 路径
 
 请用户在他们的服务器上为 AI-SecurityGw 新建一个空数据库（`CREATE DATABASE litellm;`），并自己把 `DATABASE_URL=postgresql://...` 加入 `.env`。proxy 首次启动时会在其中建表，如果数据库已有其他表则会停止。如果该 URL 经过 PgBouncer 之类的事务连接池，他们还要为同一个数据库添加不经过连接池的 `DIRECT_URL`，供迁移使用。然后添加一个 salt 密钥。它会加密 proxy 存放在数据库中的提供商凭据，未设置时回退到主密钥，因此设置一次后永远不要更改：

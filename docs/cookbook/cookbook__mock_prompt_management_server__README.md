@@ -1,7 +1,6 @@
 # Mock Prompt Management Server
 
-A reference implementation of the [LiteLLM Generic Prompt Management API](https://docs.litellm.ai/docs/adding_provider/generic_prompt_management_api).
-
+A reference implementation of the LiteLLM Generic Prompt Management API.
 This FastAPI server demonstrates how to build a prompt management API that integrates with LiteLLM without requiring a PR to the LiteLLM repository.
 
 ## Quick Start
@@ -283,10 +282,7 @@ Before deploying to production:
 
 ## Related Documentation
 
-- [Generic Prompt Management API Documentation](https://docs.litellm.ai/docs/adding_provider/generic_prompt_management_api)
-- [LiteLLM Prompt Management](https://docs.litellm.ai/docs/proxy/prompt_management)
-- [Generic Guardrail API](https://docs.litellm.ai/docs/adding_provider/generic_guardrail_api)
-
+- Generic Prompt Management API Documentation- LiteLLM Prompt Management- Generic Guardrail API
 ## Questions?
 
-This is a reference implementation for the LiteLLM Generic Prompt Management API. For questions or issues, please open an issue on the [LiteLLM GitHub repository](https://github.com/BerriAI/litellm).
+This is a reference implementation for the LiteLLM Generic Prompt Management API. For questions or issues, please open an issue on the LiteLLM GitHub repository.

@@ -536,7 +536,7 @@ def alert_message(result: CheckResult) -> str | None:
                 return (
                     f"Spend capture rate for {result.provider} is {result.capture_rate:.1%}, over the "
                     f"{result.upper_threshold:.0%} upper threshold: {compared}. "
-                    f"LiteLLM prices above what {result.provider} billed. {SPEND_CAPTURE_RATE_DOCS_URL}"
+                    f"AI-SecurityGw prices above what {result.provider} billed. {SPEND_CAPTURE_RATE_DOCS_URL}"
                 )
             return None
         case _:

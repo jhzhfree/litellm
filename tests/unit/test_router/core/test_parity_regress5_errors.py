@@ -431,7 +431,7 @@ async def test_an_exception_naming_a_retried_deployment_exhausts_the_retries(
     with pytest.raises(UnsupportedEndpointError) as raised:
         await complete(core, "g")
     assert (raised.value.num_retries, raised.value.max_retries) == (1, 1)
-    assert "LiteLLM Retried: 1 times" in str(raised.value)
+    assert "AI-SecurityGw Retried: 1 times" in str(raised.value)
     assert host.deployments_called("acompletion") == ["d1", "d2"]
 
 

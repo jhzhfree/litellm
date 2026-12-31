@@ -21,7 +21,7 @@ services:
       # 策略模板来源：本地挂载 JSON（不访问外网），替代 GitHub 拉取
       AI_SECURITYGW_POLICY_TEMPLATES_PATH: ${AI_SECURITYGW_POLICY_TEMPLATES_PATH:-/app/policy_templates.json}
       # 护栏拦截提示语语言：en（默认，保持原英文消息）/ zh（面向终端用户中文）
-      AI_SECURITYGW_GUARDRAIL_VIOLATION_MESSAGE_LOCALE: ${AI_SECURITYGW_GUARDRAIL_VIOLATION_MESSAGE_LOCALE:-en}
+      AI_SECURITYGW_GUARDRAIL_VIOLATION_MESSAGE_LOCALE: ${AI_SECURITYGW_GUARDRAIL_VIOLATION_MESSAGE_LOCALE:-zh}
       COCKPIT_INTERNAL_TOKEN: ${COCKPIT_INTERNAL_TOKEN:-}
     volumes:
     - ./proxy_config.yaml:/app/proxy_config.yaml:ro

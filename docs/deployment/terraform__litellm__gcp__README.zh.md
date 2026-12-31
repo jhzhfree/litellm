@@ -172,8 +172,7 @@ Cloud Run 运行时 SA 会自动在被引用的每个密钥上获得 `roles/secr
 
 ### OpenTelemetry v2
 
-OTel v2（https://docs.litellm.ai/docs/observability/opentelemetry_v2）
-是可选功能，完全由 `otel_endpoint` 控制。为空（默认）时，容器中不会
+OTel v2（是可选功能，完全由 `otel_endpoint` 控制。为空（默认）时，容器中不会
 出现任何 OTel 相关内容。设置该项后，网关和后端都会获得
 `LITELLM_OTEL_V2=true` 以及 `OTEL_*` 配置块，其中
 `OTEL_SERVICE_NAME` 按组件固定为（`${tenant}-litellm-${env}-gateway`
@@ -209,8 +208,7 @@ otel_headers_secret   = "projects/my-gcp-project/secrets/otel-headers"
 Secret Manager 中，并注入网关和后端服务
 
 ```hcl
-billing_metrics_endpoint = "https://telemetry.litellm.ai/v1/metrics"
-billing_metrics_client_id = "cognito-client-id"
+billing_metrics_endpoint = ""billing_metrics_client_id = "cognito-client-id"
 billing_metrics_token_url = "https://litellm-prod.auth.us-west-1.amazoncognito.com/oauth2/token"
 ```
 
@@ -239,8 +237,7 @@ Secret Manager 中，每 30 秒抓取 `localhost:<port>/metrics` 并以
 `prometheus.googleapis.com/...` 指标写入 Cloud Monitoring。启用它会授予
 运行时服务账号项目级的 `roles/monitoring.metricWriter` 和
 `roles/logging.logWriter`。需要 v1.101.0 或更高版本的 `gateway_image`。
-有关指标本身，请参阅 [Prometheus 指标](https://docs.litellm.ai/docs/proxy/prometheus)
-
+有关指标本身，请参阅 Prometheus 指标
 ```hcl
 gateway_metrics_port = 4001
 ```

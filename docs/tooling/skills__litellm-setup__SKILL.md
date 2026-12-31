@@ -52,8 +52,7 @@ Check the port is free with `curl -s -o /dev/null --max-time 2 http://127.0.0.1:
 The repo's quickstart starts the gateway, Postgres, and the Admin UI in Docker, listening on this machine only, and puts a `litellm-gateway` command in that folder that stops, starts, updates, or removes them. It asks nothing when it has no terminal. It writes the master key, salt key, and database password to its own `.env` and never prints them. Download it, then run it with the folder and port from step 1. It returns once the gateway is ready:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/BerriAI/litellm/main/scripts/quickstart.sh -o quickstart.sh
-LITELLM_DIR="$PWD/litellm-gateway" LITELLM_PORT=4000 sh quickstart.sh --yes
+curl -fsSL  -o quickstart.shLITELLM_DIR="$PWD/litellm-gateway" LITELLM_PORT=4000 sh quickstart.sh --yes
 cd litellm-gateway
 ```
 
@@ -99,8 +98,7 @@ Copy a provider key that is already in your environment only after the user agre
 Confirm each model's current AI-SecurityGw name in the cost map instead of trusting memory, since model names go stale fast. This prints the chat models of the provider named last (`openai`, `anthropic`, `gemini`, `azure`, `bedrock`, `vertex_ai`, and so on) the way `config.yaml` takes them, with the provider in front. It matches by prefix, so `bedrock` also lists the newer Bedrock models and `vertex_ai` lists every Vertex family. For Ollama, use a model from `ollama list` instead:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json | python3 -c '
-import json, sys
+curl -fsSL  | python3 -c 'import json, sys
 for name, row in json.load(sys.stdin).items():
     provider = str(row.get("litellm_provider", "")) if isinstance(row, dict) else ""
     if provider.startswith(sys.argv[1]) and row.get("mode") == "chat":
@@ -122,8 +120,7 @@ general_settings:
   master_key: os.environ/AI_SECURITYGW_MASTER_KEY
 ```
 
-Add one entry per model. On Azure, ask the user for each deployment's name and the model it runs. Use `azure/<deployment name>` as `model`, since Azure routes by deployment and a name from the lookup works only when the deployment has that same name, and add `model_info:` with `base_model: azure/<model it runs>` to the entry, since AI-SecurityGw prices each call by that name. Providers that need more than a key, like Azure or Bedrock, list their `litellm_params` on their page under https://docs.litellm.ai/docs/providers. Point every secret at `.env` through `os.environ/NAME` the same way
-
+Add one entry per model. On Azure, ask the user for each deployment's name and the model it runs. Use `azure/<deployment name>` as `model`, since Azure routes by deployment and a name from the lookup works only when the deployment has that same name, and add `model_info:` with `base_model: azure/<model it runs>` to the entry, since AI-SecurityGw prices each call by that name. Providers that need more than a key, like Azure or Bedrock, list their `litellm_params` on their page under  Point every secret at `.env` through `os.environ/NAME` the same way
 ## 6. Their own Postgres, on the uv path
 
 Ask the user to create a new, empty database for AI-SecurityGw on their server (`CREATE DATABASE litellm;`) and add `DATABASE_URL=postgresql://...` for it to `.env` themselves. The proxy creates its tables there on first start and stops on a database that already holds other tables. If that URL goes through a transaction pooler such as PgBouncer, they also add `DIRECT_URL` for the same database without the pooler, which the migrations use. Then add a salt key. It encrypts the provider credentials the proxy stores in the database and falls back to the master key when unset, so set it once and never change it:

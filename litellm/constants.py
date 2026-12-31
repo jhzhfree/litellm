@@ -1830,7 +1830,7 @@ LITELLM_TRUNCATION_STDOUT_SAFEGUARD_NOTE: Final = (
     "To increase the truncation limit, set `MAX_STRING_LENGTH_STDOUT_LOG` in your env."
 )
 
-########################### LiteLLM Proxy Specific Constants ###########################
+########################### AI-SecurityGw Proxy Specific Constants ###########################
 ########################################################################################
 
 # Standard headers that are always checked for customer/end-user ID (no configuration required)
@@ -1846,9 +1846,9 @@ DEFAULT_SOFT_BUDGET: Final = get_env_float(
     "DEFAULT_SOFT_BUDGET", 50.0
 )  # by default all litellm proxy keys have a soft budget of 50.0
 # makes it clear this is a rate limit error for a litellm virtual key
-RATE_LIMIT_ERROR_MESSAGE_FOR_VIRTUAL_KEY: Final = "LiteLLM Virtual Key user_api_key_hash"
+RATE_LIMIT_ERROR_MESSAGE_FOR_VIRTUAL_KEY: Final = "AI-SecurityGw Virtual Key user_api_key_hash"
 # Prefix of the 401 raised when a submitted virtual key is not shaped like one.
-INVALID_VIRTUAL_KEY_ERROR_MESSAGE: Final = "LiteLLM Virtual Key expected"
+INVALID_VIRTUAL_KEY_ERROR_MESSAGE: Final = "AI-SecurityGw Virtual Key expected"
 INVALID_API_KEY_ERROR_MESSAGE: Final = "Authentication Error, Invalid API key provided."
 # Attribute stamped on that 401 at its raise site so log routing recognises it by
 # provenance. Message text is caller-influenceable on other 401s, so it must not
@@ -2535,7 +2535,7 @@ SPEND_CAPTURE_RATE_CHECK_JOB_ID: Final[str] = "spend_capture_rate_check_job"
 SPEND_CAPTURE_RATE_CHECK_LOCK_TTL_SECONDS: Final[int] = 900
 SPEND_CAPTURE_RATE_MAX_RANGE_DAYS: Final[int] = 180
 SPEND_CAPTURE_RATE_MAX_SETTLE_DAYS: Final[int] = 30
-SPEND_CAPTURE_RATE_DOCS_URL: Final[str] = "https://docs.litellm.ai/docs/proxy/spend_capture_rate"
+SPEND_CAPTURE_RATE_DOCS_URL: Final[str] = "/help"
 OPENAI_ADMIN_API_DEFAULT_BASE: Final[str] = "https://api.openai.com/v1"
 AZURE_COST_MANAGEMENT_DEFAULT_ENDPOINT: Final[str] = "https://management.azure.com"
 AZURE_COST_MANAGEMENT_API_VERSION: Final[str] = "2025-03-01"

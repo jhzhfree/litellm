@@ -205,5 +205,4 @@ curl -L -X GET 'https://app.phoenix.arize.com/s/krrishdholakia/v1/prompt_version
 ## 支持
 
 如有问题或疑问：
-- LiteLLM Issues: https://github.com/BerriAI/litellm/issues
-- Arize Phoenix Docs: https://docs.arize.com/phoenix
+- LiteLLM Issues:- Arize Phoenix Docs: https://docs.arize.com/phoenix

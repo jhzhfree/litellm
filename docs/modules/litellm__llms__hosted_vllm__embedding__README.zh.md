@@ -12,4 +12,4 @@ VLLM 是 OpenAI `embedding` 端点的超集。
 
 如果以上都未设置，或者最终生效的值是字面字符串 `none`，则该字段会完全从上游请求中省略（LiteLLM 也会绕过 OpenAI SDK 自身的 base64 默认值），因此拒绝 `encoding_format` 的 OpenAI 兼容服务器仍能正常工作。
 
-要传递提供商专属参数，请参阅[提供商专属参数](https://docs.litellm.ai/docs/completion/provider_specific_params)。
+要传递提供商专属参数，请参阅提供商专属参数。

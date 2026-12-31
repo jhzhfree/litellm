@@ -105,8 +105,8 @@ def test_bad_gateway_error_attributes():
     assert error.model == "gpt-3.5-turbo"
     assert error.max_retries == 3
     assert error.num_retries == 1
-    assert "LiteLLM Retried: 1 times" in str(error)
-    assert "LiteLLM Max Retries: 3" in str(error)
+    assert "AI-SecurityGw Retried: 1 times" in str(error)
+    assert "AI-SecurityGw Max Retries: 3" in str(error)
 
 
 def test_exception_without_response_headers():

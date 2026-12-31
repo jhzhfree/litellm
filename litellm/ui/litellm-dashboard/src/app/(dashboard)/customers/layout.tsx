@@ -7,8 +7,6 @@ import useAuthorized from "@/app/(dashboard)/hooks/useAuthorized";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { $api } from "@/lib/http/api";
 
-const enterpriseUrl = "https://www.litellm.ai/enterprise";
-
 export default function CustomersLayout({ children }: { children: ReactNode }) {
   const { t } = useTranslation();
   const { accessToken } = useAuthorized();
@@ -29,14 +27,7 @@ export default function CustomersLayout({ children }: { children: ReactNode }) {
             <Trans
               i18nKey="customerPortal.limits.byline"
               components={{
-                enterprise: (
-                  <a
-                    className="underline underline-offset-2"
-                    href={enterpriseUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  />
-                ),
+                enterprise: <span className="font-medium" />,
               }}
             />
           </p>
@@ -46,9 +37,7 @@ export default function CustomersLayout({ children }: { children: ReactNode }) {
               <AlertTitle>{t("customerPortal.limits.reachedTitle")}</AlertTitle>
               <AlertDescription>
                 <p>{t("customerPortal.limits.reachedDescription")}</p>
-                <a href={enterpriseUrl} target="_blank" rel="noopener noreferrer">
-                  {t("customerPortal.limits.upgrade")}
-                </a>
+                <span className="text-sm font-medium">{t("customerPortal.limits.upgrade")}</span>
               </AlertDescription>
             </Alert>
           )}

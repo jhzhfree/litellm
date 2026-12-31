@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { productNames } from "@/i18n/untranslated/productNames";
-import { Trans, useTranslation } from "react-i18next";
+import { useTranslation } from "react-i18next";
 import { ArrowRight, Copy } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
@@ -209,19 +209,7 @@ ${formattedBody}
       </div>
       <div className="mt-4 text-right">
         <p className="text-sm text-muted-foreground">
-          <Trans
-            i18nKey="transformRequest.transformRequestPanel.fileIssue"
-            components={{
-              issues: (
-                <a
-                  className="underline underline-offset-4"
-                  href="https://github.com/BerriAI/litellm/issues"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                />
-              ),
-            }}
-          />
+          {t("transformRequest.transformRequestPanel.fileIssue")}
         </p>
       </div>
     </div>

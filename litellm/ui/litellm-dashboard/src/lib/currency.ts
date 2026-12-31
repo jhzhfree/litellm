@@ -16,7 +16,7 @@ export const CURRENCY_CHANGE_EVENT = "aigw-currency-change";
 const ENV_RATE = Number(process.env.NEXT_PUBLIC_CNY_RATE);
 export const DEFAULT_CNY_RATE = Number.isFinite(ENV_RATE) && ENV_RATE > 0 ? ENV_RATE : 7.2;
 
-export const DEFAULT_CURRENCY: CurrencyCode = process.env.NEXT_PUBLIC_DEFAULT_CURRENCY === "CNY" ? "CNY" : "USD";
+export const DEFAULT_CURRENCY: CurrencyCode = process.env.NEXT_PUBLIC_DEFAULT_CURRENCY === "USD" ? "USD" : "CNY";
 
 export const isCurrencyCode = (value: unknown): value is CurrencyCode => value === "USD" || value === "CNY";
 

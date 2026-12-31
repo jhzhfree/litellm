@@ -25,8 +25,7 @@ Here are the core requirements for any PR submitted to AI-SecurityGw:
 
 ## **Contributor License Agreement (CLA)**
 
-Before contributing code to AI-SecurityGw, you must sign our [Contributor License Agreement (CLA)](https://cla-assistant.io/BerriAI/litellm). This is a legal requirement for all contributions to be merged into the main repository.
-
+Before contributing code to AI-SecurityGw, you must sign our Contributor License Agreement (CLA). This is a legal requirement for all contributions to be merged into the main repository.
 **Important:** We strongly recommend reviewing and signing the CLA before starting work on your contribution to avoid any delays in the PR process.
 
 ## Quick Start
@@ -34,8 +33,7 @@ Before contributing code to AI-SecurityGw, you must sign our [Contributor Licens
 ### 1. Setup Your Local Development Environment
 
 ```bash
-# Fork the repository on GitHub (click the Fork button at https://github.com/BerriAI/litellm)
-# Then clone your fork locally
+# Fork the repository on GitHub (click the Fork button at )# Then clone your fork locally
 git clone https://github.com/YOUR_USERNAME/litellm.git
 cd litellm
 
@@ -56,8 +54,7 @@ That's it! Your local development environment is ready.
 
 ## Commit and Branch Conventions
 
-Commits follow [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/). Internal contributors name branches with the `litellm_` prefix and no `/`, and fork branches can use any name. Run `make install-hooks` once per clone to enable the local hook that enforces the commit convention. See the [contributor docs](https://docs.litellm.ai/docs/extras/contributing_code#commit-and-branch-conventions) for details
-
+Commits follow [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/). Internal contributors name branches with the `litellm_` prefix and no `/`, and fork branches can use any name. Run `make install-hooks` once per clone to enable the local hook that enforces the commit convention. See the contributor docs for details
 ### 2. Development Workflow
 
 Here's the recommended workflow for making changes:
@@ -89,8 +86,7 @@ git push origin litellm_your_feature
 
 ### Where to Add Tests
 
-Add your tests to the [`tests/unit/` directory](https://github.com/BerriAI/litellm/tree/main/tests/unit).
-
+Add your tests to the `tests/unit/` directory.
 - This directory mirrors the structure of the `litellm/` directory
 - **Only add mocked tests** - no real LLM API calls in this directory
 - For integration tests with real APIs, use the appropriate test directories
@@ -257,7 +253,7 @@ A good proof looks like this:
 
 1. Install the proxy dependencies with `make install-proxy-dev`, then start the proxy from your branch with a config that has the model you changed, `uv run litellm --config your_config.yaml --detailed_debug`
 2. Send the request a user would send with `curl`, and paste both the command and the response. When cost or routing is involved, include the response headers, since `x-litellm-response-cost` is what the user sees
-3. For a bug fix, do this twice, once at the merge base with BerriAI/litellm's main (`git merge-base origin/main HEAD`, with your remote for BerriAI/litellm in place of `origin` in a fork clone) to show the bug and once at your branch's latest commit to show the fix. Name both commit hashes
+3. For a bug fix, do this twice, once at the merge base with the upstream main branch (`git merge-base origin/main HEAD`, with your remote for BerriAI/litellm in place of `origin` in a fork clone) to show the bug and once at your branch's latest commit to show the fix. Name both commit hashes
 4. If your change is reachable from more than one endpoint (`/v1/chat/completions`, `/v1/responses`, `/v1/messages`), show each one
 5. If the request can stream, show a `"stream": true` run too, because streaming builds usage and cost on a different path. A stream sends its headers before its usage exists, so show the `usage.cost` on the last chunk, which `/v1/chat/completions` sends when the request has `"stream_options": {"include_usage": true}` and other endpoints send with `include_cost_in_streaming_usage: true` under `litellm_settings`, or, when the proxy has a database, the request's row on the Admin UI's Logs page or `GET /spend/logs`
 6. For UI changes, add before and after screenshots and name the page
@@ -373,17 +369,13 @@ Local lint and budget checks follow origin's current default branch. They refres
 If you need help:
 
 - 💬 [Join our Discord](https://discord.gg/wuPM9dRgDw)
-- 💬 [Join our Slack](https://www.litellm.ai/support)
-- 📧 Email us: ishaan@berri.ai / krrish@berri.ai
-- 🐛 [Create an issue](https://github.com/BerriAI/litellm/issues/new)
-
+- 💬 Join our Slack- 📧 Email us: ishaan@berri.ai / krrish@berri.ai
+- 🐛 Create an issue
 ## What to Contribute
 
 Looking for ideas? Check out:
 
-- 🐛 [Good first issues](https://github.com/BerriAI/litellm/labels/good%20first%20issue)
-- 🚀 [Feature requests](https://github.com/BerriAI/litellm/labels/enhancement)
-- 📚 Documentation improvements
+- 🐛 Good first issues- 🚀 Feature requests- 📚 Documentation improvements
 - 🧪 Test coverage improvements
 - 🔌 New LLM provider integrations
 

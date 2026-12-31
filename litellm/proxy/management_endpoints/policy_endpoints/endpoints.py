@@ -13,7 +13,7 @@ import copy
 import json
 import os
 from collections.abc import AsyncGenerator, AsyncIterator, Mapping, Sequence
-from typing import TYPE_CHECKING, Final, Literal, Optional, cast
+from typing import TYPE_CHECKING, Final, Literal, cast
 
 from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import Response, StreamingResponse
@@ -29,7 +29,6 @@ from litellm.constants import (
 )
 from litellm.integrations.custom_guardrail import CustomGuardrail
 from litellm.integrations.custom_logger import subclass_overrides_hook
-from litellm.litellm_core_utils.offline_mode import is_offline_mode
 from litellm.llms.openai.chat.guardrail_translation.handler import (
     OpenAIChatCompletionsHandler,
 )
@@ -626,11 +625,10 @@ async def test_policy_matching(
     )
 
 
-POLICY_TEMPLATES_GITHUB_URL: Final = "https://raw.githubusercontent.com/BerriAI/litellm/main/policy_templates.json"
 POLICY_TEMPLATES_PATH_ENV: Final = "LITELLM_POLICY_TEMPLATES_PATH"
 
 
-def _get_policy_templates_file_path() -> Optional[str]:
+def _get_policy_templates_file_path() -> str | None:
     """
     External local JSON file path from ``LITELLM_POLICY_TEMPLATES_PATH``.
 
@@ -678,8 +676,7 @@ async def get_policy_templates(
     Resolution order:
     1. Local file (``LITELLM_POLICY_TEMPLATES_PATH``) — no network access;
        falls back to the bundled backup if the file is missing/invalid.
-    2. GitHub fetch (skipped when offline mode or ``LITELLM_LOCAL_POLICY_TEMPLATES=true``).
-    3. Local bundled backup.
+    2. Local bundled backup.
     """
     templates_file_path: Final = _get_policy_templates_file_path()
     if templates_file_path is not None:
@@ -691,28 +688,6 @@ async def get_policy_templates(
                 templates_file_path,
                 e,
             )
-
-    use_local: Final = is_offline_mode() or os.getenv("LITELLM_LOCAL_POLICY_TEMPLATES", "").strip().lower() in (
-        "true",
-        "1",
-        "yes",
-    )
-    if use_local:
-        return _load_policy_templates_from_local_backup()
-
-    try:
-        from litellm.llms.custom_httpx.http_handler import get_async_httpx_client
-        from litellm.types.llms.custom_http import httpxSpecialProvider
-
-        async_client: Final = get_async_httpx_client(
-            llm_provider=httpxSpecialProvider.UI,
-            params={"timeout": 10.0},
-        )
-        response: Final = await async_client.get(POLICY_TEMPLATES_GITHUB_URL)
-        if response.status_code == 200:
-            return response.json()
-    except Exception as e:
-        verbose_proxy_logger.debug("Failed to fetch policy templates from GitHub, using local backup: %s", e)
 
     return _load_policy_templates_from_local_backup()
 

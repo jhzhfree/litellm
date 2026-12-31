@@ -39,10 +39,8 @@ describe("TransformRequestPanel", () => {
     expect((getRequestTextarea() as HTMLTextAreaElement).value).toContain('"model": "openai/gpt-4o"');
     expect(screen.getByText(/https:\/\/api\.openai\.com\/v1\/chat\/completions/)).toBeInTheDocument();
 
-    expect(screen.getByRole("link", { name: /here/i })).toHaveAttribute(
-      "href",
-      "/docs",
-    );
+    expect(screen.getByText("Found an error? Contact your AI-SecurityGw administrator.")).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /here/i })).not.toBeInTheDocument();
   });
 
   it("sends the edited request body as a completion call and renders the returned curl", async () => {

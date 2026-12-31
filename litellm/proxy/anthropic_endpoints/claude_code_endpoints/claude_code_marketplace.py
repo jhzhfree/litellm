@@ -379,7 +379,7 @@ async def get_marketplace(request: Request, key: str | None = None):
         ```bash
         claude plugin marketplace add http://localhost:4000/claude-code/marketplace.json
         claude plugin marketplace add "http://localhost:4000/claude-code/marketplace.json?key=sk-..."
-        claude plugin install my-plugin@litellm
+        claude plugin install my-plugin@ai-securitygw
         ```
     """
     try:
@@ -434,8 +434,8 @@ async def get_marketplace(request: Request, key: str | None = None):
             plugin_list.append(entry)
 
         marketplace: Final = {
-            "name": "litellm",
-            "owner": {"name": "LiteLLM", "email": "support@litellm.ai"},
+            "name": "ai-securitygw",
+            "owner": {"name": "AI-SecurityGw"},
             "plugins": plugin_list,
         }
 

@@ -378,7 +378,7 @@ try:
         EnterpriseStandardLoggingPayloadSetup
     )
 except Exception as e:
-    verbose_logger.debug("[Non-Blocking] Unable to import GenericAPILogger - LiteLLM Enterprise Feature - %s", e)
+    verbose_logger.debug("[Non-Blocking] Unable to import GenericAPILogger - AI-SecurityGw Enterprise Feature - %s", e)
     GenericAPILogger = CustomLogger
     EnterpriseCallbackControls = None
     EnterpriseStandardLoggingPayloadSetupVAR = None
@@ -405,7 +405,7 @@ def _enterprise_alerting_loggers() -> _EnterpriseAlertingLoggers:
         from litellm_custom.enterprise_callbacks.send_emails.smtp_email import SMTPEmailLogger
     except Exception as e:
         verbose_logger.debug(
-            "[Non-Blocking] Unable to import enterprise alerting loggers - LiteLLM Enterprise Feature - %s",
+            "[Non-Blocking] Unable to import enterprise alerting loggers - AI-SecurityGw Enterprise Feature - %s",
             e,
         )
         return _EnterpriseAlertingLoggers(CustomLogger, CustomLogger, CustomLogger, CustomLogger)
@@ -2318,7 +2318,7 @@ class Logging(LiteLLMLoggingBaseClass):
                     )  # Expectation: any logger function passed in by the user should accept a dict object
                 except Exception as e:
                     verbose_logger.exception(
-                        "LiteLLM.LoggingError: [Non-Blocking] Exception occurred while logging %s", e
+                        "AI-SecurityGw.LoggingError: [Non-Blocking] Exception occurred while logging %s", e
                     )
 
             # A proxy-gate failure (auth, rate limit, client disconnect) fires pre_call for its callbacks
@@ -2343,8 +2343,8 @@ class Logging(LiteLLMLoggingBaseClass):
                 self._log_provider_request_sent,
             )
         except Exception as e:
-            verbose_logger.exception("LiteLLM.LoggingError: [Non-Blocking] Exception occurred while logging %s", e)
-            verbose_logger.error("LiteLLM.Logging: is sentry capture exception initialized %s", capture_exception)
+            verbose_logger.exception("AI-SecurityGw.LoggingError: [Non-Blocking] Exception occurred while logging %s", e)
+            verbose_logger.error("AI-SecurityGw.Logging: is sentry capture exception initialized %s", capture_exception)
             if capture_exception:  # log this error to sentry for debugging
                 capture_exception(e)
 
@@ -2407,7 +2407,7 @@ class Logging(LiteLLMLoggingBaseClass):
                 )
         except Exception as e:
             verbose_logger.exception("litellm.Logging.pre_call(): Exception occured - %s", e)
-            verbose_logger.debug("LiteLLM.Logging: is sentry capture exception initialized %s", capture_exception)
+            verbose_logger.debug("AI-SecurityGw.Logging: is sentry capture exception initialized %s", capture_exception)
             if capture_exception:  # log this error to sentry for debugging
                 capture_exception(e)
 
@@ -2428,12 +2428,12 @@ class Logging(LiteLLMLoggingBaseClass):
                 masked_api_base: Final = self._get_masked_api_base(str(api_base or ""))
                 if self.litellm_request_debug:
                     verbose_logger.warning(  # .warning ensures this shows up in all environments
-                        "POST Request Sent from LiteLLM",
+                        "POST Request Sent from AI-SecurityGw",
                         extra={"api_base": {masked_api_base}, **masked_headers},
                     )
                 else:
                     verbose_logger.debug(
-                        "POST Request Sent from LiteLLM",
+                        "POST Request Sent from AI-SecurityGw",
                         extra={"api_base": {masked_api_base}, **masked_headers},
                     )
             else:
@@ -2464,7 +2464,7 @@ class Logging(LiteLLMLoggingBaseClass):
         masked_api_base: Final = self._get_masked_api_base(api_base)
         if headers is None:
             headers = {}
-        curl_command = "\n\nPOST Request Sent from LiteLLM:\n"
+        curl_command = "\n\nPOST Request Sent from AI-SecurityGw:\n"
         curl_command += "curl -X POST \\\n"
         curl_command += f"{masked_api_base} \\\n"
         masked_headers: Final = self._get_masked_headers(headers)
@@ -2473,7 +2473,7 @@ class Logging(LiteLLMLoggingBaseClass):
         curl_command += f"-d '{self._get_request_body(data)}'\n"
         if additional_args.get("request_str", None) is not None:
             # print the sagemaker / bedrock client request
-            curl_command = "\nRequest Sent from LiteLLM:\n"
+            curl_command = "\nRequest Sent from AI-SecurityGw:\n"
             request_str: Final = additional_args.get("request_str", "")
             curl_command += request_str
         return curl_command
@@ -2521,7 +2521,7 @@ class Logging(LiteLLMLoggingBaseClass):
                     )  # Expectation: any logger function passed in by the user should accept a dict object
                 except Exception as e:
                     verbose_logger.exception(
-                        "LiteLLM.LoggingError: [Non-Blocking] Exception occurred while logging %s", e
+                        "AI-SecurityGw.LoggingError: [Non-Blocking] Exception occurred while logging %s", e
                     )
             redact_message_input_output_from_logging(
                 model_call_details=(self.model_call_details if hasattr(self, "model_call_details") else {}),
@@ -2536,7 +2536,7 @@ class Logging(LiteLLMLoggingBaseClass):
                 self._log_provider_response_received,
             )
         except Exception as e:
-            verbose_logger.exception("LiteLLM.LoggingError: [Non-Blocking] Exception occurred while logging %s", e)
+            verbose_logger.exception("AI-SecurityGw.LoggingError: [Non-Blocking] Exception occurred while logging %s", e)
 
     def _original_response_may_be_read(self) -> bool:
         return (
@@ -2590,10 +2590,10 @@ class Logging(LiteLLMLoggingBaseClass):
                 )
         except Exception as e:
             verbose_logger.exception(
-                "LiteLLM.LoggingError: [Non-Blocking] Exception occurred while post-call logging with integrations %s",
+                "AI-SecurityGw.LoggingError: [Non-Blocking] Exception occurred while post-call logging with integrations %s",
                 e,
             )
-            verbose_logger.debug("LiteLLM.Logging: is sentry capture exception initialized %s", capture_exception)
+            verbose_logger.debug("AI-SecurityGw.Logging: is sentry capture exception initialized %s", capture_exception)
             if capture_exception:  # log this error to sentry for debugging
                 capture_exception(e)
 
@@ -2653,7 +2653,7 @@ class Logging(LiteLLMLoggingBaseClass):
                 structured_result.structured_content = None
                 structured_result.is_error = True
         except Exception as e:
-            verbose_logger.exception("LiteLLM.LoggingError: [Non-Blocking] Exception occurred while logging %s", e)
+            verbose_logger.exception("AI-SecurityGw.LoggingError: [Non-Blocking] Exception occurred while logging %s", e)
 
     async def _post_mcp_tool_call_content(
         self, run: "_McpToolCallRun", callback: CustomLogger, callback_response: MCPPostCallResponseObject
@@ -2673,7 +2673,7 @@ class Logging(LiteLLMLoggingBaseClass):
             if response is not None:
                 run.hidden_params = response.hidden_params
         except Exception as e:
-            verbose_logger.exception("LiteLLM.LoggingError: [Non-Blocking] Exception occurred while logging %s", e)
+            verbose_logger.exception("AI-SecurityGw.LoggingError: [Non-Blocking] Exception occurred while logging %s", e)
             return None
         else:
             return hook_content
@@ -3574,7 +3574,7 @@ class Logging(LiteLLMLoggingBaseClass):
                         end_time=attempt_end,
                     )
                 except Exception:  # noqa: BLE001  # Third-party callbacks must not fail the request
-                    verbose_logger.exception("LiteLLM.LoggingError: failed attempt callback %s", callback)
+                    verbose_logger.exception("AI-SecurityGw.LoggingError: failed attempt callback %s", callback)
                     attempt._handle_callback_failure(callback=callback)
 
     def guardrail_scoped_copy(self) -> "Logging":
@@ -4465,7 +4465,7 @@ class Logging(LiteLLMLoggingBaseClass):
 
             return start_time, end_time, result, standard_logging_payload
         except Exception as e:
-            raise Exception(f"[Non-Blocking] LiteLLM.Success_Call Error: {e}")
+            raise Exception(f"[Non-Blocking] AI-SecurityGw.Success_Call Error: {e}")
 
     def _resolve_success_logging_payload(
         self,
@@ -4746,7 +4746,7 @@ class Logging(LiteLLMLoggingBaseClass):
         ends_stream: bool = False,
         **kwargs: Any,  # kwargs-ok: forwarded from success_handler
     ) -> None:
-        verbose_logger.debug("Logging Details LiteLLM-Success Call: Cache_hit=%s", cache_hit)
+        verbose_logger.debug("Logging Details AI-SecurityGw-Success Call: Cache_hit=%s", cache_hit)
         if not self.should_run_logging(event_type="sync_success"):  # prevent double logging
             return
         provider_transcription: Final = result if isinstance(result, TranscriptionResponse) else None
@@ -4782,7 +4782,7 @@ class Logging(LiteLLMLoggingBaseClass):
                 streaming_chunks=self.sync_streaming_chunks,
             )
             if complete_streaming_response is not None:
-                verbose_logger.debug("Logging Details LiteLLM-Success Call streaming complete")
+                verbose_logger.debug("Logging Details AI-SecurityGw-Success Call streaming complete")
                 self.model_call_details["complete_streaming_response"] = complete_streaming_response
                 self._surface_response_headers_from_result(complete_streaming_response)
                 self.model_call_details["response_cost"] = self.response_cost_calculator(
@@ -4903,7 +4903,7 @@ class Logging(LiteLLMLoggingBaseClass):
             )
         except Exception as e:
             verbose_logger.exception(
-                "LiteLLM.LoggingError: [Non-Blocking] Exception occurred while success logging %s",
+                "AI-SecurityGw.LoggingError: [Non-Blocking] Exception occurred while success logging %s",
                 e,
             )
 
@@ -5284,9 +5284,9 @@ class Logging(LiteLLMLoggingBaseClass):
 
         except Exception as e:
             print_verbose(
-                f"LiteLLM.LoggingError: [Non-Blocking] Exception occurred while success logging with integrations {traceback.format_exc()}"
+                f"AI-SecurityGw.LoggingError: [Non-Blocking] Exception occurred while success logging with integrations {traceback.format_exc()}"
             )
-            print_verbose(f"LiteLLM.Logging: is sentry capture exception initialized {capture_exception}")
+            print_verbose(f"AI-SecurityGw.Logging: is sentry capture exception initialized {capture_exception}")
             if capture_exception:  # log this error to sentry for debugging
                 capture_exception(e)
             # Track callback logging failures in Prometheus
@@ -5326,7 +5326,7 @@ class Logging(LiteLLMLoggingBaseClass):
         """
         Implementing async callbacks, to handle asyncio event loop issues when custom integrations need to use async functions.
         """
-        print_verbose(f"Logging Details LiteLLM-Async Success Call, cache_hit={cache_hit}")
+        print_verbose(f"Logging Details AI-SecurityGw-Async Success Call, cache_hit={cache_hit}")
         if not self._is_assembled_stream_success(result) and not self.should_run_logging(
             event_type="async_success"
         ):  # prevent double logging (non-streaming)
@@ -5476,7 +5476,7 @@ class Logging(LiteLLMLoggingBaseClass):
                 )
             except Exception:  # noqa: BLE001  # payload build must never block later callbacks (slot release)
                 verbose_logger.exception(
-                    "LiteLLM.LoggingError: [Non-Blocking] Exception building the standard logging payload "
+                    "AI-SecurityGw.LoggingError: [Non-Blocking] Exception building the standard logging payload "
                     "for a streaming response; callbacks still run without it"
                 )
 
@@ -5614,7 +5614,7 @@ class Logging(LiteLLMLoggingBaseClass):
                 )
         except Exception:  # noqa: BLE001  # one failing hook must not skip later callbacks (slot release)
             verbose_logger.error(
-                "LiteLLM.LoggingError: [Non-Blocking] Exception occurred in async_logging_hook %s",
+                "AI-SecurityGw.LoggingError: [Non-Blocking] Exception occurred in async_logging_hook %s",
                 traceback.format_exc(),
             )
             self._handle_callback_failure(callback=callback)
@@ -5769,7 +5769,7 @@ class Logging(LiteLLMLoggingBaseClass):
                     )
         except Exception:
             verbose_logger.error(
-                "LiteLLM.LoggingError: [Non-Blocking] Exception occurred while success logging %s",
+                "AI-SecurityGw.LoggingError: [Non-Blocking] Exception occurred while success logging %s",
                 traceback.format_exc(),
             )
             self._handle_callback_failure(callback=callback)
@@ -6017,7 +6017,7 @@ class Logging(LiteLLMLoggingBaseClass):
         for_async_request: bool = False,
         async_handler_follows: bool = False,
     ) -> None:
-        verbose_logger.debug("Logging Details LiteLLM-Failure Call: %s", litellm.failure_callback)
+        verbose_logger.debug("Logging Details AI-SecurityGw-Failure Call: %s", litellm.failure_callback)
         if not self.should_run_logging(event_type="sync_failure"):  # prevent double logging
             return
         litellm_params: Final = self._model_call_details_view.get("litellm_params", {})
@@ -6072,7 +6072,7 @@ class Logging(LiteLLMLoggingBaseClass):
             )
         except Exception as e:
             verbose_logger.exception(
-                "LiteLLM.LoggingError: [Non-Blocking] Exception occurred while failure logging %s", e
+                "AI-SecurityGw.LoggingError: [Non-Blocking] Exception occurred while failure logging %s", e
             )
 
     def _deliver_sync_failure(self, run: _FailureRun, callback: object, _kwargs: object) -> None:
@@ -6217,9 +6217,9 @@ class Logging(LiteLLMLoggingBaseClass):
 
         except Exception as e:
             print_verbose(
-                f"LiteLLM.LoggingError: [Non-Blocking] Exception occurred while failure logging with integrations {e}"
+                f"AI-SecurityGw.LoggingError: [Non-Blocking] Exception occurred while failure logging with integrations {e}"
             )
-            print_verbose(f"LiteLLM.Logging: is sentry capture exception initialized {capture_exception}")
+            print_verbose(f"AI-SecurityGw.Logging: is sentry capture exception initialized {capture_exception}")
             if capture_exception:  # log this error to sentry for debugging
                 capture_exception(e)
 
@@ -6337,7 +6337,7 @@ class Logging(LiteLLMLoggingBaseClass):
                 )
         except Exception as e:
             verbose_logger.exception(
-                "LiteLLM.LoggingError: [Non-Blocking] Exception occurred while failure                         logging %s\nCallback=%s",
+                "AI-SecurityGw.LoggingError: [Non-Blocking] Exception occurred while failure                         logging %s\nCallback=%s",
                 e,
                 callback,
             )
@@ -6824,7 +6824,7 @@ class Logging(LiteLLMLoggingBaseClass):
             if self.served_agentic_follow_up:
                 return self._first_round_row(result, httpx_response)
         elif result is None:
-            verbose_logger.warning("LiteLLM: the anthropic_messages stream assembled no response, logging an empty one")
+            verbose_logger.warning("AI-SecurityGw: the anthropic_messages stream assembled no response, logging an empty one")
             return litellm.ModelResponse(model=self.model)
         else:
             anthropic_body: Final = (
@@ -8597,7 +8597,7 @@ class StandardLoggingPayloadSetup:
                 clean_metadata["user_api_key_hash"] = user_api_key
             _potential_requester_metadata: Final = metadata.get(
                 "metadata", None
-            )  # check if user passed metadata in the sdk request - e.g. metadata for langsmith logging - https://docs.litellm.ai/docs/observability/langsmith_integration#set-langsmith-fields
+            )  # check if user passed metadata in the sdk request - e.g. metadata for langsmith logging
             if (
                 clean_metadata["requester_metadata"] is None
                 and _potential_requester_metadata is not None

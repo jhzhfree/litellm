@@ -8,5 +8,4 @@
 - `gcs_bucket_base.py`：该文件包含 GCSBucketBase 类，负责 GCS Buckets 的认证
 
 ## 延伸阅读
-- [在 AI-SecurityGw（网关）上配置 GCS Bucket 日志的文档](https://docs.litellm.ai/docs/observability/gcs_bucket_integration)
-- [关于使用 GCS 进行基于密钥 / 团队日志记录的文档](https://docs.litellm.ai/docs/proxy/team_logging)
+- 在 AI-SecurityGw（网关）上配置 GCS Bucket 日志的文档- 关于使用 GCS 进行基于密钥 / 团队日志记录的文档

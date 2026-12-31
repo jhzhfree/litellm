@@ -42,10 +42,7 @@ describe("Customer Management limits", () => {
       expect(await screen.findByText(/Free tier: up to 5 customers/)).toHaveTextContent(
         "Free tier: up to 5 customers, 5 teams per customer, 5 members per team. AI-SecurityGw Enterprise removes these limits.",
       );
-      expect(screen.getByRole("link", { name: "Enterprise" })).toHaveAttribute(
-        "href",
-        "https://www.litellm.ai/enterprise",
-      );
+      expect(screen.getByText("Enterprise")).toBeInTheDocument();
     } else {
       expect(screen.queryByText(/Free tier:/)).not.toBeInTheDocument();
     }
@@ -54,10 +51,7 @@ describe("Customer Management limits", () => {
       expect(screen.getByRole("alert")).toHaveTextContent(
         "Requests from new customers or members still go through but are not tracked",
       );
-      expect(screen.getByRole("link", { name: "Upgrade to Enterprise" })).toHaveAttribute(
-        "href",
-        "https://www.litellm.ai/enterprise",
-      );
+      expect(screen.getByText("Upgrade to Enterprise")).toBeInTheDocument();
     } else {
       expect(screen.queryByRole("alert")).not.toBeInTheDocument();
     }

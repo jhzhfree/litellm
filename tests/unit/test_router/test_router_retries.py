@@ -704,8 +704,8 @@ async def test_router_retry_num_retries_tracking():
     e = exc_info.value
     assert e.num_retries == 2
     assert e.max_retries == 2
-    assert "LiteLLM Retried: 2 times" in str(e)
-    assert "LiteLLM Max Retries: 2" in str(e)
+    assert "AI-SecurityGw Retried: 2 times" in str(e)
+    assert "AI-SecurityGw Max Retries: 2" in str(e)
 
 
 @pytest.mark.asyncio

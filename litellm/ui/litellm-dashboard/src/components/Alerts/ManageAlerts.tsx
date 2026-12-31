@@ -115,14 +115,7 @@ export default function ManageAlerts({ scope, readOnly }: { scope: string; readO
                     <p id="performance-monitoring-status" className="text-sm text-muted-foreground" role="status">
                       {messageKey && t(messageKey, { used: data.alerts_used, limit: data.alert_limit })}
                       {messageKey === "alerts.monitoring.exhausted" && (
-                        <a
-                          className="ml-2 text-foreground underline underline-offset-4"
-                          href="https://www.litellm.ai/enterprise"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          {t("alerts.monitoring.upgrade")}
-                        </a>
+                        <span className="ml-2 text-foreground">{t("alerts.monitoring.upgrade")}</span>
                       )}
                     </p>
                   </div>

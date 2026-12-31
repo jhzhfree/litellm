@@ -25,8 +25,7 @@
 
 ## **贡献者许可协议（CLA）**
 
-在为 AI-SecurityGw 贡献代码之前，您必须签署我们的[贡献者许可协议（CLA）](https://cla-assistant.io/BerriAI/litellm)。这是所有贡献合并到主仓库的法律要求。
-
+在为 AI-SecurityGw 贡献代码之前，您必须签署我们的贡献者许可协议（CLA）。这是所有贡献合并到主仓库的法律要求。
 **重要提示**：我们强烈建议在开始贡献工作之前审阅并签署 CLA，以避免 PR 流程出现任何延误。
 
 ## 快速开始
@@ -34,8 +33,7 @@
 ### 1. 设置本地开发环境
 
 ```bash
-# Fork the repository on GitHub (click the Fork button at https://github.com/BerriAI/litellm)
-# Then clone your fork locally
+# Fork the repository on GitHub (click the Fork button at )# Then clone your fork locally
 git clone https://github.com/YOUR_USERNAME/litellm.git
 cd litellm
 
@@ -56,8 +54,7 @@ make help
 
 ## 提交与分支约定
 
-提交遵循[约定式提交（Conventional Commits）](https://www.conventionalcommits.org/en/v1.0.0/)。内部贡献者使用 `litellm_` 前缀且不含 `/` 来命名分支，fork 分支可以使用任意名称。每个克隆运行一次 `make install-hooks` 以启用强制执行提交约定的本地钩子。详情请参阅[贡献者文档](https://docs.litellm.ai/docs/extras/contributing_code#commit-and-branch-conventions)
-
+提交遵循[约定式提交（Conventional Commits）](https://www.conventionalcommits.org/en/v1.0.0/)。内部贡献者使用 `litellm_` 前缀且不含 `/` 来命名分支，fork 分支可以使用任意名称。每个克隆运行一次 `make install-hooks` 以启用强制执行提交约定的本地钩子。详情请参阅贡献者文档
 ### 2. 开发工作流
 
 以下是进行修改的推荐工作流：
@@ -89,8 +86,7 @@ git push origin litellm_your_feature
 
 ### 在哪里添加测试
 
-将您的测试添加到 [`tests/unit/` 目录](https://github.com/BerriAI/litellm/tree/main/tests/unit)。
-
+将您的测试添加到 `tests/unit/` 目录。
 - 该目录的结构与 `litellm/` 目录一一对应
 - **只添加模拟测试**——该目录中不得有真实的 LLM API 调用
 - 对于使用真实 API 的集成测试，请使用相应的测试目录
@@ -257,7 +253,7 @@ AI-SecurityGw 遵循[Google Python 风格指南](https://google.github.io/styleg
 
 1. 使用 `make install-proxy-dev` 安装代理依赖，然后用包含您所更改模型的配置从您的分支启动代理：`uv run litellm --config your_config.yaml --detailed_debug`
 2. 使用 `curl` 发送用户会发送的请求，并粘贴命令和响应。当涉及成本或路由时，请包含响应头，因为 `x-litellm-response-cost` 是用户看到的内容
-3. 对于错误修复，请执行两次：一次在 BerriAI/litellm 主分支的合并基线上（`git merge-base origin/main HEAD`，在 fork 克隆中将 `origin` 替换为指向 BerriAI/litellm 的远程），以展示错误；一次在您分支的最新提交上，以展示修复。请写出两个提交的哈希值
+3. 对于错误修复，请执行两次：一次在 上游主分支的合并基线上（`git merge-base origin/main HEAD`，在 fork 克隆中将 `origin` 替换为指向 BerriAI/litellm 的远程），以展示错误；一次在您分支的最新提交上，以展示修复。请写出两个提交的哈希值
 4. 如果您的更改可从多个端点访问（`/v1/chat/completions`、`/v1/responses`、`/v1/messages`），请分别展示每个端点
 5. 如果请求可以流式传输，也请展示一次 `"stream": true` 的运行，因为流式处理通过不同路径构建用量和成本。流式响应在用量产生之前就发送了响应头，因此请展示最后一个数据块上的 `usage.cost`：当请求带有 `"stream_options": {"include_usage": true}` 时，`/v1/chat/completions` 会发送该值；其他端点则在 `litellm_settings` 下设置 `include_cost_in_streaming_usage: true` 时发送；或者，当代理带有数据库时，展示 Admin UI 的 Logs 页面中该请求的行，或 `GET /spend/logs`
 6. 对于 UI 更改，请添加更改前后的截图并注明页面名称
@@ -373,17 +369,13 @@ npm run build
 如果您需要帮助：
 
 - 💬 [加入我们的 Discord](https://discord.gg/wuPM9dRgDw)
-- 💬 [加入我们的 Slack](https://www.litellm.ai/support)
-- 📧 给我们发邮件：ishaan@berri.ai / krrish@berri.ai
-- 🐛 [创建 issue](https://github.com/BerriAI/litellm/issues/new)
-
+- 💬 加入我们的 Slack- 📧 给我们发邮件：ishaan@berri.ai / krrish@berri.ai
+- 🐛 创建 issue
 ## 贡献什么
 
 正在寻找灵感？请查看：
 
-- 🐛 [适合新手的 issue](https://github.com/BerriAI/litellm/labels/good%20first%20issue)
-- 🚀 [功能请求](https://github.com/BerriAI/litellm/labels/enhancement)
-- 📚 文档改进
+- 🐛 适合新手的 issue- 🚀 功能请求- 📚 文档改进
 - 🧪 测试覆盖率改进
 - 🔌 新的 LLM 提供商集成
 

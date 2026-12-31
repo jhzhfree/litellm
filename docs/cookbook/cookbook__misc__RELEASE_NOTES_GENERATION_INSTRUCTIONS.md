@@ -11,8 +11,7 @@ This document provides comprehensive instructions for AI agents to generate rele
 
 ### Resolving Staging PRs
 
-The GitHub release page (e.g. `https://github.com/BerriAI/litellm/releases/tag/v1.83.3-stable`) does **not** list the real changelog directly. The "What's Changed" section contains **staging PRs** that each bundle many individual commits/PRs. For example:
-
+The GitHub release page (e.g. `) does **not** list the real changelog directly. The "What's Changed" section contains **staging PRs** that each bundle many individual commits/PRs. For example:
 - `Litellm oss staging 03 14 2026 by @RheagalFire in #23686`
 - `Litellm ryan march 16 by @ryan-crabbe in #23822`
 
@@ -289,8 +288,7 @@ From git diff analysis, create tables like:
 
 **Formatting:**
 - Use consistent markdown formatting
-- Include PR links: `[PR #XXXXX](https://github.com/BerriAI/litellm/pull/XXXXX)`
-- Use code blocks for configuration examples
+- Include PR links: `PR #XXXXX`- Use code blocks for configuration examples
 - Bold important terms and section headers
 
 **Warnings/Notes:**
@@ -480,8 +478,7 @@ This file tracks which endpoints are supported by each LiteLLM provider and is u
 ```json
 "provider_slug": {
   "display_name": "Provider Name (`provider_slug`)",
-  "url": "https://docs.litellm.ai/docs/providers/provider_slug",
-  "endpoints": {
+  "url": "",  "endpoints": {
     "chat_completions": true,
     "messages": true,
     "responses": true,

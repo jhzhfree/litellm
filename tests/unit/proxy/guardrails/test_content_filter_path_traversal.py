@@ -58,7 +58,7 @@ class TestContentFilterPathTraversal:
         assert os.path.realpath(resolved) == os.path.realpath(os.path.join(DATA_DIR, *legacy_path.split("/")[-2:]))
 
     def test_every_category_file_published_in_policy_templates_resolves(self, monkeypatch, tmp_path):
-        """The proxy fetches policy_templates.json from main, so every path in it must exist in the package."""
+        """Policy templates are loaded locally, so every path in them must exist in the package."""
         monkeypatch.chdir(tmp_path)
         published = os.path.join(os.path.dirname(os.path.dirname(litellm.__file__)), "policy_templates.json")
         category_files = re.findall(r'"category_file":\s*"([^"]+)"', open(published).read())

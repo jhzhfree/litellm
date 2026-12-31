@@ -31,6 +31,16 @@ FORBIDDEN_MARKERS: Final[tuple[str, ...]] = (
     "LiteLLM Model Cost Map",
     "LiteLLM Model Hub",
     "LiteLLM:",
+    "LiteLLM Retried",
+    "LiteLLM Max Retries",
+    "LiteLLM.Logging",
+    "LiteLLM.Success_Call Error",
+    "LiteLLM Redis Cach",
+    "LiteLLM Virtual Key",
+    "LiteLLM prices above what",
+    "POST Request Sent from LiteLLM",
+    "Request Sent from LiteLLM",
+    "Logging Details LiteLLM-",
 )
 
 FORBIDDEN_DEPLOY_ENV: Final[tuple[str, ...]] = (
@@ -58,6 +68,11 @@ SCAN_ROOTS: Final[tuple[str, ...]] = (
     "litellm/integrations",
     "litellm/_logging.py",
     "litellm/_product_env.py",
+    "litellm/exceptions.py",
+    "litellm/litellm_core_utils/litellm_logging.py",
+    "litellm/caching/redis_cache.py",
+    "litellm/constants.py",
+    "litellm/budget_manager.py",
     "custom",
     "cockpit",
     "deploy",

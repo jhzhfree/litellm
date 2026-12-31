@@ -529,13 +529,10 @@ describe("Alerts", () => {
     expect(
       await screen.findByText("You’ve used all 5 free alerts. New performance alerts are paused."),
     ).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Upgrade to Enterprise" })).toHaveAttribute(
-      "href",
-      "https://www.litellm.ai/enterprise",
-    );
+    expect(screen.getByText("Upgrade to Enterprise")).toBeInTheDocument();
     await user.click(screen.getByRole("switch", { name: "Performance monitoring" }));
     expect(await screen.findByText("Off. Saved alerts remain available.")).toBeInTheDocument();
-    expect(screen.queryByRole("link", { name: "Upgrade to Enterprise" })).not.toBeInTheDocument();
+    expect(screen.queryByText("Upgrade to Enterprise")).not.toBeInTheDocument();
   });
 
   it("keeps the saved toggle value when an older refresh finishes later", async () => {

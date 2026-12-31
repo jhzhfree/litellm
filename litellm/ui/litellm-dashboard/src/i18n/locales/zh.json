@@ -1479,8 +1479,8 @@
       "total": "总计"
     },
     "unpricedNote": {
-      "message_one": "{{value}} 个无已知价格的单位未计入成本。<githubLink>在 GitHub 上申请定价</githubLink>",
-      "message_other": "{{value}} 个无已知价格的单位未计入成本。<githubLink>在 GitHub 上申请定价</githubLink>"
+      "message_one": "{{value}} 个无已知价格的单位未计入成本。",
+      "message_other": "{{value}} 个无已知价格的单位未计入成本。"
     }
   },
   "home": {
@@ -6929,7 +6929,7 @@
     "developerMessage": {
       "title": "开发者消息",
       "description": "模型的可选系统指令",
-      "placeholder": "例如：You are a helpful assistant..."
+      "placeholder": "例如：{{example}}"
     },
     "messagesCard": {
       "title": "Prompt 消息",
@@ -12636,7 +12636,6 @@
       "models": "模型",
       "integrations": "集成",
       "workspace": "工作区",
-      "shareFeedback": "反馈意见",
       "organizationLogo": "组织徽标",
       "settings": "设置",
       "signOut": "退出登录",
@@ -12742,7 +12741,7 @@
       }
     },
     "mcpConnectPicker": {
-      "toolsUnavailable": "无法加载 {{serverName}} 的工具 — 该服务器将不包含在此消息中。",
+      "toolsUnavailable": "无法加载这些工具，请重试。",
       "noServers": "未配置 MCP 服务器",
       "accessDenied": "你没有使用这些工具的权限。请联系网关管理员。",
       "retry": "重试",
@@ -12780,7 +12779,7 @@
       "noTools": "没有可用工具",
       "title": "MCP 服务器",
       "beta": "Beta",
-      "connectModeSubtitle": "点击服务器以查看其工具并连接",
+      "connectModeSubtitle": "请关闭此连接不应使用的服务器。点击服务器可查看工具或登录。",
       "subtitle": "浏览工具、授权一次、在对话中使用",
       "loadingTools": "正在加载工具…",
       "toolsAvailable_one": "有 {{count}} 个工具可用",
@@ -12804,7 +12803,7 @@
       },
       "unscoped": {
         "title": "将你的 MCP 服务器连接到 {{client}}",
-        "description": "在下方授权你要使用的服务器，然后点击“完成连接”返回 {{client}}。",
+        "description": "{{client}} 将获得所有已开启服务器的访问权限。请关闭不应使用的服务器，按需登录，然后点击“完成连接”。",
         "fixed": "{{client}} 将获得您可访问的所有服务器。请在下方登录需要登录的服务器，然后点击“完成连接”返回 {{client}}。"
       },
       "multi": {
@@ -12899,7 +12898,7 @@
         "actions": "操作"
       },
       "emptyTitle": "尚无连接",
-      "emptyHint": "前往<Integrations>集成</integrations>页面并点击<connect>连接</connect>以授权 MCP 服务器",
+      "emptyHint": "前往<integrations>集成</integrations>页面并点击<connect>连接</connect>以授权 MCP 服务器",
       "revokeConnection": "撤销连接",
       "revokeConfirm": {
         "title": "撤销连接？",
@@ -21262,7 +21261,7 @@
         "sensitiveHeaders": "注意：敏感请求头不会显示。",
         "copy": "复制到剪贴板"
       },
-      "fileIssue": "发现错误？请<issues>在此</issues>提交 issue。",
+      "fileIssue": "发现错误？请联系 AI安全网关 管理员。",
       "toasts": {
         "invalidJson": "请求体中的 JSON 无效",
         "noAccessToken": "未找到访问令牌",

@@ -362,22 +362,12 @@ describe("PublicAiHub", () => {
     expect(search).toHaveValue("");
   });
 
-  it("keeps community destinations in the overflow menu without docs or blog links", async () => {
-    const user = userEvent.setup();
+  it("does not expose upstream community links", () => {
     renderWithProviders(<PublicAiHub accessToken={null} />);
 
-    await user.click(screen.getByRole("button", { name: "More navigation" }));
-
-    expect(await screen.findByRole("menuitem", { name: "AI-SecurityGw on GitHub" })).toHaveAttribute(
-      "href",
-      "https://github.com/BerriAI/litellm",
-    );
-    expect(screen.getByRole("menuitem", { name: "Join Slack" })).toHaveAttribute(
-      "href",
-      "https://www.litellm.ai/support",
-    );
-    expect(screen.queryByRole("menuitem", { name: "Docs" })).not.toBeInTheDocument();
-    expect(screen.queryByRole("menuitem", { name: "Blog" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "More navigation" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "AI-SecurityGw on GitHub" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Join Slack" })).not.toBeInTheDocument();
   });
 
   it("lists the admin's links and the gateway version", async () => {
@@ -770,7 +760,7 @@ describe("PublicAiHub", () => {
     expect(
       within(dialog).getByText("/plugin marketplace add https://gateway.example.com/claude-code/marketplace.json"),
     ).toBeInTheDocument();
-    expect(within(dialog).getByText("/plugin install research-assistant@litellm")).toBeInTheDocument();
+    expect(within(dialog).getByText("/plugin install research-assistant@ai-securitygw")).toBeInTheDocument();
     await waitFor(() =>
       expect(onUrlUpdate).toHaveBeenLastCalledWith(
         expect.objectContaining({ queryString: "?tab=skills&open=research-assistant" }),
@@ -784,7 +774,7 @@ describe("PublicAiHub", () => {
     });
 
     expect(await screen.findByRole("heading", { level: 2, name: "review-changes" })).toBeInTheDocument();
-    expect(screen.getByText("/plugin install review-changes@litellm")).toBeInTheDocument();
+    expect(screen.getByText("/plugin install review-changes@ai-securitygw")).toBeInTheDocument();
     expect(screen.queryByRole("heading", { level: 2, name: "release-notes" })).not.toBeInTheDocument();
   });
 });

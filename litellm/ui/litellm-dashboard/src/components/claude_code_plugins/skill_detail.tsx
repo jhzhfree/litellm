@@ -399,7 +399,7 @@ const SkillDetail: React.FC<SkillDetailProps> = ({
               {t("claudeCodePlugins.skillDetail.usage.staleCatalog", { name: skill.name })}
             </p>
             <pre className="m-0 bg-transparent font-mono text-[13px] text-foreground">
-              /plugin marketplace update litellm
+              /plugin marketplace update ai-securitygw
             </pre>
           </div>
 
@@ -426,7 +426,7 @@ const SkillDetail: React.FC<SkillDetailProps> = ({
                   {t("claudeCodePlugins.skillDetail.setup.removeFirst")}
                 </p>
                 <pre className="m-0 bg-transparent font-mono text-[13px] text-foreground">
-                  /plugin marketplace remove litellm
+                  /plugin marketplace remove ai-securitygw
                 </pre>
               </div>
               <p className="m-0 mb-3 text-sm leading-relaxed text-muted-foreground">

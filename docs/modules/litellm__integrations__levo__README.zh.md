@@ -114,11 +114,9 @@ Levo 回调注册在以下位置：
 ## 文档
 
 详细文档请参见：
-- [LiteLLM Levo 集成文档](https://docs.litellm.ai/docs/observability/levo_integration)
-- [Levo 文档](https://docs.levo.ai)
+- LiteLLM Levo 集成文档- [Levo 文档](https://docs.levo.ai)
 
 ## 支持
 
 如有问题或疑问：
-- LiteLLM Issues：https://github.com/BerriAI/litellm/issues
-- Levo 支持：support@levo.ai
+- LiteLLM Issues：- Levo 支持：support@levo.ai

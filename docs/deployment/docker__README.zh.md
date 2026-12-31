@@ -4,12 +4,10 @@
 
 > **只想运行 AI-SecurityGw？** 本指南从源代码构建。若改为运行已发布的
 > 镜像，请使用此目录中的 `docker-compose.quickstart.yml` —— 即
-> [Docker 快速入门](https://docs.litellm.ai/docs/proxy/docker_quick_start) 文档所述的
-> 双服务栈（网关 + Postgres）：
+> Docker 快速入门 文档所述的> 双服务栈（网关 + Postgres）：
 >
 > ```bash
-> curl -sSLO https://github.com/BerriAI/litellm/raw/main/docker/docker-compose.quickstart.yml
-> printf 'AI_SECURITYGW_MASTER_KEY=sk-%s\nLITELLM_SALT_KEY=sk-%s\n' "$(openssl rand -hex 32)" "$(openssl rand -hex 32)" > .env
+> curl -sSLO> printf 'AI_SECURITYGW_MASTER_KEY=sk-%s\nLITELLM_SALT_KEY=sk-%s\n' "$(openssl rand -hex 32)" "$(openssl rand -hex 32)" > .env
 > docker compose -f docker-compose.quickstart.yml up -d
 > ```
 
@@ -94,8 +92,7 @@ docker compose up -d --build
 
 嵌入式响应默认为 `full`；选择 `LITELLM_ADMIN_RESPONSE_VIEW=compact` 要求后续的保存结果读取到达同一个工作进程，即使是在多 worker 的 pod 内也是如此
 
-有关客户端配置、工具限制和验证，请参阅 [LiteAdmin MCP 指南](https://docs.litellm.ai/docs/proxy/liteadmin_mcp#run-liteadmin-mcp-inside-litellm)
-
+有关客户端配置、工具限制和验证，请参阅 LiteAdmin MCP 指南
 ## 加固 / 离线测试
 
 为确保变更对非 root、只读根文件系统和受限的出站流量是安全的，请始终使用加固的 compose 文件进行验证：

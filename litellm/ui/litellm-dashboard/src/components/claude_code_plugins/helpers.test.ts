@@ -63,11 +63,11 @@ describe("buildMarketplaceSettingsSnippet", () => {
   it("sends the key placeholder as a bearer header when the proxy requires a key", () => {
     expect(JSON.parse(buildMarketplaceSettingsSnippet("https://proxy.example.com", true))).toEqual({
       extraKnownMarketplaces: {
-        litellm: {
+        "ai-securitygw": {
           source: {
             source: "url",
             url: "https://proxy.example.com/claude-code/marketplace.json",
-            headers: { Authorization: "Bearer <your-litellm-key>" },
+            headers: { Authorization: "Bearer <your-gateway-key>" },
           },
         },
       },
@@ -77,7 +77,7 @@ describe("buildMarketplaceSettingsSnippet", () => {
   it("nests the url under a source object so Claude Code accepts the marketplace", () => {
     expect(JSON.parse(buildMarketplaceSettingsSnippet("https://proxy.example.com", false))).toEqual({
       extraKnownMarketplaces: {
-        litellm: {
+        "ai-securitygw": {
           source: {
             source: "url",
             url: "https://proxy.example.com/claude-code/marketplace.json",
@@ -89,12 +89,12 @@ describe("buildMarketplaceSettingsSnippet", () => {
 });
 
 describe("formatInstallCommand", () => {
-  it("produces a /plugin install command scoped to the litellm marketplace", () => {
-    expect(formatInstallCommand({ name: "my-plugin" })).toBe("/plugin install my-plugin@litellm");
+  it("produces a /plugin install command scoped to the ai-securitygw marketplace", () => {
+    expect(formatInstallCommand({ name: "my-plugin" })).toBe("/plugin install my-plugin@ai-securitygw");
   });
 
   it("uses the plugin name as the identifier", () => {
-    expect(formatInstallCommand({ name: "code-review" })).toBe("/plugin install code-review@litellm");
+    expect(formatInstallCommand({ name: "code-review" })).toBe("/plugin install code-review@ai-securitygw");
   });
 });
 

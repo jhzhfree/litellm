@@ -213,7 +213,7 @@ export function WrappedDialog({
     requests: compact.format(summary.total_requests),
     value: metricValue,
   });
-  const shareCaption = encodeURIComponent(`${shareText} https://www.litellm.ai/`);
+  const shareCaption = encodeURIComponent(shareText);
   const shareButton = cn(buttonVariants(), "h-9 gap-2 text-white");
   const metricButton =
     "flex-1 text-[#c5c2b9] hover:bg-[#262626] hover:text-white aria-pressed:bg-[#f3f1ea] aria-pressed:text-[#0b0b0b] aria-pressed:hover:bg-white aria-pressed:hover:text-[#0b0b0b]";
@@ -225,7 +225,7 @@ export function WrappedDialog({
     try {
       const { toPng } = await import("html-to-image");
       const link = document.createElement("a");
-      link.download = `litellm-wrapped-${summary.year}.png`;
+      link.download = `ai-securitygw-wrapped-${summary.year}.png`;
       link.href = await toPng(card.current, { backgroundColor: "#0b0b0b", pixelRatio: 2 });
       link.click();
     } catch {
